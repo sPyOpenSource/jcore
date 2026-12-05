@@ -34,6 +34,9 @@ ObjectDesc *ifirstlevel_object[MAX_NR_CPUS][NUM_IRQs];
 u4_t ifirstlevel_happened[MAX_NR_CPUS][NUM_IRQs];
 u4_t ifirstlevel_processed[MAX_NR_CPUS][NUM_IRQs];
 struct irqInfos iInfos[NUM_IRQs];
+#ifdef SMP
+static spinlock_t ifirstlevel_lock = SPIN_LOCK_UNLOCKED;
+#endif
 
 #ifndef KERNEL
 static void simIRQfunc(unsigned int irq)
@@ -123,7 +126,7 @@ void irq_installFirstLevelHandler(ObjectDesc * self, int irq, ObjectDesc * handl
 	}
 	DISABLE_IRQ;
 #ifdef SMP
-	spinlock;
+	spin_lock(&ifirstlevel_lock);
 #endif
 	if (ifirstlevel_object[cpu_id][irq] != NULL) {
 		error = 1;
@@ -145,7 +148,7 @@ void irq_installFirstLevelHandler(ObjectDesc * self, int irq, ObjectDesc * handl
 
       finish:
 #ifdef SMP
-	spinunlock;
+	spin_unlock(&ifirstlevel_lock);
 #endif
 	RESTORE_IRQ;
 

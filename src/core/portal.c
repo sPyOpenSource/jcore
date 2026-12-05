@@ -1275,7 +1275,7 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 #endif
 
 #ifdef SMP			/* check if a portal call is allowed on this CPU */
-		printf("SMP portal check disabled\n");
+		/* TODO: enforce CPU affinity for portal receivers */
 #endif
 #ifdef __SMP			/* check if a portal call is allowed on this CPU */
 		if (target->domain->cpu[get_processor_id()] == NULL) {	/* portal not allowed on this CPU */
@@ -2636,6 +2636,7 @@ void service_decRefcount(DomainDesc * domain, u4_t index)
 {
 	ObjectHandle svcObj;
 #ifdef SMP
+	DEPDesc *p = domain->services[index];
 	u4_t refcount;
 	do {
 		refcount = p->refcount;

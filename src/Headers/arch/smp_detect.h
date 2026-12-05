@@ -27,13 +27,7 @@ extern int lapic_version[MAX_NR_CPUS];  // version of local APIC
 
 // Bus
 extern int bus_id_to_type[MAX_MP_BUSSES];	// maps bus IDs to their type (see BUSTYPE_... defines)
-
-// IO APICs
-extern int num_io_apic_entries;	// # of I/O APIC entries
-extern struct mpt_config_ioapic io_apics[MAX_IO_APICS];	// I/O APIC entries 
-// IRQs
-extern int num_mp_irq_entries;	// # of MP IRQ source entries
-extern struct mpt_config_int mp_irqs[MAX_IRQ_SOURCES];	// MP IRQ source entries 
+ 
 
 
 struct mp_floating_pointer_structure {
@@ -155,6 +149,13 @@ struct mpt_config_int {
 #define IRQTRIGER_LEVEL		3
 
 #define APIC_ALL	0xFF
+
+// IO APICs
+extern int num_io_apic_entries;	// # of I/O APIC entries
+extern struct mpt_config_ioapic io_apics[MAX_IO_APICS];	// I/O APIC entries 
+// IRQs
+extern int num_mp_irq_entries;	// # of MP IRQ source entries
+extern struct mpt_config_int mp_irqs[MAX_IRQ_SOURCES];	// MP IRQ source entries 
 
 
 // functions

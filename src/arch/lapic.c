@@ -221,13 +221,13 @@ void calibrate_APIC_clock(void)
 
 	dprintf("calibrating APIC timer ...\n");
 
-	setup_APIC_LVTT(0xffffffff);
-	disable_APIC_clock(0 /*dummy */ );	/* disable timer IRQ */
+	setup_APIC_LVTT(0xffffffff);	/* start timer counting down */
 
 	/* Let's wait for a wraparound to start exact measurement */
 	wait_8254_wraparound();
 
-	/* We wrapped around just now. Let's start */
+	/* We wrapped around just now. Let's start measuring BEFORE masking;
+	   masking the LVT can freeze TMCCT on some implementations (QEMU). */
 	tt1 = apic_read(APIC_TMCCT);
 
 	/* Let's wait LOOPS wraprounds */
@@ -239,11 +239,13 @@ void calibrate_APIC_clock(void)
 	calibration_result = ((tt1 - tt2)	/* clocks for LOOPS */
 			      /LOOPS);	/* clocks per LOOP */
 
-	/* init timer to std timeslice */
-	//set_APIC_clock(XXX);
+	disable_APIC_clock(0 /*dummy */ );	/* disable timer IRQ after measurement */
+
+	/* init timer to std timeslice (10ms units) */
+	set_APIC_clock(10);
 #ifdef SMP
 	wait_8254_wraparound();	//ttt
-	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT, (void *) (XXX * calibration_result), 1, NULL);
+	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT, (void *) (10 * calibration_result), 1, NULL);
 #endif
 	dprintf("..... host bus clock speed is %ld.%04ld MHz.\n", (calibration_result * APIC_DIVISOR) / (1000000 / HZ),
 		(calibration_result * APIC_DIVISOR) % (1000000 / HZ));
@@ -261,11 +263,17 @@ inline unsigned int read_APIC_ticks(void)
 
 void set_APIC_clock(unsigned int time)
 {
+	/* calibration failed -> don't program the timer (avoid TMICT=0 storm) */
+	if (calibration_result == 0)
+		return;
 	set_APIC_ticks(time * calibration_result);
 }
 
 unsigned int read_APIC_clock(void)
 {
+	/* calibration failed -> avoid divide by zero; return raw ticks */
+	if (calibration_result == 0)
+		return read_APIC_ticks();
 	/* always round up */
 	return ((read_APIC_ticks() + (calibration_result - 1))
 		/ calibration_result);

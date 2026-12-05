@@ -146,23 +146,19 @@ static inline CPUDesc *obj2cpuDesc(ObjectDesc * obj)
 
 /* Domain */
 
+extern DomainProxy *allocDomainProxyInDomain(DomainDesc * domain, DomainDesc * domainValue, u4_t domainID);
+
 static inline ObjectDesc *domainDesc2Obj(DomainDesc * domain)
 {
-#if 0
 	ASSERTDOMAIN(domain);
-	return (ObjectDesc *) (((u4_t *) domain) - 1);
-#endif
-	sys_panic("Domain portals are no longer direct portals.");
-	return NULL;
+	if (domain->domainObj == NULL)
+		domain->domainObj = allocDomainProxyInDomain(domainZero, domain, domain->id);
+	return domain->domainObj;
 }
 
 static inline DomainDesc *obj2domainDesc(ObjectDesc * obj)
 {
-#if 0
-	return (DomainDesc *) (((u4_t *) obj) + 1);
-#endif
-	sys_panic("Domain portals are no longer direct portals.");
-	return NULL;
+	return ((DomainProxy *) obj)->domain;
 }
 
 

@@ -3,7 +3,7 @@ mkdir -p Compiler/app/isodir/boot/grub
 make
 strip jxcore ; cp jxcore Compiler/app/isodir/jxcore
 cd Compiler
-ant clean run
+#ant clean run
 cd app/isodir
 #zip -0 uncompressed.zip *.jll
 #cat uncompressed.zip | gzip --fast -c > ../code.zip
@@ -32,4 +32,4 @@ rm -rf "$STAGE"
 # of 128MB RAM is not enough and the kernel dies in an assertion loop (black screen).
 # NOTE: -boot d, because the kernel itself lives on the ISO while disk.img only
 # holds the data partition.
-qemu-system-x86_64 -m 1024 -drive file=/Users/xuyi/Downloads/bbai-sd.img,format=raw -cdrom ../MyOS.iso -boot d -serial stdio
+qemu-system-x86_64 -m 1024 -smp 2 -drive file=/Users/xuyi/Downloads/bbai-sd.img,format=raw -cdrom ../MyOS.iso -boot d -serial stdio

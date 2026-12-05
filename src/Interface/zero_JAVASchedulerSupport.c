@@ -1,5 +1,9 @@
 #include "all.h"
 
+#ifdef SMP
+extern ThreadDesc *icurrent[];
+#endif
+extern ThreadDesc *__idle_thread[];
 
 /*
  *
@@ -43,10 +47,7 @@ void JAVAschedulerSupport_setTimeslice(ObjectDesc * self, int time)
 #   ifdef APIC
 	if (apic_found)
 		set_APIC_clock(time);
-	else
-		schedule_counter_init = schedule_counter = time;
-#   else
-	schedule_counter_init = schedule_counter = time;
+	/* non-APIC PIT path not implemented in this port */
 #   endif
 #else
 	{			/* in msec */

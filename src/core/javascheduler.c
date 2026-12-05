@@ -8,7 +8,6 @@
 #ifdef JAVASCHEDULER
 #include "all.h"
 #include "debug/serialdbg.h"
-#include "zero.h"
 #include "debug/monitor.h"
 #include "core/malloc.h"
 #include "arch/smp.h"
@@ -39,6 +38,7 @@ static void DomZero_switchedTo(int cpu_id, ObjectDesc * thread);
 static void DomZero_destroyed(int cpu_id, ObjectDesc * thread);
 
 static void DomZero_HLSched_register(int cpu_id);
+static void DomZero_addThread(int cpu_id, ObjectDesc * cpuState);
 
 /*********************** interface compatibility *************************/
 struct runqueue_s {
@@ -143,20 +143,11 @@ void Sched_##NAME (ThreadDesc *thread) {                           \
      }                                                             \
 }
 
-//IRQs need not to be disabled!!
-#define GENERATE_LOCKED_WARPER(NAME)                    	         \
-void Sched_locked_##NAME(ThreadDesc *thread) {                     \
-     DISABLE_IRQ;                                                  \
-     Sched_##NAME(thread);                                         \
-     RESTORE_IRQ;                                                  \
-}
-
 
 /* must be called with IRQs disabled!! */
 
 
 GENERATE_WARPER(yielded,);	/* void Sched_yielded  (ThreadDesc *thread) */
-GENERATE_WARPER(created, MaybeRunnable(thread););	/* void Sched_created(ThreadDesc *thread) */
 GENERATE_WARPER(unblocked, MaybeRunnable(thread););	/* void Sched_unblocked(ThreadDesc *thread) */
 GENERATE_WARPER(blocked,);	/* void Sched_blocked  (ThreadDesc *thread) */
 GENERATE_WARPER(destroyed,);	/* void Sched_destroyed (ThreadDesc *thread) */
@@ -168,9 +159,50 @@ GENERATE_WARPER(GCdestroyed,);	/* void Sched_GCdestroyed (ThreadDesc *thread) */
 GENERATE_WARPER(blockedInPortalCall,);	/* void Sched_blockedInPortalCall(ThreadDesc *thread) */
 #endif
 
-//IRQs need not to be disabled!!
-GENERATE_LOCKED_WARPER(created);	/* void Sched_locked_created(ThreadDesc *thread) */
-GENERATE_LOCKED_WARPER(blockedInPortalCall);	/* void Sched_locked_blockedInPortalCall(ThreadDesc *thread) */
+/* Public scheduler interface expected by thread.c / sched.h */
+void Sched_created(ThreadDesc *thread, int param)
+{
+     DomainDesc* domain;
+     HLSchedDesc* HLS;
+
+     if (param == SCHED_CREATETHREAD_NORUNQ)
+         return;
+
+     domain = thread->schedulingDomain;
+     ASSERTTHREAD(thread);
+     ASSERTCLI;
+     if (domain == NULL) sys_panic("no scheduling Domain\n");
+     HLS = domain->Scheduler[get_processor_id()];
+     if (HLS == NULL) {
+         /* before HLScheduler registration, keep DomainZero threads in local runq */
+         if (domain == domainZero) {
+             MaybeRunnable(thread);
+             DomZero_addThread(get_processor_id(), thread2CPUState(thread));
+             return;
+         }
+         sys_panic("no scheduler\n");
+     }
+     MaybeRunnable(thread);
+     call_JAVA_method1(HLS->SchedObj, HLS->SchedThread, HLS->created_code, (long)thread2CPUState(thread));
+}
+
+void Sched_locked_created(ThreadDesc *thread)
+{
+     DISABLE_IRQ;
+     Sched_created(thread, 0);
+     RESTORE_IRQ;
+}
+
+void Sched_locked_blockedInPortalCall(ThreadDesc *thread)
+{
+     DISABLE_IRQ;
+#ifndef CONT_PORTAL
+     Sched_blockedInPortalCall(thread);
+#else
+     Sched_blocked(thread);
+#endif
+     RESTORE_IRQ;
+}
 
 /*
  * Interface to portal invocation system
@@ -201,6 +233,9 @@ void Sched_portal_waitfor_sender()
 }
 
 
+void Sched_switchTo(ThreadDesc *next);
+void Sched_destroy_switch_to_nextThread(DomainDesc * currentDomain);
+
 /* this function is called by a portal sender that wishes to handoff the timeslot to
  * thread "receiver"
  */
@@ -215,7 +250,7 @@ void Sched_portal_handoff_to_receiver(ThreadDesc * receiver)
 	HLSchedDesc *HLS = NULL;
 #endif
 
-	curthr()->state = STATE_PORTAL_WAIT_FOR_RCV2;
+	curthr()->state = STATE_PORTAL_WAIT_FOR_RET;
 	receiver->state = STATE_RUNNABLE;
 
 #ifdef VISIBLE_PORTALS
@@ -270,6 +305,17 @@ void Sched_portal_handoff_to_sender(ThreadDesc * sender, int isRunnable)
 	threadunblock(sender);	/* sets state to RUNNABLE */
 	Sched_switch_to_nextThread();
 #endif
+}
+
+/* like handoff_to_sender but destroys current context (service thread reinit) */
+void Sched_portal_destroy_handoff_to_sender(ThreadDesc * sender)
+{
+	if (sender == NULL) {
+		Sched_destroy_switch_to_nextThread(curdom());
+		return;
+	}
+	threadunblock(sender);
+	Sched_destroy_switch_to_nextThread(curdom());
 }
 
 /*
@@ -472,10 +518,22 @@ void Sched_DomainTerminated(DomainDesc * domain)
 }
 
 /*********************** activate_next  *************************/
+void Sched_switchTo(ThreadDesc *next)
+{
+	switch_to(curthrP(), next);
+}
+
+jint switch_to_nextDomain(void)
+{
+	destroy_activate_nextDomain();
+	return 0; /* not reached */
+}
+
 int Sched_switch_to_nextThread()
 {
 	ASSERTCLI;
 	switch_to_nextDomain();
+	return 0;
 }
 
 void Sched_destroy_switch_to_nextThread(DomainDesc * currentDomain)
@@ -548,8 +606,8 @@ void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched)
 	DISABLE_IRQ;
 
 //    LLS->SchedObj = new_sched;  // done by CAS
-	LLS->SchedThread = createThread(domain, scheduler_thread, NULL);
-	LLS->SchedThread->name = "LLSThread";
+	LLS->SchedThread = createThread(domain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
+	setThreadName(LLS->SchedThread, "LLSThread", NULL);
 	LLS->SchedThread->isInterruptHandlerThread = 1;
 	LLS->SchedThread->state = STATE_AVAILABLE;
 	index = findDEPMethodIndex(domain, "jx/zero/LowLevelScheduler", "registered", "(I)V");
@@ -602,12 +660,11 @@ HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain, ObjectDesc * SchedObj)
 	new_HLSched = jxmalloc(sizeof(HLSchedDesc) MEMTYPE_OTHER);
 	memset(new_HLSched, 0, sizeof(HLSchedDesc));
 	new_HLSched->SchedObj = SchedObj;
-	new_HLSched->SchedThread = createThread(ObjDomain, scheduler_thread, NULL);
-	new_HLSched->SchedThread->name = "HLSWorker";
+	new_HLSched->SchedThread = createThread(ObjDomain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
+	setThreadName(new_HLSched->SchedThread, "HLSWorker", NULL);
 	new_HLSched->SchedThread->isInterruptHandlerThread = 1;
-	new_HLSched->SchedThread->state = STATE_AVAILABLE;
-	new_HLSched->SchedActivateThread = createThread(ObjDomain, scheduler_thread, NULL);
-	new_HLSched->SchedActivateThread->name = "HLSScheduling";
+	new_HLSched->SchedActivateThread = createThread(ObjDomain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
+	setThreadName(new_HLSched->SchedActivateThread, "HLSScheduling", NULL);
 	new_HLSched->SchedActivateThread->state = STATE_AVAILABLE;
 	sched_dprintf(3, "SchedThread: %p; SchedActivateThread:%p \n", new_HLSched->SchedThread,
 		      new_HLSched->SchedActivateThread);
@@ -777,6 +834,7 @@ void DomZero_activated(int cpu_id)
 	ThreadDesc *t;
 	/*printf(" DomZero_activated called\n"); */
 	ASSERTCLI;
+restart:
 	for (;;) {
 		{
 			t = (ThreadDesc *) c_runq[cpu_id].first;
@@ -793,8 +851,14 @@ void DomZero_activated(int cpu_id)
 		/* check result */
 		if (t == NULL)
 			break;
-		if (t == idle_thread)
-			sys_panic("idle thread in runq");
+		{
+			int _i; int _is_idle = 0;
+			for (_i = 0; _i < MAX_NR_CPUS; _i++) if (__idle_thread[_i] == t) { _is_idle = 1; break; }
+			if (_is_idle) {
+				/* ignore idle thread; should not be queued */
+				continue;
+			}
+		}
 		if (t->state == STATE_RUNNABLE)
 			break;
 		if (t->state == STATE_SLEEPING) {
@@ -829,7 +893,16 @@ void DomZero_activated(int cpu_id)
 	}
 	/*return t; */
 	if (t == NULL) {
-		/* printf("CPU%d: DZ empty -> activating next Domain\n",get_processor_id()); */
+		/* no runnable DomainZero thread */
+		if (CpuInfo[get_processor_id()]->LowLevel.SchedObj == NULL) {
+			/* LLScheduler not registered yet; idle until interrupt/work arrives */
+			if (curthr() != idle_thread) {
+				destroy_switch_to(curthrP(), idle_thread);
+			}
+			/* already idle: wait for interrupt then recheck runqueue */
+			asm volatile("sti; hlt; cli");
+			goto restart;
+		}
 		ASSERT(CpuInfo[get_processor_id()]->LowLevel.SchedObj != NULL);
 		domainZero->Scheduler[get_processor_id()]->maybeRunnable = JNI_FALSE;
 		curthr()->state = STATE_AVAILABLE;
@@ -855,18 +928,31 @@ static void DomZero_yielded(int cpu_id, ObjectDesc * cpuState)
 {
 	/*printf("CPU:%d: DomZero_yielded",get_processor_id()); */
 //     domainZero->Scheduler[cpu_id]->maybeRunnable = JNI_FALSE;
-	if (cpuState2thread(cpuState) != idle_thread)
-		DomZero_addThread(cpu_id, cpuState);
+	{
+		ThreadDesc *_t = cpuState2thread(cpuState);
+		int _i, _is_idle = 0;
+		for (_i = 0; _i < MAX_NR_CPUS; _i++) if (__idle_thread[_i] == _t) { _is_idle = 1; break; }
+		if (!_is_idle)
+			DomZero_addThread(cpu_id, cpuState);
+	}
 }
 static void DomZero_unblocked(int cpu_id, ObjectDesc * cpuState)
 {
-	MaybeRunnable(cpuState2thread(cpuState));
+	ThreadDesc *_t = cpuState2thread(cpuState);
+	int _i, _is_idle = 0;
+	for (_i = 0; _i < MAX_NR_CPUS; _i++) if (__idle_thread[_i] == _t) { _is_idle = 1; break; }
+	if (_is_idle) return;
+	MaybeRunnable(_t);
 	DomZero_addThread(cpu_id, cpuState);
 }
 static void DomZero_created(int cpu_id, ObjectDesc * cpuState)
 {
+	ThreadDesc *_t = cpuState2thread(cpuState);
+	int _i, _is_idle = 0;
+	for (_i = 0; _i < MAX_NR_CPUS; _i++) if (__idle_thread[_i] == _t) { _is_idle = 1; break; }
+	if (_is_idle) return;
 	/*printf("CPU:%d: DomZero_created %p\n",get_processor_id(), thread); */
-	MaybeRunnable(cpuState2thread(cpuState));
+	MaybeRunnable(_t);
 	DomZero_addThread(cpu_id, cpuState);
 }
 static void DomZero_switchTo(int cpu_id, ThreadDesc * thread)
@@ -912,9 +998,14 @@ static void DomZero_addThread(int cpu_id, ObjectDesc * cpuState)
 	if (thread->state != STATE_RUNNABLE) {
 		sys_panic("append of non-runnable thread  %d.%d (state:%s)", thread->domain->id, thread->id, get_state(thread));
 	}
-	if (thread == idle_thread) {
-		sched_dprintf(1, "CPU%d: append of idle thread ignored\n", get_processor_id());
-		return;
+	{
+		int _i;
+		for (_i = 0; _i < MAX_NR_CPUS; _i++) {
+			if (thread == __idle_thread[_i]) {
+				sched_dprintf(1, "CPU%d: append of idle thread ignored\n", get_processor_id());
+				return;
+			}
+		}
 	}
 
 	{

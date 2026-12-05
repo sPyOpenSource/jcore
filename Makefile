@@ -3,7 +3,7 @@ ESSENTIALSOURCES = core/main.c core/libcache.c core/load.c core/thread.c core/in
 				   core/classes.c core/zip.c core/execJAVA.c core/atomic.c \
                    core/exception_handler.c core/memfs.c core/atomicfn.c core/oneshot.c \
                    core/sched_global.c core/sched_local.c core/sched_local_rr.c core/sched_local_java.c core/sched_global_rr.c \
-		   		   core/runq.c core/syscalls.c
+		   		   core/runq.c core/javascheduler.c core/syscalls.c
 
 ESSENTIALSOURCES += Memory/gc.c Memory/gc_memcpy.c Memory/gc_move.c Memory/gc_alloc.c Memory/gc_checkheap.c \
                     Memory/gc_org.c Memory/gc_common.c Memory/gc_thread.c Memory/gc_stack.c Memory/gc_move_common.c \
@@ -20,9 +20,9 @@ ZEROSOURCES += Interface/zero_Credential.c Interface/zero_DebugChannel.c
 ZEROSOURCES += Interface/zero_DebugSupport.c Interface/zero_DiskEmulation.c
 ZEROSOURCES += Interface/zero_Domain.c Interface/zero_DomainManager.c
 ZEROSOURCES += Interface/zero_FBEmulation.c Interface/zero_IRQ.c
-#ZEROSOURCES += NativeJavaInterface/zero_HLSchedulerSupport.c
-#ZEROSOURCES += NativeJavaInterface/zero_JAVASchedulerSupport.c
-#ZEROSOURCES += NativeJavaInterface/zero_LLSchedulerSupport.c
+#ZEROSOURCES += Interface/zero_HLSchedulerSupport.c
+#ZEROSOURCES += Interface/zero_JAVASchedulerSupport.c
+#ZEROSOURCES += Interface/zero_LLSchedulerSupport.c
 ZEROSOURCES += Interface/zero_Memory.c Interface/zero_MemoryManager.c
 ZEROSOURCES += Interface/zero_Mutex.c  Interface/zero_Naming.c
 ZEROSOURCES += Interface/zero_NetEmulation.c Interface/zero_Ports.c

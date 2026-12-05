@@ -179,6 +179,7 @@ typedef struct DomainDesc_s {
 	s4_t code_bytes;	/* max code memory  */
 
 	char *domainName;
+	ObjectDesc *domainObj;	/* cached DomainProxy ObjectDesc for this domain (domainDesc2Obj) */
 	/* --- */
 	GCDesc gc;
 	/* --- */

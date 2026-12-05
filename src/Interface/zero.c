@@ -200,14 +200,13 @@ void addZeroVtables()
 /****************************************/
 /* INIT */
 
-static int n_libs = 4;
 static char *start_libs[] = {
 	"zero.jll",
 	"jdk0.jll",
 	//"zero_misc.jll",
 #ifdef JAVASCHEDULER
-	"scheduler.jll",
-#endif*/
+	//"scheduler.jll",
+#endif
 };
 static char *start_domain = INIT_LIB;
 
@@ -272,8 +271,18 @@ void start_domain_zero()
 
 #ifdef APIC
 #ifdef SMP
-	if (smp_detect())
+	if (smp_detect()) {
 		smp_init();
+	} else {
+		/* no MP table: run as single CPU, but still init local APIC */
+		detect_lAPIC();
+		if (apic_found) {
+			printf("APIC found!");
+			install_apicIRQs();
+			enable_local_APIC();
+			calibrate_APIC_clock();
+		}
+	}
 #else
 	detect_lAPIC();		/* is a local APIC present? */
 	if (apic_found) {
@@ -304,8 +313,6 @@ void start_domain_zero()
    *********************************/
 
 	/* load zero lib and create portals */
-	//console(6, "zero start");
-	//check_dirbuf("before load(zero.jll)");
 	lib = load(domainZero, "zero.jll");
 	if (lib == NULL)
 		sys_panic("Cannot load lib %s\n", "zero.jll");
@@ -316,17 +323,13 @@ void start_domain_zero()
 	 * Java code and C-code that implements DomainZero.
 	 */
 	zeroLib = lib->sharedLib;
-	//console(5, "init zero");
 	init_zero_from_lib(domainZero, lib->sharedLib);
 
 	/* Domainzero's naming does now exist.
 	 * Make it available.
 	 */
 	domainZero->initialNamingProxy = initialNamingProxy;
-	//console(4, "call zero");
 	callClassConstructors(domainZero, lib);
-	//console(7, "zero OK");
-	//printf("zero ok\n");
 	lib = load(domainZero, "jdk0.jll");
 	if (lib == NULL)
 		sys_panic("Cannot load lib %s\n", "jdk0.jll");
@@ -395,39 +398,44 @@ void start_domain_zero()
 		domainInit->cpu[cpu_ID] = domainZero->cpu[cpu_ID];
 
 		/* install Schedulers for each CPU */
-#if 0
 #ifdef JAVASCHEDULER
 		/* install a LowLevelScheduler for this CPU */
-		SchedClass = findClass(domainInit, LLSchedulerClassName);
-		ASSERT(SchedClass != NULL);
-		ASSERTCLASS(SchedClass);
-		Scheduler = allocObjectInDomain(domainInit, SchedClass->classDesc);
-		executeSpecial(domainInit, LLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
-		SMPcpuManager_register_LLScheduler(NULL, cpuDesc2Obj(domainInit->cpu[cpu_ID]), Scheduler);
-		dprintf("CPU%d: LowLevel-Scheduler created.\n", cpu_ID);
+		SchedClass = findClass(domainZero, LLSchedulerClassName);
+		if (SchedClass != NULL) {
+			ASSERTCLASS(SchedClass);
+			Scheduler = allocObjectInDomain(domainZero, SchedClass->classDesc);
+			executeSpecial(domainZero, LLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
+			SMPcpuManager_register_LLScheduler(NULL, cpuDesc2Obj(domainZero->cpu[cpu_ID]), Scheduler);
+			dprintf("CPU%d: LowLevel-Scheduler created.\n", cpu_ID);
+		} else {
+			printf("CPU%d: LLScheduler %s not found (need scheduler.jll/classes)\n", cpu_ID, LLSchedulerClassName);
+		}
 
 		/* install a HighLevelScheduler for this CPU */
-		SchedClass = findClass(domainInit, HLSchedulerClassName);
-		ASSERT(SchedClass != NULL);
-		ASSERTCLASS(SchedClass);
-		Scheduler = allocObjectInDomain(domainInit, SchedClass->classDesc);
-		executeSpecial(domainInit, HLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
-		register_HLScheduler(domainInit->cpu[cpu_ID], domainInit, domainInit, Scheduler);
-		dprintf("CPU%d: HighLevel-Scheduler created for Domain Init.\n", cpu_ID);
+		SchedClass = findClass(domainZero, HLSchedulerClassName);
+		if (SchedClass != NULL) {
+			ASSERTCLASS(SchedClass);
+			Scheduler = allocObjectInDomain(domainZero, SchedClass->classDesc);
+			executeSpecial(domainZero, HLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
+			if (domainZero->Scheduler[cpu_ID] == NULL) {
+				register_HLScheduler(domainZero->cpu[cpu_ID], domainZero, domainInit, Scheduler);
+				dprintf("CPU%d: HighLevel-Scheduler created for Domain Init.\n", cpu_ID);
+			} else {
+				printf("CPU%d: HighLevel-Scheduler already registered for Domain Zero\n", cpu_ID);
+			}
+		} else {
+			printf("CPU%d: HLScheduler %s not found (need scheduler.jll/classes)\n", cpu_ID, HLSchedulerClassName);
+		}
 #endif
 	}			// end for each CPU
 
 #ifdef JAVASCHEDULER
-	if (domainInit->Scheduler[get_processor_id()] != NULL)
-		curthr()->schedulingDomain = domainInit;
+	if (domainZero->Scheduler[get_processor_id()] != NULL)
+		curthr()->schedulingDomain = domainZero;
 #ifdef ENABLE_GC
-	domainInit->gc.gcThread->schedulingDomain = domainInit;;
+	domainInit->gc.gcThread->schedulingDomain = domainInit;
 #endif
 #endif
-
-#else				/*0 */
-	}			// end for each CPU
-#endif				/*0 */
 
 
 	printf("Terminate DomainZero initial thread.\n\n");
@@ -469,7 +477,7 @@ void init_zero_from_lib(DomainDesc * domain, SharedLibDesc * zeroLib)
 	init_domainmanager_portal();
 	init_debugsupport_portal();
 	init_irq_portal();
-#if 0
+#ifdef JAVASCHEDULER
 	init_hlschedulersupport_portal();
 	init_javaschedulersupport_portal();
 	init_llschedulersupport_portal();

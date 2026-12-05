@@ -29,6 +29,7 @@
 #define STATE_WAIT_ONESHOT   12
 #define STATE_PORTAL_WAIT_FOR_PARAMCOPY 13	/* client waiting for portal param copy */
 #define STATE_PORTAL_WAIT_FOR_RETCOPY   14	/* client waiting for portal return value copy */
+#define STATE_PORTAL_WAIT_FOR_RCV2      15	/* sender waiting after handoff */
 
 #define THREAD_PPCB  0
 #define THREAD_STATE 0x8
@@ -218,8 +219,8 @@ ThreadDesc *createThreadInMem(DomainDesc * domain, thread_start_t thread_start, 
 void receive_dep(void *arg);
 void receiveDomainDEP(void *arg);
 void threadyield();
-void threadunblock();
-void locked_threadunblock();
+void threadunblock(ThreadDesc *t);
+void locked_threadunblock(ThreadDesc *t);
 void threadblock();
 void locked_threadblock();
 void threadreceive(Proxy * domainZeroProxy, Proxy * depProxy);

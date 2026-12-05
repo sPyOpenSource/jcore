@@ -173,7 +173,11 @@ static jboolean LLschedulerSupport_isRunnable(ObjectDesc * self, ObjectDesc * do
 jint LLschedulerSupport_getDomainTimeslice(ObjectDesc * self)
 {
 #ifdef KERNEL
-	return schedule_counter_init;
+#   ifdef APIC
+	if (apic_found)
+		return read_APIC_clock();
+#   endif
+	return 0;
 #else
 	/* in msec */
 	struct itimerval value;
@@ -189,11 +193,8 @@ static jint LLschedulerSupport_readTimeslice_oddtime(ObjectDesc * self)
 #      ifdef APIC
 	if (apic_found)
 		return read_APIC_clock();
-	else
-		return schedule_counter;
-#      else
-	return schedule_counter;
 #      endif
+	return 0;
 #   else
 	/* in msec */
 	struct itimerval value;

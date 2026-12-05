@@ -1014,24 +1014,6 @@ jint memory_get16(ObjectDesc * self, jint where)
 	return (jint)(unsigned short)ptr[where];
 }
 
-#ifdef SMP
-void memory_set32(ObjectDesc * self, jint where, jint what)
-{
-	sys_panic("MEMORY REVOCATION CHECK HAS TO BEE IMPLEMENTED FOR SMPxs");
-	/*
-	   MemoryProxy * ptr = (MemoryProxy *)self;
-	   jint size = self->size;
-
-	   // lock bus and set busy flag
-	   asm volatile(...);
-	   CHECKVALID(self);
-	   if (where >= (size >> 2)) extern_panic("Writing Memory access out of range: %ld, %ld", where, size);
-	   ptr->data[where] = what;
-	   // lock bus and clear busy flag
-	   asm volatile(...);
-	 */
-}
-#else
 void memory_set32(ObjectDesc * self, jint where, jint what)
 {
 	jint *ptr = (jint *) self->data[1];
@@ -1046,7 +1028,6 @@ void memory_set32(ObjectDesc * self, jint where, jint what)
 		exceptionHandlerMsg(THROW_RuntimeException, "Writing Memory access out of range");
 	ptr[where] = what;
 }
-#endif
 
 jint memory_get32(ObjectDesc * self, jint where)
 {

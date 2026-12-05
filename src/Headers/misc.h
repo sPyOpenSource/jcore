@@ -42,7 +42,7 @@ static inline int test_and_set_bit(int nr, volatile long *lock)
 {
 	int oldbit;
 	asm volatile ("lock;"
-		      "tsl %2,%1;" "bbl %0,%0;":"=r" (oldbit), "=m"(*lock)
+		      "btsl %2,%1;" "sbbl %0,%0;":"=r" (oldbit), "=m"(*lock)
 		      :"Ir"(nr));
 	return oldbit;
 }

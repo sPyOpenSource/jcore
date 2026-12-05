@@ -231,10 +231,13 @@ ThreadDesc *createThreadInMem(DomainDesc * domain, thread_start_t thread_start, 
 	thread->prevInDomain = NULL;
 	domain->threads = thread;
 #else
-	UPDATE prevInDomain
+	/* insert at head; update prevInDomain links after CAS publish */
+	thread->prevInDomain = NULL;
 	do {
 		thread->nextInDomain = domain->threads;
 	} while (!cas((u4_t *) & domain->threads, (u4_t) thread->nextInDomain, (u4_t) thread));
+	if (thread->nextInDomain)
+		thread->nextInDomain->prevInDomain = thread;
 
 	/* set current CPU of the new Thread */
 	thread->curCpuId = get_processor_id();
@@ -779,7 +782,7 @@ void smp_idle_threads_init()
 	/* create idle Threads */
 	for (i = 1; i < num_processors_online; i++)
 		if (__idle_thread[online_cpu_ID[i]] == NULL)
-			__idle_thread[online_cpu_ID[i]] = createThread(domainZero, idle, (void *) 0);
+			__idle_thread[online_cpu_ID[i]] = createThread(domainZero, idle, (void *) 0, STATE_RUNNABLE, SCHED_CREATETHREAD_NORUNQ);
 #ifdef DEBUG
 	check_current = 1;
 #endif
