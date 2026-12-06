@@ -11,7 +11,7 @@
 #endif
 
 #define VERBOSE_UNCAUGHT_EXCEPTION 1
-//#define VERBOSE_EXCEPTION 1   /* verbose scanning of exception table */
+#define VERBOSE_EXCEPTION 1   /* verbose scanning of exception table */
 #define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
 //#define VERBOSE_STACKTRACE 1  /* always print stack trace */
 
@@ -230,6 +230,24 @@ static void uncaught_exception(ObjectDesc * self)
 			char value[128];
 			stringToChar(self->data[1], value, sizeof(value));
 			printf(" MESSAGE: %s\n", value);
+		}
+	}
+	/* STACK SCAN: look for Java code-cache addresses on the full thread stack,
+	   to find the throwing method address. Code cache range: 0x0a000000-0x12000000 */
+	{
+		ThreadDesc *__t = curthr();
+		u4_t *__scan;
+		if (__t && __t->stack && __t->stackTop) {
+			__scan = __t->stack;
+			while (__scan < __t->stackTop) {
+				u4_t __val = *__scan;
+				if (__val >= 0x0a000000 && __val < 0x12000000) {
+					printf("  stack[+%td] = 0x%08x: ", __scan - __t->stack, __val);
+					print_eip_info((char *) __val);
+					printf("\n");
+				}
+				__scan++;
+			}
 		}
 	}
 	printf("TERMINATE THREAD %d.%d\n", TID(curthr()));
