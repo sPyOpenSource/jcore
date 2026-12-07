@@ -6,6 +6,7 @@
 	
 	.text
 	
+	.extern	irq_stack_top
 .globl hwint01
 .globl hwint02
 .globl hwint03
@@ -56,7 +57,11 @@ hwint:
 
 	movl	%esp,PCB_ESP(%ecx) 
 	/* save is done , %edx contains irq, %ecx contains context, %eax contains CPU id */
-	
+
+	/* Switch to per-CPU kernel interrupt stack so the C handler does not
+	 * run on the interrupted thread's (possibly Java) stack. */
+	call	get_processor_id		/* eax = cpu id */
+	movl	irq_stack_top(,%eax,4),%esp	/* esp = interrupt stack top */
 
 	pushl %edx	/* irq */
 	pushl %ecx	/* context */

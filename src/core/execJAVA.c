@@ -15,6 +15,74 @@ jint call_java(ThreadDesc * backup, ThreadDesc * to);
 #endif
 void destroy_call_java(ThreadDesc * to);
 
+/*
+ * Sanity-check a native-code pointer before we context-switch into it.
+ * Valid ranges:
+ *   - kernel .text   (linker.ld: . = 2M => 0x200000; .text ends ~0x245a50)
+ *   - domain code chunks allocated via malloc_nativecode() / jxmalloc(MEMTYPE_CODE)
+ *     (checked across ALL domains, since the calling domain may differ from
+ *      the domain that allocated the code chunk)
+ */
+static u4_t exec_addr_target;
+static int exec_addr_found;
+
+static void exec_addr_search_domain(DomainDesc *d, void *arg)
+{
+	int i;
+	if (exec_addr_found)
+		return;
+	for (i = 0; i <= d->cur_code && i < CODE_FRAGMENTS; i++) {
+		if (d->code[i] != NULL &&
+		    exec_addr_target >= (u4_t) d->code[i] &&
+		    exec_addr_target < (u4_t) d->codeBorder[i]) {
+			exec_addr_found = 1;
+			return;
+		}
+	}
+}
+
+int is_executable_addr(void *addr)
+{
+	u4_t a = (u4_t)addr;
+
+	/* kernel text */
+	if (a >= 0x200000 && a < 0x246000)
+		return 1;
+
+	/* registered code chunks of any domain */
+	exec_addr_target = a;
+	exec_addr_found = 0;
+	foreachDomain1(exec_addr_search_domain, NULL);
+	return exec_addr_found;
+}
+
+/* Called from assembly (call.S, schedSWITCH.S) to validate a native-code
+ * pointer before an indirect call or context switch. Returns 1 if valid, 0 if not. */
+int validate_code_ptr(void *addr)
+{
+	u4_t a = (u4_t)addr;
+	int result;
+
+	/* Kernel text is always valid, even during early boot before domains exist. */
+	if (a >= 0x200000 && a < 0x246000)
+		return 1;
+
+	/* During early boot before domainZero exists, trust the pointer. */
+	if (domainZero == NULL)
+		return 1;
+
+	/* After domains are up, also accept registered code chunks. */
+	exec_addr_target = a;
+	exec_addr_found = 0;
+	foreachDomain1(exec_addr_search_domain, NULL);
+	result = exec_addr_found;
+
+	if (!result) {
+		printf("validate_code_ptr: REJECTED addr=0x%08lx\n", a);
+	}
+	return result;
+}
+
 /*executes a JAVA method in the worker thread */
 /* the JAVA Method must not need parameter but can return a value*/
 /* ! IRQ must be disabled before calling this function*/
@@ -49,6 +117,8 @@ int call_JAVA_method0(ObjectDesc * Object, ThreadDesc * worker, java_method0_t f
 	stack_push(&sp, (int) return_from_java0);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("call_JAVA_method0: code pointer %p not executable (stale method->code?)", function);
 
 	/* activate worker thread */
 	result = call_java(&backup_ctx, worker);
@@ -94,6 +164,8 @@ int call_JAVA_method1(ObjectDesc * Object, ThreadDesc * worker, java_method1_t f
 	stack_push(&sp, (int) return_from_java1);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("call_JAVA_method1: code pointer %p not executable (stale method->code?)", function);
 
 	/* activate worker thread */
 	result = call_java(&backup_ctx, worker);
@@ -138,6 +210,8 @@ int call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_method2_t f
 	stack_push(&sp, (int) return_from_java2);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("call_JAVA_method2: code pointer %p not executable (stale method->code?)", function);
 
 	/* activate worker thread */
 	result = call_java(&backup_ctx, worker);
@@ -148,15 +222,16 @@ int call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_method2_t f
 /****************************************************************/
 void never_return(void)
 {
-	sys_panic("should not return");
 	asm(".global never_return_end;" " never_return_end:");
+	for (;;) {
+		__asm__ volatile ("cli; hlt");
+	}
 }
 
 /* ! IRQ must be disabled before calling this function*/
 void destroy_call_JAVA_function(ObjectDesc * Object, ThreadDesc * worker, java_method0_t function, long eflags)
 {
 	jint *sp;
-	/*printf("destroy_call_JAVA_function called\n"); */
 	ASSERTTHREAD(worker);
 	ASSERT(function != NULL)
 
@@ -170,6 +245,8 @@ void destroy_call_JAVA_function(ObjectDesc * Object, ThreadDesc * worker, java_m
 	stack_push(&sp, (int) never_return);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("destroy_call_JAVA_function: code pointer %p not executable (stale method->code?)", function);
 #ifdef KERNEL
 	worker->context[PCB_EFLAGS] = eflags;
 #else
@@ -200,6 +277,8 @@ void destroy_call_JAVA_method1(ObjectDesc * Object, ThreadDesc * worker, java_me
 	stack_push(&sp, (int) never_return);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("destroy_call_JAVA_method1: code pointer %p not executable (stale method->code?)", function);
 #ifdef KERNEL
 	worker->context[PCB_EFLAGS] = eflags;
 #else
@@ -233,6 +312,8 @@ void destroy_call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_me
 	stack_push(&sp, (int) never_return);
 	worker->context[PCB_ESP] = (long) sp;
 	worker->context[PCB_EIP] = (long) function;
+	if (!is_executable_addr(function))
+		sys_panic("destroy_call_JAVA_method2: code pointer %p not executable (stale method->code?)", function);
 #ifdef KERNEL
 	worker->context[PCB_EFLAGS] = eflags;
 #else

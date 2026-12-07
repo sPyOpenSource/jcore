@@ -217,6 +217,7 @@ void walkSpecials(DomainDesc * domain, HandleReference_t handler)
 #ifdef JAVASCHEDULER
 	{
 		int i;
+		ThreadDescProxy *tpr;
 		/* move references to HLscheduler objects */
 		/* FIXME: 1) domain-control-blocks of other domains are touched
 		   2) very expensive (all domains are visited) */

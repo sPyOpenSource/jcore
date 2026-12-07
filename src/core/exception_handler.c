@@ -13,7 +13,7 @@
 #define VERBOSE_UNCAUGHT_EXCEPTION 1
 //#define VERBOSE_EXCEPTION 1   /* verbose scanning of exception table */
 #define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
-//#define VERBOSE_STACKTRACE 1  /* always print stack trace */
+#define VERBOSE_STACKTRACE 1  /* always print stack trace */
 
 static void uncaught_exception(ObjectDesc * self);
 
@@ -265,6 +265,12 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 		while (sp > thread->stack && sp < thread->stackTop) {
 			ebp = (u4_t *) * sp++;
 			eip = (u4_t *) * sp++;
+			/* Compiled Java uses StackFrame structures, not EBP frame
+			 * chains.  If EBP leaves the kernel stack range, stop the
+			 * walk to avoid interpreting Java locals as return
+			 * addresses and executing garbage. */
+			if (ebp <= (u4_t *) thread->stack || ebp >= (u4_t *) thread->stackTop)
+				break;
 			/* catch all exceptions that reach a service entry point (callnative_special_portal) */
 			if (in_portalcall(eip)) {
 				ThreadDesc *source = curthr()->mostRecentlyCalledBy;

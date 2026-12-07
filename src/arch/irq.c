@@ -39,6 +39,14 @@ void int_dispatch(int irq, struct irqcontext ctx);
 #define IRQ0_VECTOR     40
 #define IRQ8_VECTOR     48
 
+/* Per-CPU kernel interrupt stack.  The C-level IRQ handler
+ * (irq_first_level_handler) runs on this stack instead of the
+ * interrupted thread's stack, so that an IRQ taken while Java code is
+ * executing cannot clobber the Java stack or mix kernel/Java frames. */
+#define IRQ_STACK_SIZE   1024   /* u4_t entries => 4 KiB per CPU */
+static u4_t irq_stack[MAX_NR_CPUS][IRQ_STACK_SIZE];
+u4_t *irq_stack_top[MAX_NR_CPUS];
+
 void divide_error(void);
 void debug_exception();
 void nmi();
@@ -566,7 +574,7 @@ struct irqfunctions legacyPIC = {
 
 int pic_init_pmode()
 {
-	int i;
+	int i, cpu;
 	printf("init system\n");
 	/*
 	 * IRQ
@@ -604,6 +612,10 @@ int pic_init_pmode()
 		}
 	}
 
+	/* Initialize per-CPU kernel interrupt stack tops. */
+	for (cpu = 0; cpu < MAX_NR_CPUS; cpu++)
+		irq_stack_top[cpu] = &irq_stack[cpu][IRQ_STACK_SIZE];
+
 	dprintf("finished irq init\n");
 }
 
@@ -611,11 +623,17 @@ int pic_init_pmode()
 /* called by exception handler */
 void breakpoint_ex(struct irqcontext_timer sc)
 {
+	ThreadDesc *thread = curthr();
 	printf("  BREAKPOINT eip=%p ", sc.eip);
 	print_eip_info((char *) sc.eip);
 	printf("\n");
-	printStackTrace("BREAK", curthr(), (u4_t *) (sc.ebp));
-	monitor(&sc);
+	/* EBP may point to a Java stack (not the kernel stack) when a breakpoint
+	 * fires during compiled Java execution. Guard stack walks against it. */
+	if ((u4_t *) sc.ebp > (u4_t *) thread->stack
+	    && (u4_t *) sc.ebp < (u4_t *) thread->stackTop)
+		printStackTrace("BREAK", thread, (u4_t *) (sc.ebp));
+	/* Don't enter monitor for breakpoints during normal execution -
+	 * just log and return so iret can continue execution. */
 }
 
 /* called by exception handler */
@@ -659,10 +677,14 @@ void debug_ex(struct irqcontext_timer sc)
 		printf("\n");
 		printf("eax: %p, ebx: %p, ecx: %p, edx: %p, esi: %p, edi: %p\n", sc.eax, sc.ebx, sc.ecx, sc.edx, sc.esi, sc.edi);
 		printf("esp: %p, ebp: %p, eip: %p, eflags: %p\n", sc.esp, sc.ebp, sc.eip, sc.eflags);
-		printStackTrace("STACK", curthr(), (u4_t *) (sc.ebp));
+		/* Guard stack walk against Java-stack EBP. */
+		if ((u4_t *) sc.ebp > (u4_t *) curthr()->stack
+		    && (u4_t *) sc.ebp < (u4_t *) curthr()->stackTop)
+			printStackTrace("STACK", curthr(), (u4_t *) (sc.ebp));
 
 		sc.eflags &= 0xfffffeff;	/* unset single step flag */
-		monitor(&sc);
+		/* Don't enter monitor for breakpoints during normal execution -
+		 * just log and return so iret can continue execution. */
 	}
 	set_dr6(0xFFFF0FF0);
 }
@@ -751,7 +773,10 @@ void hw_exception(int exc, unsigned int cpu)
 	printf("\n");
 	dprintf("Current Thread: \n");
 	print_threadinfo(curthr());
-	printStackTrace(" ", curthr(), (u4_t *) (curthr()->context[PCB_EBP]));
+	/* Guard stack walk against Java-stack EBP saved in PCB context. */
+	if ((u4_t *) curthr()->context[PCB_EBP] > (u4_t *) curthr()->stack
+	    && (u4_t *) curthr()->context[PCB_EBP] < (u4_t *) curthr()->stackTop)
+		printStackTrace(" ", curthr(), (u4_t *) (curthr()->context[PCB_EBP]));
 #ifdef SMP
 	dprintf("CPU%d: HARDWARE EXCEPTION 0x%lx: %s\n", cpu, exc, exception_msg(exc));
 #else

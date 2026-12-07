@@ -61,7 +61,6 @@ switch_to_nextThread:
 	/* Prototype:	 jint switchfully_to_nextDomain(void);  */
 	/* IRQs must be disables when called! */
 	.align 8
-	.globl	switch_to_nextDomain
 	.type	switch_to_nextDomain,@function
 switch_to_nextDomain:	
 	call save_context2current
@@ -77,7 +76,6 @@ switch_to_nextDomain:
 	/* Prototype:	 int switch_to(ThreadDesc *to);  */
 	/* IRQs must be disables when called! */
 	.align 8
-	.globl	Sched_switchTo
 	.type	Sched_switchTo,@function
 Sched_switchTo:	
 	//SAVE_CONTEXT2CURRENT
@@ -183,9 +181,8 @@ tiny_destroy_switch_to:
 
 	ret
 	
-.Ltiny_destroy_switch_to_end:		
 	.size tiny_switch_to, .Ltiny_destroy_switch_to_end-tiny_switch_to
-.Ltiny_destroy_switch_to_end:		
+.Ltiny_destroy_switch_to_end:
 	.size tiny_destroy_switch_to, .Ltiny_destroy_switch_to_end-tiny_destroy_switch_to
 
 #endif  /* JAVASCHEDULER */	

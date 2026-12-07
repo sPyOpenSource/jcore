@@ -753,9 +753,20 @@ DZMemoryProxy *createDZMemory(u4_t size, char *mem)
 MemoryProxyHandle allocReadOnlyMemory(ObjectDesc * self, jint start, jint size)
 {
 	MemoryProxyHandle mem;
+	char *copy;
 
-	//  DZMemoryProxy* dzm = createDZMemory(size, (code_t)start);
-	mem = allocMemoryProxyInDomain(curdom(), readonlyMemoryClass, start, size);
+	/* Copy the backing data so the ReadOnlyMemory proxy owns its buffer.
+	 * Wrapping a raw (e.g. MemFS fd->data) pointer without copying leaves
+	 * the proxy vulnerable to stale reads if the source buffer is invalidated
+	 * or the proxy object is relocated by GC. */
+	copy = (char *) jxmalloc(size MEMTYPE_MEMOBJ);
+	if (copy == NULL) {
+		exceptionHandler(THROW_OutOfMemoryError);
+		return NULL;
+	}
+	memcpy(copy, (char *) start, size);
+
+	mem = allocMemoryProxyInDomain(curdom(), readonlyMemoryClass, (jint) copy, size);
 
 	ASSERTHANDLE(mem);
 

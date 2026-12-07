@@ -451,7 +451,7 @@ void portal_abort_current_call(DEPDesc * dep, ThreadDesc * sender)
 void Sched_block(u4_t state)
 {
 	ASSERTCLI;
-	/* inform profiler */
+	// inform profiler
 	PROFILE_STOP_BLOCK(curthr());
 
 #ifdef VERBOSE_BLOCK
@@ -465,7 +465,7 @@ void Sched_block(u4_t state)
 #endif
 #ifdef NEW_SERVICE_THREADS
 		createServiceThread(curdom(), curthr()->processingDEP->pool->index, "additional");
-#endif				/* NEW_SERVICE_THREADS */
+#endif				// NEW_SERVICE_THREADS
 	}
 #endif
 	curthr()->state = state;
@@ -473,7 +473,7 @@ void Sched_block(u4_t state)
 	Sched_switch_to_nextThread();
 	curthr()->state = STATE_RUNNABLE;
 
-	/* inform profiler */
+	// inform profiler
 	PROFILE_CONT_BLOCK(curthr());
 }
 

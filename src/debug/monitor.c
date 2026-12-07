@@ -224,8 +224,17 @@ void dumpstack(u4_t * sp, int anz)
 void printStackTraceNew(char *prefix)
 {
 	register unsigned int _temp__;
+	u4_t *ebp;
+	ThreadDesc *thread = curthr();
+	asm volatile ("movl %%ebp, %0":"=r" (ebp));
+	/* EBP may point to a Java stack (not the kernel stack) when C code
+	 * is called from compiled Java.  Guard against walking the wrong stack. */
+	if (ebp <= (u4_t *)thread->stack || ebp >= (u4_t *)thread->stackTop) {
+		printf("%s\n", prefix);
+		return;
+	}
 	asm volatile ("movl %%ebp, %%eax; movl (%%eax), %0":"=r" (_temp__));
-	printStackTrace(prefix, curthr(), _temp__);
+	printStackTrace(prefix, thread, _temp__);
 }
 
 void printStackTrace(char *prefix, ThreadDesc * thread, u4_t * base)
@@ -248,6 +257,11 @@ void printStackTrace(char *prefix, ThreadDesc * thread, u4_t * base)
 		ebp = (u4_t *) * sp++;
 		eip = (u4_t *) * sp++;
 		/*if (eip >= (u4_t*)callnative_static && eip <= (u4_t*)callnative_static+100 ) break; */
+
+		/* EBP may point to a Java stack (not the kernel stack) when C code
+		 * is called from compiled Java. Stop the walk if it does. */
+		if (ebp <= (u4_t *)thread->stack || ebp >= (u4_t *)thread->stackTop)
+			break;
 
 #ifndef STACK_ON_HEAP
 		frame = ((int) ebp & (0xffffffff >> (32 - STACK_CHUNK)));

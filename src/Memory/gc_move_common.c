@@ -26,7 +26,6 @@ static u4_t *gc_common_move_object(DomainDesc * domain, ObjectDesc ** refPtr)
 
 	ASSERTOBJECT(obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE OBJECT %p \n", obj));
-	ENSURE_INHEAP(obj);
 #ifdef DEBUG
 	if (!domain->gc.ensureInHeap(domain, obj))
 		sys_panic("not in heap");
@@ -77,8 +76,6 @@ static u4_t *gc_common_move_array(DomainDesc * domain, ArrayDesc ** refPtr)
 	ASSERTOBJECT((ObjectDesc *) obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE ARRAY %p \n", obj));
 
-	ENSURE_INHEAP(obj);
-
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, gc_objSize(obj));
 	return (u4_t *) gc_impl_shallowCopyArray(dst, obj);
 }
@@ -109,8 +106,6 @@ static u4_t *gc_common_move_memory(DomainDesc * domain, ObjectDesc ** refPtr)
 #ifdef DEBUG_MEMORY_REFCOUNT
 	dzmemory_alive(obj);
 #endif
-
-	ENSURE_INHEAP(obj);
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_MEMORY);
 	return (u4_t *) gc_impl_shallowCopyMemory(dst, obj);

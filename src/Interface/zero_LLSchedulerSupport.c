@@ -104,8 +104,6 @@ static void LLschedulerSupport_activateDomain(ObjectDesc * self, ObjectDesc * do
 	domain = obj2domainDesc(domainObj);
 	ASSERTDOMAIN(domain);
 	cpu_id = get_processor_id();
-	/*printf("CPU%d: activate Dom: %s\n",cpu_id, domain->domainName); */
-	//cli();
 	if (domain == NULL)
 		sys_panic("LLschedulerSupport_activateDomain called with NULL Domain\n");
 
