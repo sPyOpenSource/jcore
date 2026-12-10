@@ -1441,7 +1441,9 @@ void gc_org_gc(DomainDesc * domain)
 	{
 		u4_t i, j;
 #ifdef SMP
-		sys_panic("GC only tested for single CPU systems");
+		/* Another CPU could use a handler object while it is moved. */
+		if (num_processors_online > 1)
+			sys_panic("GC only tested for single CPU systems");
 #endif
 		for (i = 0; i < MAX_NR_CPUS; i++) {	/* FIXME: must synchronize with these CPUs!! */
 			for (j = 0; j < NUM_IRQs; j++) {
