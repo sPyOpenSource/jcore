@@ -83,7 +83,7 @@ extern int apic_found;		/* Have we found an APIC */
 #define			APIC_INPUT_POLARITY		(1<<13)
 #define			APIC_SEND_PENDING		(1<<12)
 
-#define APIC_BASE 0x20//lapic_addr	/* if modified see lowlevel.S */
+#define APIC_BASE lapic_addr	/* if modified see lowlevel.S */
 
 
 static inline void apic_write(unsigned long reg, unsigned long v)
