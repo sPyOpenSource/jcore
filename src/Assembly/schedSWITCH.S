@@ -61,6 +61,7 @@ switch_to_nextThread:
 	/* Prototype:	 jint switchfully_to_nextDomain(void);  */
 	/* IRQs must be disables when called! */
 	.align 8
+	.globl	switch_to_nextDomain
 	.type	switch_to_nextDomain,@function
 switch_to_nextDomain:	
 	call save_context2current
