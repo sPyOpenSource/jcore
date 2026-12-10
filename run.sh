@@ -32,4 +32,6 @@ rm -rf "$STAGE"
 # of 128MB RAM is not enough and the kernel dies in an assertion loop (black screen).
 # NOTE: -boot d, because the kernel itself lives on the ISO while disk.img only
 # holds the data partition.
-qemu-system-x86_64 -m 1024 -smp 1 -drive file=/Users/xuyi/Downloads/bbai-sd.img,format=raw -cdrom ../MyOS.iso -boot d -serial stdio
+# NOTE: -nic model=pcnet, because the network stack only has a driver for AMD
+# PCnet (PCI 1022:2000); QEMU's default card is an Intel e1000.
+qemu-system-x86_64 -m 1024 -smp 1 -drive file=/Users/xuyi/Downloads/bbai-sd.img,format=raw -cdrom ../MyOS.iso -boot d -nic user,model=pcnet -serial stdio
