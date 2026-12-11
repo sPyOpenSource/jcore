@@ -18,7 +18,7 @@ void destroy_call_java(ThreadDesc * to);
 /*
  * Sanity-check a native-code pointer before we context-switch into it.
  * Valid ranges:
- *   - kernel .text   (linker.ld: . = 2M => 0x200000; .text ends ~0x245a50)
+ *   - kernel .text   (linker.ld: __text_start .. __text_end)
  *   - domain code chunks allocated via malloc_nativecode() / jxmalloc(MEMTYPE_CODE)
  *     (checked across ALL domains, since the calling domain may differ from
  *      the domain that allocated the code chunk)
@@ -29,6 +29,14 @@ struct exec_addr_search {
 	u4_t target;
 	int found;
 };
+
+/* Kernel .text, from linker.ld */
+extern char __text_start[], __text_end[];
+
+static int is_kernel_text(u4_t a)
+{
+	return a >= (u4_t) __text_start && a < (u4_t) __text_end;
+}
 
 static void exec_addr_search_domain(DomainDesc *d, void *arg)
 {
@@ -52,7 +60,7 @@ int is_executable_addr(void *addr)
 	struct exec_addr_search search;
 
 	/* kernel text */
-	if (a >= 0x200000 && a < 0x246000)
+	if (is_kernel_text(a))
 		return 1;
 
 	/* registered code chunks of any domain */
@@ -71,7 +79,7 @@ int validate_code_ptr(void *addr)
 	int result;
 
 	/* Kernel text is always valid, even during early boot before domains exist. */
-	if (a >= 0x200000 && a < 0x246000)
+	if (is_kernel_text(a))
 		return 1;
 
 	/* During early boot before domainZero exists, trust the pointer. */
