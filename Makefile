@@ -113,7 +113,8 @@ COREBUILD = $(LD) $(CORELDOPTS) -T linker.ld -o jxcore $(COREOBJ7)
 
 jxcore: .kernel src/Headers/realmode.h $(COREOBJ)
 	$(COREBUILD)
-	#perl mksymtab.perl jxcore symbols.h
+	# Regenerate the symbol table from this link, so that kernel messages name the right functions
+	perl mksymtab.perl jxcore src/Headers/symbols.h
 	rm -f .kernel/symfind.o .kernel/atomicfn.o ; $(MAKE) .kernel/debug/symfind.o .kernel/core/atomicfn.o
 	$(COREBUILD)
 #	strip jxcore
