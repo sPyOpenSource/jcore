@@ -2,16 +2,27 @@ name: C/C++ CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, multi ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, multi ]
 
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-    - uses: actions/checkout@v3
-    - name: make
-      run: make
+    - uses: actions/checkout@v4
+    - name: Install clang and lld
+      run: sudo apt-get update && sudo apt-get install -y clang lld
+    - name: Build the kernel
+      run: |
+        set -o pipefail
+        make CC=clang jxcore 2>&1 | tee build.log
+    - name: No new compiler warnings
+      run: sh ci/check-warnings.sh build.log
+    - name: Keep the kernel
+      uses: actions/upload-artifact@v4
+      with:
+        name: jxcore
+        path: jxcore

@@ -59,7 +59,8 @@ else
  CORECCFLAGS = -g -nostdinc -m32 -target i386-pc-linux-gnu -std=gnu89 -fno-builtin -fno-stack-protector -Wno-error=return-type -mno-sse -mno-sse2 -mno-mmx -msoft-float
 endif
 
-ifeq ($(shell uname -s),Darwin)
+# clang settings: on macOS, or elsewhere with CC=clang (as in CI)
+ifneq ($(filter Darwin,$(shell uname -s))$(findstring clang,$(CC)),)
 AS = $(CC)
 LD = ld.lld
 CORECCFLAGS += -Qunused-arguments -Wno-unused-command-line-argument
