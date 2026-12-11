@@ -34,4 +34,8 @@ rm -rf "$STAGE"
 # holds the data partition.
 # NOTE: -nic model=pcnet, because the network stack only has a driver for AMD
 # PCnet (PCI 1022:2000); QEMU's default card is an Intel e1000.
-qemu-system-x86_64 -m 1024 -smp 1 -drive file=/Users/xuyi/Downloads/bbai-sd.img,format=raw -cdrom ../MyOS.iso -boot d -nic user,model=pcnet -serial stdio
+qemu-system-x86_64 -m 1024 -smp 2 -device qemu-xhci,id=xhci \
+                    -drive if=none,id=usbstick,format=raw,file=/Users/xuyi/Downloads/bbai-sd.img,format=raw \
+                    -device usb-ehci,id=ehci \
+                    -device usb-storage,bus=ehci.0,drive=usbstick \
+                    -cdrom ../MyOS.iso -boot d -nic user,model=pcnet -serial stdio
