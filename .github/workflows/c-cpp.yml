@@ -16,7 +16,11 @@ jobs:
     - name: Install clang and lld
       run: sudo apt-get update && sudo apt-get install -y clang lld
     - name: Build the kernel
-      run: make CC=clang jxcore
+      run: |
+        set -o pipefail
+        make CC=clang jxcore 2>&1 | tee build.log
+    - name: No new compiler warnings
+      run: sh ci/check-warnings.sh build.log
     - name: Keep the kernel
       uses: actions/upload-artifact@v4
       with:
