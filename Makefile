@@ -120,6 +120,13 @@ jxcore: .kernel src/Headers/realmode.h $(COREOBJ)
 	$(COREBUILD)
 #	strip jxcore
 
+# Static analysis with the clang analyzer (needs CC=clang); prints the
+# findings and builds nothing
+analyze:
+	@for f in $(CORESRC); do \
+		$(CC) --analyze --analyzer-output text $(CORECCFLAGS) $(COREDEFINES) $(COREINCLUDE) -o /dev/null src/$$f || exit 1; \
+	done
+
 .kernel/valid-symbols: src/Headers/symbols.h
 	$(COREBUILD)
 	$(MKSYMTAB) jxcore src/Headers/symbols.h

@@ -20,9 +20,24 @@ jobs:
         set -o pipefail
         make CC=clang jxcore 2>&1 | tee build.log
     - name: No new compiler warnings
-      run: sh ci/check-warnings.sh build.log
+      run: sh ci/check-warnings.sh build.log ci/max-warnings
     - name: Keep the kernel
       uses: actions/upload-artifact@v4
       with:
         name: jxcore
         path: jxcore
+
+  analyze:
+
+    runs-on: ubuntu-24.04
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Static analysis with the clang analyzer
+      run: |
+        set -o pipefail
+        make CC=clang analyze 2>&1 | tee analyze.log
+    - name: No new analyzer findings
+      run: sh ci/check-warnings.sh analyze.log ci/max-analyzer-findings analyzer
