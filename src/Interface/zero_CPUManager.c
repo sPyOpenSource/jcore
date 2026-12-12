@@ -568,7 +568,7 @@ ObjectDesc *cpuManager_getStackFrameClassName(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -589,7 +589,7 @@ ObjectDesc *cpuManager_getStackFrameMethodName(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -615,7 +615,7 @@ jint cpuManager_getStackFrameLine(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -636,7 +636,7 @@ jint cpuManager_getStackFrameBytecode(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;

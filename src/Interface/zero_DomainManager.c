@@ -185,7 +185,6 @@ static DomainDesc *__domainManager_createDomain(ObjectDesc * self, ObjectDesc * 
 	int i, j;
 	CPUDesc *cpuObj;
 	u4_t quota = CREATEDOMAIN_PORTAL_QUOTA;
-	u4_t *schedinfo;
 
 	if (dname == 0)
 		return NULL;
@@ -203,7 +202,7 @@ static DomainDesc *__domainManager_createDomain(ObjectDesc * self, ObjectDesc * 
 	} else {
 		value1[0] = '\0';
 	}
-	domain = createDomain(value, gcinfo0, gcinfo1, gcinfo2, value1, gcinfo4, codeSize, gcImpl, schedinfo);
+	domain = createDomain(value, gcinfo0, gcinfo1, gcinfo2, value1, gcinfo4, codeSize, gcImpl, schedInfo);
 	if (domain == NULL)
 		exceptionHandlerMsg(THROW_RuntimeException, "Cannot create domain.");
 
