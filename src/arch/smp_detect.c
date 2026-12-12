@@ -434,6 +434,111 @@ static int smp_search_config(unsigned long base, unsigned long length)
 	return 0;
 }
 
+/*
+ * ACPI MADT
+ *
+ * Current firmware describes the processors in the ACPI MADT; the MP table
+ * may list fewer (QEMU's SeaBIOS lists only the boot CPU there).  The MADT
+ * is only used to complete the list of processors; I/O APICs and IRQ
+ * routing still come from the MP table.
+ */
+
+static int acpi_checksum_ok(const unsigned char *p, unsigned long len)
+{
+	unsigned char sum = 0;
+	while (len--)
+		sum += *p++;
+	return sum == 0;
+}
+
+// Find the "RSD PTR " structure in the first 1K of the EBDA or in 0xE0000-0xFFFFF.
+static unsigned char *acpi_find_rsdp(void)
+{
+	unsigned long ranges[2][2] = {
+		{(unsigned long) (*(unsigned short *) 0x40E) << 4, 1024},
+		{0xE0000, 0x20000}
+	};
+	int r;
+	for (r = 0; r < 2; r++) {
+		unsigned char *p = (unsigned char *) ranges[r][0];
+		unsigned char *end = p + ranges[r][1];
+		if (ranges[r][0] == 0)
+			continue;
+		for (; p < end; p += 16)
+			if (strncmp((char *) p, "RSD PTR ", 8) == 0 && acpi_checksum_ok(p, 20))
+				return p;
+	}
+	return NULL;
+}
+
+// Find the MADT ("APIC") through the RSDT, or return NULL.
+static unsigned char *acpi_find_madt(void)
+{
+	unsigned char *rsdp = acpi_find_rsdp();
+	unsigned char *rsdt;
+	unsigned long length, i;
+
+	if (rsdp == NULL)
+		return NULL;
+	rsdt = (unsigned char *) *(unsigned long *) (rsdp + 16);
+	if (rsdt == NULL || strncmp((char *) rsdt, "RSDT", 4) != 0)
+		return NULL;
+	length = *(unsigned long *) (rsdt + 4);
+	if (!acpi_checksum_ok(rsdt, length))
+		return NULL;
+	for (i = 36; i + 4 <= length; i += 4) {
+		unsigned char *table = (unsigned char *) *(unsigned long *) (rsdt + i);
+		if (table != NULL && strncmp((char *) table, "APIC", 4) == 0
+		    && acpi_checksum_ok(table, *(unsigned long *) (table + 4)))
+			return table;
+	}
+	return NULL;
+}
+
+// Take the list of processors from the MADT if it has more than the MP table.
+static void smp_read_madt_processors(void)
+{
+	unsigned char *madt = acpi_find_madt();
+	unsigned char ids[MAX_NR_CPUS];
+	unsigned long length, pos;
+	unsigned int count = 0, i;
+	int bsp_listed = 0;
+
+	if (madt == NULL) {
+		smp_debug_printf(SMP_DEBUG_ALL, "ACPI MADT not found.\n");
+		return;
+	}
+	length = *(unsigned long *) (madt + 4);
+	for (pos = 44; pos + 2 <= length; pos += madt[pos + 1]) {
+		if (madt[pos + 1] < 2)
+			break;		// malformed entry
+		if (madt[pos] == 0 && madt[pos + 1] >= 8) {	// processor local APIC
+			unsigned char apicid = madt[pos + 3];
+			unsigned long flags = *(unsigned long *) (madt + pos + 4);
+			if (!(flags & 1))
+				continue;	// not enabled
+			if (count == MAX_NR_CPUS || apicid >= MAX_NR_CPUS) {
+				smp_debug_printf(SMP_DEBUG_STATE, "ACPI: processor ID:%d unused.\n", apicid);
+				continue;
+			}
+			if (apicid == BSP_id)
+				bsp_listed = 1;
+			ids[count++] = apicid;
+		}
+	}
+	smp_debug_printf(SMP_DEBUG_ALL, "ACPI MADT lists %d processors.\n", count);
+	if (count <= num_processors_present || !bsp_listed)
+		return;
+	for (i = 0; i < count; i++) {
+		present_cpu_ID[i] = ids[i];
+		if (ids[i] != BSP_id)
+			lapic_version[ids[i]] = lapic_version[BSP_id];
+		smp_debug_printf(SMP_DEBUG_ALL, "Processor #%d(ID:%d)%s from ACPI MADT\n", i + 1, ids[i],
+				 ids[i] == BSP_id ? " Bootup CPU" : "");
+	}
+	num_processors_present = count;
+}
+
 // Scan for Intel's MP floating pointer stucture
 int smp_detect(void)
 {
@@ -449,6 +554,7 @@ int smp_detect(void)
 	if (smp_search_config((*(unsigned short *) (0x40E)), 1024) || smp_search_config(memsize * 1024, 1024) || smp_search_config(0x0F0000, 64 * 1024)	// scan BIOS ROM
 	    ) {
 //        smp_debug_printf(SMP_DEBUG_STATE,"MP Floating Pointer Structure found!\n  -->This is a multi processor machine! ");
+smp_read_madt_processors();
 		apic_found = 1;
 		return 1;
 	} else {

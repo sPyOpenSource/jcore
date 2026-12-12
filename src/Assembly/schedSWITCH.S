@@ -55,7 +55,7 @@ switch_to_nextThread:
 	.size switch_to_nextThread, .Lswitch_to_nextThred_end-switch_to_nextThread
 #endif
 	
-#if 1  //used code
+#if 0  //used code
 	/* saves the current context, and activates the next Domain
 	   the current thread is not added to any Scheduler */
 	/* Prototype:	 jint switchfully_to_nextDomain(void);  */
@@ -71,22 +71,6 @@ switch_to_nextDomain:
 .Lswitch_to_nextDomain_end:		
 	.size switch_to_nextDomain, .Lswitch_to_nextDomain_end-switch_to_nextDomain
 #endif
-		
-	/* saves the current context, and activates the given Thread */
-	/* the current thread is not added tho any Scheduler */
-	/* Prototype:	 int switch_to(ThreadDesc *to);  */
-	/* IRQs must be disables when called! */
-	.align 8
-	.globl	Sched_switchTo
-	.type	Sched_switchTo,@function
-Sched_switchTo:	
-	//SAVE_CONTEXT2CURRENT
-	call save_context2current
-	jmp Sched_destroy_switchTo
-	/* never reached */
-	ret
-.LSched_switchTo_end:		
-	.size Sched_switchTo, .LSched_switchTo_end-Sched_switchTo
 
 #ifdef ENABLE_GC
 	/* saves the current context, and activates the given Thread */
@@ -183,8 +167,8 @@ tiny_destroy_switch_to:
 
 	ret
 	
-.Ltiny_destroy_switch_to_end:		
-	.size tiny_switch_to, .Ltiny_destroy_switch_to_end-tiny_switch_to
+.Ltiny_switch_to_end:		
+	.size tiny_switch_to, .Ltiny_switch_to_end-tiny_switch_to
 .Ltiny_destroy_switch_to_end:		
 	.size tiny_destroy_switch_to, .Ltiny_destroy_switch_to_end-tiny_destroy_switch_to
 
