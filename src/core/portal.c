@@ -273,8 +273,8 @@ void installVtables(DomainDesc * domain, ClassDesc * c, MethodInfoDesc * methods
 			}
 		}
 		if (c->vtable[j] == abstract_method_error) {
-			printf(" NOT FOUND: class %s contains no %s %s\n", c->name, cl->methodVtable[j]->name,
-			       cl->methodVtable[j]->signature);
+			printf(" NOT FOUND: class %s contains no %s %s\n", c->name, c->vtableSym[j * 3 + 1],
+			       c->vtableSym[j * 3 + 2]);
 			failure = 1;
 		}
 	}

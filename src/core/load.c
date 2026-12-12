@@ -211,7 +211,7 @@ MethodDesc *findMethodInSharedLibs(char *classname, char *methodname, char *sign
 int findSubClasses(DomainDesc * domain, Class * c, Class ** subclassesFound, int bufsize);
 int findSubClassesInLib(LibDesc * lib, Class * c, Class ** subclassesFound, int bufsize);
 ObjectDesc *newString(DomainDesc * domain, char *value);
-void sys_panic(char *msg, ...);
+void sys_panic(char *msg, ...) __attribute__ ((noreturn));
 Class *findClassOrPrimitive(DomainDesc * domain, char *name);
 
 jint *specialAllocStaticFields(DomainDesc * domain, int numberFields);

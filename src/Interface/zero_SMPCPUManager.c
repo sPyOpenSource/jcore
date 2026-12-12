@@ -124,7 +124,7 @@ static void SMPcpuManager_register_HLScheduler(ObjectDesc * self, ObjectDesc * c
 static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * sched,
 						 ObjectDesc * domainObj)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpu);
+	CPUDesc *cpu = obj2cpuDesc(cpuObj);
 	DomainDesc *domain = obj2domainDesc(domainObj);
 	int cpu_id = cpu->cpu_id;
 #ifdef JAVASCHEDULER
@@ -150,7 +150,7 @@ static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc *
 static void SMPcpuManager_swap_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * domainObj, ObjectDesc * oldSched,
 					   ObjectDesc * newSched)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpu);
+	CPUDesc *cpu = obj2cpuDesc(cpuObj);
 	DomainDesc *domain = obj2domainDesc(domainObj);
 	DISABLE_IRQ;
 	SMPcpuManager_unregister_HLScheduler(self, cpuObj, oldSched, domainObj);
