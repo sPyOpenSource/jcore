@@ -4,6 +4,7 @@
 #include "config.h"
 #include "arch/smp_detect.h"
 #include "arch/minic.h"
+#include "arch/multiboot.h"
 #include "misc.h"
 #include "arch/lapic.h"
 
@@ -540,6 +541,31 @@ static void smp_read_madt_processors(void)
 }
 
 // Scan for Intel's MP floating pointer stucture
+// Read base memory size (in KB) from the Multiboot info structure passed by
+// the bootloader.  The BDA field at 0x413 (mem_lower) is not reliably
+// populated -- in particular under UEFI boot SeaBIOS never runs, so it reads
+// as 0 and smp_detect() would otherwise scan physical address 0 and fault.
+// The Multiboot2 basic memory info tag (type 4) is the authoritative source.
+static unsigned short smp_get_base_memory_kb(void)
+{
+	unsigned int bi = boot_info;
+	struct multiboot_tag *tag;
+
+	if (bi == 0)
+		return 0;
+
+	/* Multiboot2: tags start after total_size(4) + reserved(4) = 8 bytes */
+	tag = (struct multiboot_tag *) (bi + 8);
+	while (tag->type != 0) {
+		if (tag->type == 4) {	// MULTIBOOT_TAG_TYPE_BASIC_MEMINFO
+			struct multiboot_meminfo *mi = (struct multiboot_meminfo *) tag;
+			return (unsigned short) mi->mem_lower;
+		}
+		tag = (struct multiboot_tag *) (((u4_t) tag + ((tag->size + 7) & ~7)));
+	}
+	return 0;
+}
+
 int smp_detect(void)
 {
 	unsigned short memsize = 0;
@@ -549,14 +575,14 @@ int smp_detect(void)
 	 * 2) Scan the top 1K of base RAM (639K-640K or 511K-512K)
 	 * 3) Scan the BIOS ROM (0x0f0000-0x0fffff) 
 	 */
-	memsize = (*(unsigned short *) (0x413));
+	memsize = smp_get_base_memory_kb();
 	ebda_seg = (*(unsigned short *) (0x40E));
 	smp_debug_printf(SMP_DEBUG_ALL, "\nSystem base Memory: %d KBytes\n", memsize);
 	smp_debug_printf(SMP_DEBUG_ALL, "EBDA segment: 0x%04X\n", ebda_seg);
 
 	/* 0x40E holds an EBDA *segment*, not a physical address: convert with << 4.
-	 * Skip any scan whose base is 0 (no EBDA, or memsize reports 0) to avoid
-	 * faulting on unmapped physical address 0 with paging enabled.
+	 * Skip any scan whose base is 0 (no EBDA, or memsize reports 0) -- address
+	 * 0 is not valid memory to scan for an MP table.
 	 */
 	if ((ebda_seg != 0 && smp_search_config(ebda_seg << 4, 1024)) ||
 	    (memsize != 0 && smp_search_config(memsize * 1024, 1024)) ||
