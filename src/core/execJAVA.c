@@ -117,7 +117,22 @@ int call_JAVA_method0(ObjectDesc * Object, ThreadDesc * worker, java_method0_t f
 		sys_panic("null function not supported yet");
 
 	if (worker == NULL)	/* DomainZero? */
+	{
+		if (!is_executable_addr(function))
+		{
+			char method_buf[256];
+			MethodDesc *near_method = NULL;
+			ClassDesc *near_class = NULL;
+			if (findMethodNearAddr((u4_t)function, &near_method, &near_class) == 0) {
+				methodName2str(near_class, near_method, method_buf, sizeof(method_buf));
+				sys_panic("call_JAVA_method0: code pointer %p not executable (nearest method: %s, dist=0x%x)",
+				          function, method_buf, (u4_t)function - (u4_t)near_method->code);
+			} else {
+				sys_panic("call_JAVA_method0: code pointer %p not executable (no method found below)", function);
+			}
+		}
 		return function(Object);
+	}
 	ASSERTTHREAD(worker);
 
 	/* switch worker->state from AVAILABLE to RUNNING */
@@ -163,7 +178,22 @@ int call_JAVA_method1(ObjectDesc * Object, ThreadDesc * worker, java_method1_t f
 		return JNI_FALSE;
 
 	if (worker == NULL)	/* DomainZero? */
+	{
+		if (!is_executable_addr(function))
+		{
+			char method_buf[256];
+			MethodDesc *near_method = NULL;
+			ClassDesc *near_class = NULL;
+			if (findMethodNearAddr((u4_t)function, &near_method, &near_class) == 0) {
+				methodName2str(near_class, near_method, method_buf, sizeof(method_buf));
+				sys_panic("call_JAVA_method1: code pointer %p not executable (nearest method: %s, dist=0x%x)",
+				          function, method_buf, (u4_t)function - (u4_t)near_method->code);
+			} else {
+				sys_panic("call_JAVA_method1: code pointer %p not executable (no method found below)", function);
+			}
+		}
 		return function(Object, param);
+	}
 	ASSERTTHREAD(worker);
 
 	/* switch worker->state from AVAILABLE to RUNNING */
@@ -208,7 +238,22 @@ int call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_method2_t f
 		sys_panic("null function not supported yet");
 
 	if (worker == NULL)	/* DomainZero? */
+	{
+		if (!is_executable_addr(function))
+		{
+			char method_buf[256];
+			MethodDesc *near_method = NULL;
+			ClassDesc *near_class = NULL;
+			if (findMethodNearAddr((u4_t)function, &near_method, &near_class) == 0) {
+				methodName2str(near_class, near_method, method_buf, sizeof(method_buf));
+				sys_panic("call_JAVA_method2: code pointer %p not executable (nearest method: %s, dist=0x%x)",
+				          function, method_buf, (u4_t)function - (u4_t)near_method->code);
+			} else {
+				sys_panic("call_JAVA_method2: code pointer %p not executable (no method found below)", function);
+			}
+		}
 		return function(Object, param1, param2);
+	}
 	ASSERTTHREAD(worker);
 
 	/* switch worker->state from AVAILABLE to RUNNING */

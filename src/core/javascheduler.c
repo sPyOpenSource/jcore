@@ -523,6 +523,12 @@ void Sched_switchTo(ThreadDesc *next)
 	switch_to(curthrP(), next);
 }
 
+jint switch_to_nextDomain(void)
+{
+	destroy_activate_nextDomain();
+	return 0; /* not reached */
+}
+
 int Sched_switch_to_nextThread()
 {
 	ASSERTCLI;
@@ -563,8 +569,6 @@ void destroy_activate_nextDomain(void)
 
 	ASSERTCLI;
 	//CLI;
-
-	/*printf("LLS->SchedObj:%p\n",LLS->SchedObj); */
 
 	if (LLS->SchedObj == NULL) {
 		sched_dprintf(1, "no LLscheduler -> activating domainZero\n");

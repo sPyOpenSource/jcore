@@ -41,6 +41,8 @@ code_t findAddrOfMethodBytecode(char *className, char *method,
 int findMethodAtAddr(u1_t * addr, MethodDesc ** method,
 		     ClassDesc ** classInfo, jint * bytecodePos,
 		     jint * lineNumber);
+int findMethodNearAddr(u4_t addr, MethodDesc ** method,
+		       ClassDesc ** classInfo);
 
 MethodDesc *cloneMethodInDomain(DomainDesc * domain, MethodDesc * method);
 

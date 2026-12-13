@@ -10,6 +10,8 @@ static jint componentManager_load(ObjectDesc * self, ObjectDesc * libnameObj)
 	if (libnameObj == 0)
 		return 0;
 	stringToChar(libnameObj, value, sizeof(value));
+	if (value[0] == '\0')
+		return 0;
 	lib = load(sourceDomain, value);
 	return (jint) lib;	// HACK
 }

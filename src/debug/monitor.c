@@ -495,6 +495,19 @@ void dumpObject(ObjectDesc * o)
 	}
 }
 
+static void print_code_chunks(DomainDesc *domain)
+{
+	int i;
+	printf("Domain %d (%s):\n", domain->id, domain->domainName);
+	for (i = 0; i <= domain->cur_code && i < CODE_FRAGMENTS; i++) {
+		if (domain->code[i] != NULL) {
+			printf("  chunk %d: 0x%08x .. 0x%08x (size=0x%x)\n",
+			       i, (u4_t)domain->code[i], (u4_t)domain->codeBorder[i],
+			       (u4_t)(domain->codeBorder[i] - domain->code[i]));
+		}
+	}
+}
+
 void dump_data(ObjectDesc * o)
 {
 	cpuManager_dump(NULL, NULL, o);
@@ -1102,6 +1115,25 @@ void monitor(struct sigcontext *ctx)
 		} else if (strcmp("domains", line) == 0) {
 			printf(" Domains:\n");
 			foreachDomain(print_domaininfo);
+		} else if (strcmp("codechunks", line) == 0) {
+			foreachDomain(print_code_chunks);
+		} else if (strncmp("findmethod ", line, 11) == 0) {
+			u4_t addr = (u4_t) strtol(line + 11, NULL, 16);
+			MethodDesc *method;
+			ClassDesc *classInfo;
+
+			if (findMethodAtAddr((u1_t *)addr, &method, &classInfo, NULL, NULL) == 0) {
+				printf("Found: %s.%s%s at 0x%08x (size=0x%x)\n",
+				       classInfo->name, method->name, method->signature,
+				       (u4_t)method->code, method->numberOfCodeBytes);
+			} else if (findMethodNearAddr(addr, &method, &classInfo) == 0) {
+				printf("Not in range. Nearest below: %s.%s%s at 0x%08x (size=0x%x, dist=0x%x)\n",
+				       classInfo->name, method->name, method->signature,
+				       (u4_t)method->code, method->numberOfCodeBytes,
+				       addr - (u4_t)method->code);
+			} else {
+				printf("0x%08x: no method found below this address\n", addr);
+			}
 		} else if (strncmp("domain ", line, 7) == 0) {
 			u4_t id = (u4_t) strtol(line + 7, NULL, 10);
 			DomainDesc *d = findDomain(id);

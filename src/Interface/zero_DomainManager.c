@@ -74,7 +74,7 @@ void start_initial_thread(void *dummy)
 {
 	LibDesc *lib;
 	char value[80];
-	jint i, n_libs;
+	jint i, n_libs, already;
 	ObjectDesc *o;
 	u4_t dz[3];
 	Proxy *proxy;
@@ -127,6 +127,27 @@ void start_initial_thread(void *dummy)
 	curdon()->gc.check_heap(curdom(), JNI_FALSE);
 #endif				/* CHECK_HEAPUSAGE */
 #endif
+	/* Make jx.zero.* (e.g. FirstLevelIrqHandler) visible to this domain.
+	 * AIZeroLogic.<clinit> allocates new FirstLevelIrqHandler[15][5], which
+	 * requires the element class jx.zero.FirstLevelIrqHandler to be resolvable
+	 * via findClass().  zero.jll is loaded into domainZero by start_domain_zero
+	 * but is not automatically present in every new domain, so load it here
+	 * before class constructors run.  Skip if already present to avoid a
+	 * duplicate LibDesc (which would re-run <clinit> and consume a lib slot). */
+	already = 0;
+	for (i = 0; i < curdom()->numberOfLibs; i++) {
+		if (curdom()->libs[i]->sharedLib != NULL
+		    && strcmp(curdom()->libs[i]->sharedLib->name, "zero.jll") == 0) {
+			already = 1;
+			break;
+		}
+	}
+	if (!already) {
+		lib = load(curdom(), "zero.jll");
+		if (lib == NULL)
+			sys_panic("Cannot load lib %s\n", "zero.jll");
+	}
+
 	/* execute class constructors */
 	for (i = 0; i < curdom()->numberOfLibs; i++) {
 		lib = curdom()->libs[i];
@@ -165,6 +186,7 @@ void start_initial_thread(void *dummy)
 		printf(" %s.init(Ljx/zero/Naming;[Ljava/lang/String;)V\n", value);
 		sys_panic("init method not found for domain %d\n", domain->id);
 	}
+	thread_exit();
 }
 
 //int linenumber = 0;

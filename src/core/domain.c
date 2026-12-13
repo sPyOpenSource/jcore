@@ -429,6 +429,52 @@ int findMethodAtAddr(u1_t * addr, MethodDesc ** method, ClassDesc ** classInfo, 
 	return ret;
 }
 
+/* Find the method whose code range is closest to but at or below 'addr'.
+   Returns 0 on success, -1 if no method found below addr. */
+int findMethodNearAddr(u4_t addr, MethodDesc **method, ClassDesc **classInfo)
+{
+	DomainDesc *domain;
+	char *mem;
+	int found = 0;
+	u4_t bestDist = 0xFFFFFFFF;
+	MethodDesc *bestMethod = NULL;
+	ClassDesc *bestClass = NULL;
+
+	LOCK_DOMAINS;
+
+	for (mem = domainMem; mem < domainMemBorder; mem += DOMAINMEM_SIZEBYTES) {
+		domain = (DomainDesc *)(mem + DOMAINDESC_OFFSETBYTES);
+		if (domain->state == DOMAIN_STATE_FREE)
+			continue;
+		for (int h = 0; h < domain->numberOfLibs; h++) {
+			LibDesc *lib = domain->libs[h];
+			Class *allClasses = lib->allClasses;
+			for (int i = 0; i < lib->numberOfClasses; i++) {
+				ClassDesc *cd = allClasses[i].classDesc;
+				for (int j = 0; j < cd->numberOfMethods; j++) {
+					code_t mc = cd->methods[j].code;
+					if (mc != NULL && (u4_t)mc <= addr) {
+						u4_t dist = addr - (u4_t)mc;
+						if (dist < bestDist) {
+							bestDist = dist;
+							bestMethod = &cd->methods[j];
+							bestClass = cd;
+							found = 1;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (found) {
+		*method = bestMethod;
+		*classInfo = bestClass;
+	}
+	UNLOCK_DOMAINS;
+	return found ? 0 : -1;
+}
+
 void check_threads()
 {
 	DomainDesc *domain;

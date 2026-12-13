@@ -144,6 +144,27 @@ void exceptionHandlerMsg(jint * p, char *msg)
 {
 	u4_t *base;
 	ObjectDesc *self = NULL;
+	u4_t eax, ebx, ecx, edx, esi, edi, ebp, esp;
+
+	/* Capture CPU registers for post-mortem debugging of null pointer / general protection faults */
+	__asm__ __volatile__(
+		"movl %%eax, %0\n"
+		"movl %%ebx, %1\n"
+		"movl %%ecx, %2\n"
+		"movl %%edx, %3\n"
+		: "=r"(eax), "=r"(ebx), "=r"(ecx), "=r"(edx)
+	);
+	__asm__ __volatile__(
+		"movl %%esi, %0\n"
+		"movl %%edi, %1\n"
+		"movl %%ebp, %2\n"
+		"movl %%esp, %3\n"
+		: "=r"(esi), "=r"(edi), "=r"(ebp), "=r"(esp)
+	);
+	printf("\n[EXCEPTION DEBUG] msg=%s eax=%p ebx=%p ecx=%p edx=%p esi=%p edi=%p ebp=%p esp=%p\n",
+	       msg, (void *)eax, (void *)ebx, (void *)ecx, (void *)edx,
+	       (void *)esi, (void *)edi, (void *)ebp, (void *)esp);
+
 printf(msg);
 #ifdef VERBOSE_STACKTRACE
 	printf("\n\nMESSAGE: %s\n\n", msg);
