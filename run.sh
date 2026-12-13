@@ -6,10 +6,10 @@ mkdir -p Compiler/app/isodir/boot/grub
 make
 strip jxcore 2>/dev/null || true
 cp jxcore Compiler/app/isodir/jxcore
-mcopy -o -i bbai-sd.img jxcore ::
+mcopy -o -i bbai-sd.img@@1048576 jxcore ::
 cd Compiler
 ant clean run
-mcopy -o -i ../bbai-sd.img app/isodir/code.zip ::
+mcopy -o -i ../bbai-sd.img@@1048576 app/isodir/code.zip ::
 cd app/isodir
 #zip -0 uncompressed.zip *.jll
 #cat uncompressed.zip | gzip --fast -c > ../code.zip
@@ -50,7 +50,6 @@ cd ../../..
 # NOTE: we use legacy BIOS (no -bios/UEFI pflash) so -boot d boots from the ISO
 # CD-ROM rather than from bbai-sd.img, which holds a stale kernel image.
 qemu-system-x86_64 \
-    -bios OVMF.bin \
     -cdrom Compiler/app/MyOS.iso -boot order=dc \
     -machine pc \
     -m 2G \
