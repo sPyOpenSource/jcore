@@ -543,16 +543,24 @@ static void smp_read_madt_processors(void)
 int smp_detect(void)
 {
 	unsigned short memsize = 0;
+	unsigned short ebda_seg = 0;
 	/*
 	 * 1) Scan the first 1K of EBDA 
 	 * 2) Scan the top 1K of base RAM (639K-640K or 511K-512K)
 	 * 3) Scan the BIOS ROM (0x0f0000-0x0fffff) 
 	 */
 	memsize = (*(unsigned short *) (0x413));
+	ebda_seg = (*(unsigned short *) (0x40E));
 	smp_debug_printf(SMP_DEBUG_ALL, "\nSystem base Memory: %d KBytes\n", memsize);
+	smp_debug_printf(SMP_DEBUG_ALL, "EBDA segment: 0x%04X\n", ebda_seg);
 
-	if (smp_search_config((*(unsigned short *) (0x40E)), 1024) || smp_search_config(memsize * 1024, 1024) || smp_search_config(0x0F0000, 64 * 1024)	// scan BIOS ROM
-	    ) {
+	/* 0x40E holds an EBDA *segment*, not a physical address: convert with << 4.
+	 * Skip any scan whose base is 0 (no EBDA, or memsize reports 0) to avoid
+	 * faulting on unmapped physical address 0 with paging enabled.
+	 */
+	if ((ebda_seg != 0 && smp_search_config(ebda_seg << 4, 1024)) ||
+	    (memsize != 0 && smp_search_config(memsize * 1024, 1024)) ||
+	    smp_search_config(0x0F0000, 64 * 1024)) {	// scan BIOS ROM
 //        smp_debug_printf(SMP_DEBUG_STATE,"MP Floating Pointer Structure found!\n  -->This is a multi processor machine! ");
 		smp_read_madt_processors();
 		apic_found = 1;
