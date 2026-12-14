@@ -495,28 +495,89 @@ static unsigned char *acpi_find_madt(void)
 	return NULL;
 }
 
-// Take the list of processors from the MADT if it has more than the MP table.
-static void smp_read_madt_processors(void)
+// Validate an RSDP structure: signature "RSD PTR " + checksum over the first 20 bytes.
+static int acpi_rsdp_valid(unsigned char *rsdp)
 {
-	unsigned char *madt = acpi_find_madt();
+	if (strncmp((char *) rsdp, "RSD PTR ", 8) != 0)
+		return 0;
+	if (!acpi_checksum_ok(rsdp, 20))
+		return 0;
+	return 1;
+}
+
+// Find an ACPI table by 4-byte signature (e.g. "APIC" for the MADT) starting
+// from an RSDP. Prefers the 64-bit XSDT (ACPI 2.0+, offset 24) over the
+// 32-bit RSDT (ACPI 1.0, offset 16). Returns the table pointer or NULL.
+static unsigned char *acpi_find_table_from_rsdp(unsigned char *rsdp,
+                                                const char *sig)
+{
+	unsigned char *table_hdr;
+	unsigned long length, i;
+
+	if (!acpi_rsdp_valid(rsdp))
+		return NULL;
+
+	// ACPI 2.0+: XSDT at offset 24 (64-bit entries). Revision byte at offset 15.
+	if (rsdp[15] >= 2)
+		table_hdr = (unsigned char *) *(unsigned long *) (rsdp + 24);
+	else
+		table_hdr = NULL;
+
+	if (table_hdr == NULL || strncmp((char *) table_hdr, "XSDT", 4) != 0) {
+		// Fall back to RSDT at offset 16 (32-bit entries).
+		table_hdr = (unsigned char *) *(unsigned long *) (rsdp + 16);
+		if (table_hdr == NULL || strncmp((char *) table_hdr, "RSDT", 4) != 0)
+			return NULL;
+		length = *(unsigned long *) (table_hdr + 4);
+		if (!acpi_checksum_ok(table_hdr, length))
+			return NULL;
+		for (i = 36; i + 4 <= length; i += 4) {
+			unsigned char *table =
+				(unsigned char *) *(unsigned long *) (table_hdr + i);
+			if (table != NULL && strncmp((char *) table, sig, 4) == 0
+			    && acpi_checksum_ok(table, *(unsigned long *) (table + 4)))
+				return table;
+		}
+		return NULL;
+	}
+
+	length = *(unsigned long *) (table_hdr + 4);
+	if (!acpi_checksum_ok(table_hdr, length))
+		return NULL;
+	for (i = 36; i + 8 <= length; i += 8) {
+		unsigned char *table =
+			(unsigned char *) *(unsigned long *) (table_hdr + i);
+		if (table != NULL && strncmp((char *) table, sig, 4) == 0
+		    && acpi_checksum_ok(table, *(unsigned long *) (table + 4)))
+			return table;
+	}
+	return NULL;
+}
+
+static unsigned char *acpi_find_madt_from_rsdp(unsigned char *rsdp)
+{
+	return acpi_find_table_from_rsdp(rsdp, "APIC");
+}
+
+// Take the list of processors from a located MADT.
+static void smp_read_madt_processors_from_madt(unsigned char *madt)
+{
 	unsigned char ids[MAX_NR_CPUS];
 	unsigned long length, pos;
 	unsigned int count = 0, i;
 	int bsp_listed = 0;
 
-	if (madt == NULL) {
-		smp_debug_printf(SMP_DEBUG_ALL, "ACPI MADT not found.\n");
+	if (madt == NULL)
 		return;
-	}
 	length = *(unsigned long *) (madt + 4);
 	for (pos = 44; pos + 2 <= length; pos += madt[pos + 1]) {
 		if (madt[pos + 1] < 2)
-			break;		// malformed entry
-		if (madt[pos] == 0 && madt[pos + 1] >= 8) {	// processor local APIC
+			break;    // malformed entry
+		if (madt[pos] == 0 && madt[pos + 1] >= 8) {  // processor local APIC
 			unsigned char apicid = madt[pos + 3];
 			unsigned long flags = *(unsigned long *) (madt + pos + 4);
 			if (!(flags & 1))
-				continue;	// not enabled
+				continue;    // not enabled
 			if (count == MAX_NR_CPUS || apicid >= MAX_NR_CPUS) {
 				smp_debug_printf(SMP_DEBUG_STATE, "ACPI: processor ID:%d unused.\n", apicid);
 				continue;
@@ -533,28 +594,55 @@ static void smp_read_madt_processors(void)
 		present_cpu_ID[i] = ids[i];
 		if (ids[i] != BSP_id)
 			lapic_version[ids[i]] = lapic_version[BSP_id];
-		smp_debug_printf(SMP_DEBUG_ALL, "Processor #%d(ID:%d)%s from ACPI MADT\n", i + 1, ids[i],
+		smp_debug_printf(SMP_DEBUG_ALL, "Processor #%d(ID:%d)%s from ACPI MADT\n",
+				 i + 1, ids[i],
 				 ids[i] == BSP_id ? " Bootup CPU" : "");
 	}
 	num_processors_present = count;
 }
 
-// Scan for Intel's MP floating pointer stucture
-int smp_detect(void)
+// Legacy entry point: locate the MADT via the EBDA/RSD PTR memory scan.
+static void smp_read_madt_processors(void)
+{
+	smp_read_madt_processors_from_madt(acpi_find_madt());
+}
+
+// Scan for Intel's MP floating pointer stucture.
+// rsdp_addr: RSDP physical address from GRUB's ACPI_OLD Multiboot2 tag,
+//            or 0 to skip the ACPI path and use the legacy BIOS scan only.
+// returns 1 if MP else 0.
+int smp_detect(unsigned long rsdp_addr)
 {
 	unsigned short memsize = 0;
-	/*
-	 * 1) Scan the first 1K of EBDA 
-	 * 2) Scan the top 1K of base RAM (639K-640K or 511K-512K)
-	 * 3) Scan the BIOS ROM (0x0f0000-0x0fffff) 
-	 */
+
+	// 1) ACPI path: GRUB handed us an RSDP via the Multiboot2 ACPI_OLD tag.
+	//    This is the reliable path under UEFI, where legacy BIOS memory
+	//    regions do not hold an MP table or an RSDP.
+	if (rsdp_addr != 0) {
+		unsigned char *rsdp = (unsigned char *) rsdp_addr;
+		unsigned char *madt = acpi_find_madt_from_rsdp(rsdp);
+		if (madt != NULL) {
+			smp_read_madt_processors_from_madt(madt);
+			apic_found = 1;
+			smp_debug_printf(SMP_DEBUG_STATE,
+					 "SMP detected via ACPI RSDP at 0x%lx\n", rsdp_addr);
+			return 1;
+		}
+		smp_debug_printf(SMP_DEBUG_STATE,
+				 "ACPI RSDP at 0x%lx invalid or no MADT; "
+				 "falling back to legacy scan.\n", rsdp_addr);
+	}
+
+	// 2) Legacy BIOS scan (existing behavior).
+	//    1) Scan the first 1K of EBDA
+	//    2) Scan the top 1K of base RAM (639K-640K or 511K-512K)
+	//    3) Scan the BIOS ROM (0x0f0000-0x0fffff)
 	memsize = (*(unsigned short *) (0x413));
 	smp_debug_printf(SMP_DEBUG_ALL, "\nSystem base Memory: %d KBytes\n", memsize);
 
 	if (smp_search_config((*(unsigned short *) (0x40E)), 1024) || smp_search_config(memsize * 1024, 1024) || smp_search_config(0x0F0000, 64 * 1024)	// scan BIOS ROM
 	    ) {
-//        smp_debug_printf(SMP_DEBUG_STATE,"MP Floating Pointer Structure found!\n  -->This is a multi processor machine! ");
-smp_read_madt_processors();
+		smp_read_madt_processors();
 		apic_found = 1;
 		return 1;
 	} else {
