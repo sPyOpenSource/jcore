@@ -642,6 +642,7 @@ static void smp_read_madt_processors(void)
 int smp_detect(unsigned long rsdp_addr)
 {
 	unsigned short memsize = 0;
+	int acpi_attempted = 0;		// set when GRUB gave us ACPI info
 
 	// 1) ACPI path: GRUB handed us an RSDP via the Multiboot2 ACPI_OLD tag.
 	//    This is the reliable path under UEFI, where legacy BIOS memory
@@ -649,6 +650,8 @@ int smp_detect(unsigned long rsdp_addr)
 	if (rsdp_addr != 0) {
 		unsigned char *rsdp = (unsigned char *) rsdp_addr;
 		unsigned char *xsdp_addr;
+
+		acpi_attempted = 1;
 
 		if (!acpi_rsdp_valid(rsdp)) {
 			smp_debug_printf(SMP_DEBUG_STATE,
@@ -693,6 +696,18 @@ int smp_detect(unsigned long rsdp_addr)
 	//    1) Scan the first 1K of EBDA
 	//    2) Scan the top 1K of base RAM (639K-640K or 511K-512K)
 	//    3) Scan the BIOS ROM (0x0f0000-0x0fffff)
+	//    Under pure UEFI this scan is unreliable (EBDA may be 0), so if
+	//    we already attempted the ACPI path and it failed, skip the
+	//    legacy scan and run single-CPU instead of risking a false MP
+	//    table match.
+	if (acpi_attempted) {
+		smp_debug_printf(SMP_DEBUG_STATE,
+				 "ACPI path failed; skipping legacy MP table scan "
+				 "under UEFI. Running single CPU.\n");
+		num_processors_online = 1;
+		return 0;
+	}
+
 	memsize = (*(unsigned short *) (0x413));
 	smp_debug_printf(SMP_DEBUG_ALL, "\nSystem base Memory: %d KBytes\n", memsize);
 
