@@ -271,7 +271,7 @@ void start_domain_zero()
 
 #ifdef APIC
 #ifdef SMP
-	if (smp_detect()) {
+	if (smp_detect(multiboot_get_rsdp())) {
 		smp_init();
 	} else {
 		/* no MP table: run as single CPU, but still init local APIC */
