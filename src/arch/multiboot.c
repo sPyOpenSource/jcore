@@ -542,3 +542,21 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 
 	exit(main(argc, argv, NULL));
 }
+
+unsigned long multiboot_get_rsdp(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_OLD) {
+			struct multiboot_tag_acpi_old *acpi =
+				(struct multiboot_tag_acpi_old *) tag;
+			return acpi->rsdp_addr;
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
+}
