@@ -620,17 +620,24 @@ int smp_detect(unsigned long rsdp_addr)
 	//    regions do not hold an MP table or an RSDP.
 	if (rsdp_addr != 0) {
 		unsigned char *rsdp = (unsigned char *) rsdp_addr;
-		unsigned char *madt = acpi_find_madt_from_rsdp(rsdp);
-		if (madt != NULL) {
-			smp_read_madt_processors_from_madt(madt);
-			apic_found = 1;
+
+		if (!acpi_rsdp_valid(rsdp)) {
 			smp_debug_printf(SMP_DEBUG_STATE,
-					 "SMP detected via ACPI RSDP at 0x%lx\n", rsdp_addr);
-			return 1;
+				"ACPI RSDP at 0x%lx invalid (signature/checksum); "
+				"falling back to legacy scan.\n", rsdp_addr);
+		} else {
+			unsigned char *madt = acpi_find_madt_from_rsdp(rsdp);
+			if (madt != NULL) {
+				smp_read_madt_processors_from_madt(madt);
+				apic_found = 1;
+				smp_debug_printf(SMP_DEBUG_STATE,
+					"SMP detected via ACPI RSDP at 0x%lx\n", rsdp_addr);
+				return 1;
+			}
+			smp_debug_printf(SMP_DEBUG_STATE,
+				"ACPI RSDP at 0x%lx valid but no MADT found; "
+				"falling back to legacy scan.\n", rsdp_addr);
 		}
-		smp_debug_printf(SMP_DEBUG_STATE,
-				 "ACPI RSDP at 0x%lx invalid or no MADT; "
-				 "falling back to legacy scan.\n", rsdp_addr);
 	}
 
 	// 2) Legacy BIOS scan (existing behavior).
