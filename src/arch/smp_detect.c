@@ -554,6 +554,34 @@ static unsigned char *acpi_find_table_from_rsdp(unsigned char *rsdp,
 	return NULL;
 }
 
+// Find an ACPI table by 4-byte signature (e.g. "APIC" for the MADT) starting
+// directly from an XSDT header. Walks 64-bit entries (8 bytes each).
+// Returns the table pointer or NULL.
+static unsigned char *acpi_find_table_from_xsdt(unsigned char *xsdt,
+                                                const char *sig)
+{
+	unsigned long length, i;
+
+	if (xsdt == NULL || strncmp((char *) xsdt, "XSDT", 4) != 0)
+		return NULL;
+	length = *(unsigned long *) (xsdt + 4);
+	if (!acpi_checksum_ok(xsdt, length))
+		return NULL;
+	for (i = 36; i + 8 <= length; i += 8) {
+		unsigned char *table =
+			(unsigned char *) *(unsigned long *) (xsdt + i);
+		if (table != NULL && strncmp((char *) table, sig, 4) == 0
+		    && acpi_checksum_ok(table, *(unsigned long *) (table + 4)))
+			return table;
+	}
+	return NULL;
+}
+
+static unsigned char *acpi_find_madt_from_xsdt(unsigned char *xsdt)
+{
+	return acpi_find_table_from_xsdt(xsdt, "APIC");
+}
+
 static unsigned char *acpi_find_madt_from_rsdp(unsigned char *rsdp)
 {
 	return acpi_find_table_from_rsdp(rsdp, "APIC");
@@ -620,11 +648,32 @@ int smp_detect(unsigned long rsdp_addr)
 	//    regions do not hold an MP table or an RSDP.
 	if (rsdp_addr != 0) {
 		unsigned char *rsdp = (unsigned char *) rsdp_addr;
+		unsigned char *xsdp_addr;
 
 		if (!acpi_rsdp_valid(rsdp)) {
 			smp_debug_printf(SMP_DEBUG_STATE,
 				"ACPI RSDP at 0x%lx invalid (signature/checksum); "
-				"falling back to legacy scan.\n", rsdp_addr);
+				"trying XSDT from ACPI_NEW tag.\n", rsdp_addr);
+			xsdp_addr = (unsigned char *) multiboot_get_xsdt();
+			if (xsdp_addr != NULL) {
+				unsigned char *madt = acpi_find_madt_from_xsdt(xsdp_addr);
+				if (madt != NULL) {
+					smp_read_madt_processors_from_madt(madt);
+					apic_found = 1;
+					smp_debug_printf(SMP_DEBUG_STATE,
+						"SMP detected via ACPI XSDT at 0x%lx\n",
+						(unsigned long) xsdp_addr);
+					return 1;
+				}
+				smp_debug_printf(SMP_DEBUG_STATE,
+					"ACPI XSDT at 0x%lx valid but no MADT found; "
+					"falling back to legacy scan.\n",
+					(unsigned long) xsdp_addr);
+			} else {
+				smp_debug_printf(SMP_DEBUG_STATE,
+					"No ACPI XSDT tag from GRUB; "
+					"falling back to legacy scan.\n");
+			}
 		} else {
 			unsigned char *madt = acpi_find_madt_from_rsdp(rsdp);
 			if (madt != NULL) {

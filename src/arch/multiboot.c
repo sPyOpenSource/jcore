@@ -560,3 +560,21 @@ unsigned long multiboot_get_rsdp(void)
 
 	return 0;
 }
+
+unsigned long multiboot_get_xsdt(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_NEW) {
+			struct multiboot_tag_acpi_new *acpi =
+				(struct multiboot_tag_acpi_new *) tag;
+			return acpi->xsdt_addr;
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
+}
