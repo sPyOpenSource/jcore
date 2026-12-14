@@ -170,7 +170,7 @@ static void ack_APIC_clock(unsigned int irq)
 static void enable_APIC_clock(unsigned int irq)
 {
 	unsigned int lvtt_value;
-	printf("enable_APIC_clock called\n");
+	//printf("enable_APIC_clock called\n");
 	lvtt_value = apic_read(APIC_LVTT);
 	lvtt_value &= ~APIC_LVT_MASKED;
 	apic_write(APIC_LVTT, lvtt_value);
