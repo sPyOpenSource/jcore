@@ -28,20 +28,21 @@ ObjectDesc *vmmethod_invoke(ObjectDesc * self, ObjectDesc * obj, ArrayDesc * par
 		if (!vm_instanceof(obj, m->classDesc)) {
 			exceptionHandler(THROW_RuntimeException);
 		}
-		printf("INVOKE STATIC\n");
 		if (params) {
 			if (params->size != m->numberOfArgs)
 				exceptionHandler(THROW_RuntimeException);
-			return executeStatic(curdom(), cd->name, m->name, m->signature, params->data, params->size);	// TODO: check whether this is GC safe
+			return executeStatic(curdom(), cd->name, m->name, m->signature, params->data, params->size);
 		} else {
 			if (m->numberOfArgs > 0)
 				exceptionHandler(THROW_RuntimeException);
-			return executeStatic(curdom(), cd->name, m->name, m->signature, NULL, 0);	// TODO: check whether this is GC safe
+			return executeStatic(curdom(), cd->name, m->name, m->signature, NULL, 0);
 		}
 	} else {
-		if (obj == NULL)
-			exceptionHandler(THROW_NullPointerException);
-		printf("INVOKE VIRTUAL\n");
+		if (obj == NULL) {
+			ObjectDesc *ex = createExceptionInDomain(curdom(), "java/lang/NullPointerException", NULL);
+			throw_exception(ex, ((u4_t *) & obj - 2));
+			/* not reached */
+		}
 		return executeVirtual(curdom(), cd->name, m->name, m->signature, obj, NULL, 0);
 	}
 }

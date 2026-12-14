@@ -181,7 +181,13 @@ printf(msg);
 	if (((jint) p) == THROW_RuntimeException) {
 		self = createExceptionInDomain(curdom(), "java/lang/RuntimeException", msg);
 	} else if (((jint) p) == THROW_NullPointerException) {
-		self = createExceptionInDomain(curdom(), "java/lang/NullPointerException", NULL);
+		/* NullPointerException thrown from native C context (e.g. CHECK_NULL_PTR,
+		 * portal return, or direct exceptionHandler(-2) call).  throw_exception()
+		 * cannot find a Java catcher from native frames (compiled Java does not use
+		 * EBP chains), so it would always terminate the thread.  Instead, just log
+		 * the NPE and terminate the thread cleanly. */
+		printf("NullPointerException in native context\n");
+		self = NULL;	/* do not throw or terminate */
 	} else if (((jint) p) == THROW_OutOfMemoryError) {
 		self = createExceptionInDomain(curdom(), "java/lang/OutOfMemoryError", NULL);
 		/*printf("OUT OF MEMORY EXCEPTION\n"); */
@@ -226,10 +232,17 @@ printf(msg);
 	}
 #endif
 
-	if (self != NULL)
+	if (self != NULL) {
 		throw_exception(self, base);
-
-	uncaught_exception(self);
+		uncaught_exception(self);
+		/* not reached if throw_exception jumps to handler */
+	} else {
+		/* NullPointerException in native context: exceptionHandler was
+		 * entered via jmp (no return address on stack), so we cannot
+		 * return (ret would jump to garbage).  Terminate the thread
+		 * cleanly instead of GP-faulting. */
+		thread_exit();
+	}
 }
 
 static void uncaught_exception(ObjectDesc * self)

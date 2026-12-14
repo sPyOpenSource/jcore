@@ -118,7 +118,7 @@ typedef struct MethodDesc_s {
 
 #define METHODFLAGS_STATIC 0x00000001
 
-#define IS_STATIC(m) ((m)->flags & METHODFLAGS_STATIC != 0)
+#define IS_STATIC(m) (((m)->flags & METHODFLAGS_STATIC) != 0)
 
 #define CLASSTYPE_CLASS          0x01
 #define CLASSTYPE_INTERFACE      0x03
