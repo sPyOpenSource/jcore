@@ -32,4 +32,4 @@ rm -rf "$STAGE"
 # of 128MB RAM is not enough and the kernel dies in an assertion loop (black screen).
 # NOTE: -boot d, because the kernel itself lives on the ISO while disk.img only
 # holds the data partition.
-qemu-system-x86_64 -machine pc -bios ../../../OVMF.bin -m 1G -smp 1 -cdrom ../MyOS.iso -boot d -serial stdio -netdev user,id=net0 -device pcnet,netdev=net0
+qemu-system-x86_64 -machine pc -m 1G -smp 1 -cdrom ../MyOS.iso -boot d -serial stdio

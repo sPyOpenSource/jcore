@@ -218,7 +218,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 							}
 						} else {
 #ifdef DBG_STACKMAP
-							if (domain->gc.isInHeap(domain, *s)) {
+							if (GC_FUNC_NAME(isInHeap)(domain, *s)) {
 								printf(" maybe reference");
 							}
 							printf("  %d:   0  %p %p ", i, s, (void *) *s);
@@ -322,7 +322,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 #endif
 					}
 #ifdef DBG_STACKMAP
-					if (domain->gc.isInHeap(domain, ptr)) {
+					if (GC_FUNC_NAME(isInHeap)(domain, ptr)) {
 						printf(" HEAP ");
 
 #ifdef USE_QMAGIC
@@ -346,7 +346,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 					if (handleReference) {
 						if (stackmap[k]) {	/* found reference */
 #ifdef MOVE_ONLY_IF_INHEAP
-							if (domain->gc.isInHeap(domain, *s)) {
+							if (GC_FUNC_NAME(isInHeap)(domain, *s)) {
 								handleReference(domain, (ObjectDesc **) s);
 							}
 #else
@@ -358,7 +358,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 #endif
 						} else {
 #ifdef DBG_STACKMAP
-							if (domain->gc.isInHeap(domain, *s)) {
+							if (GC_FUNC_NAME(isInHeap)(domain, *s)) {
 								printf(" maybe reference");
 							}
 							printf("  not moved");

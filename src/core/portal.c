@@ -907,9 +907,9 @@ void receive_portalcall(u4_t serviceIndex)
 
 		/* currently we always handoff to sender */
 #ifdef NEW_PORTALCALL
-		if (!domain->gc.isInHeap(curdom(), svc))
+		if (!GC_FUNC_NAME(isInHeap)(curdom(), svc))
 			sys_panic("svc not in heap");
-		if (!domain->gc.isInHeap(curdom(), svc->pool))
+		if (!GC_FUNC_NAME(isInHeap)(curdom(), svc->pool))
 			sys_panic("svc->pool  not in heap");
 		Sched_portal_handoff_to_sender(source, svc->pool->firstWaitingSender ? 1 : 0);
 #else

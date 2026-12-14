@@ -390,7 +390,9 @@ u4_t *gc_memrefRootCB(DomainDesc * domain, ObjectDesc ** refPtr)
 void print_memref(jint domainID)
 {
 	DomainDesc *domain = findDomain(domainID);
+#ifndef GC_USE_ONLY_ONE
 	domain->gc.walkHeap(domain, gc_memrefObjCB, gc_memrefArrCB, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+#endif
 
 	walkRootSet(domain, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB);
 }
