@@ -66,7 +66,7 @@
 #  include <sys/types.h>
 #endif
 #ifdef KERNEL
-#  include "minic.h"
+#  include "arch/minic.h"
 #else
 #  include <stdio.h>
 #endif

@@ -484,6 +484,14 @@ static void *jxmalloc_internal(u4_t size_blk, u4_t align, u4_t ** start MEMTYPE_
 				addr = markUsed(size_blk);
 				goto finish;
 			}
+			/* Block is free but not aligned: advance to the next block.
+			   Without this, nextFree() is a no-op (it skips allocated blocks only)
+			   and we loop forever on the same misaligned free block. */
+			if (++current_block >= n_blocks) current_block = 0;
+			if (current_block == start_block) {
+				printf("Out of aligned memory. You should increase JX_RAM.\n");
+				sys_panic("Out of aligned memory");
+			}
 		} else if (current_block == start_block) {
 				printf("Out of memory. You should increase JX_RAM.\n");
 				sys_panic("Out of memory");

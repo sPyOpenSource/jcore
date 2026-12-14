@@ -236,8 +236,9 @@ void calibrate_APIC_clock(void)
 	calibration_result = ((tt1 - tt2)	/* clocks for LOOPS */
 			      /LOOPS);	/* clocks per LOOP */
 
-	if (calibration_result == 0) {
-		dprintf("APIC timer calibration FAILED (0 MHz); using CPU_MHZ-based default!\n");
+	if (calibration_result == 0 || calibration_result < 1000) {
+		dprintf("APIC timer calibration FAILED (%ld MHz); using CPU_MHZ-based default!\n",
+			(long)((calibration_result * APIC_DIVISOR) / (1000000 / HZ)));
 		/* Fallback: derive clocks-per-10ms from CPU_MHZ and APIC divisor.
 		   bus_clock_hz = CPU_MHZ * 1e6 / APIC_DIVISOR;  clocks per 10ms = bus/100 */
 #ifdef CPU_MHZ

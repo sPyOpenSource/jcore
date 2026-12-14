@@ -23,7 +23,6 @@ cp -R "$GRUB_LIB/x86_64-efi" "$STAGE/isodir/boot/grub/"
 x86_64-elf-grub-mkrescue -o "$STAGE/efi-only.iso" "$STAGE/isodir"
 xorriso -indev "$STAGE/efi-only.iso" -osirrox on -extract /efi.img "$STAGE/isodir/efi.img"
 xorriso -as mkisofs -V ISOIMAGE -o ../MyOS.iso \
-    -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
     -eltorito-alt-boot -e efi.img -no-emul-boot "$STAGE/isodir"
 rm -rf "$STAGE"
 
@@ -32,4 +31,4 @@ rm -rf "$STAGE"
 # of 128MB RAM is not enough and the kernel dies in an assertion loop (black screen).
 # NOTE: -boot d, because the kernel itself lives on the ISO while disk.img only
 # holds the data partition.
-qemu-system-x86_64 -machine pc -m 1G -smp 1 -cdrom ../MyOS.iso -boot d -serial stdio
+qemu-system-x86_64 -bios ../../../OVMF.bin -machine pc -m 1G -smp 1 -cdrom ../MyOS.iso -boot d -serial stdio
