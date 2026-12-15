@@ -32,6 +32,7 @@ extern struct irqInfos iInfos[NUM_IRQs];	// in zero.c
 /*Prototypes */
 
 int pic_init_pmode();
+void pci_fixup_irq_lines(void);	/* arch/pci_irq.c */
 
 /* loads the Interrupt Description Table */
 /*   the first call of this function builds the table 
