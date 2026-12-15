@@ -236,6 +236,7 @@ typedef struct DomainDesc_s {
 	char *scratchMem;	/* memory to store temporary data; use only when no other domain activity (example use: portal parameter copy) */
 	u4_t scratchMemSize;	/* size of scratch memory */
 	u4_t inhibitGCFlag;	/* 1==no GC allowed; 0==GC allowed */
+	u4_t memProxies;	/* number of memory proxies allocated on the heap since the last GC */
 #ifdef PORTAL_STATISTICS
 	u4_t portal_statistics_copyout_rcv;
 	u4_t portal_statistics_copyin_rcv;

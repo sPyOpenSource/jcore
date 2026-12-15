@@ -66,6 +66,21 @@ extern unsigned char cpuManager_receive_end[];
 void profile_sample_heapusage_alloc(DomainDesc * domain, u4_t objSize);
 extern Proxy *initialNamingProxy;
 
+/*
+ * Dead memory proxies keep their descriptors (and the memory) until the next GC. Start a GC when a domain
+ * allocated this many memory proxies, even if its heap is not full.
+ */
+#ifndef NUMBER_DZMEM
+#define NUMBER_DZMEM 2048
+#endif
+#define MAX_MEMPROXIES_BEFORE_GC (NUMBER_DZMEM / 4)
+
+static int tooManyMemProxies(DomainDesc * domain, u4_t flags)
+{
+	return flags == OBJFLAGS_MEMORY && domain->memProxies > MAX_MEMPROXIES_BEFORE_GC
+	    && domain->gc.gcThread != NULL && !curthr()->isInterruptHandlerThread;
+}
+
 ObjectHandle gc_new_allocDataInDomain(DomainDesc * domain, int objSize, u4_t flags)
 {
 	ObjectDesc *obj;
@@ -107,6 +122,7 @@ ObjectHandle gc_new_allocDataInDomain(DomainDesc * domain, int objSize, u4_t fla
       try_alloc:
 	nextObj = GCM_NEW(domain).heapTop + objSize;
 	if ((nextObj > GCM_NEW(domain).heapBorder - HEAP_RESERVE)
+	    || tooManyMemProxies(domain, flags)
 #ifdef PROFILE_AGING
 	    || (domain->gc.memTime > memTimeNext)
 #endif
@@ -166,6 +182,9 @@ ObjectHandle gc_new_allocDataInDomain(DomainDesc * domain, int objSize, u4_t fla
 		if (tried) {
 			printf("GC did not free enough memory. need %d bytes", objSize << 2);
 			printStackTraceNew("TERMINATE THREAD");
+#ifdef GC_UNLOCK_THROW
+			GC_UNLOCK_THROW;
+#endif
 			exceptionHandler(THROW_RuntimeException);
 			//sys_panic("GC did not free enough memory. need %d bytes", objSize << 2);
 			//domain_panic(curdom(),"GC did not free enough memory. need %d bytes", objSize << 2);
@@ -512,8 +531,9 @@ void gc_new_gc(DomainDesc * domain)
 	/*
 	 * Move directly reachable objects onto new heap
 	 */
-	walkRootSet(domain, gc_common_move_reference, gc_common_move_reference, gc_common_move_reference,
+	walkRootSet(domain, gc_common_move_reference, gc_common_move_reference, NULL,
 		    gc_common_move_reference, gc_common_move_reference, gc_common_move_reference);
+	walkUsedPortals(domain, gc_common_move_reference);
 
 	/*
 	 * All directly reachable objects are now on the new heap
@@ -524,6 +544,16 @@ void gc_new_gc(DomainDesc * domain)
 	gc_new_walkHeap2(domain, gc_new_scan_heap2_Object, gc_new_scan_heap2_Array, NULL, NULL, gc_new_scan_heap2_Service, NULL,
 			 gc_new_scan_heap2_AtomVar, NULL, gc_new_scan_heap2_CPUState, gc_new_scan_heap2_ServicePool,
 			 gc_new_scan_heap2_Stack);
+	/* all reachable objects are moved now: delete services that nobody can call any more */
+	for (;;) {
+		u4_t *scanned = GCM_NEW(domain).heapTop2;
+		if (!sweepPortals(domain, gc_common_move_reference))
+			break;
+		gc_walkContinuesBlock(domain, scanned, (u4_t **) & GCM_NEW(domain).heapTop2, gc_new_scan_heap2_Object,
+				      gc_new_scan_heap2_Array, NULL, NULL, gc_new_scan_heap2_Service, NULL,
+				      gc_new_scan_heap2_AtomVar, NULL, gc_new_scan_heap2_CPUState,
+				      gc_new_scan_heap2_ServicePool, gc_new_scan_heap2_Stack);
+	}
 #if 0
 	gc_new_walkHeap2(domain, gc_new_scan_heap3_Object, gc_new_scan_heap3_Array, NULL, NULL, gc_new_scan_heap3_Service, NULL,
 			 gc_new_scan_heap3_AtomVar);
@@ -566,6 +596,7 @@ void gc_new_gc(DomainDesc * domain)
 
 		GCM_NEW(domain).heapTop = GCM_NEW(domain).heapTop2;
 		GCM_NEW(domain).heapTop2 = GCM_NEW(domain).heap2;	/* heap2 is empty */
+		domain->memProxies = 0;
 
 	}
 	PGCE(SCAN);

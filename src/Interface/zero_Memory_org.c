@@ -134,7 +134,6 @@ ClassDesc *readonlyMemoryClass = NULL;
 /* prototypes */
 static void dzmemory_free_chunk(DZMemoryProxy * dzm);
 static DZMemoryProxy *dzmemory_alloc();
-static DZMemoryProxy *dzmemory_collector();
 
 /*
  * Memory Portal
@@ -176,25 +175,6 @@ DZMemoryProxy *dzMemoryFreeList;
 #ifdef DEBUG_MEMORY_CREATION
 static int dzmemcount = 0;
 #endif
-
-static void dzmemory_gcdomain(DomainDesc * domain)
-{
-	if (domain->id == 0)
-		return;
-#ifdef ENABLE_GC
-#ifdef SHORT_GC_RUN
-	if (domain->id == 1)
-		return;
-	if (dzMemoryFreeList != NULL && dzMemoryFreeList->next != NULL)
-		return;
-#endif
-	if (domain->gc.gcThread == NULL) {
-		printf("Domain %d\n", (int) domain->id);
-		domain_panic(domain, "GC but no GC thread available");
-	}
-	start_thread_using_code1(domain->gc.gcObject, domain->gc.gcThread, domain->gc.gcCode, (u4_t) domain);
-#endif
-}
 
 void memory_deleted(struct MemoryProxy_s *obj)
 {
@@ -253,11 +233,32 @@ static void dzmemory_init()
 
 
 /*
+ * All descriptors are in use: add some more. No GC is started here, because the callers hold references
+ * to heap objects and interrupt handlers can not start a GC. The descriptors of dead memory objects are
+ * released by the GC that gc_new_allocDataInDomain starts after enough memory proxies were allocated.
+ */
+static void dzmemory_grow()
+{
+	DZMemoryProxy *dzm;
+	u4_t i, n = NUMBER_DZMEM / 4;
+
+	ASSERTCLI;
+	printf("dzmemory: adding %d descriptors\n", n);
+	dzm = jxmalloc(n * sizeof(DZMemoryProxy) MEMTYPE_OTHER);
+	if (dzm == NULL)
+		sys_panic("out of memory for dzmemory");
+	memset(dzm, 0, n * sizeof(DZMemoryProxy));
+	for (i = 0; i < n; i++, dzm++) {
+		dzm->valid = 2;
+		dzm->next = dzMemoryFreeList;
+		dzMemoryFreeList = dzm;
+	}
+}
+
+/*
  * dzmemory_alloc
  *
  * This method is allocating a new dzmemory.
- *
- * Warn: This method may invoke the gc!
  *
  */
 static DZMemoryProxy *dzmemory_alloc()
@@ -275,14 +276,13 @@ static DZMemoryProxy *dzmemory_alloc()
 #endif
 #endif
 
+	/* a thread switch between reading dzm->next and the cas could corrupt the free list */
+	DISABLE_IRQ;
 	do {
-		while ((dzm = dzMemoryFreeList) == NULL) {
-			if ((dzm = dzmemory_collector()) != NULL)
-				goto leaf_alloc;
-		}
-	} while (!cas(&dzMemoryFreeList, dzm, dzMemoryFreeList->next));
-
-      leaf_alloc:
+		while ((dzm = dzMemoryFreeList) == NULL)
+			dzmemory_grow();
+	} while (!cas(&dzMemoryFreeList, dzm, dzm->next));
+	RESTORE_IRQ;
 
 #ifdef DEBUG_MEMORY_CREATION
 	DISABLE_IRQ;
@@ -440,50 +440,6 @@ static void dzmemory_check()
 	printf("dzmemory refs: %d used: %d/%d lost: %d:%d bad: %d\n", refcount, count, NUMBER_DZMEM, lost, inchunck, bad);
 }
 
-static DZMemoryProxy *dzmemory_collector()
-{
-	DZMemoryProxy *dzm;
-
-	DISABLE_IRQ;
-
-#ifdef DEBUG_MEMORY_CREATION
-#if 0
-	printf("\ndzmemory_collector called from domain %d:\n", curdom()->id);
-	printStackTraceNew("DZMEMORY");
-#endif
-#endif
-
-#ifdef DEBUG_MEMORY_REFCOUNT
-	dzmemory_mark();
-#endif
-	foreachDomain(dzmemory_gcdomain);
-#ifdef DEBUG_MEMORY_REFCOUNT
-	dzmemory_check();
-#endif
-
-	if ((dzm = dzMemoryFreeList) != NULL)
-		dzMemoryFreeList = dzm->next;
-
-	if (dzm == NULL) {
-		printf("out of free dzmemory!\n");
-#ifdef MONITOR
-		monitor(NULL);
-#endif
-		goto leaf_collector;
-	}
-
-	ASSERT(dzm);
-	ASSERT(dzm != dzMemoryFreeList);
-	ASSERT(dzm->refcount == 0);
-	ASSERT(dzm->mem == 0);
-
-      leaf_collector:
-
-	RESTORE_IRQ;
-
-	return dzm;
-}
-
 #ifdef REDIRECT_INVALID_DZ
 static void dzmemory_redirect_invalid_dz(MemoryProxyHandle mem)
 {
@@ -502,8 +458,6 @@ static void dzmemory_redirect_invalid_dz(MemoryProxyHandle mem)
  *
  * Is splitting dzm into three new parts dzm[0-2].
  * Caller should invalidate old dzmemory.
- *
- * Warn: This method may invoke the gc!
  *
  */
 static int dzmemory_split3(DZMemoryProxy * dzm, jint offset, jint len, DZMemoryProxy ** dzm0, DZMemoryProxy ** dzm1,
@@ -569,8 +523,6 @@ static int dzmemory_split3(DZMemoryProxy * dzm, jint offset, jint len, DZMemoryP
  * Splits dzm into two new parts (dzm[0-1]).
  * Caller should invalidate old dzmemory.
  *
- * Warn: This method may invoke the gc!
- *
  */
 static int dzmemory_split2(DZMemoryProxy * dzm, jint offset, DZMemoryProxy ** dzm0, DZMemoryProxy ** dzm1)
 {
@@ -622,8 +574,6 @@ static int dzmemory_split2(DZMemoryProxy * dzm, jint offset, DZMemoryProxy ** dz
  *
  * Is joining dzm1 and dzm2 to a new dzmemory.
  * Caller should invalidate old dzmemorys.
- *
- * Warn: This method may invoke the gc!
  *
  */
 static DZMemoryProxy *dzmemory_join(DZMemoryProxy * dzm1, DZMemoryProxy * dzm2)
@@ -1343,17 +1293,13 @@ ObjectDesc *memory_getSubRange(MemoryProxy * self, jint offset, jint len)
 
 #ifdef REDUCE_SPLITS
 	if (offset + len == self->dz->size) {
-		/* this call may invoke the gc !! */
 		if (dzmemory_split2(self->dz, offset, &dzm0, &dzm1))
 			exceptionHandler(THROW_MemoryIndexOutOfBounds);
-		/* ============================== */
 		dzmemory_decRefcount(dzm0);
 	} else {
 #endif
-		/* this call may invoke the gc !! */
 		if (dzmemory_split3(self->dz, offset, len, &dzm0, &dzm1, &dzm2))
 			exceptionHandler(THROW_MemoryIndexOutOfBounds);
-		/* ============================== */
 		dzmemory_decRefcount(dzm0);
 		dzmemory_decRefcount(dzm2);
 #ifdef REDUCE_SPLITS
@@ -1377,6 +1323,7 @@ void memory_split2(MemoryProxy * self, jint offset, ArrayDesc * arr)
 	DZMemoryProxy *dzm0, *dzm1;
 	MemoryProxyHandle mem0, mem1;
 	DomainDesc *domain;
+	ObjectHandle arrHandle;
 
 	CHECK_NULL_PTR(self);
 	ASSERTMEMORY(self);
@@ -1391,13 +1338,13 @@ void memory_split2(MemoryProxy * self, jint offset, ArrayDesc * arr)
 
 	domain = curdom();
 
-	/* this call may invoke the gc !! */
 	if (dzmemory_split2(self->dz, offset, &dzm0, &dzm1))
 		exceptionHandler(THROW_MemoryIndexOutOfBounds);
-	/* ============================== */
 
+	arrHandle = registerObject(domain, (ObjectDesc *) arr);	/* a GC may move the array */
 	mem0 = allocMemoryProxyInDomainDZM(domain, memoryClass, dzm0);
 	mem1 = allocMemoryProxyInDomainDZM(domain, memoryClass, dzm1);
+	arr = (ArrayDesc *) unregisterObject(domain, arrHandle);
 
 	arr->data[0] = *mem0;
 	arr->data[1] = *mem1;
@@ -1415,8 +1362,7 @@ void memory_split3(MemoryProxy * self, jint offset, jint len, ArrayDesc * arr)
 	DZMemoryProxy *dzm0, *dzm1, *dzm2;
 	MemoryProxyHandle mem0, mem1, mem2;
 	DomainDesc *domain;
-
-	ArrayDesc *tarr = arr;
+	ObjectHandle arrHandle;
 
 	CHECK_NULL_PTR(self);
 	ASSERTMEMORY(self);
@@ -1433,14 +1379,14 @@ void memory_split3(MemoryProxy * self, jint offset, jint len, ArrayDesc * arr)
 
 	domain = curdom();
 
-	/* this call may invoke the gc !! */
 	if (dzmemory_split3(self->dz, offset, len, &dzm0, &dzm1, &dzm2))
 		exceptionHandler(THROW_MemoryIndexOutOfBounds);
-	/* ============================== */
 
+	arrHandle = registerObject(domain, (ObjectDesc *) arr);	/* a GC may move the array */
 	mem0 = allocMemoryProxyInDomainDZM(domain, memoryClass, dzm0);
 	mem1 = allocMemoryProxyInDomainDZM(domain, memoryClass, dzm1);
 	mem2 = allocMemoryProxyInDomainDZM(domain, memoryClass, dzm2);
+	arr = (ArrayDesc *) unregisterObject(domain, arrHandle);
 
 	arr->data[0] = *mem0;
 	arr->data[1] = *mem1;
@@ -1977,6 +1923,7 @@ ObjectDesc *copy_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy * obj, u
 	MemoryProxyHandle handle;
 	MemoryProxy *o;
 	ClassDesc *c = obj2ClassDesc(obj);
+	u4_t gcEpoch;
 
 	if (obj == NULL)
 		return NULL;
@@ -1991,13 +1938,16 @@ ObjectDesc *copy_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy * obj, u
 	}
 	ASSERTMEMORY(obj);
 
+	gcEpoch = dst->gc.epoch;
 	handle = allocMemoryProxyInDomainDZM(dst, c, obj->dz);
 	o = unregisterObject(dst, handle);
-	addToRefTable(obj, o);
 	o->vtable = obj->vtable;
 	o->dz = obj->dz;
 	ASSERT(o->dz != NULL);
-	o->dz->refcount++;
+	dzmemory_incRefcount(o);	/* also if the copy is restarted: the GC will release o */
+	if (gcEpoch != dst->gc.epoch)
+		return restartCopy();	/* the objects that are already copied were moved */
+	addToRefTable(obj, o);
 	//  ASSERT(o->mem != NULL);  mem is NULL if memory is invalidated
 	//  printf("  copied memory = %p %d -> %d\n", o->dz, src->id, dst->id);
 
@@ -2012,6 +1962,7 @@ ObjectDesc *copy_shallow_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy 
 	MemoryProxyHandle handle;
 	MemoryProxy *o;
 	ClassDesc *c = obj2ClassDesc(obj);
+	u4_t gcEpoch;
 
 	if (obj == NULL)
 		return NULL;
@@ -2026,13 +1977,16 @@ ObjectDesc *copy_shallow_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy 
 	}
 	ASSERTMEMORY(obj);
 
+	gcEpoch = dst->gc.epoch;
 	handle = allocMemoryProxyInDomainDZM(dst, c, obj->dz);
 	o = unregisterObject(dst, handle);
-	addToRefTable(obj, o);
 	o->vtable = obj->vtable;
 	o->dz = obj->dz;
 	ASSERT(o->dz != NULL);
-	o->dz->refcount++;
+	dzmemory_incRefcount(o);	/* also if the copy is restarted: the GC will release o */
+	if (gcEpoch != dst->gc.epoch)
+		return restartCopy();	/* the objects that are already copied were moved */
+	addToRefTable(obj, o);
 	//  ASSERT(o->mem != NULL);  mem is NULL if memory is invalidated
 	//  printf("  copied memory = %p %d -> %d\n", o->dz, src->id, dst->id);
 
@@ -2114,6 +2068,7 @@ MemoryProxyHandle internalallocMemoryProxyInDomain(DomainDesc * domain, ClassDes
 		exceptionHandler((void *) -1);
 		sys_panic("should not be reached");
 	}
+	domain->memProxies++;
 	(*obj)->vtable = c->vtable;
 	(*obj)->size = dzm->size;
 	(*obj)->mem = dzm->mem;

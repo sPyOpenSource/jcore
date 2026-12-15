@@ -12,8 +12,9 @@
 #else
 #   ifdef SMP
 static spinlock_t allocating_mem_lock = SPIN_LOCK_UNLOCKED;
-#      define LOCK_MALLOC           spin_lock(&allocating_mem_lock);
-#      define UNLOCK_MALLOC         spin_unlock(&allocating_mem_lock);
+/* IRQs must be off: interrupt handlers allocate, too (see GC_LOCK) */
+#      define LOCK_MALLOC           DISABLE_IRQ spin_lock(&allocating_mem_lock);
+#      define UNLOCK_MALLOC         spin_unlock(&allocating_mem_lock); RESTORE_IRQ
 #   else
 #      define LOCK_MALLOC           DISABLE_IRQ
 #      define UNLOCK_MALLOC         RESTORE_IRQ

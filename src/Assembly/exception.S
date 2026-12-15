@@ -151,7 +151,13 @@ exception:
 	/* save current context */
 	call get_processor_id
 	movl	__current(,%eax,4),%ecx	 /* ecx = current[cpu] */
-	movl	THREAD_PPCB(%ecx),%ecx	 /* ecx = current[cpu].context */
+	testl	%ecx,%ecx
+	jnz	.Lhave_thread_exc
+	movl	$early_context,%ecx	 /* no thread yet: do not touch address 0 */
+	jmp	.Lhave_context_exc
+.Lhave_thread_exc:
+	movl	THREAD_PPCB(%ecx),%ecx /* ecx = current[cpu].context */
+.Lhave_context_exc:
 
 	popl	PCB_GS(%ecx)
 	popl	PCB_FS(%ecx)
@@ -192,7 +198,13 @@ errexception:
 	/* save current context */
 	call get_processor_id
 	movl	__current(,%eax,4),%ecx	 /* ecx = current[cpu] */
-	movl	THREAD_PPCB(%ecx),%ecx	 /* ecx = current[cpu].context */
+	testl	%ecx,%ecx
+	jnz	.Lhave_thread_err
+	movl	$early_context,%ecx	 /* no thread yet: do not touch address 0 */
+	jmp	.Lhave_context_err
+.Lhave_thread_err:
+	movl	THREAD_PPCB(%ecx),%ecx /* ecx = current[cpu].context */
+.Lhave_context_err:
 
 	popl	PCB_GS(%ecx)
 	popl	PCB_FS(%ecx)

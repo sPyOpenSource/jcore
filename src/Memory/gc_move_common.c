@@ -42,9 +42,6 @@ static u4_t *gc_common_move_service(DomainDesc * domain, ObjectDesc ** refPtr)
 	ASSERTOBJECT((ObjectDesc *) obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE SERVICE %p \n", obj));
 
-	ASSERT(obj->refcount > 1);
-	/*if (obj->refcount <= 1) sys_panic(""); */
-
 	ENSURE_INHEAP(obj);
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_SERVICEDESC);

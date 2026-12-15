@@ -84,6 +84,9 @@ void Sched_destroyed(ThreadDesc * thread);
 jboolean Sched_portalCalled(ThreadDesc * thread);
 
 void DomZero_dump(int cpu_id);
+#ifdef ENABLE_GC
+void DomZero_gc_runq(DomainDesc * domain, HandleReference_t handler);
+#endif
 void DomZero_activated(int cpu_id);
 void DomZero_preempted(int cpu_id, ObjectDesc * thread);
 void DomZero_interrupted(int cpu_id, ObjectDesc * thread);

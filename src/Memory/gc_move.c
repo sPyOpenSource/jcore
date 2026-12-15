@@ -129,10 +129,8 @@ void gc_impl_walkContentService(DomainDesc * domain, DEPDesc * obj, HandleRefere
 #else
 	MOVETCB(obj->receiver);
 
-	if (obj->firstWaitingSender) {
-/*		sys_panic("WalkService: fws not yet impl");*/
-		/* no need to update waiting threads because they do not contain a direct pointer to a movable data structure */
-	}
+	/* Waiting threads do not contain a direct pointer to a movable data structure. The queue itself is
+	 * corrected when the TCBs of the waiting threads are scanned (gc_impl_walkContentCPUState). */
 #endif
 	IF_DBG_GC(printf("  copied service.(obj=%p,proxy=%p) \n", obj->obj, obj->proxy));
 }
@@ -408,6 +406,7 @@ AtomicVariableProxy *gc_impl_shallowCopyAtomVar(u4_t * dst, AtomicVariableProxy 
 	dstObj->vtable = srcObj->vtable;
 	dstObj->value = srcObj->value;
 	dstObj->blockedThread = srcObj->blockedThread;
+	dstObj->listMode = srcObj->listMode;
 	return dstObj;
 }
 
@@ -473,14 +472,21 @@ void gc_impl_walkContentCPUState(DomainDesc * domain, ThreadDescProxy * obj, Han
 #else
 	Sched_gc_tcb(domain, t, handler);
 #endif
+	/* list of the threads that wait for an atomic variable, or a list of the Java level */
+	MOVETCB(t->next);
 
-	/* pointer to threads in other domains and pointer to this thread in other domains */
-	if (t->blockedInServiceThread)
+	/* pointer to the partner of a portal call (only moves if it is a thread in our domain)
+	 * and pointer to this thread in the partner */
+	MOVETCB(t->blockedInServiceThread);
+	if (t->blockedInServiceThread) {
 		MOVETCB(t->blockedInServiceThread->mostRecentlyCalledBy);
+	}
 
 	/* the reverse of the above */
-	if (t->mostRecentlyCalledBy)
+	MOVETCB(t->mostRecentlyCalledBy);
+	if (t->mostRecentlyCalledBy) {
 		MOVETCB(t->mostRecentlyCalledBy->blockedInServiceThread);
+	}
 
 
 #ifdef NEW_PORTALCALL
@@ -523,7 +529,12 @@ void gc_impl_walkContentCPUState(DomainDesc * domain, ThreadDescProxy * obj, Han
 			}
 		      found:
 #else
-			sys_panic("move TCB in wait queue NYI");
+			/* correct all threads of our domain in this queue; threads of other domains do not move */
+			ThreadDesc *t0;
+			MOVETCB(svc->firstWaitingSender);
+			for (t0 = svc->firstWaitingSender; t0 != NULL; t0 = t0->nextInDEPQueue)
+				MOVETCB(t0->nextInDEPQueue);
+			MOVETCB(svc->lastWaitingSender);
 #endif
 		} else {
 			printf("Blocked in dead domain %d\n", t->blockedInDomainID);
@@ -574,9 +585,9 @@ void gc_impl_walkContentCPUState(DomainDesc * domain, ThreadDescProxy * obj, Han
 
 #ifdef KERNEL
 	if (t->isInterruptHandlerThread) {
-		if (!gc_correct_irqHandlers(t, domain, handleReference)) {
-			sys_panic("Thread %d.%d marked as interrupt handler but not listed in ithreads", TID(t));
-		}
+		/* The worker threads of the Java schedulers are marked as interrupt handler, too, but are not
+		 * listed in ithreads. walkSpecials has corrected the pointers to them. */
+		gc_correct_irqHandlers(t, domain, handleReference);
 	}
 #endif
 
@@ -693,7 +704,7 @@ void gc_impl_walkContentCPUState(DomainDesc * domain, ThreadDescProxy * obj, Han
 		ASSERT(t->mostRecentlyCalledBy == NULL);
 	}
 	if (t->processingDEP) {
-		if (t->processingDEP->refcount > 1) {
+		if (t->processingDEP->refcount > 0) {
 			gc_dprintf("move processingDEP\n");
 			handler(domain, (ObjectDesc **) & (t->processingDEP));
 		} else {

@@ -754,6 +754,10 @@ char *exception_msg(jint exc)
 	return msg;
 }
 
+/* Registers of a fault that happens before the first thread runs (exception.S);
+ * indexed with PCB_xxx. */
+u4_t early_context[PCB_EFLAGS + 1];
+
 void hw_exception(int exc, unsigned int cpu)
 {
 	int i;
@@ -771,6 +775,8 @@ void hw_exception(int exc, unsigned int cpu)
 	}
 	if (curthr_or_null() == NULL) {
 		printf("CPU%d: HARDWARE EXCEPTION 0x%x: %s, before the first thread\n", cpu, exc, exception_msg(exc));
+		printf("eip=%p esp=%p ", early_context[PCB_EIP], early_context[PCB_ESP]);
+		print_eip_info((char *) early_context[PCB_EIP]);
 		monitor(NULL);
 		halt_forever();
 	}

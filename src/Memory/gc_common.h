@@ -12,8 +12,12 @@
 #ifdef KERNEL
 #   ifdef SMP
 static spinlock_t gc_lock = SPIN_LOCK_UNLOCKED;
-#      define GC_LOCK    spin_lock(&gc_lock);
-#      define GC_UNLOCK  spin_unlock(&gc_lock);
+/* Interrupt handlers allocate, too. With IRQs enabled, a handler that interrupts
+ * the owner of the lock would spin forever on the owner's CPU. */
+#      define GC_LOCK    DISABLE_IRQ spin_lock(&gc_lock);
+#      define GC_UNLOCK  spin_unlock(&gc_lock); RESTORE_IRQ
+/* Release the lock between GC_LOCK and GC_UNLOCK to leave the function with an exception. */
+#      define GC_UNLOCK_THROW  spin_unlock(&gc_lock); SETEFLAGS(oldflags);
 #   else
 #      define GC_LOCK   DISABLE_IRQ
 #      define GC_UNLOCK RESTORE_IRQ

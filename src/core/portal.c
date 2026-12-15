@@ -84,7 +84,12 @@ u4_t createService(DomainDesc * domain, ObjectDesc * depObj, ClassDesc * interfa
 	if (index == MAX_SERVICES)
 		sys_panic("domain can not create more services");
 
-	dep = allocServiceDescInDomain(domain);
+	{
+		/* the allocation may start a GC that moves the service object */
+		ObjectHandle handle = registerObject(domain, depObj);
+		dep = allocServiceDescInDomain(domain);
+		depObj = unregisterObject(domain, handle);
+	}
 	dep->domain = domain;
 	dep->obj = depObj;
 	ASSERTCLASSDESC(interface);
@@ -1581,7 +1586,7 @@ static ObjectDesc *copy_reference_internal(DomainDesc * src, DomainDesc * dst, O
 			pprintf3("   MEMSLOT %p %s\n", ref, refcl->name);
 #endif
 			ret = copy_memory(src, dst, (struct MemoryProxy_s *) ref, quota);
-			ASSERT(gc_isValidHeapRef(dst, ret));
+			ASSERT(ret == 0xffffffff || gc_isValidHeapRef(dst, ret));
 			return ret;
 		case OBJFLAGS_DOMAIN:
 #ifdef VERBOSE_PORTAL_PARAM_COPY
@@ -1976,6 +1981,7 @@ Proxy *portal_auto_promo(DomainDesc * domain, ObjectDesc * obj)
 		thread = createThread(domain, receive_dep, (void *) depIndex, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
 		setThreadName(thread, "SVC-", ifclass->name);
 		portal_set_recv(domain->services[depIndex], thread);
+		proxy = domain->services[depIndex]->proxy;	/* createThread may have started a GC that moved it */
 #endif
 		RESTORE_IRQ;
 
@@ -2687,7 +2693,8 @@ void service_decRefcount(DomainDesc * domain, u4_t index)
 	do {
 		refcount = p->refcount;
 	} while (!cas(&p->refcount, refcount, refcount - 1));
-	// FIXME: TODO: GC SERVICE!
+	/* An unused service is deleted by the next GC of its domain (sweepPortals). It can not be deleted here:
+	 * this is called during the GC of another domain, and Java objects may still refer to its proxy. */
 #else
 	DEPDesc *p = domain->services[index];
 	DISABLE_IRQ;

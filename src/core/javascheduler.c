@@ -13,6 +13,9 @@
 #include "arch/smp.h"
 #include "core/execJAVA.h"
 #include "arch/lapic.h"
+#ifdef ENABLE_GC
+#include "Memory/gc_impl.h"
+#endif
 
 CpuDesc *CpuInfo[MAX_NR_CPUS];
 
@@ -1029,6 +1032,23 @@ static void DomZero_addThread(int cpu_id, ObjectDesc * cpuState)
 
 	check_runq(cpu_id);
 }
+
+#ifdef ENABLE_GC
+/* A GC moves the TCBs of its domain: correct the runqueue, which may also contain threads of other domains. */
+void DomZero_gc_runq(DomainDesc * domain, HandleReference_t handler)
+{
+	int i;
+	ThreadDescProxy *tpr;
+	ThreadDesc *t;
+
+	for (i = 0; i < MAX_NR_CPUS; i++) {
+		MOVETCB(c_runq[i].first);
+		for (t = (ThreadDesc *) c_runq[i].first; t != NULL; t = t->nextInRunQueue)
+			MOVETCB(t->nextInRunQueue);
+		MOVETCB(c_runq[i].last);
+	}
+}
+#endif
 
 void DomZero_dump(int cpu_id)
 {

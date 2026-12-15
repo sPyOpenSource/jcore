@@ -173,6 +173,10 @@ printf(msg);
 	base = (u4_t *) & p - 2;	/* stackpointer */
 	self = NULL;
 
+	/* Java exceptions need a thread.  Without one this is an error in the startup code. */
+	if (curthr_or_null() == NULL)
+		sys_panic("exception before the first thread");
+
 	/* first check whether exception was thrown during GC -> terminate this domain */
 	if (curdom()->gc.gcThread != NULL && curdom()->gc.gcThread->state != STATE_AVAILABLE) {
 		domain_panic(curdom(), "exception during GC");
