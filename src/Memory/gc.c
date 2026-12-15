@@ -218,7 +218,7 @@ void profile_sample_heapusage_alloc(DomainDesc * domain, u4_t objsize)
 /*
  * callback for counting instances
  */
-static void gc_countInstancesCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, jint flags)
+static void gc_countInstancesCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, u4_t flags)
 {
 	ClassDesc *c;
 	InstanceCounts_t *counts = (InstanceCounts_t *) domain->gc.data;
