@@ -41,16 +41,19 @@ void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj);
 
 /* remote functions */
 /* register_Scheduler */
-static void remote_SMPcpuManager_register_Scheduler(struct func_parameter4
-						    *data)
+static int remote_SMPcpuManager_register_Scheduler(void *arg)
 {
+	struct func_parameter4 *data = arg;
 	_SMPcpuManager_register_Scheduler(data->cpu_id, data->domain, data->new_sched, data->Sched_register);
+	return 0;
 }
 
 /* dump */
-static void remote_SMPcpuManager_dump(struct func_parameter2 *data)
+static int remote_SMPcpuManager_dump(void *arg)
 {
+	struct func_parameter2 *data = arg;
 	SMPcpuManager_dump(data->self, data->cpuObj);
+	return 0;
 }
 #endif
 
@@ -99,7 +102,7 @@ void register_HLScheduler(CPUDesc * cpu, DomainDesc * InstallDomain, DomainDesc 
 	new_HLSchedDesc = createHLSchedDesc(ObjDomain, new_sched);
 	_SMPcpuManager_register_Scheduler(cpu_id, InstallDomain,
 					  /* FIXME HACK */
-					  (ObjectDesc *) new_HLSchedDesc, HLSched_register);
+					  (ObjectDesc *) new_HLSchedDesc, (Sched_register_fkt) HLSched_register);
 #else
 	printf("register_HLScheduler: JAVASCHEDULER not defined!!!\n");
 #endif
