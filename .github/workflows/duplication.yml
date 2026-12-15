@@ -1,0 +1,26 @@
+name: Copied code
+
+on:
+  push:
+    branches: [ main, multi ]
+  pull_request:
+    branches: [ main, multi ]
+
+jobs:
+  duplication:
+
+    runs-on: ubuntu-24.04
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 17
+    - name: Keep the PMD download
+      uses: actions/cache@v4
+      with:
+        path: build/pmd
+        key: pmd-7.30.0
+    - name: No more copied code
+      run: sh ci/check-duplication.sh
