@@ -66,7 +66,9 @@ divide_error:
 	.type	debug_exception,@function
 debug_exception:
 	SAVE
+	pushl %esp
         call    debug_ex
+	addl $4, %esp
 	RESTORE
 	iret
 .Ldebug_exception_end:		
