@@ -45,6 +45,7 @@ jint send_portalcall(jint methodIndex, jint numParams, jint ** paramlist);
    do not get an implicit int declaration. */
 Proxy *portal_auto_promo(DomainDesc * domain, ObjectDesc * obj);
 Proxy *lookupPortal(char *name);
+char *restartCopy(void);	/* the copy must be restarted: returns (char *) 0xffffffff */
 
 #endif				/*ASSEMBLER */
 

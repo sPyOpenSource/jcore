@@ -1586,7 +1586,7 @@ static ObjectDesc *copy_reference_internal(DomainDesc * src, DomainDesc * dst, O
 			pprintf3("   MEMSLOT %p %s\n", ref, refcl->name);
 #endif
 			ret = copy_memory(src, dst, (struct MemoryProxy_s *) ref, quota);
-			ASSERT(ret == 0xffffffff || gc_isValidHeapRef(dst, ret));
+			ASSERT(ret == (ObjectDesc *) 0xffffffff || gc_isValidHeapRef(dst, ret));
 			return ret;
 		case OBJFLAGS_DOMAIN:
 #ifdef VERBOSE_PORTAL_PARAM_COPY
