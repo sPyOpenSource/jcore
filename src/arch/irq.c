@@ -617,6 +617,7 @@ int pic_init_pmode()
 		irq_stack_top[cpu] = &irq_stack[cpu][IRQ_STACK_SIZE];
 
 	dprintf("finished irq init\n");
+	return 0;
 }
 
 

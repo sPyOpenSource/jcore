@@ -56,14 +56,16 @@ struct multiboot_framebuffer *multiboot_get_framebuffer()
 /*
  *
  */
+/* Not implemented in the kernel: these report failure.  */
 int atexit(void (*__function) (void))
 {
+	return -1;
 }
 
 
 int write(int fd, char *buf, int len)
 {
-
+	return -1;
 }
 
 
@@ -79,18 +81,22 @@ int gettimeofday(struct timeval *tp, void *x)
 
 int open(const char *path, int oflag)
 {
+	return -1;
 }
 
 int fstat()
 {
+	return -1;
 }
 
 int read()
 {
+	return -1;
 }
 
 int close()
 {
+	return -1;
 }
 
 
@@ -426,11 +432,13 @@ void printstr(char *str, u4_t u, int base)
 #ifndef INCLUDE_VPRINTF
 int vprintf(const char *fmt, va_list args)
 {
+	return 0;
 }
 
 #else				/* INCLUDE_VPRINTF */
 int vsprintf(char *buf, const char *fmt, va_list args)
 {
+	sys_panic("vsprintf not implemented.");
 }
 
 int vprintf(const char *fmt, va_list args)
@@ -881,6 +889,7 @@ int vprintf(const char *fmt, va_list args)
 #ifdef SMP
 	active = 0;
 #endif
+	return 0;
 }
 #endif				/* PRODUCTION */
 
