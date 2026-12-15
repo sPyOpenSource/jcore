@@ -512,6 +512,48 @@ copy_returnvalue_t copy_returnvalue_ptr;
 #define REFRESH	GETSVC;
 #endif
 
+extern ClassDesc *portalInterface;
+/* A service object that a portal method returns reaches the caller as a proxy.
+ * The proxy has the type of the portal interface, so it can stand in for the
+ * object wherever the method is declared to return that interface (or one of its
+ * super interfaces), even if the caller's domain has loaded the service class
+ * itself.  Return the proxy in that case.  Otherwise return the object
+ * unchanged; copy_object then checks whether it may be replaced. */
+static ObjectDesc *promote_returned_service(DomainDesc * domain, ObjectDesc * obj, char *signature)
+{
+	char name[128];
+	Class *declared;
+	Proxy *proxy;
+	char *s;
+	int n;
+
+	if (obj == NULL || (getObjFlags(obj) & FLAGS_MASK) != OBJFLAGS_OBJECT)
+		return obj;
+	if (!implements_interface(obj2ClassDesc(obj), portalInterface))
+		return obj;
+
+	/* the declared return type: (...)Lname; */
+	s = strchr(signature, ')');
+	if (s == NULL || s[1] != 'L')
+		return obj;
+	s += 2;
+	for (n = 0; s[n] != ';' && s[n] != '\0'; n++) {
+		if (n == sizeof(name) - 1)
+			return obj;
+		name[n] = s[n];
+	}
+	name[n] = '\0';
+
+	declared = findClass(domain, name);
+	if (declared == NULL || !is_interface(declared->classDesc))
+		return obj;
+
+	proxy = portal_auto_promo(domain, obj);
+	if (!check_assign(declared->classDesc, obj2ClassDesc(proxy)))
+		return obj;
+	return (ObjectDesc *) proxy;
+}
+
 #ifdef NEW_PORTALCALL
 //void receive_portalcall(ServiceThreadPool * pool)
 void receive_portalcall(u4_t poolIndex)
@@ -841,6 +883,10 @@ void receive_portalcall(u4_t serviceIndex)
 			ASSERTOBJECT(ret);
 			if (code != memoryManager_alloc && code != memoryManager_allocAligned && code != bootfs_getFile) {	/* memory proxy has already been allocated in client heap */
 				//printf("code %p\n", code);
+				ret = (jint) promote_returned_service(curdom(), (ObjectDesc *) ret, method->signature);
+				// may allocate in our heap, so refresh after a possible GC
+				source = curthr()->mostRecentlyCalledBy;
+				REFRESH;
 			      restart1:
 #ifdef NEVER
 				if (ret != NULL) {
