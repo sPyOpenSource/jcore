@@ -3,7 +3,7 @@
 
 # building the iso file
 mkdir -p Compiler/app/isodir/boot/grub
-make
+#make
 strip jxcore 2>/dev/null || true
 cp jxcore Compiler/app/isodir/jxcore
 mcopy -o -i bbai-sd.img@@1048576 jxcore ::
@@ -18,24 +18,24 @@ cd app/isodir
 # Build a dual-boot ISO with matching BIOS and UEFI GRUB modules. The checked-in
 # x86_64-efi modules are older than the installed x86_64-elf GRUB, so generate a
 # fresh EFI image (and use its matching modules) in a staging tree first.
-GRUB_LIB="$(brew --prefix x86_64-elf-grub)/lib/x86_64-elf/grub"
-STAGE="$(mktemp -d)"
+#GRUB_LIB="$(brew --prefix x86_64-elf-grub)/lib/x86_64-elf/grub"
+#STAGE="$(mktemp -d)"
 # CWD is Compiler/app/isodir here; copy the whole tree into the staging dir.
-cp -R . "$STAGE/isodir"
+#cp -R . "$STAGE/isodir"
 # Refresh the EFI modules BEFORE grub-mkrescue runs (it needs them to build the
 # EFI boot image /efi.img inside efi-only.iso).
-rm -rf "$STAGE/isodir/boot/grub/x86_64-efi"
-cp -R "$GRUB_LIB/x86_64-efi" "$STAGE/isodir/boot/grub/"
-x86_64-elf-grub-mkrescue -o "$STAGE/efi-only.iso" "$STAGE/isodir"
-xorriso -indev "$STAGE/efi-only.iso" -osirrox on -extract /efi.img "$STAGE/isodir/efi.img"
-xorriso -as mkisofs -V ISOIMAGE -o ../MyOS.iso \
-    -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
-    -eltorito-alt-boot -e efi.img -no-emul-boot "$STAGE/isodir"
+#rm -rf "$STAGE/isodir/boot/grub/x86_64-efi"
+#cp -R "$GRUB_LIB/x86_64-efi" "$STAGE/isodir/boot/grub/"
+#x86_64-elf-grub-mkrescue -o "$STAGE/efi-only.iso" "$STAGE/isodir"
+#xorriso -indev "$STAGE/efi-only.iso" -osirrox on -extract /efi.img "$STAGE/isodir/efi.img"
+#xorriso -as mkisofs -V ISOIMAGE -o ../MyOS.iso \
+    #-b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
+    #-eltorito-alt-boot -e efi.img -no-emul-boot "$STAGE/isodir"
 
 # The staged tree copies read-only GRUB modules, so restore write permission
 # before removing the temporary directory.
-chmod -R u+w "$STAGE" 2>/dev/null || true
-rm -rf "$STAGE"
+#chmod -R u+w "$STAGE" 2>/dev/null || true
+#rm -rf "$STAGE"
 
 # back at the repository root for the qemu paths below
 cd ../../..
@@ -53,7 +53,7 @@ qemu-system-x86_64 \
     -bios OVMF.bin \
     -cdrom Compiler/app/MyOS.iso -boot order=dc \
     -machine pc \
-    -m 2G \
+ ß   -m 2G \
     -smp 2 \
     -usb \
     -device usb-tablet,bus=usb-bus.0 \
