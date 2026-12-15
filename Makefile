@@ -5,7 +5,7 @@ AFLAGS = -marm -mcpu=cortex-a15 -mfpu=neon -mfloat-abi=hard
 LDFLAGS = -nostartfiles -nostdlib -fuse-ld=lld
 
 JCORE_WARN = -Wall -Wno-deprecated-non-prototype -Wno-visibility -Wno-unused-variable -Wno-implicit-function-declaration -Wno-int-conversion -Wno-unused-function -Wno-shift-count-overflow
-JCORE_CFLAGS = $(JCORE_WARN) -O2 -nostdlib -ffreestanding -marm -mabi=aapcs -mcpu=cortex-a15 \
+JCORE_CFLAGS = $(JCORE_WARN) -O2 -nostdlib -ffreestanding -marm -mabi=aapcs -mcpu=cortex-a15 -mno-unaligned-access \
                -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -Isrc/includes -Isrc -I.
 JCORE_AFLAGS = $(AFLAGS) -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -I. -DASSEMBLER
 
@@ -40,6 +40,7 @@ JCORE_SRCS = \
 	src/llama2.c \
 	src/llm.c \
 	src/led_debug.c \
+	src/console.c \
 	src/aeabi.c \
 	src/fs/fat32.c \
 	src/fs/vfs.c \

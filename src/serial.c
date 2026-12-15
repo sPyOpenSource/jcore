@@ -1,6 +1,7 @@
 #include "types.h"
 #include "misc.h"
 #include "config.h"
+#include "console.h"
 
 #ifdef QEMU
 #define UART_BASE 0x09000000
@@ -62,6 +63,7 @@ static void ser_putchar_raw(int port, int ch)
     while (!(*lsr & (1 << 5)));
     *thr = (unsigned char)ch;
 #endif
+    console_putc((char)ch);     /* mirror to the screen */
 }
 
 void ser_putchar(int port, int ch)

@@ -25,8 +25,7 @@ _fiq_vector:          .word fiq_handler_asm
 
 reset_handler:
     @ U-Boot's "go" gives us SVC mode, MMU and caches on. Keep the MMU and
-    @ caches: with them off all memory is strongly-ordered and the unaligned
-    @ accesses the compiler emits would fault.
+    @ caches: the LLM would crawl without them.
     cpsid if
 
     @ Take exceptions in ARM state, through VBAR (clear SCTLR.TE and SCTLR.V)
@@ -144,7 +143,15 @@ irq_handler_asm:
     cps #0x13                  @ Switch to SVC mode
     stmfd sp!, {r0-r12, lr}    @ Save r0-r12 + LR_svc on SVC stack
     mov r0, sp                 @ Frame pointer = saved context
+    vpush {d0-d15}             @ Threads (the LLM) use VFP/NEON, and the
+    vpush {d16-d31}            @ handler may switch to another one
+    vmrs r1, fpscr
+    stmfd sp!, {r0, r1}
     bl arch_irq_handler
+    ldmfd sp!, {r0, r1}
+    vmsr fpscr, r1
+    vpop {d16-d31}
+    vpop {d0-d15}
     ldmfd sp!, {r0-r12, lr}    @ Restore regs from SVC stack
     rfeia sp!                  @ Return: PC ← [sp], CPSR ← [sp+4]
 

@@ -17,15 +17,8 @@
 #define CONF_MMC2_DAT2        (PADCONF_BASE + 0x05D0)
 #define CONF_MMC2_DAT3        (PADCONF_BASE + 0x05D4)
 
-/* HDMI Pin Offsets (from AM572x TRM padconf map, relative to PADCONF_BASE) */
-#define CONF_HDMI_TX_HPD      (PADCONF_BASE + 0x00D8)
-#define CONF_HDMI_TX_CEC      (PADCONF_BASE + 0x00DC)
-#define CONF_HDMI_TX_DDC_SCL  (PADCONF_BASE + 0x00E0)
-#define CONF_HDMI_TX_DDC_SDA  (PADCONF_BASE + 0x00E4)
-
 /* Pinmux Mode Select (Bits 3:0) */
 #define PINMUX_MODE_MMC2      0x01  /* Mode 1 = MMC2 function */
-#define PINMUX_MODE_HDMI      0x00  /* Mode 0 = HDMI function */
 
 /* Pad config register bitfields */
 #define PINMUX_INPUT_EN       (1U << 8)
@@ -38,6 +31,5 @@
 #define PINMUX_RECV_EN        (1U << 5)
 
 void pinmux_init_mmc2(void);
-void pinmux_init_hdmi(void);
 
 #endif /* PINMUX_H */

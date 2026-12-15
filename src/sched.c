@@ -1,7 +1,7 @@
 #include "all.h"
 
 #define MAX_THREADS 8
-#define STACK_SIZE 4096
+#define STACK_SIZE 16384
 
 static ThreadDesc threads[MAX_THREADS];
 static int thread_count = 0;

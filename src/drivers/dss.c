@@ -1,125 +1,151 @@
+/* AM5729 display subsystem: power, clocks, and the display controller (DISPC)
+   feeding the framebuffer to the TV output, which is wired to HDMI. */
 #include "dss.h"
 #include "misc.h"
-#include <stdint.h>
 
-display_info_t g_display = {
-    .width = FB_WIDTH,
-    .height = FB_HEIGHT,
-    .hfp = DISPLAY_HFP,
-    .hsw = DISPLAY_HSW,
-    .hbp = DISPLAY_HBP,
-    .vfp = DISPLAY_VFP,
-    .vsw = DISPLAY_VSW,
-    .vbp = DISPLAY_VBP,
-    .pixel_clock_hz = 25175000,
-    .framebuffer_addr = FB_ADDR,
-};
+/* PRCM */
+#define PM_DSS_PWRSTCTRL        0x4AE07100
+#define PM_DSS_PWRSTST          0x4AE07104
+#define CM_DSS_CLKSTCTRL        0x4A009100
+#define CM_DSS_DSS_CLKCTRL      0x4A009120
+#define CLKCTRL_OPT_CLKS        ((1U << 8) | (1U << 9) | (1U << 10) | (1U << 11))
+                                /* DSS, 48 MHz, HDMI PLL reference, 32 kHz */
 
-static volatile uint32_t* dss_reg(int offset) {
-    return (volatile uint32_t*)(DSS_BASE + offset);
+/* Control module */
+#define CTRL_CORE_DSS_PLL_CONTROL 0x4A002538
+#define CTRL_CORE_DESHDCP_CLK     0x4A002558
+
+#define DSS_BASE                0x58000000
+#define DSS_SYSSTATUS           (DSS_BASE + 0x14)
+#define DSS_CONTROL             (DSS_BASE + 0x40)
+
+#define DISPC_BASE              0x58001000
+#define DISPC_SYSCONFIG         (DISPC_BASE + 0x010)
+#define DISPC_IRQSTATUS         (DISPC_BASE + 0x018)
+#define DISPC_IRQENABLE         (DISPC_BASE + 0x01C)
+#define DISPC_CONTROL           (DISPC_BASE + 0x040)
+#define DISPC_CONFIG            (DISPC_BASE + 0x044)
+#define DISPC_DEFAULT_COLOR_TV  (DISPC_BASE + 0x050)
+#define DISPC_GLOBAL_ALPHA      (DISPC_BASE + 0x074)
+#define DISPC_SIZE_TV           (DISPC_BASE + 0x078)
+#define DISPC_GFX_BA0           (DISPC_BASE + 0x080)
+#define DISPC_GFX_BA1           (DISPC_BASE + 0x084)
+#define DISPC_GFX_POSITION      (DISPC_BASE + 0x088)
+#define DISPC_GFX_SIZE          (DISPC_BASE + 0x08C)
+#define DISPC_GFX_ATTRIBUTES    (DISPC_BASE + 0x0A0)
+#define DISPC_GFX_FIFO_THRESH   (DISPC_BASE + 0x0A4)
+#define DISPC_GFX_FIFO_SIZE     (DISPC_BASE + 0x0A8)
+#define DISPC_GFX_ROW_INC       (DISPC_BASE + 0x0AC)
+#define DISPC_GFX_PIXEL_INC     (DISPC_BASE + 0x0B0)
+#define DISPC_GFX_PRELOAD       (DISPC_BASE + 0x22C)
+#define DISPC_DIVISOR           (DISPC_BASE + 0x804)
+#define DISPC_MSTANDBY_CTRL     (DISPC_BASE + 0x858)
+
+#define CONTROL_TV_ENABLE       (1U << 1)
+#define CONTROL_TV_GO           (1U << 6)
+
+#define IRQ_TV_VSYNC            ((1U << 2) | (1U << 3))
+#define IRQ_GFX_UNDERFLOW       (1U << 6)
+#define IRQ_OCP_ERR             (1U << 9)
+#define IRQ_TV_SYNC_LOST        (1U << 15)
+
+__attribute__((noinline))
+int reg_wait(uint32_t addr, uint32_t mask, uint32_t val)
+{
+    for (int i = 0; i < 1000000; i++)
+        if ((REG32(addr) & mask) == val)
+            return 0;
+    return -1;
 }
 
-static volatile uint32_t* dispc_reg(int offset) {
-    return (volatile uint32_t*)(DISPC_BASE + offset);
-}
+int dss_power_on(void)
+{
+    /* Without this clock the subsystem never leaves reset */
+    reg_field(CTRL_CORE_DESHDCP_CLK, 1, 0, 0);
 
-void dss_init(void) {
-    dprintf("DSS: init start\n");
+    reg_field(PM_DSS_PWRSTCTRL, 3, 1, 0);           /* power domain on */
+    reg_field(CM_DSS_CLKSTCTRL, 2, 1, 0);           /* software wake-up */
+    REG32(CM_DSS_DSS_CLKCTRL) |= CLKCTRL_OPT_CLKS;
+    reg_field(CM_DSS_DSS_CLKCTRL, 2, 1, 0);         /* module enabled */
 
-    /* Reset DSS wrapper */
-    *dss_reg(DSS_SYSCONFIG) = 2;
-    while (!(*dss_reg(DSS_SYSSTATUS) & 1));
-
-    /* Configure DSS_CONTROL: DPI_OUT0 selected, clock passthrough */
-    *dss_reg(DSS_CONTROL) = DSS_CTRL_CLK_CONTROL | DSS_CTRL_DPI_SELECT_DPI0;
-
-    /* Reset DISPC */
-    *dispc_reg(DISPC_SYSCONFIG) = 2;
-    while (!(*dispc_reg(DISPC_SYSSTATUS) & 1));
-
-    /* DISPC SYSCONFIG: smart-idle, auto-clock gating */
-    *dispc_reg(DISPC_SYSCONFIG) = 0;
-
-    /* Mask all interrupts */
-    *dispc_reg(DISPC_IRQENABLE) = 0;
-    *dispc_reg(DISPC_IRQSTATUS) = 0xFFFFFFFF;
-
-    /* Configure pixel clock divisor:
-       pixel_clock = DSS_FCK / PCD
-       Assuming DSS_FCK ~200MHz, PCD=8 gives 25MHz (close to 25.175 for 640x480) */
-    *dispc_reg(DISPC_DIVISOR) = (8 << 16) | 1;
-
-    dprintf("DSS: init done\n");
-}
-
-void dss_set_framebuffer(uint32_t addr) {
-    g_display.framebuffer_addr = addr;
-    *dispc_reg(DISPC_GFX_BA0) = addr;
-    *dispc_reg(DISPC_GFX_BA1) = addr;
-}
-
-void dss_update(void) {
-    /* Set GFX size and position */
-    *dispc_reg(DISPC_GFX_SIZE) = ((uint32_t)g_display.height << 16) | g_display.width;
-    *dispc_reg(DISPC_GFX_POSITION) = 0;
-
-    /* Row increment: bytes per scanline */
-    *dispc_reg(DISPC_GFX_ROW_INC) = g_display.width * FB_BPP;
-
-    /* Pixel increment: source and destination = bytes per pixel */
-    uint32_t pix_inc = (FB_BPP << 16) | FB_BPP;
-    *dispc_reg(DISPC_GFX_PIXEL_INC) = pix_inc;
-
-    /* FIFO thresholds: low=0x100, high=0x400 */
-    *dispc_reg(DISPC_GFX_FIFO_THRESHOLD) = (0x100 << 16) | 0x400;
-
-    /* Attributes: RGB24_32 format, channel=GFX, burst enabled */
-    *dispc_reg(DISPC_GFX_ATTRIBUTES) = GFX_FORMAT_RGB24_32 | GFX_CHANNELOUT_GFX | GFX_BURST | GFX_ZORDER_0;
-
-    /* Enable GFX pipeline */
-    *dispc_reg(DISPC_GFX_ATTRIBUTES2) = GFX_ENABLE;
-
-    /* Enable LCD output */
-    *dispc_reg(DISPC_CONTROL) |= DISPC_CTRL_LCDENABLE;
-
-    /* Trigger GO bit to apply shadow registers */
-    *dispc_reg(DISPC_CONTROL) |= DISPC_CTRL_GOLCD;
-
-    dprintf("DSS: display enabled\n");
-}
-
-void dss_fill_colorbar(void) {
-    volatile uint32_t *fb = (volatile uint32_t *)g_display.framebuffer_addr;
-    int x, y;
-
-    /* 8 vertical color bars */
-    static const uint32_t colors[] = {
-        0x00FF0000, /* Red */
-        0x00FFA500, /* Orange */
-        0x00FFFF00, /* Yellow */
-        0x0000FF00, /* Green */
-        0x000000FF, /* Blue */
-        0x004B0082, /* Indigo */
-        0x00800080, /* Violet */
-        0x00FFFFFF, /* White */
-    };
-
-    int bar_w = g_display.width / 8;
-
-    for (y = 0; y < g_display.height; y++) {
-        for (x = 0; x < g_display.width; x++) {
-            int bar = x / bar_w;
-            if (bar > 7) bar = 7;
-            fb[y * g_display.width + x] = colors[bar];
-        }
+    if (reg_wait(PM_DSS_PWRSTST, 3, 3)) {
+        dprintf("DSS: power domain did not turn on\n");
+        return -1;
+    }
+    /* Never touch DSS registers unless this succeeds: it would bus-fault */
+    if (reg_wait(CM_DSS_DSS_CLKCTRL, 3U << 16, 0)) {
+        dprintf("DSS: module clock did not start (CLKCTRL=0x%x)\n",
+                REG32(CM_DSS_DSS_CLKCTRL));
+        return -1;
+    }
+    if (reg_wait(DSS_SYSSTATUS, 1, 1)) {
+        dprintf("DSS: reset did not complete\n");
+        return -1;
     }
 
-    dprintf("DSS: colorbar drawn at 0x%08x (%dx%d)\n",
-            g_display.framebuffer_addr, g_display.width, g_display.height);
+    reg_field(DSS_CONTROL, 0, 0, 0);                /* clocks from PRCM */
+    reg_field(DSS_CONTROL, 0, 9, 7);
+    reg_field(CTRL_CORE_DSS_PLL_CONTROL, 0, 2, 2);  /* ungate the HDMI PLL */
+    return 0;
 }
 
-void dss_draw_pixel(int x, int y, uint32_t color) {
-    volatile uint32_t *fb = (volatile uint32_t *)g_display.framebuffer_addr;
-    if (x >= 0 && x < g_display.width && y >= 0 && y < g_display.height)
-        fb[y * g_display.width + x] = color;
+void dispc_init(uint32_t fb)
+{
+    uint32_t fifo;
+
+    REG32(DISPC_SYSCONFIG) = (1U << 12) | (1U << 3);    /* no standby, no idle */
+    reg_field(DISPC_MSTANDBY_CTRL, 1, 0, 0);
+    REG32(DISPC_IRQENABLE) = 0;
+
+    REG32(DISPC_DIVISOR) = (1U << 16) | 1;              /* core clock = DSS clock */
+    reg_field(DISPC_CONFIG, 2, 2, 1);                   /* frame data only, no palette */
+    REG32(DISPC_DEFAULT_COLOR_TV) = 0;
+    REG32(DISPC_GLOBAL_ALPHA) = 0xFFFFFFFF;
+
+    REG32(DISPC_SIZE_TV) = ((FB_HEIGHT - 1) << 16) | (FB_WIDTH - 1);
+
+    REG32(DISPC_GFX_BA0) = fb;
+    REG32(DISPC_GFX_BA1) = fb;
+    REG32(DISPC_GFX_POSITION) = 0;
+    REG32(DISPC_GFX_SIZE) = ((FB_HEIGHT - 1) << 16) | (FB_WIDTH - 1);
+    REG32(DISPC_GFX_ROW_INC) = 1;                       /* 1 = contiguous */
+    REG32(DISPC_GFX_PIXEL_INC) = 1;
+
+    /* Refill as soon as one 8x128-bit burst fits. Units are 16 bytes. */
+    fifo = REG32(DISPC_GFX_FIFO_SIZE) & 0xFFFF;
+    if (fifo > 8) {
+        REG32(DISPC_GFX_FIFO_THRESH) = ((fifo - 1) << 16) | (fifo - 8);
+        REG32(DISPC_GFX_PRELOAD) = fifo - 1 < 0xFFF ? fifo - 1 : 0xFFF;
+    }
+
+    REG32(DISPC_GFX_ATTRIBUTES) =
+        (1U << 25) |        /* z-order enable */
+        (1U << 8) |         /* to TV output */
+        (2U << 6) |         /* 8x128-bit bursts */
+        (8U << 1) |         /* XRGB8888 */
+        (1U << 0);          /* enable */
+}
+
+void dispc_enable(void)
+{
+    REG32(DISPC_IRQSTATUS) = 0xFFFFFFFF;
+    REG32(DISPC_CONTROL) |= CONTROL_TV_ENABLE;
+    REG32(DISPC_CONTROL) |= CONTROL_TV_GO;
+}
+
+/* Say whether frames are really going out */
+void dispc_report(void)
+{
+    uint32_t st;
+
+    REG32(DISPC_IRQSTATUS) = 0xFFFFFFFF;
+    for (int i = 0; i < 1000000; i++)
+        if (REG32(DISPC_IRQSTATUS) & IRQ_TV_VSYNC)
+            break;
+    st = REG32(DISPC_IRQSTATUS);
+    dprintf("DISPC: %s%s%s%s (IRQSTATUS=0x%x)\n",
+            (st & IRQ_TV_VSYNC) ? "frames running" : "NO VSYNC",
+            (st & IRQ_GFX_UNDERFLOW) ? ", FIFO underflow" : "",
+            (st & IRQ_OCP_ERR) ? ", bus error" : "",
+            (st & IRQ_TV_SYNC_LOST) ? ", sync lost" : "", st);
 }

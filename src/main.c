@@ -1,16 +1,18 @@
 #include "all.h"
-/* The MMC2 and DSS/HDMI drivers are not usable on the BeagleBone AI yet: their
-   PRCM, pad and MMC addresses are not the AM5729's (the SD slot is MMC1 at
-   0x4809C000), they poll without timeouts, and FB_ADDR lies inside the kernel
-   image. Define this only while working on them. */
+/* The MMC2 driver is not usable on the BeagleBone AI yet: its PRCM, pad and MMC
+   addresses are not the AM5729's (the SD slot is MMC1 at 0x4809C000) and it
+   polls without timeouts. Define this only while working on it. */
 #ifdef BBAI_EXPERIMENTAL_DRIVERS
 #include "drivers/prcm.h"
 #include "drivers/pinmux.h"
 #include "drivers/mmc2.h"
+#endif
+#ifndef QEMU
 #include "drivers/dss.h"
 #include "drivers/hdmi.h"
 #endif
 
+#include "console.h"
 #include "led_debug.h"
 #include "fs/vfs.h"
 #include "fs/fat32.h"
@@ -105,34 +107,18 @@ void main(void)
 
 #ifndef QEMU
     led_on();
+    if (hdmi_init() == 0)
+        console_init((void *)FB_ADDR, FB_WIDTH, FB_HEIGHT);
+    else
+        dprintf("HDMI: off, serial output only\n");
 #endif
 
 #ifdef BBAI_EXPERIMENTAL_DRIVERS
     prcm_enable_mmc2();
-    dprintf("PRCM: MMC2 clock enabled\n");
-
     pinmux_init_mmc2();
-    dprintf("Pinmux: MMC2 pins configured\n");
-
-    if (mmc2_init() == 0) {
-        dprintf("MMC2: SD card initialized\n");
-    } else {
-        dprintf("MMC2: SD card init failed\n");
-    }
-
-    prcm_enable_dss();
-    dprintf("PRCM: DSS clock enabled\n");
-
-    pinmux_init_hdmi();
-    dprintf("Pinmux: HDMI pins configured\n");
-
-    dss_init();
-    hdmi_init();
-    dss_set_framebuffer(FB_ADDR);
-    dss_fill_colorbar();
-    dss_update();
+    dprintf("MMC2: %s\n", mmc2_init() == 0 ? "SD card initialized" : "SD card init failed");
 #endif
-    
+
     gic_init();
     dprintf("init GIC: OK\n");
     
