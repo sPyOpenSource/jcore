@@ -406,23 +406,23 @@ void init_realmode()
 
 
 MethodInfoDesc fbemulationMethods[] = {
-	{"open", "", fbemulation_open}
+	{"open", "", (code_t) fbemulation_open}
 	,
-	{"getVideoMemory", "", fbemulation_getVideoMemory}
+	{"getVideoMemory", "", (code_t) fbemulation_getVideoMemory}
 	,
-	{"getWidth", "", fbemulation_getWidth}
+	{"getWidth", "", (code_t) fbemulation_getWidth}
 	,
-	{"getHeight", "", fbemulation_getHeight}
+	{"getHeight", "", (code_t) fbemulation_getHeight}
 	,
-	{"getBytesPerLine", "", fbemulation_getBytesPerLine}
+	{"getBytesPerLine", "", (code_t) fbemulation_getBytesPerLine}
 	,
-	{"getBitsPerPixel", "", fbemulation_getBitsPerPixel}
+	{"getBitsPerPixel", "", (code_t) fbemulation_getBitsPerPixel}
 	,
 	{"update", "", fbemulation_update}
 	,
-	{"inputDevicesAvailable", "", fbemulation_inputDevicesAvailable}
+	{"inputDevicesAvailable", "", (code_t) fbemulation_inputDevicesAvailable}
 	,
-	{"checkEvent", "", fbemulation_checkEvent}
+	{"checkEvent", "", (code_t) fbemulation_checkEvent}
 	,
 };
 

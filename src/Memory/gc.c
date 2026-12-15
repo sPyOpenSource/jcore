@@ -457,7 +457,8 @@ void gc_zero_init(DomainDesc * domain)
 	domain->gc.isInHeap = (jboolean(*)(DomainDesc *, ObjectDesc *)) gc_zero_panic;
 	domain->gc.walkHeap = (void (*)
 			       (DomainDesc *, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t,
-				HandleObject_t, HandleObject_t)) gc_zero_panic;
+				HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t,
+				HandleObject_t)) gc_zero_panic;
 #endif				/* GC_USE_ONLY_ONE */
 }
 

@@ -75,17 +75,17 @@ jint memoryManager_getFreeHeapMemory()
 
 
 MethodInfoDesc memoryManagerMethods[] = {
-	{"alloc", "", memoryManager_alloc}
+	{"alloc", "", (code_t) memoryManager_alloc}
 	,
-	{"allocAligned", "", memoryManager_allocAligned}
+	{"allocAligned", "", (code_t) memoryManager_allocAligned}
 	,
-	{"allocDeviceMemory", "", memoryManager_allocDeviceMemory}
+	{"allocDeviceMemory", "", (code_t) memoryManager_allocDeviceMemory}
 	,
-	{"getTotalMemory", "", memoryManager_getTotalMemory}
+	{"getTotalMemory", "", (code_t) memoryManager_getTotalMemory}
 	,
-	{"getTotalFreeMemory", "", memoryManager_getTotalFreeMemory}
+	{"getTotalFreeMemory", "", (code_t) memoryManager_getTotalFreeMemory}
 	,
-	{"getFreeHeapMemory", "", memoryManager_getFreeHeapMemory}
+	{"getFreeHeapMemory", "", (code_t) memoryManager_getFreeHeapMemory}
 	,
 };
 

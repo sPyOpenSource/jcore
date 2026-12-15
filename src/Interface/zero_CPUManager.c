@@ -178,7 +178,7 @@ static inline jboolean remote_unblock(ThreadDesc * cpuState)
 	int result;
 	sched_dprintf(DEBUG_2, "CPU%d: unblocking Thread:%p on remote CPU %d\n", get_processor_id(), cpuState,
 		      cpuState->curCpuId);
-	smp_call_function(cpuState->curCpuId, _cpuManager_unblock, cpuState, 1, &result);
+	smp_call_function(cpuState->curCpuId, (int (*)(void *)) _cpuManager_unblock, cpuState, 1, &result);
 	return (jboolean) result;
 }
 #endif

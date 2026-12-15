@@ -61,7 +61,7 @@ void debug_writeBuf(ObjectDesc * self, ArrayDesc * arr, jint off, jint len)
 }
 
 MethodInfoDesc debugChannelMethods[] = {
-	{"read", "", debug_read}
+	{"read", "", (code_t) debug_read}
 	,
 	{"write", "", debug_write}
 	,

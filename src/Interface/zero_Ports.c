@@ -182,29 +182,29 @@ jshort ports_inw_p(ObjectDesc * self, jint port)
 }
 
 MethodInfoDesc portsMethods[] = {
-	{"outb", "", ports_outb}
+	{"outb", "", (code_t) ports_outb}
 	,
-	{"inb", "", ports_inb}
+	{"inb", "", (code_t) ports_inb}
 	,
-	{"outb_p", "", ports_outb_p}
+	{"outb_p", "", (code_t) ports_outb_p}
 	,
-	{"inb_p", "", ports_inb_p}
+	{"inb_p", "", (code_t) ports_inb_p}
 	,
 	{"outl", "", ports_outl}
 	,
 	{"outl_p", "", ports_outl_p}
 	,
-	{"inl", "", ports_inl}
+	{"inl", "", (code_t) ports_inl}
 	,
-	{"inl_p", "", ports_inl_p}
+	{"inl_p", "", (code_t) ports_inl_p}
 	,
-	{"outw", "", ports_outw}
+	{"outw", "", (code_t) ports_outw}
 	,
-	{"outw_p", "", ports_outw_p}
+	{"outw_p", "", (code_t) ports_outw_p}
 	,
-	{"inw", "", ports_inw}
+	{"inw", "", (code_t) ports_inw}
 	,
-	{"inw_p", "", ports_inw_p}
+	{"inw_p", "", (code_t) ports_inw_p}
 	,
 };
 
