@@ -2098,6 +2098,36 @@ void patchConstant(code_t code, SymbolDesc * symbol, jint value)
 	addr[3] = (value >> 24) & 0xff;
 }
 
+/*
+ * Compiled code loads the current thread with
+ *	be xx xx xx xx		movl $CurrentThreadPointer, %esi
+ *	8b 06			movl (%esi), %eax
+ * One fixed address would make every CPU read the boot CPU's entry of
+ * __current[], so rewrite the pair to read this CPU's entry through the
+ * PERCPU_DS segment (%esi only held the address and is not used after it):
+ *	64 a1 00 00 00 00	movl %fs:0, %eax
+ *	90			nop
+ * Code of another shape gets the fixed address, as before.
+ */
+static void patchCurrentThreadPointer(code_t code, SymbolDesc * symbol)
+{
+	static int warned = 0;
+	u1_t *p = (u1_t *) code + symbol->immediateNCIndex - 1;
+
+	if (p[0] == 0xbe && p[5] == 0x8b && p[6] == 0x06) {
+		p[0] = 0x64;
+		p[1] = 0xa1;
+		p[2] = p[3] = p[4] = p[5] = 0;
+		p[6] = 0x90;
+		return;
+	}
+	if (!warned) {
+		printf("CurrentThreadPointer: unknown code at %p, using the boot CPU's thread\n", p);
+		warned = 1;
+	}
+	patchConstant(code, symbol, (jint) curthrP());
+}
+
 void patchRelativeAddress(code_t code, SymbolDesc * symbol, jint function)
 {
 	jint relAddr = -((jint) code + (jint) symbol->nextInstrNCIndex - (jint) function);
@@ -2504,7 +2534,7 @@ void patchMethodSymbols(MethodDesc * method, code_t code, jint allocObjectFuncti
 				break;
 			}
 		case 19:{	/* CurrentThreadPointerSTEntry */
-				patchConstant(code, method->symbols[k], (jint) curthrP());
+				patchCurrentThreadPointer(code, method->symbols[k]);
 				break;
 			}
 		case 20:{	/* StackChunkSizeSTEntry */

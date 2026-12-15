@@ -120,6 +120,11 @@ struct x86_tss {
 /* linux segments ?? */
 // moved to ..
 #include "arch/segments.h"
+#include "arch/smp.h"
+
+/* The current thread of each CPU (ThreadDesc *__current[] in core/threadimpl.h).
+   Compiled code reads it through the PERCPU_DS segment, see percpu_gdt_load.  */
+extern void *__current[MAX_NR_CPUS];
 
 /*
  *	i386 flags register
@@ -399,7 +404,36 @@ void base_gdt_init(void)
 	/* Descriptors that direct-map all linear space.  */
 	fill_descriptor(&base_gdt[LINEAR_CS / 8], 0x00000000, 0xffffffff, ACC_PL_K | ACC_CODE_R, SZ_32);
 	fill_descriptor(&base_gdt[LINEAR_DS / 8], 0x00000000, 0xffffffff, ACC_PL_K | ACC_DATA_W, SZ_32);
+
+	/* The boot CPU's per-CPU segment.  */
+	fill_descriptor(&base_gdt[PERCPU_DS / 8], (unsigned) &__current[0], sizeof(__current[0]) - 1,
+			ACC_PL_K | ACC_DATA_W, SZ_32);
 }
+
+#ifdef SMP
+/* GDTs of the other CPUs: copies of base_gdt that differ only in PERCPU_DS.  */
+static struct x86_desc cpu_gdt[MAX_NR_CPUS][GDTSZ];
+
+/* Load a GDT on this (non-boot) CPU whose PERCPU_DS segment holds __current[cpu],
+   and point %fs at it.  */
+void percpu_gdt_load(int cpu)
+{
+	struct pseudo_descriptor pdesc;
+	int i;
+
+	if (cpu < 0 || cpu >= MAX_NR_CPUS)
+		sys_panic("percpu_gdt_load: CPU id %d out of range", cpu);
+	for (i = 0; i < GDTSZ; i++)
+		cpu_gdt[cpu][i] = base_gdt[i];
+	fill_descriptor(&cpu_gdt[cpu][PERCPU_DS / 8], (unsigned) &__current[cpu], sizeof(__current[cpu]) - 1,
+			ACC_PL_K | ACC_DATA_W, SZ_32);
+
+	pdesc.limit = sizeof(cpu_gdt[cpu]) - 1;
+	pdesc.linear_base = (unsigned long) &cpu_gdt[cpu];
+	asm volatile ("lgdt %0"::"m" ((&pdesc)->limit));
+	asm volatile ("movw %w0,%%fs"::"r" (PERCPU_DS));
+}
+#endif
 
 void base_tss_init(void)
 {
@@ -448,6 +482,7 @@ void base_gdt_load(void)
 	asm volatile ("movw %w0,%%ds"::"r" (KERNEL_DS));
 	asm volatile ("movw %w0,%%es"::"r" (KERNEL_DS));
 	asm volatile ("movw %w0,%%ss"::"r" (KERNEL_DS));
+	asm volatile ("movw %w0,%%fs"::"r" (PERCPU_DS));
 }
 
 void base_tss_load(void)
