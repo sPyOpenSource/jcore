@@ -18,7 +18,7 @@ jint cpuManager_receive(ObjectDesc * self, ObjectDesc * obj)
 	exceptionHandler(THROW_RuntimeException);
 }
 
-jint cpuManager_yield(ObjectDesc * self)
+void cpuManager_yield(ObjectDesc * self)
 {
 	/* printf("YIELD!!\n"); */
 	threadyield();
@@ -56,7 +56,7 @@ void dumpVTable(ObjectDesc * o, u4_t n)
 	}
 }
 
-jint cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
+void cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
 {
 	char c[128];
 	int i = 0;
@@ -97,7 +97,6 @@ jint cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
 	} else {
 		printf("     unknown object type. flags=(%p)\n", getObjFlags(ref));
 	}
-	return 0;
 }
 
 jint cpuManager_switchTo(ObjectDesc * self, ObjectDesc * cpuState)
@@ -137,7 +136,7 @@ void cpuManager_clearUnblockFlag(ObjectDesc * self)
 	curthr()->unblockedWithoutBeingBlocked = 0;
 }
 
-jint cpuManager_waitUntilBlocked(ObjectDesc * self, CPUStateProxy * cpuStateProxy)
+void cpuManager_waitUntilBlocked(ObjectDesc * self, CPUStateProxy * cpuStateProxy)
 {
 	/*  ThreadDesc *cpuState = cpuStateProxy->cpuState; */
 	ThreadDesc *cpuState = cpuState2thread(cpuStateProxy);
@@ -653,11 +652,11 @@ jint cpuManager_getStackFrameBytecode(ObjectDesc * self, jint depth)
 		return -1;
 }
 
-jint cpuManager_inhibitScheduling(ObjectDesc * self)
+void cpuManager_inhibitScheduling(ObjectDesc * self)
 {
 }
 
-jint cpuManager_allowScheduling(ObjectDesc * self)
+void cpuManager_allowScheduling(ObjectDesc * self)
 {
 }
 

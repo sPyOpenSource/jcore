@@ -41,7 +41,7 @@ jint clock_getTicks_high(ObjectDesc * self)
 	return (jint) (ret >> 32);
 }
 
-jint clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
+void clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
 {
 	unsigned long low, high;
 	asm volatile ("rdtsc":"=d" (high), "=a"(low));
@@ -50,7 +50,7 @@ jint clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
 	cycleTime->data[1] = high;
 }
 
-jint clock_subtract(ObjectDesc * self, ObjectDesc * res, ObjectDesc * a, ObjectDesc * b)
+void clock_subtract(ObjectDesc * self, ObjectDesc * res, ObjectDesc * a, ObjectDesc * b)
 {
 	CHECK_NULL_POINTER(a == NULL || b == NULL || res == NULL);
 	{
