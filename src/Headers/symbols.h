@@ -11,175 +11,175 @@ struct symbols_s {
 };
 
 #define FKTSIZE___divdi3 0x000000f1
-#define FKTADDR___divdi3 0x0023f740
+#define FKTADDR___divdi3 0x0023f7c0
 #define FKTSIZE___domainManager_createDomain 0x000005c9
-#define FKTADDR___domainManager_createDomain 0x0022c330
+#define FKTADDR___domainManager_createDomain 0x0022c360
 #define FKTSIZE___moddi3 0x000000ea
-#define FKTADDR___moddi3 0x0023f890
+#define FKTADDR___moddi3 0x0023f910
 #define FKTSIZE___qdivrem 0x0000061e
-#define FKTADDR___qdivrem 0x0023f0a0
+#define FKTADDR___qdivrem 0x0023f120
 #define FKTSIZE___stack_chk_fail 0x00000005
-#define FKTADDR___stack_chk_fail 0x00234740
+#define FKTADDR___stack_chk_fail 0x00234770
 #define FKTSIZE___udivdi3 0x0000004e
-#define FKTADDR___udivdi3 0x0023f840
+#define FKTADDR___udivdi3 0x0023f8c0
 #define FKTSIZE__check_not_in_runq 0x00000075
-#define FKTADDR__check_not_in_runq 0x0021a3d0
+#define FKTADDR__check_not_in_runq 0x0021a400
 #define FKTSIZE__return_to_continue_thread 0x0000007b
-#define FKTADDR__return_to_continue_thread 0x00222850
+#define FKTADDR__return_to_continue_thread 0x00222880
 #define FKTSIZE__SMPcpuManager_register_Scheduler 0x0000010a
-#define FKTADDR__SMPcpuManager_register_Scheduler 0x002352c0
+#define FKTADDR__SMPcpuManager_register_Scheduler 0x002352f0
 #define FKTSIZE_abstract_method_error 0x00000100
-#define FKTADDR_abstract_method_error 0x0020e720
+#define FKTADDR_abstract_method_error 0x0020e750
 #define FKTSIZE_abstract_method_error_proxy 0x00000035
-#define FKTADDR_abstract_method_error_proxy 0x00212460
+#define FKTADDR_abstract_method_error_proxy 0x00212490
 #define FKTSIZE_ack_APIC_clock 0x0000001f
-#define FKTADDR_ack_APIC_clock 0x00241ea0
+#define FKTADDR_ack_APIC_clock 0x00241f80
 #define FKTSIZE_ack_APIC_irq 0x00000041
-#define FKTADDR_ack_APIC_irq 0x00241cd0
+#define FKTADDR_ack_APIC_irq 0x00241db0
 #define FKTSIZE_ack_IO_APIC_irq 0x0000001f
-#define FKTADDR_ack_IO_APIC_irq 0x00243810
+#define FKTADDR_ack_IO_APIC_irq 0x002438f0
 #define FKTSIZE_ack8259IRQ 0x0000007a
-#define FKTADDR_ack8259IRQ 0x00240830
+#define FKTADDR_ack8259IRQ 0x002408b0
 #define FKTSIZE_ackIRQ 0x00000034
-#define FKTADDR_ackIRQ 0x00240740
+#define FKTADDR_ackIRQ 0x002407c0
 #define FKTSIZE_acpi_checksum_ok 0x0000004b
-#define FKTADDR_acpi_checksum_ok 0x00244e10
+#define FKTADDR_acpi_checksum_ok 0x00244ef0
 #define FKTSIZE_acpi_find_madt 0x0000012a
-#define FKTADDR_acpi_find_madt 0x00244bf0
+#define FKTADDR_acpi_find_madt 0x00244cd0
 #define FKTSIZE_acpi_find_rsdp 0x000000ec
-#define FKTADDR_acpi_find_rsdp 0x00244d20
+#define FKTADDR_acpi_find_rsdp 0x00244e00
 #define FKTSIZE_add_to_history 0x00000089
-#define FKTADDR_add_to_history 0x00246140
+#define FKTADDR_add_to_history 0x00246220
 #define FKTSIZE_addHashKey 0x00000066
 #define FKTADDR_addHashKey 0x00201e70
 #define FKTSIZE_addrCoreSymbol 0x00000096
-#define FKTADDR_addrCoreSymbol 0x00247460
+#define FKTADDR_addrCoreSymbol 0x00247ea0
 #define FKTSIZE_addToRefTable 0x00000092
-#define FKTADDR_addToRefTable 0x00210d60
+#define FKTADDR_addToRefTable 0x00210d90
 #define FKTSIZE_addVesaMode 0x0000013a
-#define FKTADDR_addVesaMode 0x0022d5b0
+#define FKTADDR_addVesaMode 0x0022d5e0
 #define FKTSIZE_addZeroVtables 0x0000009c
-#define FKTADDR_addZeroVtables 0x0020c360
+#define FKTADDR_addZeroVtables 0x0020c390
 #define FKTSIZE_allocArray 0x0000007e
-#define FKTADDR_allocArray 0x0021da40
+#define FKTADDR_allocArray 0x0021da70
 #define FKTSIZE_allocArrayInDomain 0x0000007a
-#define FKTADDR_allocArrayInDomain 0x0021d5a0
+#define FKTADDR_allocArrayInDomain 0x0021d5d0
 #define FKTSIZE_allocAtomicVariableProxyInDomain 0x0000008f
-#define FKTADDR_allocAtomicVariableProxyInDomain 0x0021cca0
+#define FKTADDR_allocAtomicVariableProxyInDomain 0x0021ccd0
 #define FKTSIZE_allocByteArray 0x00000164
-#define FKTADDR_allocByteArray 0x0021d8d0
+#define FKTADDR_allocByteArray 0x0021d900
 #define FKTSIZE_allocCASProxyInDomain 0x0000007d
-#define FKTADDR_allocCASProxyInDomain 0x0021cd30
+#define FKTADDR_allocCASProxyInDomain 0x0021cd60
 #define FKTSIZE_allocChunk 0x000000a3
-#define FKTADDR_allocChunk 0x00226c00
+#define FKTADDR_allocChunk 0x00226c30
 #define FKTSIZE_allocCredentialProxyInDomain 0x00000087
-#define FKTADDR_allocCredentialProxyInDomain 0x0021ce70
+#define FKTADDR_allocCredentialProxyInDomain 0x0021cea0
 #define FKTSIZE_allocDomainProxyInDomain 0x000000cf
-#define FKTADDR_allocDomainProxyInDomain 0x0021cf00
+#define FKTADDR_allocDomainProxyInDomain 0x0021cf30
 #define FKTSIZE_allocMemoryProxyInDomain 0x00000059
-#define FKTADDR_allocMemoryProxyInDomain 0x0022fc30
+#define FKTADDR_allocMemoryProxyInDomain 0x0022fc60
 #define FKTSIZE_allocMemoryProxyInDomainDZM 0x0000003b
-#define FKTADDR_allocMemoryProxyInDomainDZM 0x00231800
+#define FKTADDR_allocMemoryProxyInDomainDZM 0x00231830
 #define FKTSIZE_allocObject 0x0000007f
 #define FKTADDR_allocObject 0x002026f0
 #define FKTSIZE_allocProxyInDomain 0x000000d2
-#define FKTADDR_allocProxyInDomain 0x0021cb70
+#define FKTADDR_allocProxyInDomain 0x0021cba0
 #define FKTSIZE_allocReadOnlyMemory 0x000000d2
-#define FKTADDR_allocReadOnlyMemory 0x0022fb50
+#define FKTADDR_allocReadOnlyMemory 0x0022fb80
 #define FKTSIZE_allocServiceDescInDomain 0x0000008c
-#define FKTADDR_allocServiceDescInDomain 0x0021d310
+#define FKTADDR_allocServiceDescInDomain 0x0021d340
 #define FKTSIZE_allocThreadDescForeignProxyInDomain 0x0000017d
-#define FKTADDR_allocThreadDescForeignProxyInDomain 0x0021d0a0
+#define FKTADDR_allocThreadDescForeignProxyInDomain 0x0021d0d0
 #define FKTSIZE_allocThreadDescProxyInDomain 0x000000c2
-#define FKTADDR_allocThreadDescProxyInDomain 0x0021cfd0
+#define FKTADDR_allocThreadDescProxyInDomain 0x0021d000
 #define FKTSIZE_allocVMObjectProxyInDomain 0x000000b8
-#define FKTADDR_allocVMObjectProxyInDomain 0x0021cdb0
+#define FKTADDR_allocVMObjectProxyInDomain 0x0021cde0
 #define FKTSIZE_APIC_error_interrupt 0x00000193
-#define FKTADDR_APIC_error_interrupt 0x00242290
+#define FKTADDR_APIC_error_interrupt 0x00242370
 #define FKTSIZE_apic_read 0x0000001f
-#define FKTADDR_apic_read 0x00241c80
+#define FKTADDR_apic_read 0x00241d60
 #define FKTSIZE_apic_write 0x00000027
-#define FKTADDR_apic_write 0x00235d70
+#define FKTADDR_apic_write 0x00235da0
 #define FKTSIZE_array_clone 0x00000022
-#define FKTADDR_array_clone 0x00237090
+#define FKTADDR_array_clone 0x002370c0
 #define FKTSIZE_array_constructor 0x00000008
-#define FKTADDR_array_constructor 0x00237040
+#define FKTADDR_array_constructor 0x00237070
 #define FKTSIZE_array_equals 0x00000019
-#define FKTADDR_array_equals 0x00237290
+#define FKTADDR_array_equals 0x002372c0
 #define FKTSIZE_array_finalize 0x00000022
-#define FKTADDR_array_finalize 0x002372b0
+#define FKTADDR_array_finalize 0x002372e0
 #define FKTSIZE_array_getClass 0x00000025
-#define FKTADDR_array_getClass 0x00237050
+#define FKTADDR_array_getClass 0x00237080
 #define FKTSIZE_array_hashCode 0x0000000b
-#define FKTADDR_array_hashCode 0x00237080
+#define FKTADDR_array_hashCode 0x002370b0
 #define FKTSIZE_array_notify 0x00000022
-#define FKTADDR_array_notify 0x00237150
+#define FKTADDR_array_notify 0x00237180
 #define FKTSIZE_array_notifyAll 0x00000022
-#define FKTADDR_array_notifyAll 0x00237180
+#define FKTADDR_array_notifyAll 0x002371b0
 #define FKTSIZE_array_toString 0x000000dd
-#define FKTADDR_array_toString 0x002371b0
+#define FKTADDR_array_toString 0x002371e0
 #define FKTSIZE_array_wait0 0x00000022
-#define FKTADDR_array_wait0 0x002370c0
+#define FKTADDR_array_wait0 0x002370f0
 #define FKTSIZE_array_wait1 0x00000022
-#define FKTADDR_array_wait1 0x002370f0
+#define FKTADDR_array_wait1 0x00237120
 #define FKTSIZE_array_wait2 0x00000022
-#define FKTADDR_array_wait2 0x00237120
+#define FKTADDR_array_wait2 0x00237150
 #define FKTSIZE_assert_memory 0x00000086
-#define FKTADDR_assert_memory 0x0022fa30
+#define FKTADDR_assert_memory 0x0022fa60
 #define FKTSIZE_assign_irq_vector 0x000000a1
-#define FKTADDR_assign_irq_vector 0x00243760
+#define FKTADDR_assign_irq_vector 0x00243840
 #define FKTSIZE_atexit 0x0000000d
-#define FKTADDR_atexit 0x0023d7f0
+#define FKTADDR_atexit 0x0023d830
 #define FKTSIZE_atol 0x0000005c
-#define FKTADDR_atol 0x0023ed60
+#define FKTADDR_atol 0x0023ede0
 #define FKTSIZE_atomic_inc 0x00000011
-#define FKTADDR_atomic_inc 0x00245a90
+#define FKTADDR_atomic_inc 0x00245b70
 #define FKTSIZE_atomicfn_init 0x000000a7
-#define FKTADDR_atomicfn_init 0x00216e40
+#define FKTADDR_atomicfn_init 0x00216e70
 #define FKTSIZE_atomicvariable_activateListMode 0x00000012
-#define FKTADDR_atomicvariable_activateListMode 0x00228670
+#define FKTADDR_atomicvariable_activateListMode 0x002286a0
 #define FKTSIZE_atomicvariable_atomicUpdateUnblock 0x000001cb
-#define FKTADDR_atomicvariable_atomicUpdateUnblock 0x00228290
+#define FKTADDR_atomicvariable_atomicUpdateUnblock 0x002282c0
 #define FKTSIZE_atomicvariable_blockIfEqual 0x000000c0
-#define FKTADDR_atomicvariable_blockIfEqual 0x002284f0
+#define FKTADDR_atomicvariable_blockIfEqual 0x00228520
 #define FKTSIZE_atomicvariable_blockIfNotEqual 0x000000c0
-#define FKTADDR_atomicvariable_blockIfNotEqual 0x002285b0
+#define FKTADDR_atomicvariable_blockIfNotEqual 0x002285e0
 #define FKTSIZE_atomicvariable_get 0x0000000e
-#define FKTADDR_atomicvariable_get 0x00228280
+#define FKTADDR_atomicvariable_get 0x002282b0
 #define FKTSIZE_atomicvariable_set 0x00000014
-#define FKTADDR_atomicvariable_set 0x00228260
+#define FKTADDR_atomicvariable_set 0x00228290
 #define FKTSIZE_base_gdt_init 0x000001cb
-#define FKTADDR_base_gdt_init 0x0023fc80
+#define FKTADDR_base_gdt_init 0x0023fd00
 #define FKTSIZE_base_gdt_load 0x00000053
-#define FKTADDR_base_gdt_load 0x0023ffc0
+#define FKTADDR_base_gdt_load 0x00240040
 #define FKTSIZE_base_tss_init 0x0000004d
-#define FKTADDR_base_tss_init 0x0023ff50
+#define FKTADDR_base_tss_init 0x0023ffd0
 #define FKTSIZE_base_tss_load 0x00000047
-#define FKTADDR_base_tss_load 0x00240020
+#define FKTADDR_base_tss_load 0x002400a0
 #define FKTSIZE_blubb 0x00000005
-#define FKTADDR_blubb 0x0020db20
+#define FKTADDR_blubb 0x0020db50
 #define FKTSIZE_bootfs_getFile 0x00000148
-#define FKTADDR_bootfs_getFile 0x00228770
+#define FKTADDR_bootfs_getFile 0x002287a0
 #define FKTSIZE_bootfs_getReadWriteFile 0x000000b7
-#define FKTADDR_bootfs_getReadWriteFile 0x002288c0
+#define FKTADDR_bootfs_getReadWriteFile 0x002288f0
 #define FKTSIZE_bootfs_lookup 0x00000038
-#define FKTADDR_bootfs_lookup 0x00228730
+#define FKTADDR_bootfs_lookup 0x00228760
 #define FKTSIZE_breakpoint_ex 0x000000a7
-#define FKTADDR_breakpoint_ex 0x00240c20
+#define FKTADDR_breakpoint_ex 0x00240ca0
 #define FKTSIZE_breakpoint_exception 0x00000012
 #define FKTADDR_breakpoint_exception 0x0020025a
 #define FKTSIZE_calibrate_APIC_clock 0x00000141
-#define FKTADDR_calibrate_APIC_clock 0x00241f70
+#define FKTADDR_calibrate_APIC_clock 0x00242050
 #define FKTSIZE_call_function_ipi_handler 0x000000c6
-#define FKTADDR_call_function_ipi_handler 0x002459c0
+#define FKTADDR_call_function_ipi_handler 0x00245aa0
 #define FKTSIZE_call_java 0x00000027
 #define FKTADDR_call_java 0x00200708
 #define FKTSIZE_call_JAVA_method0 0x000002d2
-#define FKTADDR_call_JAVA_method0 0x00214580
+#define FKTADDR_call_JAVA_method0 0x002145b0
 #define FKTSIZE_call_JAVA_method1 0x000002ec
-#define FKTADDR_call_JAVA_method1 0x002148b0
+#define FKTADDR_call_JAVA_method1 0x002148e0
 #define FKTSIZE_call_JAVA_method2 0x00000316
-#define FKTADDR_call_JAVA_method2 0x00214ba0
+#define FKTADDR_call_JAVA_method2 0x00214bd0
 #define FKTSIZE_callClassConstructor 0x000000d9
 #define FKTADDR_callClassConstructor 0x00208710
 #define FKTSIZE_callClassConstructors 0x000000ce
@@ -197,105 +197,105 @@ struct symbols_s {
 #define FKTSIZE_cas 0x00000030
 #define FKTADDR_cas 0x00209320
 #define FKTSIZE_cas_casObject 0x00000070
-#define FKTADDR_cas_casObject 0x002289d0
+#define FKTADDR_cas_casObject 0x00228a00
 #define FKTSIZE_check_assign 0x000001e8
-#define FKTADDR_check_assign 0x0020cf50
+#define FKTADDR_check_assign 0x0020cf80
 #define FKTSIZE_check_dirbuf 0x00000059
-#define FKTADDR_check_dirbuf 0x00213d90
+#define FKTADDR_check_dirbuf 0x00213dc0
 #define FKTSIZE_check_domain_not_in_runq 0x00000008
-#define FKTADDR_check_domain_not_in_runq 0x0021a3c0
+#define FKTADDR_check_domain_not_in_runq 0x0021a3f0
 #define FKTSIZE_check_eflags0 0x0000007e
 #define FKTADDR_check_eflags0 0x00208de0
 #define FKTSIZE_check_eflags1 0x0000007e
 #define FKTADDR_check_eflags1 0x00208e60
 #define FKTSIZE_check_notin_servicequeue 0x00000065
-#define FKTADDR_check_notin_servicequeue 0x0020f680
+#define FKTADDR_check_notin_servicequeue 0x0020f6b0
 #define FKTSIZE_check_runq 0x00000086
-#define FKTADDR_check_runq 0x0021a450
+#define FKTADDR_check_runq 0x0021a480
 #define FKTSIZE_check_serial 0x00000049
-#define FKTADDR_check_serial 0x002465d0
+#define FKTADDR_check_serial 0x002467a0
 #define FKTSIZE_check_serial_timer 0x0000006a
-#define FKTADDR_check_serial_timer 0x00246560
+#define FKTADDR_check_serial_timer 0x00246730
 #define FKTSIZE_check_servicequeue 0x00000187
-#define FKTADDR_check_servicequeue 0x0020f4f0
+#define FKTADDR_check_servicequeue 0x0020f520
 #define FKTSIZE_check_thread_position 0x0000023a
-#define FKTADDR_check_thread_position 0x002228d0
+#define FKTADDR_check_thread_position 0x00222900
 #define FKTSIZE_check_threadindomain 0x000000a6
-#define FKTADDR_check_threadindomain 0x0020b520
+#define FKTADDR_check_threadindomain 0x0020b550
 #define FKTSIZE_check_threads 0x0000006a
-#define FKTADDR_check_threads 0x0020afe0
+#define FKTADDR_check_threads 0x0020b010
 #define FKTSIZE_checkStackTrace 0x0000000b
-#define FKTADDR_checkStackTrace 0x00237f40
+#define FKTADDR_checkStackTrace 0x00237f70
 #define FKTSIZE_checkStackTraceNew 0x00000005
-#define FKTADDR_checkStackTraceNew 0x00238620
+#define FKTADDR_checkStackTraceNew 0x00238650
 #define FKTSIZE_checkThreadsOfDomain 0x0000008a
-#define FKTADDR_checkThreadsOfDomain 0x00237eb0
+#define FKTADDR_checkThreadsOfDomain 0x00237ee0
 #define FKTSIZE_class2Obj 0x0000000e
-#define FKTADDR_class2Obj 0x0022a370
+#define FKTADDR_class2Obj 0x0022a3a0
 #define FKTSIZE_classDesc2Class 0x000001c6
 #define FKTADDR_classDesc2Class 0x00202180
 #define FKTSIZE_clean_domainsys 0x00000025
-#define FKTADDR_clean_domainsys 0x0020b390
+#define FKTADDR_clean_domainsys 0x0020b3c0
 #define FKTSIZE_clear_IO_APIC 0x00000079
-#define FKTADDR_clear_IO_APIC 0x00242df0
+#define FKTADDR_clear_IO_APIC 0x00242ed0
 #define FKTSIZE_clear_IO_APIC_pin 0x00000074
-#define FKTADDR_clear_IO_APIC_pin 0x00243350
+#define FKTADDR_clear_IO_APIC_pin 0x00243430
 #define FKTSIZE_clock_getCycles 0x00000052
-#define FKTADDR_clock_getCycles 0x00228ba0
+#define FKTADDR_clock_getCycles 0x00228bd0
 #define FKTSIZE_clock_getTicks 0x0000001c
-#define FKTADDR_clock_getTicks 0x00228b40
+#define FKTADDR_clock_getTicks 0x00228b70
 #define FKTSIZE_clock_getTicks_high 0x00000019
-#define FKTADDR_clock_getTicks_high 0x00228b80
+#define FKTADDR_clock_getTicks_high 0x00228bb0
 #define FKTSIZE_clock_getTicks_low 0x0000001e
-#define FKTADDR_clock_getTicks_low 0x00228b60
+#define FKTADDR_clock_getTicks_low 0x00228b90
 #define FKTSIZE_clock_getTimeInMillis 0x0000006a
-#define FKTADDR_clock_getTimeInMillis 0x00228ad0
+#define FKTADDR_clock_getTimeInMillis 0x00228b00
 #define FKTSIZE_clock_subtract 0x00000092
-#define FKTADDR_clock_subtract 0x00228c00
+#define FKTADDR_clock_subtract 0x00228c30
 #define FKTSIZE_clock_toMicroSec 0x00000081
-#define FKTADDR_clock_toMicroSec 0x00228ca0
+#define FKTADDR_clock_toMicroSec 0x00228cd0
 #define FKTSIZE_clock_toMilliSec 0x000000a4
-#define FKTADDR_clock_toMilliSec 0x00228dd0
+#define FKTADDR_clock_toMilliSec 0x00228e00
 #define FKTSIZE_clock_toNanoSec 0x0000009f
-#define FKTADDR_clock_toNanoSec 0x00228d30
+#define FKTADDR_clock_toNanoSec 0x00228d60
 #define FKTSIZE_cloneMethodInDomain 0x000000e3
 #define FKTADDR_cloneMethodInDomain 0x00207c10
 #define FKTSIZE_close 0x0000000a
-#define FKTADDR_close 0x0023d860
+#define FKTADDR_close 0x0023d8a0
 #define FKTSIZE_compare_eipinfo 0x00000031
-#define FKTADDR_compare_eipinfo 0x0023a260
+#define FKTADDR_compare_eipinfo 0x0023a290
 #define FKTSIZE_componentManager_load 0x000000b3
-#define FKTADDR_componentManager_load 0x00228f40
+#define FKTADDR_componentManager_load 0x00228f70
 #define FKTSIZE_componentManager_registerLib 0x0000000e
-#define FKTADDR_componentManager_registerLib 0x00229000
+#define FKTADDR_componentManager_registerLib 0x00229030
 #define FKTSIZE_componentManager_setInheritThread 0x0000008e
-#define FKTADDR_componentManager_setInheritThread 0x00229010
+#define FKTADDR_componentManager_setInheritThread 0x00229040
 #define FKTSIZE_console 0x000000a2
-#define FKTADDR_console 0x0023d610
+#define FKTADDR_console 0x0023d650
 #define FKTSIZE_construct_default_mpct 0x000002c5
-#define FKTADDR_construct_default_mpct 0x00243fe0
+#define FKTADDR_construct_default_mpct 0x002440c0
 #define FKTSIZE_continue_Thread_to_pos 0x00000241
-#define FKTADDR_continue_Thread_to_pos 0x00222b10
+#define FKTADDR_continue_Thread_to_pos 0x00222b40
 #define FKTSIZE_copy_array 0x00000204
-#define FKTADDR_copy_array 0x00211f00
+#define FKTADDR_copy_array 0x00211f30
 #define FKTSIZE_copy_cpustate 0x0000013d
-#define FKTADDR_copy_cpustate 0x00211dc0
+#define FKTADDR_copy_cpustate 0x00211df0
 #define FKTSIZE_copy_domainproxy 0x000000ef
-#define FKTADDR_copy_domainproxy 0x00211ca0
+#define FKTADDR_copy_domainproxy 0x00211cd0
 #define FKTSIZE_copy_foreign_cpustate 0x0000002b
-#define FKTADDR_copy_foreign_cpustate 0x00211d90
+#define FKTADDR_copy_foreign_cpustate 0x00211dc0
 #define FKTSIZE_copy_memory 0x000001f0
-#define FKTADDR_copy_memory 0x002334f0
+#define FKTADDR_copy_memory 0x00233520
 #define FKTSIZE_copy_object 0x00000365
-#define FKTADDR_copy_object 0x00211780
+#define FKTADDR_copy_object 0x002117b0
 #define FKTSIZE_copy_portal 0x000001a5
-#define FKTADDR_copy_portal 0x00211af0
+#define FKTADDR_copy_portal 0x00211b20
 #define FKTSIZE_copy_reference 0x00000090
-#define FKTADDR_copy_reference 0x0020fad0
+#define FKTADDR_copy_reference 0x0020fb00
 #define FKTSIZE_copy_reference_internal 0x00000481
-#define FKTADDR_copy_reference_internal 0x00210e00
+#define FKTADDR_copy_reference_internal 0x00210e30
 #define FKTSIZE_copy_returnvalue 0x00000051
-#define FKTADDR_copy_returnvalue 0x0020fa70
+#define FKTADDR_copy_returnvalue 0x0020faa0
 #define FKTSIZE_copyFromCharArray 0x00000088
 #define FKTADDR_copyFromCharArray 0x002028a0
 #define FKTSIZE_copyIntoByteArray 0x0000004a
@@ -303,153 +303,153 @@ struct symbols_s {
 #define FKTSIZE_copyIntoCharArray 0x0000007e
 #define FKTADDR_copyIntoCharArray 0x00202820
 #define FKTSIZE_cpu_dump 0x00000025
-#define FKTADDR_cpu_dump 0x00229100
+#define FKTADDR_cpu_dump 0x00229130
 #define FKTSIZE_cpu_getID 0x00000081
-#define FKTADDR_cpu_getID 0x00229130
+#define FKTADDR_cpu_getID 0x00229160
 #define FKTSIZE_cpu_load 0x00000028
-#define FKTADDR_cpu_load 0x002290a0
+#define FKTADDR_cpu_load 0x002290d0
 #define FKTSIZE_cpu_save 0x00000025
-#define FKTADDR_cpu_save 0x002290d0
+#define FKTADDR_cpu_save 0x00229100
 #define FKTSIZE_cpu_toString 0x000000a2
-#define FKTADDR_cpu_toString 0x002291c0
+#define FKTADDR_cpu_toString 0x002291f0
 #define FKTSIZE_cpuDesc2Obj 0x0000000e
-#define FKTADDR_cpuDesc2Obj 0x0020cdf0
+#define FKTADDR_cpuDesc2Obj 0x0020ce20
 #define FKTSIZE_CPUDesc2ObjectDesc 0x0000000e
-#define FKTADDR_CPUDesc2ObjectDesc 0x0021d460
+#define FKTADDR_CPUDesc2ObjectDesc 0x0021d490
 #define FKTSIZE_cpuid 0x00000109
-#define FKTADDR_cpuid 0x00245ba0
+#define FKTADDR_cpuid 0x00245c80
 #define FKTSIZE_cpuManager_allowScheduling 0x00000008
-#define FKTADDR_cpuManager_allowScheduling 0x0022ab80
+#define FKTADDR_cpuManager_allowScheduling 0x0022abb0
 #define FKTSIZE_cpuManager_assertInterruptEnabled 0x0000005c
-#define FKTADDR_cpuManager_assertInterruptEnabled 0x0022a4b0
+#define FKTADDR_cpuManager_assertInterruptEnabled 0x0022a4e0
 #define FKTSIZE_cpuManager_attachToThread 0x00000031
-#define FKTADDR_cpuManager_attachToThread 0x0022a0a0
+#define FKTADDR_cpuManager_attachToThread 0x0022a0d0
 #define FKTSIZE_cpuManager_block 0x0000001f
-#define FKTADDR_cpuManager_block 0x00229840
+#define FKTADDR_cpuManager_block 0x00229870
 #define FKTSIZE_cpuManager_blockIfNotUnblocked 0x00000046
-#define FKTADDR_cpuManager_blockIfNotUnblocked 0x00229860
+#define FKTADDR_cpuManager_blockIfNotUnblocked 0x00229890
 #define FKTSIZE_cpuManager_clearUnblockFlag 0x00000029
-#define FKTADDR_cpuManager_clearUnblockFlag 0x002298b0
+#define FKTADDR_cpuManager_clearUnblockFlag 0x002298e0
 #define FKTSIZE_cpuManager_createCPUState 0x0000008f
-#define FKTADDR_cpuManager_createCPUState 0x00229b90
+#define FKTADDR_cpuManager_createCPUState 0x00229bc0
 #define FKTSIZE_cpuManager_createNewEvent 0x00000010
-#define FKTADDR_cpuManager_createNewEvent 0x0022a1a0
+#define FKTADDR_cpuManager_createNewEvent 0x0022a1d0
 #define FKTSIZE_cpuManager_dump 0x00000334
-#define FKTADDR_cpuManager_dump 0x00229460
+#define FKTADDR_cpuManager_dump 0x00229490
 #define FKTSIZE_cpuManager_executeClassConstructors 0x000000f4
-#define FKTADDR_cpuManager_executeClassConstructors 0x0022a510
+#define FKTADDR_cpuManager_executeClassConstructors 0x0022a540
 #define FKTSIZE_cpuManager_getAtomicVariable 0x00000043
-#define FKTADDR_cpuManager_getAtomicVariable 0x00229e00
+#define FKTADDR_cpuManager_getAtomicVariable 0x00229e30
 #define FKTSIZE_cpuManager_getAttachedObject 0x00000025
-#define FKTADDR_cpuManager_getAttachedObject 0x0022a0e0
+#define FKTADDR_cpuManager_getAttachedObject 0x0022a110
 #define FKTSIZE_cpuManager_getCAS 0x000001ad
-#define FKTADDR_cpuManager_getCAS 0x00229e50
+#define FKTADDR_cpuManager_getCAS 0x00229e80
 #define FKTSIZE_cpuManager_getClass 0x000001b1
-#define FKTADDR_cpuManager_getClass 0x0022a1b0
+#define FKTADDR_cpuManager_getClass 0x0022a1e0
 #define FKTSIZE_cpuManager_getCPUState 0x0000002f
-#define FKTADDR_cpuManager_getCPUState 0x002297e0
+#define FKTADDR_cpuManager_getCPUState 0x00229810
 #define FKTSIZE_cpuManager_getCredential 0x00000059
-#define FKTADDR_cpuManager_getCredential 0x0022a110
+#define FKTADDR_cpuManager_getCredential 0x0022a140
 #define FKTSIZE_cpuManager_getStackDepth 0x00000090
-#define FKTADDR_cpuManager_getStackDepth 0x0022a650
+#define FKTADDR_cpuManager_getStackDepth 0x0022a680
 #define FKTSIZE_cpuManager_getStackFrameBytecode 0x000000fa
-#define FKTADDR_cpuManager_getStackFrameBytecode 0x0022aa70
+#define FKTADDR_cpuManager_getStackFrameBytecode 0x0022aaa0
 #define FKTSIZE_cpuManager_getStackFrameClassName 0x00000131
-#define FKTADDR_cpuManager_getStackFrameClassName 0x0022a6e0
+#define FKTADDR_cpuManager_getStackFrameClassName 0x0022a710
 #define FKTSIZE_cpuManager_getStackFrameLine 0x000000fa
-#define FKTADDR_cpuManager_getStackFrameLine 0x0022a970
+#define FKTADDR_cpuManager_getStackFrameLine 0x0022a9a0
 #define FKTSIZE_cpuManager_getStackFrameMethodName 0x0000014e
-#define FKTADDR_cpuManager_getStackFrameMethodName 0x0022a820
+#define FKTADDR_cpuManager_getStackFrameMethodName 0x0022a850
 #define FKTSIZE_cpuManager_getVMClass 0x000000fa
-#define FKTADDR_cpuManager_getVMClass 0x0022a380
+#define FKTADDR_cpuManager_getVMClass 0x0022a3b0
 #define FKTSIZE_cpuManager_getVMObject 0x0000002f
-#define FKTADDR_cpuManager_getVMObject 0x0022a480
+#define FKTADDR_cpuManager_getVMObject 0x0022a4b0
 #define FKTSIZE_cpuManager_inheritServiceThread 0x0000000a
-#define FKTADDR_cpuManager_inheritServiceThread 0x0022a610
+#define FKTADDR_cpuManager_inheritServiceThread 0x0022a640
 #define FKTSIZE_cpuManager_inhibitScheduling 0x00000008
-#define FKTADDR_cpuManager_inhibitScheduling 0x0022ab70
+#define FKTADDR_cpuManager_inhibitScheduling 0x0022aba0
 #define FKTSIZE_cpuManager_join 0x00000091
-#define FKTADDR_cpuManager_join 0x00229a10
+#define FKTADDR_cpuManager_join 0x00229a40
 #define FKTSIZE_cpuManager_notify 0x00000022
-#define FKTADDR_cpuManager_notify 0x002293a0
+#define FKTADDR_cpuManager_notify 0x002293d0
 #define FKTSIZE_cpuManager_notifyAll 0x00000022
-#define FKTADDR_cpuManager_notifyAll 0x002293d0
+#define FKTADDR_cpuManager_notifyAll 0x00229400
 #define FKTSIZE_cpuManager_printStackTrace 0x0000004b
-#define FKTADDR_cpuManager_printStackTrace 0x00229db0
+#define FKTADDR_cpuManager_printStackTrace 0x00229de0
 #define FKTSIZE_cpuManager_reboot 0x00000022
-#define FKTADDR_cpuManager_reboot 0x0022a620
+#define FKTADDR_cpuManager_reboot 0x0022a650
 #define FKTSIZE_cpuManager_receive 0x00000024
-#define FKTADDR_cpuManager_receive 0x002292f0
+#define FKTADDR_cpuManager_receive 0x00229320
 #define FKTSIZE_cpuManager_recordEvent 0x0000000b
-#define FKTADDR_cpuManager_recordEvent 0x0022a170
+#define FKTADDR_cpuManager_recordEvent 0x0022a1a0
 #define FKTSIZE_cpuManager_recordEventWithInfo 0x0000000e
-#define FKTADDR_cpuManager_recordEventWithInfo 0x0022a180
+#define FKTADDR_cpuManager_recordEventWithInfo 0x0022a1b0
 #define FKTSIZE_cpuManager_setThreadName 0x0000009f
-#define FKTADDR_cpuManager_setThreadName 0x0022a000
+#define FKTADDR_cpuManager_setThreadName 0x0022a030
 #define FKTSIZE_cpuManager_sleep 0x00000028
-#define FKTADDR_cpuManager_sleep 0x00229340
+#define FKTADDR_cpuManager_sleep 0x00229370
 #define FKTSIZE_cpuManager_start 0x000000fe
-#define FKTADDR_cpuManager_start 0x00229cb0
+#define FKTADDR_cpuManager_start 0x00229ce0
 #define FKTSIZE_cpuManager_switchTo 0x00000025
-#define FKTADDR_cpuManager_switchTo 0x002297b0
+#define FKTADDR_cpuManager_switchTo 0x002297e0
 #define FKTSIZE_cpuManager_unblock 0x000000df
-#define FKTADDR_cpuManager_unblock 0x00229ab0
+#define FKTADDR_cpuManager_unblock 0x00229ae0
 #define FKTSIZE_cpuManager_wait 0x00000022
-#define FKTADDR_cpuManager_wait 0x00229370
+#define FKTADDR_cpuManager_wait 0x002293a0
 #define FKTSIZE_cpuManager_waitUntilBlocked 0x00000091
-#define FKTADDR_cpuManager_waitUntilBlocked 0x002298e0
+#define FKTADDR_cpuManager_waitUntilBlocked 0x00229910
 #define FKTSIZE_cpuManager_yield 0x0000001f
-#define FKTADDR_cpuManager_yield 0x00229320
+#define FKTADDR_cpuManager_yield 0x00229350
 #define FKTSIZE_cpuState_getNext 0x000000dc
-#define FKTADDR_cpuState_getNext 0x0022ae20
+#define FKTADDR_cpuState_getNext 0x0022ae50
 #define FKTSIZE_cpuState_getState 0x00000070
-#define FKTADDR_cpuState_getState 0x0022ac00
+#define FKTADDR_cpuState_getState 0x0022ac30
 #define FKTSIZE_cpuState_isPortalThread 0x00000070
-#define FKTADDR_cpuState_isPortalThread 0x0022ac70
+#define FKTADDR_cpuState_isPortalThread 0x0022aca0
 #define FKTSIZE_cpuState_setNext 0x0000013e
-#define FKTADDR_cpuState_setNext 0x0022ace0
+#define FKTADDR_cpuState_setNext 0x0022ad10
 #define FKTSIZE_cpuState2thread 0x00000090
-#define FKTADDR_cpuState2thread 0x0021a7d0
+#define FKTADDR_cpuState2thread 0x0021a800
 #define FKTSIZE_create_CPUObjs 0x0000008f
-#define FKTADDR_create_CPUObjs 0x0020cd60
+#define FKTADDR_create_CPUObjs 0x0020cd90
 #define FKTSIZE_createArrayClass 0x00000120
 #define FKTADDR_createArrayClass 0x00201490
 #define FKTSIZE_createArrayObjectVTableProto 0x000001a9
-#define FKTADDR_createArrayObjectVTableProto 0x002376c0
+#define FKTADDR_createArrayObjectVTableProto 0x002376f0
 #define FKTSIZE_createClassDescImplementingInterface 0x00000170
-#define FKTADDR_createClassDescImplementingInterface 0x0020bbe0
+#define FKTADDR_createClassDescImplementingInterface 0x0020bc10
 #define FKTSIZE_createDomain 0x000002a4
-#define FKTADDR_createDomain 0x0020a520
+#define FKTADDR_createDomain 0x0020a550
 #define FKTSIZE_createDZClass 0x00000140
-#define FKTADDR_createDZClass 0x0020be10
+#define FKTADDR_createDZClass 0x0020be40
 #define FKTSIZE_createDZMemory 0x00000076
-#define FKTADDR_createDZMemory 0x0022fad0
+#define FKTADDR_createDZMemory 0x0022fb00
 #define FKTSIZE_createExceptionInDomain 0x00000284
-#define FKTADDR_createExceptionInDomain 0x002153b0
+#define FKTADDR_createExceptionInDomain 0x002153e0
 #define FKTSIZE_createHLSchedDesc 0x00000602
-#define FKTADDR_createHLSchedDesc 0x00219ab0
+#define FKTADDR_createHLSchedDesc 0x00219ae0
 #define FKTSIZE_createInitialDomainThread 0x00000063
 #define FKTADDR_createInitialDomainThread 0x00208f80
 #define FKTSIZE_createMemoryInstance 0x000000c3
-#define FKTADDR_createMemoryInstance 0x0022fc90
+#define FKTADDR_createMemoryInstance 0x0022fcc0
 #define FKTSIZE_createNewEvent 0x0000000d
-#define FKTADDR_createNewEvent 0x0022a190
+#define FKTADDR_createNewEvent 0x0022a1c0
 #define FKTSIZE_createObjectClass 0x0000005f
-#define FKTADDR_createObjectClass 0x00237660
+#define FKTADDR_createObjectClass 0x00237690
 #define FKTSIZE_createObjectClassDesc 0x00000376
-#define FKTADDR_createObjectClassDesc 0x002372e0
+#define FKTADDR_createObjectClassDesc 0x00237310
 #define FKTSIZE_createPortalInDomain 0x00000137
-#define FKTADDR_createPortalInDomain 0x0020e820
+#define FKTADDR_createPortalInDomain 0x0020e850
 #define FKTSIZE_createPrimitiveClass 0x000000a8
 #define FKTADDR_createPrimitiveClass 0x00200e80
 #define FKTSIZE_createService 0x0000016a
-#define FKTADDR_createService 0x0020e5a0
+#define FKTADDR_createService 0x0020e5d0
 #define FKTSIZE_createSharedArrayClassDesc 0x000001a5
 #define FKTADDR_createSharedArrayClassDesc 0x002010b0
 #define FKTSIZE_createSharedArrayClassDescUsingElemClass 0x000001a8
 #define FKTADDR_createSharedArrayClassDescUsingElemClass 0x002012e0
 #define FKTSIZE_createSubClass 0x000000b7
-#define FKTADDR_createSubClass 0x0020bd50
+#define FKTADDR_createSubClass 0x0020bd80
 #define FKTSIZE_createThread 0x00000071
 #define FKTADDR_createThread 0x00209270
 #define FKTSIZE_createThreadInMem 0x0000027a
@@ -457,219 +457,225 @@ struct symbols_s {
 #define FKTSIZE_createVTable 0x00000117
 #define FKTADDR_createVTable 0x002070e0
 #define FKTSIZE_credentialvariable_get 0x0000000e
-#define FKTADDR_credentialvariable_get 0x0022b0c0
+#define FKTADDR_credentialvariable_get 0x0022b0f0
 #define FKTSIZE_credentialvariable_getSignerDomainID 0x0000000e
-#define FKTADDR_credentialvariable_getSignerDomainID 0x0022b0d0
+#define FKTADDR_credentialvariable_getSignerDomainID 0x0022b100
 #define FKTSIZE_credentialvariable_set 0x00000078
-#define FKTADDR_credentialvariable_set 0x0022b040
+#define FKTADDR_credentialvariable_set 0x0022b070
 #define FKTSIZE_cur_idle_thread 0x0000002b
 #define FKTADDR_cur_idle_thread 0x00209f10
 #define FKTSIZE_curdom 0x00000055
-#define FKTADDR_curdom 0x0020a0e0
+#define FKTADDR_curdom 0x0020a110
 #define FKTSIZE_curthr 0x00000079
-#define FKTADDR_curthr 0x0020a020
+#define FKTADDR_curthr 0x0020a050
+#define FKTSIZE_curthr_or_null 0x0000002b
+#define FKTADDR_curthr_or_null 0x0020a020
 #define FKTSIZE_curthrP 0x00000037
-#define FKTADDR_curthrP 0x0020a0a0
+#define FKTADDR_curthrP 0x0020a0d0
 #define FKTSIZE_dbg_print 0x0000004d
-#define FKTADDR_dbg_print 0x00246a60
+#define FKTADDR_dbg_print 0x00246b70
 #define FKTSIZE_debug_ex 0x0000020f
-#define FKTADDR_debug_ex 0x00240cd0
+#define FKTADDR_debug_ex 0x00240d50
 #define FKTSIZE_debug_exception 0x00000012
 #define FKTADDR_debug_exception 0x00200244
 #define FKTSIZE_debug_read 0x0000000d
-#define FKTADDR_debug_read 0x0022b150
+#define FKTADDR_debug_read 0x0022b180
 #define FKTSIZE_debug_write 0x0000004c
-#define FKTADDR_debug_write 0x0022b160
+#define FKTADDR_debug_write 0x0022b190
 #define FKTSIZE_debug_writeBuf 0x0000009a
-#define FKTADDR_debug_writeBuf 0x0022b1b0
+#define FKTADDR_debug_writeBuf 0x0022b1e0
 #define FKTSIZE_debugsupport_breakpoint 0x00000009
-#define FKTADDR_debugsupport_breakpoint 0x0022b4d0
+#define FKTADDR_debugsupport_breakpoint 0x0022b500
 #define FKTSIZE_debugsupport_dumpDomain 0x0000003e
-#define FKTADDR_debugsupport_dumpDomain 0x0022b340
+#define FKTADDR_debugsupport_dumpDomain 0x0022b370
 #define FKTSIZE_debugsupport_dumpObject 0x00000028
-#define FKTADDR_debugsupport_dumpObject 0x0022b390
+#define FKTADDR_debugsupport_dumpObject 0x0022b3c0
 #define FKTSIZE_debugsupport_registerMonitorCommand 0x0000000e
-#define FKTADDR_debugsupport_registerMonitorCommand 0x0022b4c0
+#define FKTADDR_debugsupport_registerMonitorCommand 0x0022b4f0
 #define FKTSIZE_debugsupport_sendBinary 0x000000fa
-#define FKTADDR_debugsupport_sendBinary 0x0022b3c0
+#define FKTADDR_debugsupport_sendBinary 0x0022b3f0
 #define FKTSIZE_destroy_activate_nextDomain 0x000000ce
-#define FKTADDR_destroy_activate_nextDomain 0x00219640
+#define FKTADDR_destroy_activate_nextDomain 0x00219670
 #define FKTSIZE_destroy_activate_nextThread 0x000000ce
-#define FKTADDR_destroy_activate_nextThread 0x002191f0
+#define FKTADDR_destroy_activate_nextThread 0x00219220
 #define FKTSIZE_destroy_call_java 0x00000022
 #define FKTADDR_destroy_call_java 0x00200730
 #define FKTSIZE_destroy_call_JAVA_function 0x00000185
-#define FKTADDR_destroy_call_JAVA_function 0x00214ed0
+#define FKTADDR_destroy_call_JAVA_function 0x00214f00
 #define FKTSIZE_destroy_call_JAVA_method1 0x0000018f
-#define FKTADDR_destroy_call_JAVA_method1 0x00215060
+#define FKTADDR_destroy_call_JAVA_method1 0x00215090
 #define FKTSIZE_destroy_call_JAVA_method2 0x000001b5
-#define FKTADDR_destroy_call_JAVA_method2 0x002151f0
+#define FKTADDR_destroy_call_JAVA_method2 0x00215220
 #define FKTSIZE_destroy_switch_to 0x00000050
 #define FKTADDR_destroy_switch_to 0x00200640
 #define FKTSIZE_destroyCurrentThread 0x00000070
-#define FKTADDR_destroyCurrentThread 0x0020a390
+#define FKTADDR_destroyCurrentThread 0x0020a3c0
 #define FKTSIZE_destroyDomain 0x00000008
-#define FKTADDR_destroyDomain 0x0020a910
+#define FKTADDR_destroyDomain 0x0020a940
 #define FKTSIZE_detect_lAPIC 0x000000a4
-#define FKTADDR_detect_lAPIC 0x00241a10
+#define FKTADDR_detect_lAPIC 0x00241af0
 #define FKTSIZE_direct_send_portal 0x000007e4
-#define FKTADDR_direct_send_portal 0x0020e960
+#define FKTADDR_direct_send_portal 0x0020e990
 #define FKTSIZE_disable_APIC_clock 0x0000004f
-#define FKTADDR_disable_APIC_clock 0x00241f20
+#define FKTADDR_disable_APIC_clock 0x00242000
 #define FKTSIZE_disable_cache 0x00000013
 #define FKTADDR_disable_cache 0x002004ad
 #define FKTSIZE_disable_IO_APIC_irq 0x000000b0
-#define FKTADDR_disable_IO_APIC_irq 0x002438e0
+#define FKTADDR_disable_IO_APIC_irq 0x002439c0
 #define FKTSIZE_disable8259IRQ 0x000000a4
-#define FKTADDR_disable8259IRQ 0x00240990
+#define FKTADDR_disable8259IRQ 0x00240a10
 #define FKTSIZE_disableIRQ 0x0000004c
-#define FKTADDR_disableIRQ 0x002407e0
+#define FKTADDR_disableIRQ 0x00240860
 #define FKTSIZE_do_boot_cpu 0x000004bb
-#define FKTADDR_do_boot_cpu 0x002451b0
+#define FKTADDR_do_boot_cpu 0x00245290
 #define FKTSIZE_doAllocMultiArray 0x00000172
-#define FKTADDR_doAllocMultiArray 0x0021d710
+#define FKTADDR_doAllocMultiArray 0x0021d740
 #define FKTSIZE_domain_clearTCBflag 0x00000008
-#define FKTADDR_domain_clearTCBflag 0x0022b530
+#define FKTADDR_domain_clearTCBflag 0x0022b560
 #define FKTSIZE_domain_getID 0x0000000e
-#define FKTADDR_domain_getID 0x0022b620
+#define FKTADDR_domain_getID 0x0022b650
 #define FKTSIZE_domain_getName 0x0000000a
-#define FKTADDR_domain_getName 0x0022b610
+#define FKTADDR_domain_getName 0x0022b640
 #define FKTSIZE_domain_isActive 0x0000005e
-#define FKTADDR_domain_isActive 0x0022b540
+#define FKTADDR_domain_isActive 0x0022b570
 #define FKTSIZE_domain_isTerminated 0x00000069
-#define FKTADDR_domain_isTerminated 0x0022b5a0
+#define FKTADDR_domain_isTerminated 0x0022b5d0
 #define FKTSIZE_domain_panic 0x000000ab
-#define FKTADDR_domain_panic 0x0020b3e0
+#define FKTADDR_domain_panic 0x0020b410
 #define FKTSIZE_domainDesc2Obj 0x0000009f
-#define FKTADDR_domainDesc2Obj 0x00217720
+#define FKTADDR_domainDesc2Obj 0x00217750
 #define FKTSIZE_domainManager_createDomain 0x00000336
-#define FKTADDR_domainManager_createDomain 0x0022bff0
+#define FKTADDR_domainManager_createDomain 0x0022c020
 #define FKTSIZE_domainManager_freeze 0x0000002d
-#define FKTADDR_domainManager_freeze 0x0022ccd0
+#define FKTADDR_domainManager_freeze 0x0022cd00
 #define FKTSIZE_domainManager_gc 0x000000aa
-#define FKTADDR_domainManager_gc 0x0022cd40
+#define FKTADDR_domainManager_gc 0x0022cd70
 #define FKTSIZE_domainManager_getCurrentDomain 0x000000af
-#define FKTADDR_domainManager_getCurrentDomain 0x0022c9c0
+#define FKTADDR_domainManager_getCurrentDomain 0x0022c9f0
 #define FKTSIZE_domainManager_getDomainZero 0x000000b4
-#define FKTADDR_domainManager_getDomainZero 0x0022c900
+#define FKTADDR_domainManager_getDomainZero 0x0022c930
 #define FKTSIZE_domainManager_installInterceptor 0x0000002a
-#define FKTADDR_domainManager_installInterceptor 0x0022cba0
+#define FKTADDR_domainManager_installInterceptor 0x0022cbd0
 #define FKTSIZE_domainManager_terminate 0x00000055
-#define FKTADDR_domainManager_terminate 0x0022cc00
+#define FKTADDR_domainManager_terminate 0x0022cc30
 #define FKTSIZE_domainManager_terminateCaller 0x00000070
-#define FKTADDR_domainManager_terminateCaller 0x0022cc60
+#define FKTADDR_domainManager_terminateCaller 0x0022cc90
 #define FKTSIZE_domainManager_thaw 0x0000002d
-#define FKTADDR_domainManager_thaw 0x0022cd10
+#define FKTADDR_domainManager_thaw 0x0022cd40
 #define FKTSIZE_DomZero_activated 0x00000373
-#define FKTADDR_DomZero_activated 0x002192c0
+#define FKTADDR_DomZero_activated 0x002192f0
 #define FKTSIZE_DomZero_addThread 0x0000020e
-#define FKTADDR_DomZero_addThread 0x002182c0
+#define FKTADDR_DomZero_addThread 0x002182f0
 #define FKTSIZE_DomZero_blocked 0x00000061
-#define FKTADDR_DomZero_blocked 0x0021a650
+#define FKTADDR_DomZero_blocked 0x0021a680
 #define FKTSIZE_DomZero_blockedInPortalCall 0x0000000b
-#define FKTADDR_DomZero_blockedInPortalCall 0x0021a6c0
+#define FKTADDR_DomZero_blockedInPortalCall 0x0021a6f0
 #define FKTSIZE_DomZero_created 0x00000099
-#define FKTADDR_DomZero_created 0x0021a720
+#define FKTADDR_DomZero_created 0x0021a750
 #define FKTSIZE_DomZero_destroyed 0x0000000b
-#define FKTADDR_DomZero_destroyed 0x0021a7c0
+#define FKTADDR_DomZero_destroyed 0x0021a7f0
 #define FKTSIZE_DomZero_dump 0x00000068
-#define FKTADDR_DomZero_dump 0x00217670
+#define FKTADDR_DomZero_dump 0x002176a0
 #define FKTSIZE_DomZero_HLSched_register 0x00000181
-#define FKTADDR_DomZero_HLSched_register 0x002173a0
+#define FKTADDR_DomZero_HLSched_register 0x002173d0
 #define FKTSIZE_DomZero_interrupted 0x00000031
-#define FKTADDR_DomZero_interrupted 0x0021a380
+#define FKTADDR_DomZero_interrupted 0x0021a3b0
 #define FKTSIZE_DomZero_portalCalled 0x0000003d
-#define FKTADDR_DomZero_portalCalled 0x0021a6d0
+#define FKTADDR_DomZero_portalCalled 0x0021a700
 #define FKTSIZE_DomZero_preempted 0x00000031
-#define FKTADDR_DomZero_preempted 0x0021a340
+#define FKTADDR_DomZero_preempted 0x0021a370
 #define FKTSIZE_DomZero_switchedTo 0x0000000b
-#define FKTADDR_DomZero_switchedTo 0x0021a710
+#define FKTADDR_DomZero_switchedTo 0x0021a740
 #define FKTSIZE_DomZero_switchTo 0x00000089
-#define FKTADDR_DomZero_switchTo 0x00218c90
+#define FKTADDR_DomZero_switchTo 0x00218cc0
 #define FKTSIZE_DomZero_unblocked 0x00000099
-#define FKTADDR_DomZero_unblocked 0x0021a5b0
+#define FKTADDR_DomZero_unblocked 0x0021a5e0
 #define FKTSIZE_DomZero_yielded 0x00000089
-#define FKTADDR_DomZero_yielded 0x0021a520
+#define FKTADDR_DomZero_yielded 0x0021a550
 #define FKTSIZE_dprintf 0x0000004e
-#define FKTADDR_dprintf 0x0020b920
+#define FKTADDR_dprintf 0x0020b950
+#define FKTSIZE_draw_cell 0x0000018b
+#define FKTADDR_draw_cell 0x00247bc0
+#define FKTSIZE_draw_changes 0x000000ab
+#define FKTADDR_draw_changes 0x00247800
 #define FKTSIZE_dtostr 0x00000090
-#define FKTADDR_dtostr 0x0020b890
+#define FKTADDR_dtostr 0x0020b8c0
 #define FKTSIZE_dummy_entry_point 0x0000001f
 #define FKTADDR_dummy_entry_point 0x00200b90
 #define FKTSIZE_dump_context 0x000003b5
-#define FKTADDR_dump_context 0x00237fb0
+#define FKTADDR_dump_context 0x00237fe0
 #define FKTSIZE_dump_critical_vars 0x000000e8
 #define FKTADDR_dump_critical_vars 0x00200850
 #define FKTSIZE_dump_data 0x00000039
-#define FKTADDR_dump_data 0x00239a20
+#define FKTADDR_dump_data 0x00239a50
 #define FKTSIZE_dump_irqhandlers 0x00000316
-#define FKTADDR_dump_irqhandlers 0x00241460
+#define FKTADDR_dump_irqhandlers 0x00241540
 #define FKTSIZE_dump_runq 0x00000082
-#define FKTADDR_dump_runq 0x002175e0
+#define FKTADDR_dump_runq 0x00217610
 #define FKTSIZE_dump_runqOfDomain 0x0000003f
-#define FKTADDR_dump_runqOfDomain 0x002176e0
+#define FKTADDR_dump_runqOfDomain 0x00217710
 #define FKTSIZE_dumpDomainInfo 0x000002fc
-#define FKTADDR_dumpDomainInfo 0x00239f60
+#define FKTADDR_dumpDomainInfo 0x00239f90
 #define FKTSIZE_dumpObject 0x000001a8
-#define FKTADDR_dumpObject 0x00239870
+#define FKTADDR_dumpObject 0x002398a0
 #define FKTSIZE_dumpPortalInfo 0x00000211
-#define FKTADDR_dumpPortalInfo 0x00239d40
+#define FKTADDR_dumpPortalInfo 0x00239d70
 #define FKTSIZE_dumpstack 0x00000098
-#define FKTADDR_dumpstack 0x00238d60
+#define FKTADDR_dumpstack 0x00238d90
 #define FKTSIZE_dumpThreadInfo 0x000002d4
-#define FKTADDR_dumpThreadInfo 0x00239a60
+#define FKTADDR_dumpThreadInfo 0x00239a90
 #define FKTSIZE_dumpVTable 0x0000005c
-#define FKTADDR_dumpVTable 0x00229400
+#define FKTADDR_dumpVTable 0x00229430
 #define FKTSIZE_dzmemory_alloc 0x00000098
-#define FKTADDR_dzmemory_alloc 0x00233e10
+#define FKTADDR_dzmemory_alloc 0x00233e40
 #define FKTSIZE_dzmemory_collector 0x0000016a
-#define FKTADDR_dzmemory_collector 0x00233eb0
+#define FKTADDR_dzmemory_collector 0x00233ee0
 #define FKTSIZE_dzmemory_decRefcount 0x00000071
-#define FKTADDR_dzmemory_decRefcount 0x0022f850
+#define FKTADDR_dzmemory_decRefcount 0x0022f880
 #define FKTSIZE_dzmemory_free 0x0000009c
-#define FKTADDR_dzmemory_free 0x00233d70
+#define FKTADDR_dzmemory_free 0x00233da0
 #define FKTSIZE_dzmemory_free_chunk 0x0000036d
-#define FKTADDR_dzmemory_free_chunk 0x00233a00
+#define FKTADDR_dzmemory_free_chunk 0x00233a30
 #define FKTSIZE_dzmemory_gcdomain 0x000000d7
-#define FKTADDR_dzmemory_gcdomain 0x00234020
+#define FKTADDR_dzmemory_gcdomain 0x00234050
 #define FKTSIZE_dzmemory_init 0x000000d9
-#define FKTADDR_dzmemory_init 0x00234120
+#define FKTADDR_dzmemory_init 0x00234150
 #define FKTSIZE_dzmemory_join 0x000002d1
-#define FKTADDR_dzmemory_join 0x00231f90
+#define FKTADDR_dzmemory_join 0x00231fc0
 #define FKTSIZE_dzmemory_split2 0x0000020d
-#define FKTADDR_dzmemory_split2 0x00231370
+#define FKTADDR_dzmemory_split2 0x002313a0
 #define FKTSIZE_dzmemory_split3 0x00000280
-#define FKTADDR_dzmemory_split3 0x00231580
+#define FKTADDR_dzmemory_split3 0x002315b0
 #define FKTSIZE_eip_in_last_stackframe 0x0000009b
-#define FKTADDR_eip_in_last_stackframe 0x002475f0
+#define FKTADDR_eip_in_last_stackframe 0x00248030
 #define FKTSIZE_enable_APIC_clock 0x00000060
-#define FKTADDR_enable_APIC_clock 0x00241ec0
+#define FKTADDR_enable_APIC_clock 0x00241fa0
 #define FKTSIZE_enable_cache 0x00000015
 #define FKTADDR_enable_cache 0x002004c0
 #define FKTSIZE_enable_IO_APIC_irq 0x000000ae
-#define FKTADDR_enable_IO_APIC_irq 0x00243830
+#define FKTADDR_enable_IO_APIC_irq 0x00243910
 #define FKTSIZE_enable_local_APIC 0x000001ba
-#define FKTADDR_enable_local_APIC 0x00241ac0
+#define FKTADDR_enable_local_APIC 0x00241ba0
 #define FKTSIZE_enable8259IRQ 0x000000d2
-#define FKTADDR_enable8259IRQ 0x002408b0
+#define FKTADDR_enable8259IRQ 0x00240930
 #define FKTSIZE_enableIRQ 0x00000057
-#define FKTADDR_enableIRQ 0x00240780
+#define FKTADDR_enableIRQ 0x00240800
 #define FKTSIZE_errexception 0x00000047
 #define FKTADDR_errexception 0x002002f8
 #define FKTSIZE_exception 0x00000045
 #define FKTADDR_exception 0x002002b0
 #define FKTSIZE_exception_msg 0x00000227
-#define FKTADDR_exception_msg 0x00240f10
+#define FKTADDR_exception_msg 0x00240f90
 #define FKTSIZE_exceptionHandler 0x0000002b
-#define FKTADDR_exceptionHandler 0x00215bf0
+#define FKTADDR_exceptionHandler 0x00215c20
 #define FKTSIZE_exceptionHandlerInternal 0x00000057
-#define FKTADDR_exceptionHandlerInternal 0x00215b90
+#define FKTADDR_exceptionHandlerInternal 0x00215bc0
 #define FKTSIZE_exceptionHandlerMsg 0x000004ef
-#define FKTADDR_exceptionHandlerMsg 0x00215c20
+#define FKTADDR_exceptionHandlerMsg 0x00215c50
 #define FKTSIZE_exec_addr_search_domain 0x000000a7
-#define FKTADDR_exec_addr_search_domain 0x00214420
+#define FKTADDR_exec_addr_search_domain 0x00214450
 #define FKTSIZE_executeForallClasses 0x00000086
-#define FKTADDR_executeForallClasses 0x00213d00
+#define FKTADDR_executeForallClasses 0x00213d30
 #define FKTSIZE_executeInterface 0x0000013b
 #define FKTADDR_executeInterface 0x002089c0
 #define FKTSIZE_executeSpecial 0x000000e5
@@ -678,38 +684,46 @@ struct symbols_s {
 #define FKTADDR_executeStatic 0x002087f0
 #define FKTSIZE_executeVirtual 0x00000138
 #define FKTADDR_executeVirtual 0x00208b00
-#define FKTSIZE_exit 0x00000038
-#define FKTADDR_exit 0x0023ea60
+#define FKTSIZE_exit 0x0000006d
+#define FKTADDR_exit 0x0023eab0
+#define FKTSIZE_fbcon_hide 0x0000001b
+#define FKTADDR_fbcon_hide 0x002478b0
+#define FKTSIZE_fbcon_init 0x000001e2
+#define FKTADDR_fbcon_init 0x00247520
+#define FKTSIZE_fbcon_putc 0x00000124
+#define FKTADDR_fbcon_putc 0x002478d0
+#define FKTSIZE_fbcon_show 0x000000e3
+#define FKTADDR_fbcon_show 0x00247710
 #define FKTSIZE_fbemulation_checkEvent 0x0000000d
-#define FKTADDR_fbemulation_checkEvent 0x0022d290
+#define FKTADDR_fbemulation_checkEvent 0x0022d2c0
 #define FKTSIZE_fbemulation_getBitsPerPixel 0x0000001a
-#define FKTADDR_fbemulation_getBitsPerPixel 0x0022d250
+#define FKTADDR_fbemulation_getBitsPerPixel 0x0022d280
 #define FKTSIZE_fbemulation_getBytesPerLine 0x0000001a
-#define FKTADDR_fbemulation_getBytesPerLine 0x0022d230
+#define FKTADDR_fbemulation_getBytesPerLine 0x0022d260
 #define FKTSIZE_fbemulation_getHeight 0x0000001a
-#define FKTADDR_fbemulation_getHeight 0x0022d210
+#define FKTADDR_fbemulation_getHeight 0x0022d240
 #define FKTSIZE_fbemulation_getVideoMemory 0x00000063
-#define FKTADDR_fbemulation_getVideoMemory 0x0022d180
+#define FKTADDR_fbemulation_getVideoMemory 0x0022d1b0
 #define FKTSIZE_fbemulation_getWidth 0x0000001a
-#define FKTADDR_fbemulation_getWidth 0x0022d1f0
+#define FKTADDR_fbemulation_getWidth 0x0022d220
 #define FKTSIZE_fbemulation_inputDevicesAvailable 0x0000000a
-#define FKTADDR_fbemulation_inputDevicesAvailable 0x0022d280
-#define FKTSIZE_fbemulation_open 0x00000308
-#define FKTADDR_fbemulation_open 0x0022ce70
+#define FKTADDR_fbemulation_inputDevicesAvailable 0x0022d2b0
+#define FKTSIZE_fbemulation_open 0x00000310
+#define FKTADDR_fbemulation_open 0x0022cea0
 #define FKTSIZE_fbemulation_update 0x00000008
-#define FKTADDR_fbemulation_update 0x0022d270
+#define FKTADDR_fbemulation_update 0x0022d2a0
 #define FKTSIZE_fill_descriptor 0x0000010e
-#define FKTADDR_fill_descriptor 0x0023f9b0
+#define FKTADDR_fill_descriptor 0x0023fa30
 #define FKTSIZE_fill_gate 0x000000b4
-#define FKTADDR_fill_gate 0x0023fac0
+#define FKTADDR_fill_gate 0x0023fb40
 #define FKTSIZE_find_irq_entry 0x000000a8
-#define FKTADDR_find_irq_entry 0x002433d0
+#define FKTADDR_find_irq_entry 0x002434b0
 #define FKTSIZE_find_stackmap 0x0000015e
-#define FKTADDR_find_stackmap 0x00222d60
+#define FKTADDR_find_stackmap 0x00222d90
 #define FKTSIZE_findAddrOfMethodBytecode 0x0000005c
 #define FKTADDR_findAddrOfMethodBytecode 0x00202640
 #define FKTSIZE_findByteCodePosition 0x00000083
-#define FKTADDR_findByteCodePosition 0x0020aaa0
+#define FKTADDR_findByteCodePosition 0x0020aad0
 #define FKTSIZE_findClass 0x00000173
 #define FKTADDR_findClass 0x00201bb0
 #define FKTSIZE_findClassAndMethod 0x0000017b
@@ -725,45 +739,45 @@ struct symbols_s {
 #define FKTSIZE_findClassDescAndMethodInLib 0x000000d9
 #define FKTADDR_findClassDescAndMethodInLib 0x00207fc0
 #define FKTSIZE_findClassDescAndMethodInObject 0x0000011f
-#define FKTADDR_findClassDescAndMethodInObject 0x00237870
+#define FKTADDR_findClassDescAndMethodInObject 0x002378a0
 #define FKTSIZE_findClassDescInSharedLib 0x000000ef
 #define FKTADDR_findClassDescInSharedLib 0x002019b0
 #define FKTSIZE_findClassForMethod 0x00000149
-#define FKTADDR_findClassForMethod 0x0020a920
+#define FKTADDR_findClassForMethod 0x0020a950
 #define FKTSIZE_findClassInLib 0x0000010a
 #define FKTADDR_findClassInLib 0x00201aa0
 #define FKTSIZE_findClassOrPrimitive 0x00000178
 #define FKTADDR_findClassOrPrimitive 0x002015b0
 #define FKTSIZE_findCoreSymbol 0x000000a2
-#define FKTADDR_findCoreSymbol 0x00247310
+#define FKTADDR_findCoreSymbol 0x00247d50
 #define FKTSIZE_findDEPMethodIndex 0x00000185
 #define FKTADDR_findDEPMethodIndex 0x002084b0
 #define FKTSIZE_findDomain 0x0000008f
-#define FKTADDR_findDomain 0x0020b120
+#define FKTADDR_findDomain 0x0020b150
 #define FKTSIZE_findDomainByName 0x000000ad
-#define FKTADDR_findDomainByName 0x0020b1b0
+#define FKTADDR_findDomainByName 0x0020b1e0
 #define FKTSIZE_findFieldOffset 0x0000009c
 #define FKTADDR_findFieldOffset 0x00201f70
 #define FKTSIZE_findMethod 0x0000019d
 #define FKTADDR_findMethod 0x002081e0
 #define FKTSIZE_findMethodAtAddr 0x000000e5
-#define FKTADDR_findMethodAtAddr 0x0020ad40
+#define FKTADDR_findMethodAtAddr 0x0020ad70
 #define FKTSIZE_findMethodAtAddrInDomain 0x00000208
-#define FKTADDR_findMethodAtAddrInDomain 0x0020ab30
+#define FKTADDR_findMethodAtAddrInDomain 0x0020ab60
 #define FKTSIZE_findMethodAtFramePointer 0x00000028
-#define FKTADDR_findMethodAtFramePointer 0x0020aa70
+#define FKTADDR_findMethodAtFramePointer 0x0020aaa0
 #define FKTSIZE_findMethodInLib 0x00000066
 #define FKTADDR_findMethodInLib 0x00208170
 #define FKTSIZE_findMethodInSharedLibs 0x00000050
 #define FKTADDR_findMethodInSharedLibs 0x002026a0
 #define FKTSIZE_findMethodNearAddr 0x000001ac
-#define FKTADDR_findMethodNearAddr 0x0020ae30
+#define FKTADDR_findMethodNearAddr 0x0020ae60
 #define FKTSIZE_findPrimitiveClass 0x00000106
 #define FKTADDR_findPrimitiveClass 0x002018a0
 #define FKTSIZE_findProxyCode 0x000000c3
-#define FKTADDR_findProxyCode 0x0020b050
+#define FKTADDR_findProxyCode 0x0020b080
 #define FKTSIZE_findProxyCodeInDomain 0x000000c8
-#define FKTADDR_findProxyCodeInDomain 0x00210c90
+#define FKTADDR_findProxyCodeInDomain 0x00210cc0
 #define FKTSIZE_findSharedArrayClassDesc 0x0000009b
 #define FKTADDR_findSharedArrayClassDesc 0x00201010
 #define FKTSIZE_findSharedArrayClassDescByElemClass 0x00000078
@@ -781,641 +795,643 @@ struct symbols_s {
 #define FKTSIZE_findVirtualMethodCode 0x00000121
 #define FKTADDR_findVirtualMethodCode 0x00208380
 #define FKTSIZE_findZeroLibMethodIndex 0x00000129
-#define FKTADDR_findZeroLibMethodIndex 0x0022ca70
+#define FKTADDR_findZeroLibMethodIndex 0x0022caa0
 #define FKTSIZE_foreachDomain 0x0000009a
-#define FKTADDR_foreachDomain 0x0020b260
+#define FKTADDR_foreachDomain 0x0020b290
 #define FKTSIZE_foreachDomain1 0x00000085
-#define FKTADDR_foreachDomain1 0x0020b300
+#define FKTADDR_foreachDomain1 0x0020b330
 #define FKTSIZE_free_threadstack 0x00000034
-#define FKTADDR_free_threadstack 0x00213a80
+#define FKTADDR_free_threadstack 0x00213ab0
 #define FKTSIZE_freeChunk 0x000000a0
-#define FKTADDR_freeChunk 0x00226d40
+#define FKTADDR_freeChunk 0x00226d70
 #define FKTSIZE_freeThreadMem 0x000000cf
 #define FKTADDR_freeThreadMem 0x00209350
 #define FKTSIZE_freezeDomain 0x00000024
-#define FKTADDR_freezeDomain 0x0020b4c0
+#define FKTADDR_freezeDomain 0x0020b4f0
 #define FKTSIZE_freezeThreads 0x00000098
-#define FKTADDR_freezeThreads 0x00225bb0
+#define FKTADDR_freezeThreads 0x00225be0
 #define FKTSIZE_fstat 0x0000000a
-#define FKTADDR_fstat 0x0023d840
+#define FKTADDR_fstat 0x0023d880
 #define FKTSIZE_gate_init 0x00000084
-#define FKTADDR_gate_init 0x0023fb80
+#define FKTADDR_gate_init 0x0023fc00
 #define FKTSIZE_gc_allocDataInDomain 0x00000043
-#define FKTADDR_gc_allocDataInDomain 0x0021cc50
+#define FKTADDR_gc_allocDataInDomain 0x0021cc80
 #define FKTSIZE_gc_checkHeap 0x0000013e
-#define FKTADDR_gc_checkHeap 0x0021dd30
+#define FKTADDR_gc_checkHeap 0x0021dd60
 #define FKTSIZE_gc_checkHeap_ArrayCB 0x000000c3
-#define FKTADDR_gc_checkHeap_ArrayCB 0x0021dfe0
+#define FKTADDR_gc_checkHeap_ArrayCB 0x0021e010
 #define FKTSIZE_gc_checkHeap_AtomVarCB 0x000000c3
-#define FKTADDR_gc_checkHeap_AtomVarCB 0x0021e400
+#define FKTADDR_gc_checkHeap_AtomVarCB 0x0021e430
 #define FKTSIZE_gc_checkHeap_CASCB 0x000000ae
-#define FKTADDR_gc_checkHeap_CASCB 0x0021e350
+#define FKTADDR_gc_checkHeap_CASCB 0x0021e380
 #define FKTSIZE_gc_checkHeap_CPUStateProxyCB 0x000000c3
-#define FKTADDR_gc_checkHeap_CPUStateProxyCB 0x0021e5a0
+#define FKTADDR_gc_checkHeap_CPUStateProxyCB 0x0021e5d0
 #define FKTSIZE_gc_checkHeap_DomainProxyCB 0x000000c3
-#define FKTADDR_gc_checkHeap_DomainProxyCB 0x0021e4d0
+#define FKTADDR_gc_checkHeap_DomainProxyCB 0x0021e500
 #define FKTSIZE_gc_checkHeap_MemoryCB 0x00000116
-#define FKTADDR_gc_checkHeap_MemoryCB 0x0021e160
+#define FKTADDR_gc_checkHeap_MemoryCB 0x0021e190
 #define FKTSIZE_gc_checkHeap_ObjectCB 0x00000163
-#define FKTADDR_gc_checkHeap_ObjectCB 0x0021de70
+#define FKTADDR_gc_checkHeap_ObjectCB 0x0021dea0
 #define FKTSIZE_gc_checkHeap_PortalCB 0x000000ae
-#define FKTADDR_gc_checkHeap_PortalCB 0x0021e0b0
+#define FKTADDR_gc_checkHeap_PortalCB 0x0021e0e0
 #define FKTSIZE_gc_checkHeap_ServiceCB 0x000000c3
-#define FKTADDR_gc_checkHeap_ServiceCB 0x0021e280
+#define FKTADDR_gc_checkHeap_ServiceCB 0x0021e2b0
 #define FKTSIZE_gc_checkHeap_ServicePoolCB 0x000000c3
-#define FKTADDR_gc_checkHeap_ServicePoolCB 0x0021e670
+#define FKTADDR_gc_checkHeap_ServicePoolCB 0x0021e6a0
 #define FKTSIZE_gc_checkHeap_StackCB 0x000000c3
-#define FKTADDR_gc_checkHeap_StackCB 0x0021e740
+#define FKTADDR_gc_checkHeap_StackCB 0x0021e770
 #define FKTSIZE_gc_chunked_allocDataInDomain 0x00000384
-#define FKTADDR_gc_chunked_allocDataInDomain 0x00226de0
+#define FKTADDR_gc_chunked_allocDataInDomain 0x00226e10
 #define FKTSIZE_gc_chunked_allocHeap2 0x0000026e
-#define FKTADDR_gc_chunked_allocHeap2 0x00227db0
+#define FKTADDR_gc_chunked_allocHeap2 0x00227de0
 #define FKTSIZE_gc_chunked_checkHeap 0x00000081
-#define FKTADDR_gc_chunked_checkHeap 0x00227630
+#define FKTADDR_gc_chunked_checkHeap 0x00227660
 #define FKTSIZE_gc_chunked_done 0x000000e1
-#define FKTADDR_gc_chunked_done 0x00227a40
+#define FKTADDR_gc_chunked_done 0x00227a70
 #define FKTSIZE_gc_chunked_ensureInHeap 0x00000100
-#define FKTADDR_gc_chunked_ensureInHeap 0x00228140
+#define FKTADDR_gc_chunked_ensureInHeap 0x00228170
 #define FKTSIZE_gc_chunked_finalizeMemory 0x00000083
-#define FKTADDR_gc_chunked_finalizeMemory 0x002273a0
+#define FKTADDR_gc_chunked_finalizeMemory 0x002273d0
 #define FKTSIZE_gc_chunked_finalizeMemoryCB 0x0000009c
-#define FKTADDR_gc_chunked_finalizeMemoryCB 0x00227430
+#define FKTADDR_gc_chunked_finalizeMemoryCB 0x00227460
 #define FKTSIZE_gc_chunked_finalizePortals 0x00000083
-#define FKTADDR_gc_chunked_finalizePortals 0x002274d0
+#define FKTADDR_gc_chunked_finalizePortals 0x00227500
 #define FKTSIZE_gc_chunked_finalizePortalsCB 0x000000c4
-#define FKTADDR_gc_chunked_finalizePortalsCB 0x00227560
+#define FKTADDR_gc_chunked_finalizePortalsCB 0x00227590
 #define FKTSIZE_gc_chunked_freeWords 0x00000011
-#define FKTADDR_gc_chunked_freeWords 0x00227890
+#define FKTADDR_gc_chunked_freeWords 0x002278c0
 #define FKTSIZE_gc_chunked_gc 0x000001ce
-#define FKTADDR_gc_chunked_gc 0x002276c0
+#define FKTADDR_gc_chunked_gc 0x002276f0
 #define FKTSIZE_gc_chunked_init 0x00000276
-#define FKTADDR_gc_chunked_init 0x00227b30
+#define FKTADDR_gc_chunked_init 0x00227b60
 #define FKTSIZE_gc_chunked_isInHeap 0x00000077
-#define FKTADDR_gc_chunked_isInHeap 0x00227320
+#define FKTADDR_gc_chunked_isInHeap 0x00227350
 #define FKTSIZE_gc_chunked_printInfo 0x00000169
-#define FKTADDR_gc_chunked_printInfo 0x002278d0
+#define FKTADDR_gc_chunked_printInfo 0x00227900
 #define FKTSIZE_gc_chunked_totalWords 0x00000011
-#define FKTADDR_gc_chunked_totalWords 0x002278b0
+#define FKTADDR_gc_chunked_totalWords 0x002278e0
 #define FKTSIZE_gc_chunked_walkHeap 0x0000011e
-#define FKTADDR_gc_chunked_walkHeap 0x00227200
+#define FKTADDR_gc_chunked_walkHeap 0x00227230
 #define FKTSIZE_gc_chunked_walkHeap2 0x0000011e
-#define FKTADDR_gc_chunked_walkHeap2 0x00228020
+#define FKTADDR_gc_chunked_walkHeap2 0x00228050
 #define FKTSIZE_gc_common_move_array 0x000000fd
-#define FKTADDR_gc_common_move_array 0x00223f40
+#define FKTADDR_gc_common_move_array 0x00223f70
 #define FKTSIZE_gc_common_move_atomvar 0x000000cd
-#define FKTADDR_gc_common_move_atomvar 0x00224180
+#define FKTADDR_gc_common_move_atomvar 0x002241b0
 #define FKTSIZE_gc_common_move_cas 0x000000cd
-#define FKTADDR_gc_common_move_cas 0x00224250
+#define FKTADDR_gc_common_move_cas 0x00224280
 #define FKTSIZE_gc_common_move_cpustate 0x000000fa
-#define FKTADDR_gc_common_move_cpustate 0x002243f0
+#define FKTADDR_gc_common_move_cpustate 0x00224420
 #define FKTSIZE_gc_common_move_domain 0x000000cd
-#define FKTADDR_gc_common_move_domain 0x00224320
+#define FKTADDR_gc_common_move_domain 0x00224350
 #define FKTSIZE_gc_common_move_memory 0x0000013c
-#define FKTADDR_gc_common_move_memory 0x00223e00
+#define FKTADDR_gc_common_move_memory 0x00223e30
 #define FKTSIZE_gc_common_move_object 0x0000016d
-#define FKTADDR_gc_common_move_object 0x00223bc0
+#define FKTADDR_gc_common_move_object 0x00223bf0
 #define FKTSIZE_gc_common_move_portal 0x000000cd
-#define FKTADDR_gc_common_move_portal 0x00223d30
+#define FKTADDR_gc_common_move_portal 0x00223d60
 #define FKTSIZE_gc_common_move_reference 0x000005f6
-#define FKTADDR_gc_common_move_reference 0x002235b0
+#define FKTADDR_gc_common_move_reference 0x002235e0
 #define FKTSIZE_gc_common_move_scan_heap2 0x000000b1
-#define FKTADDR_gc_common_move_scan_heap2 0x00224540
+#define FKTADDR_gc_common_move_scan_heap2 0x00224570
 #define FKTSIZE_gc_common_move_scan_heap2_Array 0x00000041
-#define FKTADDR_gc_common_move_scan_heap2_Array 0x00224620
+#define FKTADDR_gc_common_move_scan_heap2_Array 0x00224650
 #define FKTSIZE_gc_common_move_scan_heap2_AtomVar 0x00000041
-#define FKTADDR_gc_common_move_scan_heap2_AtomVar 0x002246c0
+#define FKTADDR_gc_common_move_scan_heap2_AtomVar 0x002246f0
 #define FKTSIZE_gc_common_move_scan_heap2_CPUState 0x00000041
-#define FKTADDR_gc_common_move_scan_heap2_CPUState 0x00224710
+#define FKTADDR_gc_common_move_scan_heap2_CPUState 0x00224740
 #define FKTSIZE_gc_common_move_scan_heap2_Object 0x00000011
-#define FKTADDR_gc_common_move_scan_heap2_Object 0x00224600
+#define FKTADDR_gc_common_move_scan_heap2_Object 0x00224630
 #define FKTSIZE_gc_common_move_scan_heap2_Service 0x00000041
-#define FKTADDR_gc_common_move_scan_heap2_Service 0x00224670
+#define FKTADDR_gc_common_move_scan_heap2_Service 0x002246a0
 #define FKTSIZE_gc_common_move_scan_heap2_ServicePool 0x00000041
-#define FKTADDR_gc_common_move_scan_heap2_ServicePool 0x00224760
+#define FKTADDR_gc_common_move_scan_heap2_ServicePool 0x00224790
 #define FKTSIZE_gc_common_move_scan_heap2_Stack 0x00000011
-#define FKTADDR_gc_common_move_scan_heap2_Stack 0x002247b0
+#define FKTADDR_gc_common_move_scan_heap2_Stack 0x002247e0
 #define FKTSIZE_gc_common_move_service 0x00000106
-#define FKTADDR_gc_common_move_service 0x00224040
+#define FKTADDR_gc_common_move_service 0x00224070
 #define FKTSIZE_gc_common_move_servicepool 0x00000025
-#define FKTADDR_gc_common_move_servicepool 0x00224150
+#define FKTADDR_gc_common_move_servicepool 0x00224180
 #define FKTSIZE_gc_common_move_stack 0x00000025
-#define FKTADDR_gc_common_move_stack 0x002244f0
+#define FKTADDR_gc_common_move_stack 0x00224520
 #define FKTSIZE_gc_correct_irqHandlers 0x0000019f
-#define FKTADDR_gc_correct_irqHandlers 0x00241780
+#define FKTADDR_gc_correct_irqHandlers 0x00241860
 #define FKTSIZE_gc_countInstances 0x000000d1
-#define FKTADDR_gc_countInstances 0x0021a9a0
+#define FKTADDR_gc_countInstances 0x0021a9d0
 #define FKTSIZE_gc_countInstancesCB 0x00000267
-#define FKTADDR_gc_countInstancesCB 0x0021aa80
+#define FKTADDR_gc_countInstancesCB 0x0021aab0
 #define FKTSIZE_gc_done 0x00000058
-#define FKTADDR_gc_done 0x0021b300
+#define FKTADDR_gc_done 0x0021b330
 #define FKTSIZE_gc_findOnHeap 0x0000010c
-#define FKTADDR_gc_findOnHeap 0x0021acf0
+#define FKTADDR_gc_findOnHeap 0x0021ad20
 #define FKTSIZE_gc_findOnHeapCB 0x0000019e
-#define FKTADDR_gc_findOnHeapCB 0x0021ae00
+#define FKTADDR_gc_findOnHeapCB 0x0021ae30
 #define FKTSIZE_gc_freeWords 0x0000002b
-#define FKTADDR_gc_freeWords 0x00221aa0
+#define FKTADDR_gc_freeWords 0x00221ad0
 #define FKTSIZE_gc_impl_shallowCopyArray 0x000000e1
-#define FKTADDR_gc_impl_shallowCopyArray 0x0021bc00
+#define FKTADDR_gc_impl_shallowCopyArray 0x0021bc30
 #define FKTSIZE_gc_impl_shallowCopyAtomVar 0x000000b6
-#define FKTADDR_gc_impl_shallowCopyAtomVar 0x0021c0e0
+#define FKTADDR_gc_impl_shallowCopyAtomVar 0x0021c110
 #define FKTSIZE_gc_impl_shallowCopyCAS 0x000000aa
-#define FKTADDR_gc_impl_shallowCopyCAS 0x0021bea0
+#define FKTADDR_gc_impl_shallowCopyCAS 0x0021bed0
 #define FKTSIZE_gc_impl_shallowCopyCpuState 0x000000c9
-#define FKTADDR_gc_impl_shallowCopyCpuState 0x0021c010
+#define FKTADDR_gc_impl_shallowCopyCpuState 0x0021c040
 #define FKTSIZE_gc_impl_shallowCopyDomain 0x000000b6
-#define FKTADDR_gc_impl_shallowCopyDomain 0x0021bf50
+#define FKTADDR_gc_impl_shallowCopyDomain 0x0021bf80
 #define FKTSIZE_gc_impl_shallowCopyMemory 0x00000074
-#define FKTADDR_gc_impl_shallowCopyMemory 0x0021b3c0
+#define FKTADDR_gc_impl_shallowCopyMemory 0x0021b3f0
 #define FKTSIZE_gc_impl_shallowCopyObject 0x00000191
-#define FKTADDR_gc_impl_shallowCopyObject 0x0021b4a0
+#define FKTADDR_gc_impl_shallowCopyObject 0x0021b4d0
 #define FKTSIZE_gc_impl_shallowCopyPortal 0x000000b6
-#define FKTADDR_gc_impl_shallowCopyPortal 0x0021bde0
+#define FKTADDR_gc_impl_shallowCopyPortal 0x0021be10
 #define FKTSIZE_gc_impl_shallowCopyService 0x000000bd
-#define FKTADDR_gc_impl_shallowCopyService 0x0021b840
+#define FKTADDR_gc_impl_shallowCopyService 0x0021b870
 #define FKTSIZE_gc_impl_shallowCopyServicePool 0x000000a5
-#define FKTADDR_gc_impl_shallowCopyServicePool 0x0021b900
+#define FKTADDR_gc_impl_shallowCopyServicePool 0x0021b930
 #define FKTSIZE_gc_impl_walkContent 0x00000157
-#define FKTADDR_gc_impl_walkContent 0x0021ca10
+#define FKTADDR_gc_impl_walkContent 0x0021ca40
 #define FKTSIZE_gc_impl_walkContent2 0x000001b9
-#define FKTADDR_gc_impl_walkContent2 0x0021c840
+#define FKTADDR_gc_impl_walkContent2 0x0021c870
 #define FKTSIZE_gc_impl_walkContentArray 0x000000ee
-#define FKTADDR_gc_impl_walkContentArray 0x0021bcf0
+#define FKTADDR_gc_impl_walkContentArray 0x0021bd20
 #define FKTSIZE_gc_impl_walkContentAtomVar 0x0000008b
-#define FKTADDR_gc_impl_walkContentAtomVar 0x0021c1a0
+#define FKTADDR_gc_impl_walkContentAtomVar 0x0021c1d0
 #define FKTSIZE_gc_impl_walkContentCPUState 0x000005bf
-#define FKTADDR_gc_impl_walkContentCPUState 0x0021c280
+#define FKTADDR_gc_impl_walkContentCPUState 0x0021c2b0
 #define FKTSIZE_gc_impl_walkContentDomainProxy 0x0000000e
-#define FKTADDR_gc_impl_walkContentDomainProxy 0x0021c230
+#define FKTADDR_gc_impl_walkContentDomainProxy 0x0021c260
 #define FKTSIZE_gc_impl_walkContentForeignCPUState 0x00000037
-#define FKTADDR_gc_impl_walkContentForeignCPUState 0x0021c240
+#define FKTADDR_gc_impl_walkContentForeignCPUState 0x0021c270
 #define FKTSIZE_gc_impl_walkContentObject 0x000001fa
-#define FKTADDR_gc_impl_walkContentObject 0x0021b640
+#define FKTADDR_gc_impl_walkContentObject 0x0021b670
 #define FKTSIZE_gc_impl_walkContentService 0x0000010e
-#define FKTADDR_gc_impl_walkContentService 0x0021b9b0
+#define FKTADDR_gc_impl_walkContentService 0x0021b9e0
 #define FKTSIZE_gc_impl_walkContentServicePool 0x00000073
-#define FKTADDR_gc_impl_walkContentServicePool 0x0021bb80
+#define FKTADDR_gc_impl_walkContentServicePool 0x0021bbb0
 #define FKTSIZE_gc_in 0x000000f8
-#define FKTADDR_gc_in 0x0021afa0
+#define FKTADDR_gc_in 0x0021afd0
 #define FKTSIZE_gc_init 0x00000110
-#define FKTADDR_gc_init 0x0021b1f0
+#define FKTADDR_gc_init 0x0021b220
 #define FKTSIZE_gc_isValidHeapRef 0x00000236
-#define FKTADDR_gc_isValidHeapRef 0x0021dae0
+#define FKTADDR_gc_isValidHeapRef 0x0021db10
 #define FKTSIZE_gc_mem 0x0000000a
-#define FKTADDR_gc_mem 0x0021b100
+#define FKTADDR_gc_mem 0x0021b130
 #define FKTSIZE_gc_memcpy4 0x0000003e
-#define FKTADDR_gc_memcpy4 0x0021b380
+#define FKTADDR_gc_memcpy4 0x0021b3b0
 #define FKTSIZE_gc_memrefArrCB 0x000000cb
-#define FKTADDR_gc_memrefArrCB 0x00226b10
+#define FKTADDR_gc_memrefArrCB 0x00226b40
 #define FKTSIZE_gc_memrefObjCB 0x000000f1
-#define FKTADDR_gc_memrefObjCB 0x00226a10
+#define FKTADDR_gc_memrefObjCB 0x00226a40
 #define FKTSIZE_gc_memrefRootCB 0x00000087
-#define FKTADDR_gc_memrefRootCB 0x002268a0
+#define FKTADDR_gc_memrefRootCB 0x002268d0
 #define FKTSIZE_gc_new_allocDataInDomain 0x000002a9
-#define FKTADDR_gc_new_allocDataInDomain 0x00224860
+#define FKTADDR_gc_new_allocDataInDomain 0x00224890
 #define FKTSIZE_gc_new_allocHeap2 0x00000098
-#define FKTADDR_gc_new_allocHeap2 0x002259a0
+#define FKTADDR_gc_new_allocHeap2 0x002259d0
 #define FKTSIZE_gc_new_checkHeap 0x00000081
-#define FKTADDR_gc_new_checkHeap 0x00225030
+#define FKTADDR_gc_new_checkHeap 0x00225060
 #define FKTSIZE_gc_new_done 0x000000b8
-#define FKTADDR_gc_new_done 0x00224ce0
+#define FKTADDR_gc_new_done 0x00224d10
 #define FKTSIZE_gc_new_ensureInHeap 0x00000145
-#define FKTADDR_gc_new_ensureInHeap 0x00225a40
+#define FKTADDR_gc_new_ensureInHeap 0x00225a70
 #define FKTSIZE_gc_new_finalizeMemory 0x00000083
-#define FKTADDR_gc_new_finalizeMemory 0x00224da0
+#define FKTADDR_gc_new_finalizeMemory 0x00224dd0
 #define FKTSIZE_gc_new_finalizeMemoryCB 0x0000009c
-#define FKTADDR_gc_new_finalizeMemoryCB 0x00224e30
+#define FKTADDR_gc_new_finalizeMemoryCB 0x00224e60
 #define FKTSIZE_gc_new_finalizePortals 0x00000083
-#define FKTADDR_gc_new_finalizePortals 0x00224ed0
+#define FKTADDR_gc_new_finalizePortals 0x00224f00
 #define FKTSIZE_gc_new_finalizePortalsCB 0x000000c4
-#define FKTADDR_gc_new_finalizePortalsCB 0x00224f60
+#define FKTADDR_gc_new_finalizePortalsCB 0x00224f90
 #define FKTSIZE_gc_new_freeWords 0x0000001f
-#define FKTADDR_gc_new_freeWords 0x002255b0
+#define FKTADDR_gc_new_freeWords 0x002255e0
 #define FKTSIZE_gc_new_gc 0x0000020b
-#define FKTADDR_gc_new_gc 0x002250d0
+#define FKTADDR_gc_new_gc 0x00225100
 #define FKTSIZE_gc_new_init 0x00000239
-#define FKTADDR_gc_new_init 0x00225760
+#define FKTADDR_gc_new_init 0x00225790
 #define FKTSIZE_gc_new_init1 0x00000008
-#define FKTADDR_gc_new_init1 0x002250c0
+#define FKTADDR_gc_new_init1 0x002250f0
 #define FKTSIZE_gc_new_isInHeap 0x0000003c
-#define FKTADDR_gc_new_isInHeap 0x00224ca0
+#define FKTADDR_gc_new_isInHeap 0x00224cd0
 #define FKTSIZE_gc_new_printInfo 0x00000102
-#define FKTADDR_gc_new_printInfo 0x002255f0
+#define FKTADDR_gc_new_printInfo 0x00225620
 #define FKTSIZE_gc_new_scan_heap2_Array 0x00000041
-#define FKTADDR_gc_new_scan_heap2_Array 0x00225430
+#define FKTADDR_gc_new_scan_heap2_Array 0x00225460
 #define FKTSIZE_gc_new_scan_heap2_AtomVar 0x00000041
-#define FKTADDR_gc_new_scan_heap2_AtomVar 0x002254d0
+#define FKTADDR_gc_new_scan_heap2_AtomVar 0x00225500
 #define FKTSIZE_gc_new_scan_heap2_CPUState 0x00000041
-#define FKTADDR_gc_new_scan_heap2_CPUState 0x00225520
+#define FKTADDR_gc_new_scan_heap2_CPUState 0x00225550
 #define FKTSIZE_gc_new_scan_heap2_Object 0x00000041
-#define FKTADDR_gc_new_scan_heap2_Object 0x002253e0
+#define FKTADDR_gc_new_scan_heap2_Object 0x00225410
 #define FKTSIZE_gc_new_scan_heap2_Service 0x00000041
-#define FKTADDR_gc_new_scan_heap2_Service 0x00225480
+#define FKTADDR_gc_new_scan_heap2_Service 0x002254b0
 #define FKTSIZE_gc_new_scan_heap2_ServicePool 0x00000011
-#define FKTADDR_gc_new_scan_heap2_ServicePool 0x00225570
+#define FKTADDR_gc_new_scan_heap2_ServicePool 0x002255a0
 #define FKTSIZE_gc_new_scan_heap2_Stack 0x00000011
-#define FKTADDR_gc_new_scan_heap2_Stack 0x00225590
+#define FKTADDR_gc_new_scan_heap2_Stack 0x002255c0
 #define FKTSIZE_gc_new_totalWords 0x0000001f
-#define FKTADDR_gc_new_totalWords 0x002255d0
+#define FKTADDR_gc_new_totalWords 0x00225600
 #define FKTSIZE_gc_new_walkHeap 0x000000f1
-#define FKTADDR_gc_new_walkHeap 0x00224ba0
+#define FKTADDR_gc_new_walkHeap 0x00224bd0
 #define FKTSIZE_gc_new_walkHeap2 0x000000f1
-#define FKTADDR_gc_new_walkHeap2 0x002252e0
+#define FKTADDR_gc_new_walkHeap2 0x00225310
 #define FKTSIZE_gc_objSize2 0x000001f5
-#define FKTADDR_gc_objSize2 0x00221cf0
+#define FKTADDR_gc_objSize2 0x00221d20
 #define FKTSIZE_gc_org_allocDataInDomain 0x00000275
-#define FKTADDR_gc_org_allocDataInDomain 0x0021f630
+#define FKTADDR_gc_org_allocDataInDomain 0x0021f660
 #define FKTSIZE_gc_org_allocHeap2 0x000000a4
-#define FKTADDR_gc_org_allocHeap2 0x0021ed70
+#define FKTADDR_gc_org_allocHeap2 0x0021eda0
 #define FKTSIZE_gc_org_checkHeap 0x00000010
-#define FKTADDR_gc_org_checkHeap 0x002218e0
+#define FKTADDR_gc_org_checkHeap 0x00221910
 #define FKTSIZE_gc_org_count_instances 0x00000405
-#define FKTADDR_gc_org_count_instances 0x00220ea0
+#define FKTADDR_gc_org_count_instances 0x00220ed0
 #define FKTSIZE_gc_org_done 0x000000bd
-#define FKTADDR_gc_org_done 0x00220de0
+#define FKTADDR_gc_org_done 0x00220e10
 #define FKTSIZE_gc_org_finalizeMemory 0x0000029e
-#define FKTADDR_gc_org_finalizeMemory 0x00220b10
+#define FKTADDR_gc_org_finalizeMemory 0x00220b40
 #define FKTSIZE_gc_org_finalizePortals 0x00000022
-#define FKTADDR_gc_org_finalizePortals 0x00220db0
+#define FKTADDR_gc_org_finalizePortals 0x00220de0
 #define FKTSIZE_gc_org_findOnHeap 0x0000039f
-#define FKTADDR_gc_org_findOnHeap 0x002212b0
+#define FKTADDR_gc_org_findOnHeap 0x002212e0
 #define FKTSIZE_gc_org_freeWords 0x0000001c
-#define FKTADDR_gc_org_freeWords 0x00221930
+#define FKTADDR_gc_org_freeWords 0x00221960
 #define FKTSIZE_gc_org_gc 0x000008a4
-#define FKTADDR_gc_org_gc 0x002201b0
+#define FKTADDR_gc_org_gc 0x002201e0
 #define FKTSIZE_gc_org_init 0x0000016d
-#define FKTADDR_gc_org_init 0x00221ad0
+#define FKTADDR_gc_org_init 0x00221b00
 #define FKTSIZE_gc_org_isInHeap 0x0000003c
-#define FKTADDR_gc_org_isInHeap 0x002218f0
+#define FKTADDR_gc_org_isInHeap 0x00221920
 #define FKTSIZE_gc_org_isValidHeapRef 0x00000282
-#define FKTADDR_gc_org_isValidHeapRef 0x00221650
+#define FKTADDR_gc_org_isValidHeapRef 0x00221680
 #define FKTSIZE_gc_org_move_array 0x000001ac
-#define FKTADDR_gc_org_move_array 0x0021f1d0
+#define FKTADDR_gc_org_move_array 0x0021f200
 #define FKTSIZE_gc_org_move_atomvar 0x000000c1
-#define FKTADDR_gc_org_move_atomvar 0x0021f4a0
+#define FKTADDR_gc_org_move_atomvar 0x0021f4d0
 #define FKTSIZE_gc_org_move_cas 0x0000008c
-#define FKTADDR_gc_org_move_cas 0x0021f570
+#define FKTADDR_gc_org_move_cas 0x0021f5a0
 #define FKTSIZE_gc_org_move_cpustate 0x00000025
-#define FKTADDR_gc_org_move_cpustate 0x0021f600
+#define FKTADDR_gc_org_move_cpustate 0x0021f630
 #define FKTSIZE_gc_org_move_memory 0x00000028
-#define FKTADDR_gc_org_move_memory 0x0021f390
+#define FKTADDR_gc_org_move_memory 0x0021f3c0
 #define FKTSIZE_gc_org_move_object 0x0000027e
-#define FKTADDR_gc_org_move_object 0x0021ee80
+#define FKTADDR_gc_org_move_object 0x0021eeb0
 #define FKTSIZE_gc_org_move_portal 0x000000c7
-#define FKTADDR_gc_org_move_portal 0x0021f100
+#define FKTADDR_gc_org_move_portal 0x0021f130
 #define FKTSIZE_gc_org_move_reference 0x00000466
-#define FKTADDR_gc_org_move_reference 0x0021e900
+#define FKTADDR_gc_org_move_reference 0x0021e930
 #define FKTSIZE_gc_org_move_service 0x000000d4
-#define FKTADDR_gc_org_move_service 0x0021f3c0
+#define FKTADDR_gc_org_move_service 0x0021f3f0
 #define FKTSIZE_gc_org_moveSchedulerObject 0x000000c1
-#define FKTADDR_gc_org_moveSchedulerObject 0x0021e830
+#define FKTADDR_gc_org_moveSchedulerObject 0x0021e860
 #define FKTSIZE_gc_org_printInfo 0x000000f9
-#define FKTADDR_gc_org_printInfo 0x00221970
+#define FKTADDR_gc_org_printInfo 0x002219a0
 #define FKTSIZE_gc_org_scan_heap2 0x0000035b
-#define FKTADDR_gc_org_scan_heap2 0x0021fe50
+#define FKTADDR_gc_org_scan_heap2 0x0021fe80
 #define FKTSIZE_gc_org_scan_stack 0x0000056e
-#define FKTADDR_gc_org_scan_stack 0x0021f8e0
+#define FKTADDR_gc_org_scan_stack 0x0021f910
 #define FKTSIZE_gc_org_totalWords 0x0000001c
-#define FKTADDR_gc_org_totalWords 0x00221950
+#define FKTADDR_gc_org_totalWords 0x00221980
 #define FKTSIZE_gc_printInfo 0x0000005b
-#define FKTADDR_gc_printInfo 0x0021b0a0
+#define FKTADDR_gc_printInfo 0x0021b0d0
 #define FKTSIZE_gc_totalWords 0x0000002b
-#define FKTADDR_gc_totalWords 0x00221a70
+#define FKTADDR_gc_totalWords 0x00221aa0
 #define FKTSIZE_gc_walkContinuesBlock 0x00000478
-#define FKTADDR_gc_walkContinuesBlock 0x00222010
+#define FKTADDR_gc_walkContinuesBlock 0x00222040
 #define FKTSIZE_gc_walkContinuesBlock_Alt 0x0000037b
-#define FKTADDR_gc_walkContinuesBlock_Alt 0x002224c0
+#define FKTADDR_gc_walkContinuesBlock_Alt 0x002224f0
 #define FKTSIZE_gc_zero_init 0x000000aa
-#define FKTADDR_gc_zero_init 0x0021b110
+#define FKTADDR_gc_zero_init 0x0021b140
 #define FKTSIZE_gc_zero_panic 0x00000022
-#define FKTADDR_gc_zero_panic 0x0021b1c0
+#define FKTADDR_gc_zero_panic 0x0021b1f0
 #define FKTSIZE_get_8254_timer_count 0x0000005f
-#define FKTADDR_get_8254_timer_count 0x00245ab0
+#define FKTADDR_get_8254_timer_count 0x00245b90
 #define FKTSIZE_get_dr6 0x00000012
-#define FKTADDR_get_dr6 0x00240ee0
+#define FKTADDR_get_dr6 0x00240f60
 #define FKTSIZE_get_dr7 0x00000012
-#define FKTADDR_get_dr7 0x002402f0
+#define FKTADDR_get_dr7 0x00240370
 #define FKTSIZE_get_element_class 0x0000000e
-#define FKTADDR_get_element_class 0x0020e060
+#define FKTADDR_get_element_class 0x0020e090
 #define FKTSIZE_get_flagname 0x00000111
-#define FKTADDR_get_flagname 0x00221ef0
+#define FKTADDR_get_flagname 0x00221f20
 #define FKTSIZE_get_from_history 0x000000ab
-#define FKTADDR_get_from_history 0x002461d0
+#define FKTADDR_get_from_history 0x002462b0
 #define FKTSIZE_get_IDString 0x00000093
-#define FKTADDR_get_IDString 0x00237e10
+#define FKTADDR_get_IDString 0x00237e40
 #define FKTSIZE_get_message 0x0000000d
 #define FKTADDR_get_message 0x00208c50
 #define FKTSIZE_get_processor_id 0x00000006
 #define FKTADDR_get_processor_id 0x002004a7
 #define FKTSIZE_get_state 0x00000151
-#define FKTADDR_get_state 0x00238480
+#define FKTADDR_get_state 0x002384b0
 #define FKTSIZE_getArraySize 0x0000003c
 #define FKTADDR_getArraySize 0x00202770
 #define FKTSIZE_getCaller 0x00000074
-#define FKTADDR_getCaller 0x0020b810
+#define FKTADDR_getCaller 0x0020b840
 #define FKTSIZE_getchar 0x0000000a
-#define FKTADDR_getchar 0x0023edf0
+#define FKTADDR_getchar 0x0023ee70
 #define FKTSIZE_getEFlags 0x00000011
 #define FKTADDR_getEFlags 0x00208d60
 #define FKTSIZE_getenv 0x0000000a
-#define FKTADDR_getenv 0x0023dc80
+#define FKTADDR_getenv 0x0023dcc0
 #define FKTSIZE_getIMR8259IRQ 0x00000076
-#define FKTADDR_getIMR8259IRQ 0x002406c0
+#define FKTADDR_getIMR8259IRQ 0x00240740
 #define FKTSIZE_getInitialNaming 0x00000066
-#define FKTADDR_getInitialNaming 0x0020bad0
+#define FKTADDR_getInitialNaming 0x0020bb00
 #define FKTSIZE_getIRR8259IRQ 0x000000a4
-#define FKTADDR_getIRR8259IRQ 0x00240610
+#define FKTADDR_getIRR8259IRQ 0x00240690
 #define FKTSIZE_getISR8259IRQ 0x000000a4
-#define FKTADDR_getISR8259IRQ 0x00240520
+#define FKTADDR_getISR8259IRQ 0x002405a0
 #define FKTSIZE_getMethodNameByEIP 0x00000088
-#define FKTADDR_getMethodNameByEIP 0x00238a50
+#define FKTADDR_getMethodNameByEIP 0x00238a80
 #define FKTSIZE_getNumberOfDomains 0x00000017
-#define FKTADDR_getNumberOfDomains 0x0020b3c0
+#define FKTADDR_getNumberOfDomains 0x0020b3f0
 #define FKTSIZE_getObjFlags 0x0000000e
-#define FKTADDR_getObjFlags 0x0020c1c0
+#define FKTADDR_getObjFlags 0x0020c1f0
 #define FKTSIZE_getParameter 0x000000d2
-#define FKTADDR_getParameter 0x00237b30
+#define FKTADDR_getParameter 0x00237b60
 #define FKTSIZE_getReferenceArrayElement 0x00000065
 #define FKTADDR_getReferenceArrayElement 0x002027b0
 #define FKTSIZE_getSubObject 0x0000020a
-#define FKTADDR_getSubObject 0x00236780
+#define FKTADDR_getSubObject 0x002367b0
 #define FKTSIZE_gettimeofday 0x0000000d
-#define FKTADDR_gettimeofday 0x0023d820
+#define FKTADDR_gettimeofday 0x0023d860
+#define FKTSIZE_halt_forever 0x00000007
+#define FKTADDR_halt_forever 0x0023eaa0
 #define FKTSIZE_HandleInterrupt 0x0000000a
-#define FKTADDR_HandleInterrupt 0x0021a870
+#define FKTADDR_HandleInterrupt 0x0021a8a0
 #define FKTSIZE_HLSched_register 0x00000157
-#define FKTADDR_HLSched_register 0x0021a0c0
+#define FKTADDR_HLSched_register 0x0021a0f0
 #define FKTSIZE_HLSched_unregister 0x0000011f
-#define FKTADDR_HLSched_unregister 0x0021a220
+#define FKTADDR_HLSched_unregister 0x0021a250
 #define FKTSIZE_HLschedulerSupport_activateService 0x0000003b
-#define FKTADDR_HLschedulerSupport_activateService 0x0022e360
+#define FKTADDR_HLschedulerSupport_activateService 0x0022e390
 #define FKTSIZE_HLschedulerSupport_activateThread 0x000000eb
-#define FKTADDR_HLschedulerSupport_activateThread 0x0022e270
+#define FKTADDR_HLschedulerSupport_activateThread 0x0022e2a0
 #define FKTSIZE_HLschedulerSupport_clearMyRunnableFlag 0x00000046
-#define FKTADDR_HLschedulerSupport_clearMyRunnableFlag 0x0022e3e0
+#define FKTADDR_HLschedulerSupport_clearMyRunnableFlag 0x0022e410
 #define FKTSIZE_HLschedulerSupport_getTimeBaseInMicros 0x0000000d
-#define FKTADDR_HLschedulerSupport_getTimeBaseInMicros 0x0022e430
+#define FKTADDR_HLschedulerSupport_getTimeBaseInMicros 0x0022e460
 #define FKTSIZE_HLschedulerSupport_setMyTimeslice 0x00000086
-#define FKTADDR_HLschedulerSupport_setMyTimeslice 0x0022e440
+#define FKTADDR_HLschedulerSupport_setMyTimeslice 0x0022e470
 #define FKTSIZE_HLschedulerSupport_setTimeslice 0x0000006e
-#define FKTADDR_HLschedulerSupport_setTimeslice 0x0022e4d0
+#define FKTADDR_HLschedulerSupport_setTimeslice 0x0022e500
 #define FKTSIZE_HLschedulerSupport_yield 0x0000003f
-#define FKTADDR_HLschedulerSupport_yield 0x0022e3a0
+#define FKTADDR_HLschedulerSupport_yield 0x0022e3d0
 #define FKTSIZE_hw_errexception 0x00000056
-#define FKTADDR_hw_errexception 0x002412f0
-#define FKTSIZE_hw_exception 0x000001a3
-#define FKTADDR_hw_exception 0x00241140
+#define FKTADDR_hw_errexception 0x002413d0
+#define FKTSIZE_hw_exception 0x00000206
+#define FKTADDR_hw_exception 0x002411c0
 #define FKTSIZE_hwint 0x00000056
 #define FKTADDR_hwint 0x002000e0
 #define FKTSIZE_hwint00 0x00000001
 #define FKTADDR_hwint00 0x00200368
 #define FKTSIZE_icore_base_cpu_init 0x0000001c
-#define FKTADDR_icore_base_cpu_init 0x0023ffa0
+#define FKTADDR_icore_base_cpu_init 0x00240020
 #define FKTSIZE_icore_base_cpu_load 0x00000027
-#define FKTADDR_icore_base_cpu_load 0x00240070
+#define FKTADDR_icore_base_cpu_load 0x002400f0
 #define FKTSIZE_idle 0x0000002d
 #define FKTADDR_idle 0x00208d80
 #define FKTSIZE_idt_load 0x00000136
-#define FKTADDR_idt_load 0x002403e0
+#define FKTADDR_idt_load 0x00240460
 #define FKTSIZE_implements_interface 0x0000017e
-#define FKTADDR_implements_interface 0x0020e350
+#define FKTADDR_implements_interface 0x0020e380
 #define FKTSIZE_IN_jxbytecpy 0x00000013
 #define FKTADDR_IN_jxbytecpy 0x00200404
 #define FKTSIZE_in_portalcall 0x00000053
-#define FKTADDR_in_portalcall 0x00247690
+#define FKTADDR_in_portalcall 0x002480d0
 #define FKTSIZE_inb 0x00000019
-#define FKTADDR_inb 0x0023ea20
+#define FKTADDR_inb 0x0023ea60
 #define FKTSIZE_init_atomicvariable_portal 0x00000065
-#define FKTADDR_init_atomicvariable_portal 0x00228690
+#define FKTADDR_init_atomicvariable_portal 0x002286c0
 #define FKTSIZE_init_bootfs_portal 0x0000004f
-#define FKTADDR_init_bootfs_portal 0x00228980
+#define FKTADDR_init_bootfs_portal 0x002289b0
 #define FKTSIZE_init_cas_portal 0x00000065
-#define FKTADDR_init_cas_portal 0x00228a40
+#define FKTADDR_init_cas_portal 0x00228a70
 #define FKTSIZE_init_clock_portal 0x0000004f
-#define FKTADDR_init_clock_portal 0x00228e80
+#define FKTADDR_init_clock_portal 0x00228eb0
 #define FKTSIZE_init_componentmanager_portal 0x0000004f
-#define FKTADDR_init_componentmanager_portal 0x00228ef0
+#define FKTADDR_init_componentmanager_portal 0x00228f20
 #define FKTSIZE_init_cpu_portal 0x00000067
-#define FKTADDR_init_cpu_portal 0x00229270
+#define FKTADDR_init_cpu_portal 0x002292a0
 #define FKTSIZE_init_cpumanager_portal 0x0000004f
-#define FKTADDR_init_cpumanager_portal 0x0022ab90
+#define FKTADDR_init_cpumanager_portal 0x0022abc0
 #define FKTSIZE_init_cpustate_portal 0x00000067
-#define FKTADDR_init_cpustate_portal 0x0022af00
+#define FKTADDR_init_cpustate_portal 0x0022af30
 #define FKTSIZE_init_credential_portal 0x00000065
-#define FKTADDR_init_credential_portal 0x0022b0e0
+#define FKTADDR_init_credential_portal 0x0022b110
 #define FKTSIZE_init_debugchannel_portal 0x00000097
-#define FKTADDR_init_debugchannel_portal 0x0022b280
+#define FKTADDR_init_debugchannel_portal 0x0022b2b0
 #define FKTSIZE_init_debugsupport_portal 0x0000004f
-#define FKTADDR_init_debugsupport_portal 0x0022b4e0
+#define FKTADDR_init_debugsupport_portal 0x0022b510
 #define FKTSIZE_init_domain_portal 0x00000067
-#define FKTADDR_init_domain_portal 0x0022b630
+#define FKTADDR_init_domain_portal 0x0022b660
 #define FKTSIZE_init_domainmanager_portal 0x0000004f
-#define FKTADDR_init_domainmanager_portal 0x0022cdf0
+#define FKTADDR_init_domainmanager_portal 0x0022ce20
 #define FKTSIZE_init_domainsys 0x0000011d
-#define FKTADDR_init_domainsys 0x0020a400
+#define FKTADDR_init_domainsys 0x0020a430
 #define FKTSIZE_init_fbemulation_portal 0x0000004f
-#define FKTADDR_init_fbemulation_portal 0x0022d700
+#define FKTADDR_init_fbemulation_portal 0x0022d730
 #define FKTSIZE_init_framebuffer_emulation 0x00000005
-#define FKTADDR_init_framebuffer_emulation 0x0022d6f0
+#define FKTADDR_init_framebuffer_emulation 0x0022d720
 #define FKTSIZE_init_hlschedulersupport_portal 0x0000004f
-#define FKTADDR_init_hlschedulersupport_portal 0x0022e540
+#define FKTADDR_init_hlschedulersupport_portal 0x0022e570
 #define FKTSIZE_init_interceptInboundInfo_portal 0x000000aa
-#define FKTADDR_init_interceptInboundInfo_portal 0x00237d40
+#define FKTADDR_init_interceptInboundInfo_portal 0x00237d70
 #define FKTSIZE_init_IO_APIC_traps 0x000000ab
-#define FKTADDR_init_IO_APIC_traps 0x00243250
+#define FKTADDR_init_IO_APIC_traps 0x00243330
 #define FKTSIZE_init_irq_data 0x000001f3
-#define FKTADDR_init_irq_data 0x0022d860
+#define FKTADDR_init_irq_data 0x0022d890
 #define FKTSIZE_init_irq_portal 0x0000004f
-#define FKTADDR_init_irq_portal 0x0022e1b0
+#define FKTADDR_init_irq_portal 0x0022e1e0
 #define FKTSIZE_init_javaschedulersupport_portal 0x0000004f
-#define FKTADDR_init_javaschedulersupport_portal 0x0022eac0
+#define FKTADDR_init_javaschedulersupport_portal 0x0022eaf0
 #define FKTSIZE_init_llschedulersupport_portal 0x0000004f
-#define FKTADDR_init_llschedulersupport_portal 0x0022f700
+#define FKTADDR_init_llschedulersupport_portal 0x0022f730
 #define FKTSIZE_init_memory_portal 0x000000f7
-#define FKTADDR_init_memory_portal 0x002338d0
+#define FKTADDR_init_memory_portal 0x00233900
 #define FKTSIZE_init_memorymanager_portal 0x0000004f
-#define FKTADDR_init_memorymanager_portal 0x002344e0
+#define FKTADDR_init_memorymanager_portal 0x00234510
 #define FKTSIZE_init_mutex_portal 0x00000065
-#define FKTADDR_init_mutex_portal 0x002345d0
+#define FKTADDR_init_mutex_portal 0x00234600
 #define FKTSIZE_init_naming_portal 0x0000005d
-#define FKTADDR_init_naming_portal 0x00234a00
+#define FKTADDR_init_naming_portal 0x00234a30
 #define FKTSIZE_init_object 0x0000005e
-#define FKTADDR_init_object 0x00237990
+#define FKTADDR_init_object 0x002379c0
 #define FKTSIZE_init_ports_portal 0x0000004f
-#define FKTADDR_init_ports_portal 0x00234eb0
+#define FKTADDR_init_ports_portal 0x00234ee0
 #define FKTSIZE_init_profiler_portal 0x0000004f
-#define FKTADDR_init_profiler_portal 0x00234fe0
+#define FKTADDR_init_profiler_portal 0x00235010
 #define FKTSIZE_init_realmode 0x00000307
-#define FKTADDR_init_realmode 0x0022d2a0
+#define FKTADDR_init_realmode 0x0022d2d0
 #define FKTSIZE_init_scheduler_portal 0x0000004f
-#define FKTADDR_init_scheduler_portal 0x002350f0
-#define FKTSIZE_init_serial 0x00000245
-#define FKTADDR_init_serial 0x00246280
+#define FKTADDR_init_scheduler_portal 0x00235120
+#define FKTSIZE_init_serial 0x00000259
+#define FKTADDR_init_serial 0x00246380
 #define FKTSIZE_init_smpcpumanager_portal 0x0000004f
-#define FKTADDR_init_smpcpumanager_portal 0x00235ad0
+#define FKTADDR_init_smpcpumanager_portal 0x00235b00
 #define FKTSIZE_init_vmclass_portal 0x00000065
-#define FKTADDR_init_vmclass_portal 0x00236100
+#define FKTADDR_init_vmclass_portal 0x00236130
 #define FKTSIZE_init_vmmethod_portal 0x00000065
-#define FKTADDR_init_vmmethod_portal 0x00236430
+#define FKTADDR_init_vmmethod_portal 0x00236460
 #define FKTSIZE_init_vmobject_portal 0x00000065
-#define FKTADDR_init_vmobject_portal 0x002369e0
+#define FKTADDR_init_vmobject_portal 0x00236a10
 #define FKTSIZE_init_zero_class 0x00000099
-#define FKTADDR_init_zero_class 0x0020bf50
+#define FKTADDR_init_zero_class 0x0020bf80
 #define FKTSIZE_init_zero_dep 0x000001cc
-#define FKTADDR_init_zero_dep 0x0020bff0
+#define FKTADDR_init_zero_dep 0x0020c020
 #define FKTSIZE_init_zero_dep_without_thread 0x00000145
-#define FKTADDR_init_zero_dep_without_thread 0x0020c1d0
+#define FKTADDR_init_zero_dep_without_thread 0x0020c200
 #define FKTSIZE_init_zero_from_lib 0x0000019c
-#define FKTADDR_init_zero_from_lib 0x0020cbc0
+#define FKTADDR_init_zero_from_lib 0x0020cbf0
 #define FKTSIZE_initPrimitiveClasses 0x000000d6
 #define FKTADDR_initPrimitiveClasses 0x00200f30
 #define FKTSIZE_inl 0x00000018
-#define FKTADDR_inl 0x00234d20
+#define FKTADDR_inl 0x00234d50
 #define FKTSIZE_install_apicIRQs 0x000000f5
-#define FKTADDR_install_apicIRQs 0x00242430
+#define FKTADDR_install_apicIRQs 0x00242510
 #define FKTSIZE_installHLSfromClassName 0x00000334
-#define FKTADDR_installHLSfromClassName 0x0022bcb0
+#define FKTADDR_installHLSfromClassName 0x0022bce0
 #define FKTSIZE_installInitialNaming 0x00000061
-#define FKTADDR_installInitialNaming 0x0020bb40
+#define FKTADDR_installInitialNaming 0x0020bb70
 #define FKTSIZE_installInterceptor 0x0000002b
-#define FKTADDR_installInterceptor 0x0022cbd0
+#define FKTADDR_installInterceptor 0x0022cc00
 #define FKTSIZE_installObjectVtable 0x000000df
-#define FKTADDR_installObjectVtable 0x00236f60
+#define FKTADDR_installObjectVtable 0x00236f90
 #define FKTSIZE_installVtables 0x00000392
-#define FKTADDR_installVtables 0x0020f150
+#define FKTADDR_installVtables 0x0020f180
 #define FKTSIZE_int_gate 0x000000a3
-#define FKTADDR_int_gate 0x00240330
+#define FKTADDR_int_gate 0x002403b0
 #define FKTSIZE_interceptInboundInfo_getFirstParameter 0x00000045
-#define FKTADDR_interceptInboundInfo_getFirstParameter 0x00237ae0
+#define FKTADDR_interceptInboundInfo_getFirstParameter 0x00237b10
 #define FKTSIZE_interceptInboundInfo_getMethod 0x00000022
-#define FKTADDR_interceptInboundInfo_getMethod 0x00237a50
+#define FKTADDR_interceptInboundInfo_getMethod 0x00237a80
 #define FKTSIZE_interceptInboundInfo_getNextParameter 0x00000047
-#define FKTADDR_interceptInboundInfo_getNextParameter 0x00237c10
+#define FKTADDR_interceptInboundInfo_getNextParameter 0x00237c40
 #define FKTSIZE_interceptInboundInfo_getServiceObject 0x0000005c
-#define FKTADDR_interceptInboundInfo_getServiceObject 0x00237a80
+#define FKTADDR_interceptInboundInfo_getServiceObject 0x00237ab0
 #define FKTSIZE_interceptInboundInfo_getSourceDomain 0x00000022
-#define FKTADDR_interceptInboundInfo_getSourceDomain 0x002379f0
+#define FKTADDR_interceptInboundInfo_getSourceDomain 0x00237a20
 #define FKTSIZE_interceptInboundInfo_getTargetDomain 0x00000022
-#define FKTADDR_interceptInboundInfo_getTargetDomain 0x00237a20
+#define FKTADDR_interceptInboundInfo_getTargetDomain 0x00237a50
 #define FKTSIZE_interceptPortalInfo_getServiceID 0x0000000e
-#define FKTADDR_interceptPortalInfo_getServiceID 0x00237c60
+#define FKTADDR_interceptPortalInfo_getServiceID 0x00237c90
 #define FKTSIZE_interceptPortalInfo_getTargetDomain 0x00000028
-#define FKTADDR_interceptPortalInfo_getTargetDomain 0x00237c70
+#define FKTADDR_interceptPortalInfo_getTargetDomain 0x00237ca0
 #define FKTSIZE_internal_switch_to 0x00000063
 #define FKTADDR_internal_switch_to 0x002005d8
 #define FKTSIZE_internalallocMemoryProxyInDomain 0x000000a8
-#define FKTADDR_internalallocMemoryProxyInDomain 0x002337d0
+#define FKTADDR_internalallocMemoryProxyInDomain 0x00233800
 #define FKTSIZE_invalid_mem 0x0000006b
-#define FKTADDR_invalid_mem 0x0022f7b0
+#define FKTADDR_invalid_mem 0x0022f7e0
 #define FKTSIZE_inw 0x0000001b
-#define FKTADDR_inw 0x00234e50
+#define FKTADDR_inw 0x00234e80
 #define FKTSIZE_io_apic_read 0x00000047
-#define FKTADDR_io_apic_read 0x00242aa0
+#define FKTADDR_io_apic_read 0x00242b80
 #define FKTSIZE_io_apic_read_route_entry 0x00000065
-#define FKTADDR_io_apic_read_route_entry 0x00242af0
+#define FKTADDR_io_apic_read_route_entry 0x00242bd0
 #define FKTSIZE_io_apic_write 0x0000004d
-#define FKTADDR_io_apic_write 0x00243300
+#define FKTADDR_io_apic_write 0x002433e0
 #define FKTSIZE_io_apic_write_route_entry 0x00000069
-#define FKTADDR_io_apic_write_route_entry 0x00242c40
+#define FKTADDR_io_apic_write_route_entry 0x00242d20
 #define FKTSIZE_ipiint 0x00000010
 #define FKTADDR_ipiint 0x002003b0
 #define FKTSIZE_ipIRQfunc 0x00000022
-#define FKTADDR_ipIRQfunc 0x00242530
+#define FKTADDR_ipIRQfunc 0x00242610
 #define FKTSIZE_irq_destroy_switch_to 0x00000000
 #define FKTADDR_irq_destroy_switch_to 0x00200370
 #define FKTSIZE_irq_disableAll 0x00000009
-#define FKTADDR_irq_disableAll 0x0022e150
+#define FKTADDR_irq_disableAll 0x0022e180
 #define FKTSIZE_irq_disableIRQ 0x0000000b
-#define FKTADDR_irq_disableIRQ 0x0022e130
+#define FKTADDR_irq_disableIRQ 0x0022e160
 #define FKTSIZE_irq_enableAll 0x00000009
-#define FKTADDR_irq_enableAll 0x0022e140
+#define FKTADDR_irq_enableAll 0x0022e170
 #define FKTSIZE_irq_enableIRQ 0x00000076
-#define FKTADDR_irq_enableIRQ 0x0022e0b0
+#define FKTADDR_irq_enableIRQ 0x0022e0e0
 #define FKTSIZE_irq_exit 0x00000111
-#define FKTADDR_irq_exit 0x0022dd30
+#define FKTADDR_irq_exit 0x0022dd60
 #define FKTSIZE_irq_first_level_handler 0x0000023d
-#define FKTADDR_irq_first_level_handler 0x0022de50
+#define FKTADDR_irq_first_level_handler 0x0022de80
 #define FKTSIZE_irq_handler_new 0x00000042
 #define FKTADDR_irq_handler_new 0x00209c80
 #define FKTSIZE_irq_happened 0x0000000b
 #define FKTADDR_irq_happened 0x00209ac0
 #define FKTSIZE_irq_installFirstLevelHandler 0x0000027d
-#define FKTADDR_irq_installFirstLevelHandler 0x0022da60
+#define FKTADDR_irq_installFirstLevelHandler 0x0022da90
 #define FKTSIZE_irq_irrnotok 0x00000045
 #define FKTADDR_irq_irrnotok 0x00209bb0
 #define FKTSIZE_irq_missed 0x00000078
 #define FKTADDR_irq_missed 0x00209ad0
 #define FKTSIZE_irq_panic 0x0000001f
-#define FKTADDR_irq_panic 0x0022dd10
+#define FKTADDR_irq_panic 0x0022dd40
 #define FKTSIZE_irq_picnotok 0x0000005b
 #define FKTADDR_irq_picnotok 0x00209b50
 #define FKTSIZE_irq_polarity 0x000000f4
-#define FKTADDR_irq_polarity 0x00243580
+#define FKTADDR_irq_polarity 0x00243660
 #define FKTSIZE_irq_set_destination 0x00000049
-#define FKTADDR_irq_set_destination 0x0022e160
+#define FKTADDR_irq_set_destination 0x0022e190
 #define FKTSIZE_irq_trigger 0x000000f7
-#define FKTADDR_irq_trigger 0x00243480
+#define FKTADDR_irq_trigger 0x00243560
 #define FKTSIZE_is_executable_addr 0x0000006c
-#define FKTADDR_is_executable_addr 0x00214360
+#define FKTADDR_is_executable_addr 0x00214390
 #define FKTSIZE_is_interface 0x00000067
-#define FKTADDR_is_interface 0x0020e4d0
+#define FKTADDR_is_interface 0x0020e500
 #define FKTSIZE_is_kernel_text 0x00000047
-#define FKTADDR_is_kernel_text 0x002143d0
+#define FKTADDR_is_kernel_text 0x00214400
 #define FKTSIZE_is_serial_event 0x00000048
-#define FKTADDR_is_serial_event 0x00246510
+#define FKTADDR_is_serial_event 0x002466e0
 #define FKTSIZE_is_subclass_of 0x00000151
-#define FKTADDR_is_subclass_of 0x0020e070
+#define FKTADDR_is_subclass_of 0x0020e0a0
 #define FKTSIZE_is_subinterface_of 0x00000174
-#define FKTADDR_is_subinterface_of 0x0020e1d0
+#define FKTADDR_is_subinterface_of 0x0020e200
 #define FKTSIZE_isArrayClass 0x0000006c
-#define FKTADDR_isArrayClass 0x0020dff0
+#define FKTADDR_isArrayClass 0x0020e020
 #define FKTSIZE_isdigit 0x00000029
-#define FKTADDR_isdigit 0x0023db50
+#define FKTADDR_isdigit 0x0023db90
 #define FKTSIZE_isFree 0x0000010c
-#define FKTADDR_isFree 0x00213b20
+#define FKTADDR_isFree 0x00213b50
 #define FKTSIZE_isRef 0x00000087
-#define FKTADDR_isRef 0x00221c60
+#define FKTADDR_isRef 0x00221c90
 #define FKTSIZE_isspace 0x00000055
-#define FKTADDR_isspace 0x0023daf0
+#define FKTADDR_isspace 0x0023db30
 #define FKTSIZE_JAVAschedulerSupport_dumpThread 0x0000003e
-#define FKTADDR_JAVAschedulerSupport_dumpThread 0x0022e8d0
+#define FKTADDR_JAVAschedulerSupport_dumpThread 0x0022e900
 #define FKTSIZE_JAVAschedulerSupport_getCPUState 0x00000040
-#define FKTADDR_JAVAschedulerSupport_getCPUState 0x0022e910
+#define FKTADDR_JAVAschedulerSupport_getCPUState 0x0022e940
 #define FKTSIZE_JAVAschedulerSupport_getIdleThread 0x00000040
-#define FKTADDR_JAVAschedulerSupport_getIdleThread 0x0022e9e0
+#define FKTADDR_JAVAschedulerSupport_getIdleThread 0x0022ea10
 #define FKTSIZE_JAVAschedulerSupport_getThreadDomain 0x00000093
-#define FKTADDR_JAVAschedulerSupport_getThreadDomain 0x0022ea20
+#define FKTADDR_JAVAschedulerSupport_getThreadDomain 0x0022ea50
 #define FKTSIZE_JAVAschedulerSupport_getThreadInfo 0x0000008b
-#define FKTADDR_JAVAschedulerSupport_getThreadInfo 0x0022e840
+#define FKTADDR_JAVAschedulerSupport_getThreadInfo 0x0022e870
 #define FKTSIZE_JAVAschedulerSupport_setTimeslice 0x0000004e
-#define FKTADDR_JAVAschedulerSupport_setTimeslice 0x0022e6d0
+#define FKTADDR_JAVAschedulerSupport_setTimeslice 0x0022e700
 #define FKTSIZE_JAVAschedulerSupport_storeThreadInfo 0x00000084
-#define FKTADDR_JAVAschedulerSupport_storeThreadInfo 0x0022e720
+#define FKTADDR_JAVAschedulerSupport_storeThreadInfo 0x0022e750
 #define FKTSIZE_JAVAschedulerSupport_switchTo 0x0000008c
-#define FKTADDR_JAVAschedulerSupport_switchTo 0x0022e950
+#define FKTADDR_JAVAschedulerSupport_switchTo 0x0022e980
 #define FKTSIZE_jxbcopy 0x00000000
 #define FKTADDR_jxbcopy 0x002003e0
 #define FKTSIZE_jxbytecpy 0x0000003b
-#define FKTADDR_jxbytecpy 0x0020c320
+#define FKTADDR_jxbytecpy 0x0020c350
 #define FKTSIZE_jxfree 0x0000009e
-#define FKTADDR_jxfree 0x00212bf0
+#define FKTADDR_jxfree 0x00212c20
 #define FKTSIZE_jxfree_tmp 0x00000033
-#define FKTADDR_jxfree_tmp 0x00212de0
+#define FKTADDR_jxfree_tmp 0x00212e10
 #define FKTSIZE_jxmalloc 0x0000004f
-#define FKTADDR_jxmalloc 0x00212a60
+#define FKTADDR_jxmalloc 0x00212a90
 #define FKTSIZE_jxmalloc_align 0x0000003b
-#define FKTADDR_jxmalloc_align 0x00212bb0
+#define FKTADDR_jxmalloc_align 0x00212be0
 #define FKTSIZE_jxmalloc_getTotalFreeMemory 0x0000001a
-#define FKTADDR_jxmalloc_getTotalFreeMemory 0x00212a40
+#define FKTADDR_jxmalloc_getTotalFreeMemory 0x00212a70
 #define FKTSIZE_jxmalloc_getTotalMemory 0x0000001f
-#define FKTADDR_jxmalloc_getTotalMemory 0x00212a20
+#define FKTADDR_jxmalloc_getTotalMemory 0x00212a50
 #define FKTSIZE_jxmalloc_init 0x00000347
-#define FKTADDR_jxmalloc_init 0x002124a0
+#define FKTADDR_jxmalloc_init 0x002124d0
 #define FKTSIZE_jxmalloc_internal 0x000000f4
-#define FKTADDR_jxmalloc_internal 0x00212ab0
+#define FKTADDR_jxmalloc_internal 0x00212ae0
 #define FKTSIZE_jxmalloc_stat 0x00000191
-#define FKTADDR_jxmalloc_stat 0x00212880
+#define FKTADDR_jxmalloc_stat 0x002128b0
 #define FKTSIZE_jxmalloc_tmp 0x00000075
-#define FKTADDR_jxmalloc_tmp 0x00212d60
+#define FKTADDR_jxmalloc_tmp 0x00212d90
 #define FKTSIZE_jxmemset 0x00000000
 #define FKTADDR_jxmemset 0x0020042c
 #define FKTSIZE_jxwmemset 0x00000000
@@ -1423,9 +1439,9 @@ struct symbols_s {
 #define FKTSIZE_jxwordcpy 0x00000013
 #define FKTADDR_jxwordcpy 0x00200418
 #define FKTSIZE_last_data 0x0000003f
-#define FKTADDR_last_data 0x0023d6c0
+#define FKTADDR_last_data 0x0023d700
 #define FKTSIZE_libc_sendsig_init 0x00000005
-#define FKTADDR_libc_sendsig_init 0x0023f980
+#define FKTADDR_libc_sendsig_init 0x0023fa00
 #define FKTSIZE_libcache_init 0x0000001b
 #define FKTADDR_libcache_init 0x00200c10
 #define FKTSIZE_libcache_lookup_jll 0x000000d1
@@ -1437,29 +1453,29 @@ struct symbols_s {
 #define FKTSIZE_linksharedlib 0x000003a2
 #define FKTADDR_linksharedlib 0x00205b20
 #define FKTSIZE_list_stackmaps 0x00000130
-#define FKTADDR_list_stackmaps 0x00222ec0
+#define FKTADDR_list_stackmaps 0x00222ef0
 #define FKTSIZE_LLSched_register 0x00000365
-#define FKTADDR_LLSched_register 0x00219710
+#define FKTADDR_LLSched_register 0x00219740
 #define FKTSIZE_LLschedulerSupport_activateDomain 0x00000248
-#define FKTADDR_LLschedulerSupport_activateDomain 0x0022f210
+#define FKTADDR_LLschedulerSupport_activateDomain 0x0022f240
 #define FKTSIZE_LLschedulerSupport_activateIdleThread 0x0000009b
-#define FKTADDR_LLschedulerSupport_activateIdleThread 0x0022f460
+#define FKTADDR_LLschedulerSupport_activateIdleThread 0x0022f490
 #define FKTSIZE_LLschedulerSupport_dumpDomain 0x00000055
-#define FKTADDR_LLschedulerSupport_dumpDomain 0x0022f650
+#define FKTADDR_LLschedulerSupport_dumpDomain 0x0022f680
 #define FKTSIZE_LLschedulerSupport_dumpHLSched 0x000000b8
-#define FKTADDR_LLschedulerSupport_dumpHLSched 0x0022eee0
+#define FKTADDR_LLschedulerSupport_dumpHLSched 0x0022ef10
 #define FKTSIZE_LLschedulerSupport_getDomainTimeslice 0x00000041
-#define FKTADDR_LLschedulerSupport_getDomainTimeslice 0x0022ee90
+#define FKTADDR_LLschedulerSupport_getDomainTimeslice 0x0022eec0
 #define FKTSIZE_LLschedulerSupport_interruptCurrentThread 0x00000247
-#define FKTADDR_LLschedulerSupport_interruptCurrentThread 0x0022ec10
+#define FKTADDR_LLschedulerSupport_interruptCurrentThread 0x0022ec40
 #define FKTSIZE_LLschedulerSupport_isRunnable 0x00000100
-#define FKTADDR_LLschedulerSupport_isRunnable 0x0022f500
+#define FKTADDR_LLschedulerSupport_isRunnable 0x0022f530
 #define FKTSIZE_LLschedulerSupport_preemptCurrentThread 0x00000254
-#define FKTADDR_LLschedulerSupport_preemptCurrentThread 0x0022efb0
+#define FKTADDR_LLschedulerSupport_preemptCurrentThread 0x0022efe0
 #define FKTSIZE_LLschedulerSupport_printDomainName 0x0000004e
-#define FKTADDR_LLschedulerSupport_printDomainName 0x0022f6b0
+#define FKTADDR_LLschedulerSupport_printDomainName 0x0022f6e0
 #define FKTSIZE_LLschedulerSupport_readTimeslice_oddtime 0x00000041
-#define FKTADDR_LLschedulerSupport_readTimeslice_oddtime 0x0022f600
+#define FKTADDR_LLschedulerSupport_readTimeslice_oddtime 0x0022f630
 #define FKTSIZE_load 0x0000013e
 #define FKTADDR_load 0x00201d30
 #define FKTSIZE_loadIt 0x000000a7
@@ -1487,277 +1503,277 @@ struct symbols_s {
 #define FKTSIZE_longUShr 0x0000009f
 #define FKTADDR_longUShr 0x00206ce0
 #define FKTSIZE_lookupPortal 0x0000006c
-#define FKTADDR_lookupPortal 0x002346a0
+#define FKTADDR_lookupPortal 0x002346d0
 #define FKTSIZE_main 0x00000205
 #define FKTADDR_main 0x00200980
 #define FKTSIZE_makelong 0x0000005c
-#define FKTADDR_makelong 0x00213ff0
+#define FKTADDR_makelong 0x00214020
 #define FKTSIZE_makestring 0x0000004e
-#define FKTADDR_makestring 0x00214310
+#define FKTADDR_makestring 0x00214340
 #define FKTSIZE_makeword 0x0000002b
-#define FKTADDR_makeword 0x00214050
+#define FKTADDR_makeword 0x00214080
 #define FKTSIZE_malloc_argsmap 0x00000031
-#define FKTADDR_malloc_argsmap 0x00213690
+#define FKTADDR_malloc_argsmap 0x002136c0
 #define FKTSIZE_malloc_arrayclassdesc 0x00000090
-#define FKTADDR_malloc_arrayclassdesc 0x00213100
+#define FKTADDR_malloc_arrayclassdesc 0x00213130
 #define FKTSIZE_malloc_bytecodetable 0x00000032
-#define FKTADDR_malloc_bytecodetable 0x00213810
+#define FKTADDR_malloc_bytecodetable 0x00213840
 #define FKTSIZE_malloc_class 0x0000002f
-#define FKTADDR_malloc_class 0x00213190
+#define FKTADDR_malloc_class 0x002131c0
 #define FKTSIZE_malloc_classdesc 0x00000071
-#define FKTADDR_malloc_classdesc 0x00213000
+#define FKTADDR_malloc_classdesc 0x00213030
 #define FKTSIZE_malloc_classdescs 0x00000032
-#define FKTADDR_malloc_classdescs 0x002132b0
+#define FKTADDR_malloc_classdescs 0x002132e0
 #define FKTSIZE_malloc_classdesctable 0x00000034
-#define FKTADDR_malloc_classdesctable 0x002133b0
+#define FKTADDR_malloc_classdesctable 0x002133e0
 #define FKTSIZE_malloc_classes 0x00000034
-#define FKTADDR_malloc_classes 0x002131c0
+#define FKTADDR_malloc_classes 0x002131f0
 #define FKTSIZE_malloc_code 0x000001a3
-#define FKTADDR_malloc_code 0x00212e20
+#define FKTADDR_malloc_code 0x00212e50
 #define FKTSIZE_malloc_cpudesc 0x00000031
-#define FKTADDR_malloc_cpudesc 0x002137d0
+#define FKTADDR_malloc_cpudesc 0x00213800
 #define FKTSIZE_malloc_domainzero_namevalue 0x0000004e
-#define FKTADDR_malloc_domainzero_namevalue 0x00213950
+#define FKTADDR_malloc_domainzero_namevalue 0x00213980
 #define FKTSIZE_malloc_exceptiondescs 0x0000003a
-#define FKTADDR_malloc_exceptiondescs 0x00213270
+#define FKTADDR_malloc_exceptiondescs 0x002132a0
 #define FKTSIZE_malloc_fielddescs 0x00000032
-#define FKTADDR_malloc_fielddescs 0x00213430
+#define FKTADDR_malloc_fielddescs 0x00213460
 #define FKTSIZE_malloc_libdesc 0x0000002f
-#define FKTADDR_malloc_libdesc 0x00212fd0
+#define FKTADDR_malloc_libdesc 0x00213000
 #define FKTSIZE_malloc_metatable 0x00000034
-#define FKTADDR_malloc_metatable 0x002138d0
+#define FKTADDR_malloc_metatable 0x00213900
 #define FKTSIZE_malloc_methoddesc 0x0000002f
-#define FKTADDR_malloc_methoddesc 0x00213200
+#define FKTADDR_malloc_methoddesc 0x00213230
 #define FKTSIZE_malloc_methoddescs 0x00000032
-#define FKTADDR_malloc_methoddescs 0x00213230
+#define FKTADDR_malloc_methoddescs 0x00213260
 #define FKTSIZE_malloc_methods 0x00000032
-#define FKTADDR_malloc_methods 0x00213330
+#define FKTADDR_malloc_methods 0x00213360
 #define FKTSIZE_malloc_methodVtable 0x00000034
-#define FKTADDR_malloc_methodVtable 0x00213370
+#define FKTADDR_malloc_methodVtable 0x002133a0
 #define FKTSIZE_malloc_nativecode 0x0000003a
-#define FKTADDR_malloc_nativecode 0x00213910
+#define FKTADDR_malloc_nativecode 0x00213940
 #define FKTSIZE_malloc_objectmap 0x00000031
-#define FKTADDR_malloc_objectmap 0x00213650
+#define FKTADDR_malloc_objectmap 0x00213680
 #define FKTSIZE_malloc_primitiveclassdesc 0x00000071
-#define FKTADDR_malloc_primitiveclassdesc 0x00213080
+#define FKTADDR_malloc_primitiveclassdesc 0x002130b0
 #define FKTSIZE_malloc_proxycode 0x00000031
-#define FKTADDR_malloc_proxycode 0x00213790
+#define FKTADDR_malloc_proxycode 0x002137c0
 #define FKTSIZE_malloc_sharedlibdesc 0x0000009e
-#define FKTADDR_malloc_sharedlibdesc 0x00213530
+#define FKTADDR_malloc_sharedlibdesc 0x00213560
 #define FKTSIZE_malloc_sharedlibdesctable 0x00000034
-#define FKTADDR_malloc_sharedlibdesctable 0x002133f0
+#define FKTADDR_malloc_sharedlibdesctable 0x00213420
 #define FKTSIZE_malloc_sourcelinetable 0x00000034
-#define FKTADDR_malloc_sourcelinetable 0x00213850
+#define FKTADDR_malloc_sourcelinetable 0x00213880
 #define FKTSIZE_malloc_stackmap 0x00000031
-#define FKTADDR_malloc_stackmap 0x00213750
+#define FKTADDR_malloc_stackmap 0x00213780
 #define FKTSIZE_malloc_staticfields 0x00000034
-#define FKTADDR_malloc_staticfields 0x00213890
+#define FKTADDR_malloc_staticfields 0x002138c0
 #define FKTSIZE_malloc_staticsmap 0x00000031
-#define FKTADDR_malloc_staticsmap 0x00213610
+#define FKTADDR_malloc_staticsmap 0x00213640
 #define FKTSIZE_malloc_string 0x00000037
-#define FKTADDR_malloc_string 0x002135d0
+#define FKTADDR_malloc_string 0x00213600
 #define FKTSIZE_malloc_symbol 0x00000031
-#define FKTADDR_malloc_symbol 0x00213710
+#define FKTADDR_malloc_symbol 0x00213740
 #define FKTSIZE_malloc_symboltable 0x00000034
-#define FKTADDR_malloc_symboltable 0x002136d0
+#define FKTADDR_malloc_symboltable 0x00213700
 #define FKTSIZE_malloc_threadstack 0x000000dc
-#define FKTADDR_malloc_threadstack 0x002139a0
+#define FKTADDR_malloc_threadstack 0x002139d0
 #define FKTSIZE_malloc_tmp_stringtable 0x00000072
-#define FKTADDR_malloc_tmp_stringtable 0x00213470
+#define FKTADDR_malloc_tmp_stringtable 0x002134a0
 #define FKTSIZE_malloc_vtable 0x00000034
-#define FKTADDR_malloc_vtable 0x002134f0
+#define FKTADDR_malloc_vtable 0x00213520
 #define FKTSIZE_malloc_vtableSym 0x00000035
-#define FKTADDR_malloc_vtableSym 0x002132f0
+#define FKTADDR_malloc_vtableSym 0x00213320
 #define FKTSIZE_markCurrentUsed 0x0000005f
-#define FKTADDR_markCurrentUsed 0x00213ac0
+#define FKTADDR_markCurrentUsed 0x00213af0
 #define FKTSIZE_markUnused 0x0000009e
-#define FKTADDR_markUnused 0x00212cb0
+#define FKTADDR_markUnused 0x00212ce0
 #define FKTSIZE_markUsed 0x00000083
-#define FKTADDR_markUsed 0x002127f0
+#define FKTADDR_markUsed 0x00212820
 #define FKTSIZE_MaybeRunnable 0x0000004d
-#define FKTADDR_MaybeRunnable 0x00217a80
+#define FKTADDR_MaybeRunnable 0x00217ab0
 #define FKTSIZE_mem_getDeviceMemoryClass 0x00000017
-#define FKTADDR_mem_getDeviceMemoryClass 0x002334a0
+#define FKTADDR_mem_getDeviceMemoryClass 0x002334d0
 #define FKTSIZE_memcpy 0x0000004f
-#define FKTADDR_memcpy 0x0023eb40
+#define FKTADDR_memcpy 0x0023ebc0
 #define FKTSIZE_memfs_close 0x00000081
-#define FKTADDR_memfs_close 0x00216db0
+#define FKTADDR_memfs_close 0x00216de0
 #define FKTSIZE_memfs_eof 0x00000079
-#define FKTADDR_memfs_eof 0x002166c0
+#define FKTADDR_memfs_eof 0x002166f0
 #define FKTSIZE_memfs_getFileName 0x0000005e
-#define FKTADDR_memfs_getFileName 0x00216bb0
+#define FKTADDR_memfs_getFileName 0x00216be0
 #define FKTSIZE_memfs_getPos 0x0000005e
-#define FKTADDR_memfs_getPos 0x00216b50
+#define FKTADDR_memfs_getPos 0x00216b80
 #define FKTSIZE_memfs_getSize 0x0000005e
-#define FKTADDR_memfs_getSize 0x00216c10
+#define FKTADDR_memfs_getSize 0x00216c40
 #define FKTSIZE_memfs_getString 0x000000fd
-#define FKTADDR_memfs_getString 0x00216990
+#define FKTADDR_memfs_getString 0x002169c0
 #define FKTSIZE_memfs_init 0x00000005
-#define FKTADDR_memfs_init 0x002162f0
+#define FKTADDR_memfs_init 0x00216320
 #define FKTSIZE_memfs_link 0x00000010
-#define FKTADDR_memfs_link 0x002163e0
+#define FKTADDR_memfs_link 0x00216410
 #define FKTSIZE_memfs_lookup 0x00000084
-#define FKTADDR_memfs_lookup 0x00216350
+#define FKTADDR_memfs_lookup 0x00216380
 #define FKTSIZE_memfs_mmap 0x000000b7
-#define FKTADDR_memfs_mmap 0x00216400
+#define FKTADDR_memfs_mmap 0x00216430
 #define FKTSIZE_memfs_open 0x00000143
-#define FKTADDR_memfs_open 0x002164c0
+#define FKTADDR_memfs_open 0x002164f0
 #define FKTSIZE_memfs_readByte 0x000000a1
-#define FKTADDR_memfs_readByte 0x00216610
+#define FKTADDR_memfs_readByte 0x00216640
 #define FKTSIZE_memfs_readCode 0x000000b5
-#define FKTADDR_memfs_readCode 0x00216a90
+#define FKTADDR_memfs_readCode 0x00216ac0
 #define FKTSIZE_memfs_readInt 0x000000a1
-#define FKTADDR_memfs_readInt 0x00216740
+#define FKTADDR_memfs_readInt 0x00216770
 #define FKTSIZE_memfs_readString 0x000000d3
-#define FKTADDR_memfs_readString 0x002168b0
+#define FKTADDR_memfs_readString 0x002168e0
 #define FKTSIZE_memfs_readStringData 0x000000bf
-#define FKTADDR_memfs_readStringData 0x002167f0
+#define FKTADDR_memfs_readStringData 0x00216820
 #define FKTSIZE_memfs_seek 0x00000066
-#define FKTADDR_memfs_seek 0x00216c70
+#define FKTADDR_memfs_seek 0x00216ca0
 #define FKTSIZE_memfs_str2chr 0x00000045
-#define FKTADDR_memfs_str2chr 0x00216300
+#define FKTADDR_memfs_str2chr 0x00216330
 #define FKTSIZE_memfs_testChecksum 0x000000c3
-#define FKTADDR_memfs_testChecksum 0x00216ce0
+#define FKTADDR_memfs_testChecksum 0x00216d10
 #define FKTSIZE_memfs_unlink 0x0000000d
-#define FKTADDR_memfs_unlink 0x002163f0
+#define FKTADDR_memfs_unlink 0x00216420
 #define FKTSIZE_memory_clear 0x000000e2
-#define FKTADDR_memory_clear 0x00230760
+#define FKTADDR_memory_clear 0x00230790
 #define FKTSIZE_memory_copy 0x000000da
-#define FKTADDR_memory_copy 0x002309c0
+#define FKTADDR_memory_copy 0x002309f0
 #define FKTSIZE_memory_copy_intradomain 0x000000e6
-#define FKTADDR_memory_copy_intradomain 0x002336e0
+#define FKTADDR_memory_copy_intradomain 0x00233710
 #define FKTSIZE_memory_copyFromByteArray 0x0000016a
-#define FKTADDR_memory_copyFromByteArray 0x00230bc0
+#define FKTADDR_memory_copyFromByteArray 0x00230bf0
 #define FKTSIZE_memory_copyFromMemory 0x000001e9
-#define FKTADDR_memory_copyFromMemory 0x00230f00
+#define FKTADDR_memory_copyFromMemory 0x00230f30
 #define FKTSIZE_memory_copyToByteArray 0x0000011b
-#define FKTADDR_memory_copyToByteArray 0x00230aa0
+#define FKTADDR_memory_copyToByteArray 0x00230ad0
 #define FKTSIZE_memory_copyToMemory 0x000001c9
-#define FKTADDR_memory_copyToMemory 0x00230d30
+#define FKTADDR_memory_copyToMemory 0x00230d60
 #define FKTSIZE_memory_deleted 0x00000025
-#define FKTADDR_memory_deleted 0x0022f820
+#define FKTADDR_memory_deleted 0x0022f850
 #define FKTSIZE_memory_extendFullRange 0x00000022
-#define FKTADDR_memory_extendFullRange 0x002328c0
+#define FKTADDR_memory_extendFullRange 0x002328f0
 #define FKTSIZE_memory_extendRange 0x00000028
-#define FKTADDR_memory_extendRange 0x00232890
+#define FKTADDR_memory_extendRange 0x002328c0
 #define FKTSIZE_memory_fill16 0x00000112
-#define FKTADDR_memory_fill16 0x00230520
+#define FKTADDR_memory_fill16 0x00230550
 #define FKTSIZE_memory_fill32 0x00000117
-#define FKTADDR_memory_fill32 0x00230640
+#define FKTADDR_memory_fill32 0x00230670
 #define FKTSIZE_memory_get16 0x000000e9
-#define FKTADDR_memory_get16 0x00230260
+#define FKTADDR_memory_get16 0x00230290
 #define FKTSIZE_memory_get32 0x000000d7
-#define FKTADDR_memory_get32 0x00230440
+#define FKTADDR_memory_get32 0x00230470
 #define FKTSIZE_memory_get8 0x00000108
-#define FKTADDR_memory_get8 0x00230050
+#define FKTADDR_memory_get8 0x00230080
 #define FKTSIZE_memory_getBigEndian16 0x000000ab
-#define FKTADDR_memory_getBigEndian16 0x00232e20
+#define FKTADDR_memory_getBigEndian16 0x00232e50
 #define FKTSIZE_memory_getBigEndian32 0x00000099
-#define FKTADDR_memory_getBigEndian32 0x00232c80
+#define FKTADDR_memory_getBigEndian32 0x00232cb0
 #define FKTSIZE_memory_getLittleEndian16 0x000000e8
-#define FKTADDR_memory_getLittleEndian16 0x00232aa0
+#define FKTADDR_memory_getLittleEndian16 0x00232ad0
 #define FKTSIZE_memory_getLittleEndian32 0x0000008e
-#define FKTADDR_memory_getLittleEndian32 0x00232920
+#define FKTADDR_memory_getLittleEndian32 0x00232950
 #define FKTSIZE_memory_getMem 0x0000000e
-#define FKTADDR_memory_getMem 0x002334e0
+#define FKTADDR_memory_getMem 0x00233510
 #define FKTSIZE_memory_getOffset 0x00000022
-#define FKTADDR_memory_getOffset 0x00233430
+#define FKTADDR_memory_getOffset 0x00233460
 #define FKTSIZE_memory_getReadOnlySubRange 0x00000028
-#define FKTADDR_memory_getReadOnlySubRange 0x00232860
+#define FKTADDR_memory_getReadOnlySubRange 0x00232890
 #define FKTSIZE_memory_getSize 0x0000000e
-#define FKTADDR_memory_getSize 0x002334d0
+#define FKTADDR_memory_getSize 0x00233500
 #define FKTSIZE_memory_getStartAddress 0x00000054
-#define FKTADDR_memory_getStartAddress 0x00230940
+#define FKTADDR_memory_getStartAddress 0x00230970
 #define FKTSIZE_memory_getSubRange 0x00000272
-#define FKTADDR_memory_getSubRange 0x002310f0
+#define FKTADDR_memory_getSubRange 0x00231120
 #define FKTSIZE_memory_isValid 0x00000032
-#define FKTADDR_memory_isValid 0x00233460
+#define FKTADDR_memory_isValid 0x00233490
 #define FKTSIZE_memory_joinAll 0x00000417
-#define FKTADDR_memory_joinAll 0x00232440
+#define FKTADDR_memory_joinAll 0x00232470
 #define FKTSIZE_memory_joinNext 0x000001ca
-#define FKTADDR_memory_joinNext 0x00232270
+#define FKTADDR_memory_joinNext 0x002322a0
 #define FKTSIZE_memory_joinPrevious 0x0000022f
-#define FKTADDR_memory_joinPrevious 0x00231d60
+#define FKTADDR_memory_joinPrevious 0x00231d90
 #define FKTSIZE_memory_map 0x00000025
-#define FKTADDR_memory_map 0x002328f0
+#define FKTADDR_memory_map 0x00232920
 #define FKTSIZE_memory_move 0x000000e2
-#define FKTADDR_memory_move 0x00230850
+#define FKTADDR_memory_move 0x00230880
 #define FKTSIZE_memory_revoke 0x00000447
-#define FKTADDR_memory_revoke 0x00232fe0
+#define FKTADDR_memory_revoke 0x00233010
 #define FKTSIZE_memory_set16 0x000000f1
-#define FKTADDR_memory_set16 0x00230160
+#define FKTADDR_memory_set16 0x00230190
 #define FKTSIZE_memory_set32 0x000000e3
-#define FKTADDR_memory_set32 0x00230350
+#define FKTADDR_memory_set32 0x00230380
 #define FKTSIZE_memory_set8 0x0000018c
-#define FKTADDR_memory_set8 0x0022fec0
+#define FKTADDR_memory_set8 0x0022fef0
 #define FKTSIZE_memory_setBigEndian16 0x0000010a
-#define FKTADDR_memory_setBigEndian16 0x00232ed0
+#define FKTADDR_memory_setBigEndian16 0x00232f00
 #define FKTSIZE_memory_setBigEndian32 0x000000f2
-#define FKTADDR_memory_setBigEndian32 0x00232d20
+#define FKTADDR_memory_setBigEndian32 0x00232d50
 #define FKTSIZE_memory_setLittleEndian16 0x000000f0
-#define FKTADDR_memory_setLittleEndian16 0x00232b90
+#define FKTADDR_memory_setLittleEndian16 0x00232bc0
 #define FKTSIZE_memory_setLittleEndian32 0x000000ed
-#define FKTADDR_memory_setLittleEndian32 0x002329b0
+#define FKTADDR_memory_setLittleEndian32 0x002329e0
 #define FKTSIZE_memory_size 0x00000018
-#define FKTADDR_memory_size 0x002309a0
+#define FKTADDR_memory_size 0x002309d0
 #define FKTSIZE_memory_sizeof_proxy 0x0000000a
-#define FKTADDR_memory_sizeof_proxy 0x002334c0
+#define FKTADDR_memory_sizeof_proxy 0x002334f0
 #define FKTSIZE_memory_split2 0x00000239
-#define FKTADDR_memory_split2 0x00231840
+#define FKTADDR_memory_split2 0x00231870
 #define FKTSIZE_memory_split3 0x000002d9
-#define FKTADDR_memory_split3 0x00231a80
+#define FKTADDR_memory_split3 0x00231ab0
 #define FKTSIZE_memoryManager_alloc 0x000000af
-#define FKTADDR_memoryManager_alloc 0x00234200
+#define FKTADDR_memoryManager_alloc 0x00234230
 #define FKTSIZE_memoryManager_allocAligned 0x000000c6
-#define FKTADDR_memoryManager_allocAligned 0x002342b0
+#define FKTADDR_memoryManager_allocAligned 0x002342e0
 #define FKTSIZE_memoryManager_allocDeviceMemory 0x00000083
-#define FKTADDR_memoryManager_allocDeviceMemory 0x00234380
+#define FKTADDR_memoryManager_allocDeviceMemory 0x002343b0
 #define FKTSIZE_memoryManager_getFreeHeapMemory 0x00000053
-#define FKTADDR_memoryManager_getFreeHeapMemory 0x00234450
+#define FKTADDR_memoryManager_getFreeHeapMemory 0x00234480
 #define FKTSIZE_memoryManager_getTotalFreeMemory 0x0000001c
-#define FKTADDR_memoryManager_getTotalFreeMemory 0x00234430
+#define FKTADDR_memoryManager_getTotalFreeMemory 0x00234460
 #define FKTSIZE_memoryManager_getTotalMemory 0x0000001f
-#define FKTADDR_memoryManager_getTotalMemory 0x00234410
+#define FKTADDR_memoryManager_getTotalMemory 0x00234440
 #define FKTSIZE_memset 0x00000044
-#define FKTADDR_memset 0x0023eaa0
+#define FKTADDR_memset 0x0023eb20
 #define FKTSIZE_memset16 0x00000046
-#define FKTADDR_memset16 0x0023eaf0
+#define FKTADDR_memset16 0x0023eb70
 #define FKTSIZE_method2Obj 0x0000000e
-#define FKTADDR_method2Obj 0x002360f0
+#define FKTADDR_method2Obj 0x00236120
 #define FKTSIZE_methodName2str 0x000001ac
 #define FKTADDR_methodName2str 0x00202490
 #define FKTSIZE_monchecksum 0x00000063
-#define FKTADDR_monchecksum 0x0023d150
-#define FKTSIZE_monitor 0x00002989
-#define FKTADDR_monitor 0x0023a2e0
+#define FKTADDR_monchecksum 0x0023d190
+#define FKTSIZE_monitor 0x00002994
+#define FKTADDR_monitor 0x0023a310
 #define FKTSIZE_monitor_print_threadinfo 0x0000004d
-#define FKTADDR_monitor_print_threadinfo 0x0023ce30
+#define FKTADDR_monitor_print_threadinfo 0x0023ce70
 #define FKTSIZE_mpb_checksum 0x00000044
-#define FKTADDR_mpb_checksum 0x00243f90
+#define FKTADDR_mpb_checksum 0x00244070
 #define FKTSIZE_mpc_family 0x00000145
-#define FKTADDR_mpc_family 0x00244aa0
+#define FKTADDR_mpc_family 0x00244b80
 #define FKTSIZE_multiboot_get_framebuffer 0x0000006e
-#define FKTADDR_multiboot_get_framebuffer 0x0023d780
+#define FKTADDR_multiboot_get_framebuffer 0x0023d7c0
 #define FKTSIZE_multiboot_get_module 0x00000063
-#define FKTADDR_multiboot_get_module 0x0023d710
+#define FKTADDR_multiboot_get_module 0x0023d750
 #define FKTSIZE_multiboot_main 0x0000015c
-#define FKTADDR_multiboot_main 0x002400a0
+#define FKTADDR_multiboot_main 0x00240120
 #define FKTSIZE_Mutex_destroy 0x0000000d
-#define FKTADDR_Mutex_destroy 0x002345c0
+#define FKTADDR_Mutex_destroy 0x002345f0
 #define FKTSIZE_Mutex_lock 0x0000002d
-#define FKTADDR_Mutex_lock 0x00234530
+#define FKTADDR_Mutex_lock 0x00234560
 #define FKTSIZE_Mutex_trylock 0x00000028
-#define FKTADDR_Mutex_trylock 0x00234560
+#define FKTADDR_Mutex_trylock 0x00234590
 #define FKTSIZE_Mutex_unlock 0x0000002d
-#define FKTADDR_Mutex_unlock 0x00234590
+#define FKTADDR_Mutex_unlock 0x002345c0
 #define FKTSIZE_naming_lookup 0x000000d6
-#define FKTADDR_naming_lookup 0x00234750
+#define FKTADDR_naming_lookup 0x00234780
 #define FKTSIZE_naming_lookupOrWait 0x00000025
-#define FKTADDR_naming_lookupOrWait 0x00234710
+#define FKTADDR_naming_lookupOrWait 0x00234740
 #define FKTSIZE_naming_registerPortal 0x000000ee
-#define FKTADDR_naming_registerPortal 0x00234910
+#define FKTADDR_naming_registerPortal 0x00234940
 #define FKTSIZE_never_return 0x00000007
-#define FKTADDR_never_return 0x00214ec0
+#define FKTADDR_never_return 0x00214ef0
 #define FKTSIZE_newDomainZeroString 0x00000067
 #define FKTADDR_newDomainZeroString 0x00202dc0
 #define FKTSIZE_newString 0x00000111
@@ -1767,71 +1783,71 @@ struct symbols_s {
 #define FKTSIZE_newStringFromClassname 0x00000147
 #define FKTADDR_newStringFromClassname 0x00202c70
 #define FKTSIZE_nextFree 0x000000ab
-#define FKTADDR_nextFree 0x00213c30
+#define FKTADDR_nextFree 0x00213c60
 #define FKTSIZE_nonatomic_allocObjectInDomain 0x000000ef
-#define FKTADDR_nonatomic_allocObjectInDomain 0x0021d220
+#define FKTADDR_nonatomic_allocObjectInDomain 0x0021d250
 #define FKTSIZE_nonatomic_handle2ClassDesc 0x000000d0
 #define FKTADDR_nonatomic_handle2ClassDesc 0x002020b0
 #define FKTSIZE_nonatomic_memoryGetMem 0x00000010
-#define FKTADDR_nonatomic_memoryGetMem 0x0022fd90
+#define FKTADDR_nonatomic_memoryGetMem 0x0022fdc0
 #define FKTSIZE_nonatomic_memoryGetSize 0x00000010
-#define FKTADDR_nonatomic_memoryGetSize 0x0022fda0
+#define FKTADDR_nonatomic_memoryGetSize 0x0022fdd0
 #define FKTSIZE_nonatomic_memoryGetValid 0x00000013
-#define FKTADDR_nonatomic_memoryGetValid 0x0022fdb0
+#define FKTADDR_nonatomic_memoryGetValid 0x0022fde0
 #define FKTSIZE_nonatomic_memoryIsValid 0x00000026
-#define FKTADDR_nonatomic_memoryIsValid 0x0022fd60
+#define FKTADDR_nonatomic_memoryIsValid 0x0022fd90
 #define FKTSIZE_nonatomic_memorySetValid 0x000000e6
-#define FKTADDR_nonatomic_memorySetValid 0x0022fdd0
+#define FKTADDR_nonatomic_memorySetValid 0x0022fe00
 #define FKTSIZE_nonatomic_registerObject 0x000000a1
-#define FKTADDR_nonatomic_registerObject 0x0021a880
+#define FKTADDR_nonatomic_registerObject 0x0021a8b0
 #define FKTSIZE_nonatomic_unregisterObject 0x0000006a
-#define FKTADDR_nonatomic_unregisterObject 0x0021a930
+#define FKTADDR_nonatomic_unregisterObject 0x0021a960
 #define FKTSIZE_obj2class 0x00000011
-#define FKTADDR_obj2class 0x0020df10
+#define FKTADDR_obj2class 0x0020df40
 #define FKTSIZE_obj2cpuDesc 0x0000000e
-#define FKTADDR_obj2cpuDesc 0x002292e0
+#define FKTADDR_obj2cpuDesc 0x00229310
 #define FKTSIZE_obj2domainDesc 0x0000000e
-#define FKTADDR_obj2domainDesc 0x0022b380
+#define FKTADDR_obj2domainDesc 0x0022b3b0
 #define FKTSIZE_obj2method 0x00000011
-#define FKTADDR_obj2method 0x002361c0
+#define FKTADDR_obj2method 0x002361f0
 #define FKTSIZE_object_clone 0x00000128
-#define FKTADDR_object_clone 0x00236c20
+#define FKTADDR_object_clone 0x00236c50
 #define FKTSIZE_object_constructor 0x00000008
-#define FKTADDR_object_constructor 0x00236a50
+#define FKTADDR_object_constructor 0x00236a80
 #define FKTSIZE_object_equals 0x00000019
-#define FKTADDR_object_equals 0x00236f10
+#define FKTADDR_object_equals 0x00236f40
 #define FKTSIZE_object_finalize 0x00000022
-#define FKTADDR_object_finalize 0x00236f30
+#define FKTADDR_object_finalize 0x00236f60
 #define FKTSIZE_object_getClass 0x0000018b
-#define FKTADDR_object_getClass 0x00236a60
+#define FKTADDR_object_getClass 0x00236a90
 #define FKTSIZE_object_hashCode 0x0000000b
-#define FKTADDR_object_hashCode 0x00236c10
+#define FKTADDR_object_hashCode 0x00236c40
 #define FKTSIZE_object_notify 0x00000022
-#define FKTADDR_object_notify 0x00236de0
+#define FKTADDR_object_notify 0x00236e10
 #define FKTSIZE_object_notifyAll 0x00000022
-#define FKTADDR_object_notifyAll 0x00236e10
+#define FKTADDR_object_notifyAll 0x00236e40
 #define FKTSIZE_object_toString 0x000000cc
-#define FKTADDR_object_toString 0x00236e40
+#define FKTADDR_object_toString 0x00236e70
 #define FKTSIZE_object_wait0 0x00000022
-#define FKTADDR_object_wait0 0x00236d50
+#define FKTADDR_object_wait0 0x00236d80
 #define FKTSIZE_object_wait1 0x00000022
-#define FKTADDR_object_wait1 0x00236d80
+#define FKTADDR_object_wait1 0x00236db0
 #define FKTSIZE_object_wait2 0x00000022
-#define FKTADDR_object_wait2 0x00236db0
+#define FKTADDR_object_wait2 0x00236de0
 #define FKTSIZE_ObjectDesc2ptr 0x00000011
 #define FKTADDR_ObjectDesc2ptr 0x00209420
 #define FKTSIZE_open 0x00000010
-#define FKTADDR_open 0x0023d830
+#define FKTADDR_open 0x0023d870
 #define FKTSIZE_outb 0x00000014
-#define FKTADDR_outb 0x0020ba90
+#define FKTADDR_outb 0x0020bac0
 #define FKTSIZE_outb_p 0x00000053
-#define FKTADDR_outb_p 0x00234a80
+#define FKTADDR_outb_p 0x00234ab0
 #define FKTSIZE_outl 0x00000014
-#define FKTADDR_outl 0x00234c80
+#define FKTADDR_outl 0x00234cb0
 #define FKTSIZE_outw 0x00000017
-#define FKTADDR_outw 0x00234dc0
+#define FKTADDR_outw 0x00234df0
 #define FKTSIZE_panic 0x00000022
-#define FKTADDR_panic 0x0023edc0
+#define FKTADDR_panic 0x0023ee40
 #define FKTSIZE_patchByte 0x0000002d
 #define FKTADDR_patchByte 0x00206380
 #define FKTSIZE_patchClassPointer 0x000000a9
@@ -1857,197 +1873,201 @@ struct symbols_s {
 #define FKTSIZE_patchUnresolvedJump 0x00000050
 #define FKTADDR_patchUnresolvedJump 0x00206f70
 #define FKTSIZE_pc_reset 0x0000001a
-#define FKTADDR_pc_reset 0x0023e990
+#define FKTADDR_pc_reset 0x0023e9d0
 #define FKTSIZE_pc_reset0 0x0000006d
-#define FKTADDR_pc_reset0 0x0023e9b0
+#define FKTADDR_pc_reset0 0x0023e9f0
 #define FKTSIZE_pcb_init 0x00000094
 #define FKTADDR_pcb_init 0x00208ee0
 #define FKTSIZE_pci_fixup_irq_lines 0x0000024d
-#define FKTADDR_pci_fixup_irq_lines 0x00245cd0
+#define FKTADDR_pci_fixup_irq_lines 0x00245db0
 #define FKTSIZE_pci_inl 0x00000018
-#define FKTADDR_pci_inl 0x00246120
+#define FKTADDR_pci_inl 0x00246200
 #define FKTSIZE_pci_outl 0x00000014
-#define FKTADDR_pci_outl 0x00246100
+#define FKTADDR_pci_outl 0x002461e0
 #define FKTSIZE_pci_read32 0x0000006d
-#define FKTADDR_pci_read32 0x00245fc0
+#define FKTADDR_pci_read32 0x002460a0
 #define FKTSIZE_pci_write8 0x000000cf
-#define FKTADDR_pci_write8 0x00246030
+#define FKTADDR_pci_write8 0x00246110
 #define FKTSIZE_percpu_gdt_load 0x000000fb
-#define FKTADDR_percpu_gdt_load 0x0023fe50
+#define FKTADDR_percpu_gdt_load 0x0023fed0
 #define FKTSIZE_pic_disable_all 0x00000047
-#define FKTADDR_pic_disable_all 0x0023fc10
+#define FKTADDR_pic_disable_all 0x0023fc90
 #define FKTSIZE_pic_init_pmode 0x000001db
-#define FKTADDR_pic_init_pmode 0x00240a40
+#define FKTADDR_pic_init_pmode 0x00240ac0
 #define FKTSIZE_pic_init_rmode 0x00000107
-#define FKTADDR_pic_init_rmode 0x00241350
+#define FKTADDR_pic_init_rmode 0x00241430
 #define FKTSIZE_piix_present 0x0000009a
-#define FKTADDR_piix_present 0x00245f20
+#define FKTADDR_piix_present 0x00246000
 #define FKTSIZE_pin_2_irq 0x000000d3
-#define FKTADDR_pin_2_irq 0x00243680
+#define FKTADDR_pin_2_irq 0x00243760
 #define FKTSIZE_pinb 0x00000019
-#define FKTADDR_pinb 0x00234ba0
+#define FKTADDR_pinb 0x00234bd0
 #define FKTSIZE_pmc_log 0x00000005
-#define FKTADDR_pmc_log 0x00238d10
+#define FKTADDR_pmc_log 0x00238d40
 #define FKTSIZE_portal_abort_current_call 0x00000015
-#define FKTADDR_portal_abort_current_call 0x0020f9b0
+#define FKTADDR_portal_abort_current_call 0x0020f9e0
 #define FKTSIZE_portal_add_sender 0x00000116
-#define FKTADDR_portal_add_sender 0x0020f790
+#define FKTADDR_portal_add_sender 0x0020f7c0
 #define FKTSIZE_portal_auto_promo 0x000003fe
-#define FKTADDR_portal_auto_promo 0x00211290
+#define FKTADDR_portal_auto_promo 0x002112c0
 #define FKTSIZE_portal_dequeue_sender 0x0000005b
-#define FKTADDR_portal_dequeue_sender 0x0020f8e0
+#define FKTADDR_portal_dequeue_sender 0x0020f910
 #define FKTSIZE_portal_remove_sender 0x0000006a
-#define FKTADDR_portal_remove_sender 0x0020f940
+#define FKTADDR_portal_remove_sender 0x0020f970
 #define FKTSIZE_portal_set_recv 0x00000093
-#define FKTADDR_portal_set_recv 0x0020f6f0
+#define FKTADDR_portal_set_recv 0x0020f720
 #define FKTSIZE_portals_init 0x00000005
-#define FKTADDR_portals_init 0x00212430
+#define FKTADDR_portals_init 0x00212460
 #define FKTSIZE_ports_inb 0x00000033
-#define FKTADDR_ports_inb 0x00234b60
+#define FKTADDR_ports_inb 0x00234b90
 #define FKTSIZE_ports_inb_p 0x00000035
-#define FKTADDR_ports_inb_p 0x00234c00
+#define FKTADDR_ports_inb_p 0x00234c30
 #define FKTSIZE_ports_inl 0x00000033
-#define FKTADDR_ports_inl 0x00234ce0
+#define FKTADDR_ports_inl 0x00234d10
 #define FKTSIZE_ports_inl_p 0x00000035
-#define FKTADDR_ports_inl_p 0x00234d40
+#define FKTADDR_ports_inl_p 0x00234d70
 #define FKTSIZE_ports_inw 0x0000002b
-#define FKTADDR_ports_inw 0x00234e20
+#define FKTADDR_ports_inw 0x00234e50
 #define FKTSIZE_ports_inw_p 0x00000037
-#define FKTADDR_ports_inw_p 0x00234e70
+#define FKTADDR_ports_inw_p 0x00234ea0
 #define FKTSIZE_ports_outb 0x00000038
-#define FKTADDR_ports_outb 0x00234b00
+#define FKTADDR_ports_outb 0x00234b30
 #define FKTSIZE_ports_outb_p 0x0000003a
-#define FKTADDR_ports_outb_p 0x00234bc0
+#define FKTADDR_ports_outb_p 0x00234bf0
 #define FKTSIZE_ports_outl 0x0000003a
-#define FKTADDR_ports_outl 0x00234c40
+#define FKTADDR_ports_outl 0x00234c70
 #define FKTSIZE_ports_outl_p 0x0000003c
-#define FKTADDR_ports_outl_p 0x00234ca0
+#define FKTADDR_ports_outl_p 0x00234cd0
 #define FKTSIZE_ports_outw 0x00000039
-#define FKTADDR_ports_outw 0x00234d80
+#define FKTADDR_ports_outw 0x00234db0
 #define FKTSIZE_ports_outw_p 0x0000003b
-#define FKTADDR_ports_outw_p 0x00234de0
+#define FKTADDR_ports_outw_p 0x00234e10
 #define FKTSIZE_poutb 0x00000014
-#define FKTADDR_poutb 0x00234b40
+#define FKTADDR_poutb 0x00234b70
 #define FKTSIZE_pprintf 0x00000008
-#define FKTADDR_pprintf 0x0020e710
+#define FKTADDR_pprintf 0x0020e740
 #define FKTSIZE_prepare_thread_using_code1 0x00000135
-#define FKTADDR_prepare_thread_using_code1 0x00217100
+#define FKTADDR_prepare_thread_using_code1 0x00217130
 #define FKTSIZE_print_code_chunks 0x000000ef
-#define FKTADDR_print_code_chunks 0x0023cee0
+#define FKTADDR_print_code_chunks 0x0023cf20
 #define FKTSIZE_print_domaininfo 0x00000058
-#define FKTADDR_print_domaininfo 0x0023ce80
+#define FKTADDR_print_domaininfo 0x0023cec0
 #define FKTSIZE_print_domainmethods 0x00000155
-#define FKTADDR_print_domainmethods 0x0023ccd0
+#define FKTADDR_print_domainmethods 0x0023cd10
 #define FKTSIZE_print_eip_info 0x00000190
-#define FKTADDR_print_eip_info 0x00238770
+#define FKTADDR_print_eip_info 0x002387a0
 #define FKTSIZE_print_esp 0x0000002e
 #define FKTADDR_print_esp 0x002097b0
 #define FKTSIZE_print_formatted_eip_info 0x00000150
-#define FKTADDR_print_formatted_eip_info 0x00238900
+#define FKTADDR_print_formatted_eip_info 0x00238930
 #define FKTSIZE_print_full_threadinfo 0x00000106
-#define FKTADDR_print_full_threadinfo 0x00238370
+#define FKTADDR_print_full_threadinfo 0x002383a0
 #define FKTSIZE_print_IO_APIC 0x00000531
-#define FKTADDR_print_IO_APIC 0x00242560
+#define FKTADDR_print_IO_APIC 0x00242640
 #define FKTSIZE_print_memobj 0x00000158
-#define FKTADDR_print_memobj 0x0022f8d0
+#define FKTADDR_print_memobj 0x0022f900
 #define FKTSIZE_print_memref 0x000000cf
-#define FKTADDR_print_memref 0x00226940
+#define FKTADDR_print_memref 0x00226970
 #define FKTSIZE_print_panic_context 0x00000225
-#define FKTADDR_print_panic_context 0x00238ae0
+#define FKTADDR_print_panic_context 0x00238b10
 #define FKTSIZE_print_threadinfo 0x0000005f
-#define FKTADDR_print_threadinfo 0x00237f50
+#define FKTADDR_print_threadinfo 0x00237f80
 #define FKTSIZE_printCoreSymbolInformation 0x000000e8
-#define FKTADDR_printCoreSymbolInformation 0x00247500
+#define FKTADDR_printCoreSymbolInformation 0x00247f40
 #define FKTSIZE_printf 0x0000004e
-#define FKTADDR_printf 0x0023dc90
+#define FKTADDR_printf 0x0023dcd0
 #define FKTSIZE_printfHex 0x0000006b
-#define FKTADDR_printfHex 0x00238630
+#define FKTADDR_printfHex 0x00238660
 #define FKTSIZE_printfHex16 0x0000004e
-#define FKTADDR_printfHex16 0x002386a0
+#define FKTADDR_printfHex16 0x002386d0
 #define FKTSIZE_printfHex32 0x0000007d
-#define FKTADDR_printfHex32 0x002386f0
+#define FKTADDR_printfHex32 0x00238720
 #define FKTSIZE_printHandle 0x000000d0
-#define FKTADDR_printHandle 0x00239310
+#define FKTADDR_printHandle 0x00239340
 #define FKTSIZE_printHeapUsage 0x000003cf
-#define FKTADDR_printHeapUsage 0x00239440
+#define FKTADDR_printHeapUsage 0x00239470
 #define FKTSIZE_printMemUsage 0x00000056
-#define FKTADDR_printMemUsage 0x002393e0
+#define FKTADDR_printMemUsage 0x00239410
 #define FKTSIZE_printNStackTrace 0x00000179
-#define FKTADDR_printNStackTrace 0x00239030
+#define FKTADDR_printNStackTrace 0x00239060
 #define FKTSIZE_printnum 0x00000092
-#define FKTADDR_printnum 0x0023ec90
+#define FKTADDR_printnum 0x0023ed10
 #define FKTSIZE_printStackTrace 0x000001a5
-#define FKTADDR_printStackTrace 0x00238e80
+#define FKTADDR_printStackTrace 0x00238eb0
 #define FKTSIZE_printStackTraceNew 0x0000007f
-#define FKTADDR_printStackTraceNew 0x00238e00
+#define FKTADDR_printStackTraceNew 0x00238e30
 #define FKTSIZE_printstr 0x00000095
-#define FKTADDR_printstr 0x0023eb90
+#define FKTADDR_printstr 0x0023ec10
 #define FKTSIZE_printTraceFromCtx 0x00000085
-#define FKTADDR_printTraceFromCtx 0x002391f0
+#define FKTADDR_printTraceFromCtx 0x00239220
 #define FKTSIZE_printTraceFromStoredCtx 0x00000085
-#define FKTADDR_printTraceFromStoredCtx 0x00239280
+#define FKTADDR_printTraceFromStoredCtx 0x002392b0
+#define FKTSIZE_probe_serial 0x000000b9
+#define FKTADDR_probe_serial 0x002465e0
 #define FKTSIZE_profiler_end_calibration 0x00000013
-#define FKTADDR_profiler_end_calibration 0x00234f40
+#define FKTADDR_profiler_end_calibration 0x00234f70
 #define FKTSIZE_profiler_getAverageCyclesOfMethod 0x00000010
-#define FKTADDR_profiler_getAverageCyclesOfMethod 0x00234f60
+#define FKTADDR_profiler_getAverageCyclesOfMethod 0x00234f90
 #define FKTSIZE_profiler_isSampling 0x0000000a
-#define FKTADDR_profiler_isSampling 0x00234fd0
+#define FKTADDR_profiler_isSampling 0x00235000
 #define FKTSIZE_profiler_restart 0x00000022
-#define FKTADDR_profiler_restart 0x00234f00
+#define FKTADDR_profiler_restart 0x00234f30
 #define FKTSIZE_profiler_shell 0x00000033
-#define FKTADDR_profiler_shell 0x00234f70
+#define FKTADDR_profiler_shell 0x00234fa0
 #define FKTSIZE_profiler_start_calibration 0x00000008
-#define FKTADDR_profiler_start_calibration 0x00234f30
+#define FKTADDR_profiler_start_calibration 0x00234f60
 #define FKTSIZE_profiler_startSampling 0x00000008
-#define FKTADDR_profiler_startSampling 0x00234fb0
+#define FKTADDR_profiler_startSampling 0x00234fe0
 #define FKTSIZE_profiler_stopSampling 0x00000008
-#define FKTADDR_profiler_stopSampling 0x00234fc0
+#define FKTADDR_profiler_stopSampling 0x00234ff0
 #define FKTSIZE_promote_returned_service 0x000002fc
-#define FKTADDR_promote_returned_service 0x00210980
+#define FKTADDR_promote_returned_service 0x002109b0
 #define FKTSIZE_ptr2ObjectDesc 0x00000011
-#define FKTADDR_ptr2ObjectDesc 0x0021b440
+#define FKTADDR_ptr2ObjectDesc 0x0021b470
+#define FKTSIZE_put_cell 0x000000b4
+#define FKTADDR_put_cell 0x00247a00
 #define FKTSIZE_putchar 0x00000031
-#define FKTADDR_putchar 0x00246890
+#define FKTADDR_putchar 0x00246a60
 #define FKTSIZE_puts 0x00000031
-#define FKTADDR_puts 0x00246a20
+#define FKTADDR_puts 0x00246b30
 #define FKTSIZE_read 0x0000000a
-#define FKTADDR_read 0x0023d850
+#define FKTADDR_read 0x0023d890
 #define FKTSIZE_read_APIC_clock 0x00000056
-#define FKTADDR_read_APIC_clock 0x00242230
+#define FKTADDR_read_APIC_clock 0x00242310
 #define FKTSIZE_read_APIC_ticks 0x00000023
-#define FKTADDR_read_APIC_ticks 0x00242200
+#define FKTADDR_read_APIC_ticks 0x002422e0
 #define FKTSIZE_read_codefile 0x00000078
 #define FKTADDR_read_codefile 0x00202e50
 #define FKTSIZE_read_line 0x0000025b
-#define FKTADDR_read_line 0x00246ee0
+#define FKTADDR_read_line 0x002470f0
 #define FKTSIZE_readline 0x0000003b
-#define FKTADDR_readline 0x0023a2a0
+#define FKTADDR_readline 0x0023a2d0
 #define FKTSIZE_receive_dep 0x0000002d
-#define FKTADDR_receive_dep 0x0020bbb0
+#define FKTADDR_receive_dep 0x0020bbe0
 #define FKTSIZE_receive_portal_init 0x00000028
-#define FKTADDR_receive_portal_init 0x00212110
+#define FKTADDR_receive_portal_init 0x00212140
 #define FKTSIZE_receive_portalcall 0x00000e16
-#define FKTADDR_receive_portalcall 0x0020fb60
+#define FKTADDR_receive_portalcall 0x0020fb90
 #define FKTSIZE_receiveDomainDEP 0x00000019
 #define FKTADDR_receiveDomainDEP 0x00209c00
 #define FKTSIZE_register_HLScheduler 0x000000cd
-#define FKTADDR_register_HLScheduler 0x002353d0
+#define FKTADDR_register_HLScheduler 0x00235400
 #define FKTSIZE_registerPortal 0x000000c1
-#define FKTADDR_registerPortal 0x00234830
+#define FKTADDR_registerPortal 0x00234860
 #define FKTSIZE_reinit_service_thread 0x000000ac
-#define FKTADDR_reinit_service_thread 0x00212140
+#define FKTADDR_reinit_service_thread 0x00212170
 #define FKTSIZE_remote_SMPcpuManager_dump 0x0000003b
-#define FKTADDR_remote_SMPcpuManager_dump 0x00235560
+#define FKTADDR_remote_SMPcpuManager_dump 0x00235590
 #define FKTSIZE_remote_SMPcpuManager_register_Scheduler 0x00000051
-#define FKTADDR_remote_SMPcpuManager_register_Scheduler 0x00235b20
+#define FKTADDR_remote_SMPcpuManager_register_Scheduler 0x00235b50
 #define FKTSIZE_repatchMethodSymbols 0x00000380
 #define FKTADDR_repatchMethodSymbols 0x00207890
 #define FKTSIZE_reschedule 0x0000001f
 #define FKTADDR_reschedule 0x00209c20
 #define FKTSIZE_restartCopy 0x00000040
-#define FKTADDR_restartCopy 0x00211740
+#define FKTADDR_restartCopy 0x00211770
 #define FKTSIZE_restartCopy0 0x000000ad
-#define FKTADDR_restartCopy0 0x00211690
+#define FKTADDR_restartCopy0 0x002116c0
 #define FKTSIZE_return_from_java0 0x00000002
 #define FKTADDR_return_from_java0 0x00200792
 #define FKTSIZE_return_from_java1 0x00000003
@@ -2055,11 +2075,11 @@ struct symbols_s {
 #define FKTSIZE_return_from_java2 0x00000004
 #define FKTADDR_return_from_java2 0x00200790
 #define FKTSIZE_return_to_continue_thread 0x0000000a
-#define FKTADDR_return_to_continue_thread 0x00222840
+#define FKTADDR_return_to_continue_thread 0x00222870
 #define FKTSIZE_returnfrom_oneshot 0x000000a5
-#define FKTADDR_returnfrom_oneshot 0x00216ef0
+#define FKTADDR_returnfrom_oneshot 0x00216f20
 #define FKTSIZE_runq_init 0x00000076
-#define FKTADDR_runq_init 0x00217320
+#define FKTADDR_runq_init 0x00217350
 #define FKTSIZE_save 0x000000bd
 #define FKTADDR_save 0x00209cd0
 #define FKTSIZE_save_context 0x00000020
@@ -2069,271 +2089,275 @@ struct symbols_s {
 #define FKTSIZE_save_timer 0x000000bd
 #define FKTADDR_save_timer 0x00209d90
 #define FKTSIZE_scan_class_org 0x000000ae
-#define FKTADDR_scan_class_org 0x00220a60
+#define FKTADDR_scan_class_org 0x00220a90
 #define FKTSIZE_Sched_activate_interrupt_thread 0x00000008
-#define FKTADDR_Sched_activate_interrupt_thread 0x00218a20
+#define FKTADDR_Sched_activate_interrupt_thread 0x00218a50
 #define FKTSIZE_Sched_block 0x0000009a
-#define FKTADDR_Sched_block 0x0020f9d0
+#define FKTADDR_Sched_block 0x0020fa00
 #define FKTSIZE_Sched_block_portal_sender 0x0000007b
-#define FKTADDR_Sched_block_portal_sender 0x00218560
+#define FKTADDR_Sched_block_portal_sender 0x00218590
 #define FKTSIZE_Sched_blocked 0x00000137
-#define FKTADDR_Sched_blocked 0x00217ad0
+#define FKTADDR_Sched_blocked 0x00217b00
 #define FKTSIZE_Sched_blockedInPortalCall 0x00000137
-#define FKTADDR_Sched_blockedInPortalCall 0x00217fe0
+#define FKTADDR_Sched_blockedInPortalCall 0x00218010
 #define FKTSIZE_Sched_created 0x0000019e
-#define FKTADDR_Sched_created 0x00218120
+#define FKTADDR_Sched_created 0x00218150
 #define FKTSIZE_Sched_deactivate_interrupt_thread 0x00000008
-#define FKTADDR_Sched_deactivate_interrupt_thread 0x00218a30
+#define FKTADDR_Sched_deactivate_interrupt_thread 0x00218a60
 #define FKTSIZE_Sched_destroy_switch_to_nextThread 0x0000001f
-#define FKTADDR_Sched_destroy_switch_to_nextThread 0x00218a00
+#define FKTADDR_Sched_destroy_switch_to_nextThread 0x00218a30
 #define FKTSIZE_Sched_destroy_switchTo 0x00000200
-#define FKTADDR_Sched_destroy_switchTo 0x00218a90
+#define FKTADDR_Sched_destroy_switchTo 0x00218ac0
 #define FKTSIZE_Sched_destroyed 0x00000137
-#define FKTADDR_Sched_destroyed 0x00217c10
+#define FKTADDR_Sched_destroyed 0x00217c40
 #define FKTSIZE_Sched_domainLeave 0x00000067
-#define FKTADDR_Sched_domainLeave 0x002190e0
+#define FKTADDR_Sched_domainLeave 0x00219110
 #define FKTSIZE_Sched_DomainTerminated 0x00000022
-#define FKTADDR_Sched_DomainTerminated 0x00219150
+#define FKTADDR_Sched_DomainTerminated 0x00219180
 #define FKTSIZE_Sched_GCdestroyed 0x00000137
-#define FKTADDR_Sched_GCdestroyed 0x00217ea0
+#define FKTADDR_Sched_GCdestroyed 0x00217ed0
 #define FKTSIZE_Sched_GCunblocked 0x00000145
-#define FKTADDR_Sched_GCunblocked 0x00217d50
+#define FKTADDR_Sched_GCunblocked 0x00217d80
 #define FKTSIZE_Sched_locked_blockedInPortalCall 0x0000003b
-#define FKTADDR_Sched_locked_blockedInPortalCall 0x00218520
+#define FKTADDR_Sched_locked_blockedInPortalCall 0x00218550
 #define FKTSIZE_Sched_locked_created 0x00000045
-#define FKTADDR_Sched_locked_created 0x002184d0
+#define FKTADDR_Sched_locked_created 0x00218500
 #define FKTSIZE_Sched_locked_portalCalled 0x00000041
-#define FKTADDR_Sched_locked_portalCalled 0x00218a40
+#define FKTADDR_Sched_locked_portalCalled 0x00218a70
 #define FKTSIZE_Sched_portal_destroy_handoff_to_sender 0x0000005b
-#define FKTADDR_Sched_portal_destroy_handoff_to_sender 0x002189a0
+#define FKTADDR_Sched_portal_destroy_handoff_to_sender 0x002189d0
 #define FKTSIZE_Sched_portal_handoff_to_receiver 0x00000114
-#define FKTADDR_Sched_portal_handoff_to_receiver 0x00218660
+#define FKTADDR_Sched_portal_handoff_to_receiver 0x00218690
 #define FKTSIZE_Sched_portal_handoff_to_sender 0x000000b1
-#define FKTADDR_Sched_portal_handoff_to_sender 0x002188e0
+#define FKTADDR_Sched_portal_handoff_to_sender 0x00218910
 #define FKTSIZE_Sched_portal_waitfor_sender 0x0000007b
-#define FKTADDR_Sched_portal_waitfor_sender 0x002185e0
+#define FKTADDR_Sched_portal_waitfor_sender 0x00218610
 #define FKTSIZE_Sched_portalCalled 0x0000011d
-#define FKTADDR_Sched_portalCalled 0x00218780
+#define FKTADDR_Sched_portalCalled 0x002187b0
 #define FKTSIZE_Sched_startGCThread 0x0000037c
-#define FKTADDR_Sched_startGCThread 0x00218d60
+#define FKTADDR_Sched_startGCThread 0x00218d90
 #define FKTSIZE_Sched_switch_to_nextThread 0x00000063
-#define FKTADDR_Sched_switch_to_nextThread 0x00219180
+#define FKTADDR_Sched_switch_to_nextThread 0x002191b0
 #define FKTSIZE_Sched_switchTo 0x0000000b
 #define FKTADDR_Sched_switchTo 0x002006b0
 #define FKTSIZE_Sched_switchToGCThread 0x0000000b
 #define FKTADDR_Sched_switchToGCThread 0x002006c0
 #define FKTSIZE_Sched_unblocked 0x00000145
-#define FKTADDR_Sched_unblocked 0x00217930
+#define FKTADDR_Sched_unblocked 0x00217960
 #define FKTSIZE_Sched_yielded 0x00000137
-#define FKTADDR_Sched_yielded 0x002177c0
+#define FKTADDR_Sched_yielded 0x002177f0
 #define FKTSIZE_scheduler_blockAndEnableThreadSwitching 0x00000041
-#define FKTADDR_scheduler_blockAndEnableThreadSwitching 0x002350a0
+#define FKTADDR_scheduler_blockAndEnableThreadSwitching 0x002350d0
 #define FKTSIZE_scheduler_disableThreadSwitching 0x00000022
-#define FKTADDR_scheduler_disableThreadSwitching 0x00235050
+#define FKTADDR_scheduler_disableThreadSwitching 0x00235080
 #define FKTSIZE_scheduler_enableThreadSwitching 0x00000020
-#define FKTADDR_scheduler_enableThreadSwitching 0x00235080
+#define FKTADDR_scheduler_enableThreadSwitching 0x002350b0
 #define FKTSIZE_scheduler_thread 0x0000001f
-#define FKTADDR_scheduler_thread 0x0021a500
+#define FKTADDR_scheduler_thread 0x0021a530
+#define FKTSIZE_scroll 0x000000f4
+#define FKTADDR_scroll 0x00247ac0
 #define FKTSIZE_send_binary 0x0000004d
-#define FKTADDR_send_binary 0x0023d5c0
+#define FKTADDR_send_binary 0x0023d600
 #define FKTSIZE_send_IPI 0x00000078
-#define FKTADDR_send_IPI 0x00241e20
+#define FKTADDR_send_IPI 0x00241f00
 #define FKTSIZE_send_name 0x0000007b
-#define FKTADDR_send_name 0x0023d1c0
+#define FKTADDR_send_name 0x0023d200
 #define FKTSIZE_ser_breakpoint_ex 0x00000112
-#define FKTADDR_ser_breakpoint_ex 0x00246770
-#define FKTSIZE_ser_dump 0x000000a7
-#define FKTADDR_ser_dump 0x00246dd0
+#define FKTADDR_ser_breakpoint_ex 0x00246940
+#define FKTSIZE_ser_dump 0x00000065
+#define FKTADDR_ser_dump 0x00247020
 #define FKTSIZE_ser_enable_break 0x00000141
-#define FKTADDR_ser_enable_break 0x00246620
+#define FKTADDR_ser_enable_break 0x002467f0
 #define FKTSIZE_ser_getchar 0x000000d3
-#define FKTADDR_ser_getchar 0x00247140
+#define FKTADDR_ser_getchar 0x00247350
 #define FKTSIZE_ser_getdata 0x00000054
-#define FKTADDR_ser_getdata 0x00246e80
+#define FKTADDR_ser_getdata 0x00247090
 #define FKTSIZE_ser_putc 0x00000035
-#define FKTADDR_ser_putc 0x00247220
-#define FKTSIZE_ser_putchar 0x00000146
-#define FKTADDR_ser_putchar 0x002468d0
-#define FKTSIZE_ser_trygetchar 0x0000006f
-#define FKTADDR_ser_trygetchar 0x00246d60
-#define FKTSIZE_ser_waitforchar 0x00000082
-#define FKTADDR_ser_waitforchar 0x00246cd0
+#define FKTADDR_ser_putc 0x00247430
+#define FKTSIZE_ser_putchar 0x00000087
+#define FKTADDR_ser_putchar 0x00246aa0
+#define FKTSIZE_ser_trygetchar 0x00000084
+#define FKTADDR_ser_trygetchar 0x00246f90
+#define FKTSIZE_ser_waitforchar 0x00000095
+#define FKTADDR_ser_waitforchar 0x00246ef0
+#define FKTSIZE_serial_present 0x00000017
+#define FKTADDR_serial_present 0x00246360
 #define FKTSIZE_service_decRefcount 0x00000069
-#define FKTADDR_service_decRefcount 0x002123c0
+#define FKTADDR_service_decRefcount 0x002123f0
 #define FKTSIZE_service_incRefcount 0x00000056
-#define FKTADDR_service_incRefcount 0x00212210
+#define FKTADDR_service_incRefcount 0x00212240
 #define FKTSIZE_set_APIC_clock 0x0000003f
-#define FKTADDR_set_APIC_clock 0x00242160
+#define FKTADDR_set_APIC_clock 0x00242240
 #define FKTSIZE_set_APIC_ICR 0x00000058
-#define FKTADDR_set_APIC_ICR 0x00241dc0
+#define FKTADDR_set_APIC_ICR 0x00241ea0
 #define FKTSIZE_set_APIC_ticks 0x0000002f
-#define FKTADDR_set_APIC_ticks 0x002421d0
+#define FKTADDR_set_APIC_ticks 0x002422b0
 #define FKTSIZE_set_b0 0x00000066
-#define FKTADDR_set_b0 0x00240210
+#define FKTADDR_set_b0 0x00240290
 #define FKTSIZE_set_b1 0x00000060
-#define FKTADDR_set_b1 0x00240280
+#define FKTADDR_set_b1 0x00240300
 #define FKTSIZE_set_breakpoint 0x00000074
 #define FKTADDR_set_breakpoint 0x00208c60
 #define FKTSIZE_set_current 0x0000007d
-#define FKTADDR_set_current 0x0020a140
+#define FKTADDR_set_current 0x0020a170
 #define FKTSIZE_set_dr0 0x0000000e
-#define FKTADDR_set_dr0 0x002402e0
+#define FKTADDR_set_dr0 0x00240360
 #define FKTSIZE_set_dr1 0x0000000e
-#define FKTADDR_set_dr1 0x00240320
+#define FKTADDR_set_dr1 0x002403a0
 #define FKTSIZE_set_dr6 0x0000000e
-#define FKTADDR_set_dr6 0x00240200
+#define FKTADDR_set_dr6 0x00240280
 #define FKTSIZE_set_dr7 0x0000000e
-#define FKTADDR_set_dr7 0x00240310
+#define FKTADDR_set_dr7 0x00240390
 #define FKTSIZE_set_irq_destination 0x000000d6
-#define FKTADDR_set_irq_destination 0x00242b60
+#define FKTADDR_set_irq_destination 0x00242c40
 #define FKTSIZE_set_message 0x0000000b
 #define FKTADDR_set_message 0x00208c40
 #define FKTSIZE_set_processor_id 0x00000035
-#define FKTADDR_set_processor_id 0x00241d20
+#define FKTADDR_set_processor_id 0x00241e00
 #define FKTSIZE_setCodeStart 0x00000113
 #define FKTADDR_setCodeStart 0x00206fc0
 #define FKTSIZE_setIRQdest 0x0000005b
-#define FKTADDR_setIRQdest 0x00241d60
+#define FKTADDR_setIRQdest 0x00241e40
 #define FKTSIZE_setObjFlags 0x00000014
 #define FKTADDR_setObjFlags 0x00202e30
 #define FKTSIZE_setObjMagic 0x00000014
-#define FKTADDR_setObjMagic 0x0021b480
+#define FKTADDR_setObjMagic 0x0021b4b0
 #define FKTSIZE_setThreadName 0x000000ce
 #define FKTADDR_setThreadName 0x002097e0
 #define FKTSIZE_setTimer 0x00000087
-#define FKTADDR_setTimer 0x0020ba00
+#define FKTADDR_setTimer 0x0020ba30
 #define FKTSIZE_setup_APIC_LVTT 0x0000009e
-#define FKTADDR_setup_APIC_LVTT 0x002420c0
+#define FKTADDR_setup_APIC_LVTT 0x002421a0
 #define FKTSIZE_setup_APIC_LVTT_remote 0x00000027
-#define FKTADDR_setup_APIC_LVTT_remote 0x002421a0
+#define FKTADDR_setup_APIC_LVTT_remote 0x00242280
 #define FKTSIZE_setup_IO_APIC 0x00000134
-#define FKTADDR_setup_IO_APIC 0x00242cb0
+#define FKTADDR_setup_IO_APIC 0x00242d90
 #define FKTSIZE_setup_IO_APIC_irqs 0x00000240
-#define FKTADDR_setup_IO_APIC_irqs 0x00243010
+#define FKTADDR_setup_IO_APIC_irqs 0x002430f0
 #define FKTSIZE_setup_ioapic_IDs_from_mpt 0x00000177
-#define FKTADDR_setup_ioapic_IDs_from_mpt 0x00242e90
+#define FKTADDR_setup_ioapic_IDs_from_mpt 0x00242f70
 #define FKTSIZE_setup_smp_startup_entry 0x00000045
-#define FKTADDR_setup_smp_startup_entry 0x00245690
+#define FKTADDR_setup_smp_startup_entry 0x00245770
 #define FKTSIZE_sharedLib2Lib 0x0000009f
 #define FKTADDR_sharedLib2Lib 0x00202010
 #define FKTSIZE_shl 0x0000007c
-#define FKTADDR_shl 0x0023f6c0
+#define FKTADDR_shl 0x0023f740
 #define FKTSIZE_should_not_be_called 0x0000001f
 #define FKTADDR_should_not_be_called 0x002066b0
 #define FKTSIZE_sizeCoreSymbol 0x00000096
-#define FKTADDR_sizeCoreSymbol 0x002473c0
+#define FKTADDR_sizeCoreSymbol 0x00247e00
 #define FKTSIZE_smp_boot_cpus 0x0000011f
-#define FKTADDR_smp_boot_cpus 0x00244eb0
+#define FKTADDR_smp_boot_cpus 0x00244f90
 #define FKTSIZE_smp_call_function 0x0000013f
-#define FKTADDR_smp_call_function 0x00245850
+#define FKTADDR_smp_call_function 0x00245930
 #define FKTSIZE_smp_callin 0x00000119
-#define FKTADDR_smp_callin 0x00245050
+#define FKTADDR_smp_callin 0x00245130
 #define FKTSIZE_smp_delay 0x00000041
-#define FKTADDR_smp_delay 0x00245740
+#define FKTADDR_smp_delay 0x00245820
 #define FKTSIZE_smp_detect 0x00000129
-#define FKTADDR_smp_detect 0x00243990
+#define FKTADDR_smp_detect 0x00243a70
 #define FKTSIZE_smp_get_base_memory_kb 0x00000081
-#define FKTADDR_smp_get_base_memory_kb 0x00243ac0
+#define FKTADDR_smp_get_base_memory_kb 0x00243ba0
 #define FKTSIZE_smp_idle_threads_init 0x000000d9
 #define FKTADDR_smp_idle_threads_init 0x00209f40
 #define FKTSIZE_smp_init 0x0000004c
-#define FKTADDR_smp_init 0x00244e60
+#define FKTADDR_smp_init 0x00244f40
 #define FKTSIZE_smp_read_madt_processors 0x0000023e
-#define FKTADDR_smp_read_madt_processors 0x00243d50
+#define FKTADDR_smp_read_madt_processors 0x00243e30
 #define FKTSIZE_smp_read_mpct 0x000007e9
-#define FKTADDR_smp_read_mpct 0x002442b0
+#define FKTADDR_smp_read_mpct 0x00244390
 #define FKTSIZE_smp_scheduler_init 0x000000ad
-#define FKTADDR_smp_scheduler_init 0x00217530
+#define FKTADDR_smp_scheduler_init 0x00217560
 #define FKTSIZE_smp_search_config 0x000001f5
-#define FKTADDR_smp_search_config 0x00243b50
+#define FKTADDR_smp_search_config 0x00243c30
 #define FKTSIZE_SMPcpuManager_dump 0x000000be
-#define FKTADDR_SMPcpuManager_dump 0x002354a0
+#define FKTADDR_SMPcpuManager_dump 0x002354d0
 #define FKTSIZE_SMPcpuManager_getCPU 0x000000fc
-#define FKTADDR_SMPcpuManager_getCPU 0x00235920
+#define FKTADDR_SMPcpuManager_getCPU 0x00235950
 #define FKTSIZE_SMPcpuManager_getCPUState 0x00000022
-#define FKTADDR_SMPcpuManager_getCPUState 0x002357e0
+#define FKTADDR_SMPcpuManager_getCPUState 0x00235810
 #define FKTSIZE_SMPcpuManager_getMyCPU 0x0000009b
-#define FKTADDR_SMPcpuManager_getMyCPU 0x00235810
+#define FKTADDR_SMPcpuManager_getMyCPU 0x00235840
 #define FKTSIZE_SMPcpuManager_getNumCPUs 0x00000061
-#define FKTADDR_SMPcpuManager_getNumCPUs 0x002358b0
+#define FKTADDR_SMPcpuManager_getNumCPUs 0x002358e0
 #define FKTSIZE_SMPcpuManager_mutex_create 0x00000024
-#define FKTADDR_SMPcpuManager_mutex_create 0x00235aa0
+#define FKTADDR_SMPcpuManager_mutex_create 0x00235ad0
 #define FKTSIZE_SMPcpuManager_register_HLScheduler 0x000000a1
-#define FKTADDR_SMPcpuManager_register_HLScheduler 0x00235ca0
+#define FKTADDR_SMPcpuManager_register_HLScheduler 0x00235cd0
 #define FKTSIZE_SMPcpuManager_register_LLScheduler 0x0000014e
-#define FKTADDR_SMPcpuManager_register_LLScheduler 0x00235160
+#define FKTADDR_SMPcpuManager_register_LLScheduler 0x00235190
 #define FKTSIZE_SMPcpuManager_sendIPI 0x00000074
-#define FKTADDR_SMPcpuManager_sendIPI 0x00235a20
+#define FKTADDR_SMPcpuManager_sendIPI 0x00235a50
 #define FKTSIZE_SMPcpuManager_start 0x00000066
-#define FKTADDR_SMPcpuManager_start 0x002356f0
+#define FKTADDR_SMPcpuManager_start 0x00235720
 #define FKTSIZE_SMPcpuManager_swap_HLScheduler 0x000000a3
-#define FKTADDR_SMPcpuManager_swap_HLScheduler 0x002355a0
+#define FKTADDR_SMPcpuManager_swap_HLScheduler 0x002355d0
 #define FKTSIZE_SMPcpuManager_test 0x00000022
-#define FKTADDR_SMPcpuManager_test 0x00235650
+#define FKTADDR_SMPcpuManager_test 0x00235680
 #define FKTSIZE_SMPcpuManager_test_setAPICTimer 0x0000003c
-#define FKTADDR_SMPcpuManager_test_setAPICTimer 0x002356b0
+#define FKTADDR_SMPcpuManager_test_setAPICTimer 0x002356e0
 #define FKTSIZE_SMPcpuManager_test2 0x00000022
-#define FKTADDR_SMPcpuManager_test2 0x00235680
+#define FKTADDR_SMPcpuManager_test2 0x002356b0
 #define FKTSIZE_SMPcpuManager_unblock 0x0000007c
-#define FKTADDR_SMPcpuManager_unblock 0x00235760
+#define FKTADDR_SMPcpuManager_unblock 0x00235790
 #define FKTSIZE_SMPcpuManager_unregister_HLScheduler 0x00000104
-#define FKTADDR_SMPcpuManager_unregister_HLScheduler 0x00235b90
+#define FKTADDR_SMPcpuManager_unregister_HLScheduler 0x00235bc0
 #define FKTSIZE_snprintf 0x00000028
-#define FKTADDR_snprintf 0x0023ed30
+#define FKTADDR_snprintf 0x0023edb0
 #define FKTSIZE_softint_handler 0x00000032
 #define FKTADDR_softint_handler 0x00209c40
 #define FKTSIZE_specialAllocArray 0x00000094
-#define FKTADDR_specialAllocArray 0x0021d500
+#define FKTADDR_specialAllocArray 0x0021d530
 #define FKTSIZE_specialAllocClass 0x000000ca
 #define FKTADDR_specialAllocClass 0x00200db0
 #define FKTSIZE_specialAllocCPUDesc 0x000000ba
-#define FKTADDR_specialAllocCPUDesc 0x0021d3a0
+#define FKTADDR_specialAllocCPUDesc 0x0021d3d0
 #define FKTSIZE_specialAllocDomainDesc 0x00000137
-#define FKTADDR_specialAllocDomainDesc 0x0020a7d0
+#define FKTADDR_specialAllocDomainDesc 0x0020a800
 #define FKTSIZE_specialAllocObject 0x00000043
-#define FKTADDR_specialAllocObject 0x0021d4b0
+#define FKTADDR_specialAllocObject 0x0021d4e0
 #define FKTSIZE_specialAllocStaticFields 0x00000031
-#define FKTADDR_specialAllocStaticFields 0x0021d890
+#define FKTADDR_specialAllocStaticFields 0x0021d8c0
 #define FKTSIZE_spin_lock 0x0000001b
 #define FKTADDR_spin_lock 0x00209690
 #define FKTSIZE_spin_trylock 0x00000025
-#define FKTADDR_spin_trylock 0x00234660
+#define FKTADDR_spin_trylock 0x00234690
 #define FKTSIZE_spin_unlock 0x0000000e
 #define FKTADDR_spin_unlock 0x002097a0
 #define FKTSIZE_sprintf 0x00000025
-#define FKTADDR_sprintf 0x0023e7a0
+#define FKTADDR_sprintf 0x0023e7e0
 #define FKTSIZE_sprintnum 0x0000008d
-#define FKTADDR_sprintnum 0x0020b970
+#define FKTADDR_sprintnum 0x0020b9a0
 #define FKTSIZE_stack_push 0x0000001f
-#define FKTADDR_stack_push 0x002121f0
+#define FKTADDR_stack_push 0x00212220
 #define FKTSIZE_stackMap 0x0000000b
 #define FKTADDR_stackMap 0x00207200
 #define FKTSIZE_start_domain_zero 0x000007aa
-#define FKTADDR_start_domain_zero 0x0020c400
+#define FKTADDR_start_domain_zero 0x0020c430
 #define FKTSIZE_start_initial_thread 0x000005ec
-#define FKTADDR_start_initial_thread 0x0022b6c0
+#define FKTADDR_start_initial_thread 0x0022b6f0
 #define FKTSIZE_start_irq_thread 0x0000001f
-#define FKTADDR_start_irq_thread 0x0022e250
+#define FKTADDR_start_irq_thread 0x0022e280
 #define FKTSIZE_start_notify_thread 0x0000011c
-#define FKTADDR_start_notify_thread 0x002122a0
+#define FKTADDR_start_notify_thread 0x002122d0
 #define FKTSIZE_start_secondary 0x00000079
-#define FKTADDR_start_secondary 0x00244fd0
+#define FKTADDR_start_secondary 0x002450b0
 #define FKTSIZE_start_thread_using_code1 0x00000159
-#define FKTADDR_start_thread_using_code1 0x00216fa0
+#define FKTADDR_start_thread_using_code1 0x00216fd0
 #define FKTSIZE_start_thread_using_entry 0x00000083
-#define FKTADDR_start_thread_using_entry 0x00229c20
+#define FKTADDR_start_thread_using_entry 0x00229c50
 #define FKTSIZE_sti 0x00000006
-#define FKTADDR_sti 0x0020cbb0
+#define FKTADDR_sti 0x0020cbe0
 #define FKTSIZE_stop_this_cpu 0x000000a5
-#define FKTADDR_stop_this_cpu 0x00245790
+#define FKTADDR_stop_this_cpu 0x00245870
 #define FKTSIZE_strcat 0x00000051
-#define FKTADDR_strcat 0x0023dc20
+#define FKTADDR_strcat 0x0023dc60
 #define FKTSIZE_strchr 0x00000044
-#define FKTADDR_strchr 0x0023e8c0
+#define FKTADDR_strchr 0x0023e900
 #define FKTSIZE_strcmp 0x0000006d
-#define FKTADDR_strcmp 0x0023e7d0
+#define FKTADDR_strcmp 0x0023e810
 #define FKTSIZE_strcpy 0x0000003c
-#define FKTADDR_strcpy 0x0023dbe0
+#define FKTADDR_strcpy 0x0023dc20
 #define FKTSIZE_string_CompareChar 0x00000047
 #define FKTADDR_string_CompareChar 0x002029a0
 #define FKTSIZE_string_Length 0x00000011
@@ -2343,35 +2367,35 @@ struct symbols_s {
 #define FKTSIZE_stringToChar 0x00000044
 #define FKTADDR_stringToChar 0x00202a50
 #define FKTSIZE_strlen 0x0000002f
-#define FKTADDR_strlen 0x0023dbb0
+#define FKTADDR_strlen 0x0023dbf0
 #define FKTSIZE_strncmp 0x0000007e
-#define FKTADDR_strncmp 0x0023e840
+#define FKTADDR_strncmp 0x0023e880
 #define FKTSIZE_strncpy 0x00000071
-#define FKTADDR_strncpy 0x0023e910
+#define FKTADDR_strncpy 0x0023e950
 #define FKTSIZE_strtod 0x00000025
-#define FKTADDR_strtod 0x0023db80
+#define FKTADDR_strtod 0x0023dbc0
 #define FKTSIZE_strtok 0x00000107
-#define FKTADDR_strtok 0x0023ee00
+#define FKTADDR_strtok 0x0023ee80
 #define FKTSIZE_strtol 0x0000027d
-#define FKTADDR_strtol 0x0023d870
+#define FKTADDR_strtol 0x0023d8b0
 #define FKTSIZE_strtoul 0x00000183
-#define FKTADDR_strtoul 0x0023ef10
+#define FKTADDR_strtoul 0x0023ef90
 #define FKTSIZE_switch_to 0x000000fb
-#define FKTADDR_switch_to 0x0020a1c0
+#define FKTADDR_switch_to 0x0020a1f0
 #define FKTSIZE_switch_to_nextDomain 0x0000000b
 #define FKTADDR_switch_to_nextDomain 0x002006a0
 #define FKTSIZE_switch_to_nextThread 0x0000000b
 #define FKTADDR_switch_to_nextThread 0x00200690
-#define FKTSIZE_sys_panic 0x00000217
-#define FKTADDR_sys_panic 0x0020b5f0
+#define FKTSIZE_sys_panic 0x0000021f
+#define FKTADDR_sys_panic 0x0020b620
 #define FKTSIZE_terminateDomain 0x00000022
-#define FKTADDR_terminateDomain 0x0020b490
+#define FKTADDR_terminateDomain 0x0020b4c0
 #define FKTSIZE_terminateThread 0x0000004c
 #define FKTADDR_terminateThread 0x00209640
 #define FKTSIZE_terminateThread_internal 0x000000e8
 #define FKTADDR_terminateThread_internal 0x002096b0
 #define FKTSIZE_test_and_set_bit 0x00000021
-#define FKTADDR_test_and_set_bit 0x0023ec60
+#define FKTADDR_test_and_set_bit 0x0023ece0
 #define FKTSIZE_test_irq_missed 0x00000058
 #define FKTADDR_test_irq_missed 0x00208d00
 #define FKTSIZE_test_irq_no 0x00000005
@@ -2379,23 +2403,23 @@ struct symbols_s {
 #define FKTSIZE_test_irq_yes 0x00000005
 #define FKTADDR_test_irq_yes 0x00208cf0
 #define FKTSIZE_test_static 0x00000090
-#define FKTADDR_test_static 0x0020d950
+#define FKTADDR_test_static 0x0020d980
 #define FKTSIZE_testCheckSumAndVersion 0x000000d8
 #define FKTADDR_testCheckSumAndVersion 0x002062a0
 #define FKTSIZE_testHashKey 0x0000008e
 #define FKTADDR_testHashKey 0x00201ee0
 #define FKTSIZE_thawDomain 0x00000022
-#define FKTADDR_thawDomain 0x0020b4f0
+#define FKTADDR_thawDomain 0x0020b520
 #define FKTSIZE_thread_exit 0x0000002e
 #define FKTADDR_thread_exit 0x00208db0
 #define FKTSIZE_thread_inc_current_stack 0x00000022
 #define FKTADDR_thread_inc_current_stack 0x002092f0
 #define FKTSIZE_thread_prepare_to_copy 0x000000a7
-#define FKTADDR_thread_prepare_to_copy 0x0020a2c0
+#define FKTADDR_thread_prepare_to_copy 0x0020a2f0
 #define FKTSIZE_thread_profile_irq 0x00000008
-#define FKTADDR_thread_profile_irq 0x00238d20
+#define FKTADDR_thread_profile_irq 0x00238d50
 #define FKTSIZE_thread2CPUState 0x00000027
-#define FKTADDR_thread2CPUState 0x00217900
+#define FKTADDR_thread2CPUState 0x00217930
 #define FKTSIZE_threadblock 0x00000039
 #define FKTADDR_threadblock 0x00209a40
 #define FKTSIZE_ThreadDesc2ObjectDesc 0x0000000e
@@ -2403,261 +2427,265 @@ struct symbols_s {
 #define FKTSIZE_threads_init 0x000000b7
 #define FKTADDR_threads_init 0x00209e50
 #define FKTSIZE_threads_profile_init 0x00000025
-#define FKTADDR_threads_profile_init 0x00238d30
+#define FKTADDR_threads_profile_init 0x00238d60
 #define FKTSIZE_threadunblock 0x000000b4
 #define FKTADDR_threadunblock 0x00209940
 #define FKTSIZE_threadyield 0x00000081
 #define FKTADDR_threadyield 0x002098b0
 #define FKTSIZE_throw_ArithmeticException 0x00000060
-#define FKTADDR_throw_ArithmeticException 0x00215b30
+#define FKTADDR_throw_ArithmeticException 0x00215b60
 #define FKTSIZE_throw_ArrayIndexOutOfBounds 0x00000060
-#define FKTADDR_throw_ArrayIndexOutOfBounds 0x00215a90
+#define FKTADDR_throw_ArrayIndexOutOfBounds 0x00215ac0
 #define FKTSIZE_throw_exception 0x00000366
-#define FKTADDR_throw_exception 0x002156b0
+#define FKTADDR_throw_exception 0x002156e0
 #define FKTSIZE_throw_IndexOutOfBounds 0x00000060
-#define FKTADDR_throw_IndexOutOfBounds 0x00215a30
+#define FKTADDR_throw_IndexOutOfBounds 0x00215a60
 #define FKTSIZE_throw_NullPointerException 0x00000060
-#define FKTADDR_throw_NullPointerException 0x00215650
+#define FKTADDR_throw_NullPointerException 0x00215680
 #define FKTSIZE_throw_OutOfMemoryError 0x00000008
-#define FKTADDR_throw_OutOfMemoryError 0x00215a20
+#define FKTADDR_throw_OutOfMemoryError 0x00215a50
 #define FKTSIZE_throw_RuntimeException 0x00000008
-#define FKTADDR_throw_RuntimeException 0x00215640
+#define FKTADDR_throw_RuntimeException 0x00215670
 #define FKTSIZE_throw_StackOverflowError 0x00000039
-#define FKTADDR_throw_StackOverflowError 0x00215af0
+#define FKTADDR_throw_StackOverflowError 0x00215b20
 #define FKTSIZE_tiny_destroy_switch_to 0x0000002c
 #define FKTADDR_tiny_destroy_switch_to 0x002006d8
 #define FKTSIZE_tiny_switch_to 0x00000034
 #define FKTADDR_tiny_switch_to 0x002006d0
 #define FKTSIZE_traceme 0x0000001e
 #define FKTADDR_traceme 0x00200940
+#define FKTSIZE_transmit 0x000000a4
+#define FKTADDR_transmit 0x00246c90
 #define FKTSIZE_tryAllocChunk 0x00000089
-#define FKTADDR_tryAllocChunk 0x00226cb0
+#define FKTADDR_tryAllocChunk 0x00226ce0
 #define FKTSIZE_unblock_thread_using_code1 0x00000094
-#define FKTADDR_unblock_thread_using_code1 0x00217240
+#define FKTADDR_unblock_thread_using_code1 0x00217270
 #define FKTSIZE_uncaught_exception 0x000001b1
-#define FKTADDR_uncaught_exception 0x00216110
+#define FKTADDR_uncaught_exception 0x00216140
 #define FKTSIZE_undefIRQfunc 0x00000022
-#define FKTADDR_undefIRQfunc 0x0022e200
+#define FKTADDR_undefIRQfunc 0x0022e230
 #define FKTSIZE_untraceme 0x0000001e
 #define FKTADDR_untraceme 0x00200960
 #define FKTSIZE_useGrubFramebuffer 0x000000e7
-#define FKTADDR_useGrubFramebuffer 0x0022d770
+#define FKTADDR_useGrubFramebuffer 0x0022d7a0
 #define FKTSIZE_validate_code_ptr 0x000000a7
-#define FKTADDR_validate_code_ptr 0x002144d0
-#define FKTSIZE_vga_console_disable 0x0000001b
-#define FKTADDR_vga_console_disable 0x00246b20
-#define FKTSIZE_vga_console_init 0x00000064
-#define FKTADDR_vga_console_init 0x00246ab0
-#define FKTSIZE_vga_putc 0x0000018a
-#define FKTADDR_vga_putc 0x00246b40
+#define FKTADDR_validate_code_ptr 0x00214500
+#define FKTSIZE_vga_console_disable 0x00000026
+#define FKTADDR_vga_console_disable 0x00246c40
+#define FKTSIZE_vga_console_init 0x0000007f
+#define FKTADDR_vga_console_init 0x00246bc0
+#define FKTSIZE_vga_console_restore 0x0000001c
+#define FKTADDR_vga_console_restore 0x00246c70
+#define FKTSIZE_vga_putc 0x000001a9
+#define FKTADDR_vga_putc 0x00246d40
 #define FKTSIZE_vga_scroll 0x00000082
-#define FKTADDR_vga_scroll 0x00247260
+#define FKTADDR_vga_scroll 0x00247470
 #define FKTSIZE_vm_arraycopy 0x000003c6
-#define FKTADDR_vm_arraycopy 0x0020d2d0
+#define FKTADDR_vm_arraycopy 0x0020d300
 #define FKTSIZE_vm_arraycopy_left 0x00000043
-#define FKTADDR_vm_arraycopy_left 0x0020d900
+#define FKTADDR_vm_arraycopy_left 0x0020d930
 #define FKTSIZE_vm_arraycopy_right 0x00000259
-#define FKTADDR_vm_arraycopy_right 0x0020d6a0
+#define FKTADDR_vm_arraycopy_right 0x0020d6d0
 #define FKTSIZE_vm_breakpoint 0x0000003c
-#define FKTADDR_vm_breakpoint 0x0020dde0
+#define FKTADDR_vm_breakpoint 0x0020de10
 #define FKTSIZE_vm_checkcast 0x0000018d
-#define FKTADDR_vm_checkcast 0x0020d140
+#define FKTADDR_vm_checkcast 0x0020d170
 #define FKTSIZE_vm_getclassname 0x000000ed
-#define FKTADDR_vm_getclassname 0x0020de20
+#define FKTADDR_vm_getclassname 0x0020de50
 #define FKTSIZE_vm_getinstancesize 0x00000021
-#define FKTADDR_vm_getinstancesize 0x0020df30
+#define FKTADDR_vm_getinstancesize 0x0020df60
 #define FKTSIZE_vm_getnaming 0x0000001f
-#define FKTADDR_vm_getnaming 0x0020e540
+#define FKTADDR_vm_getnaming 0x0020e570
 #define FKTSIZE_vm_getStaticsAddr 0x00000063
-#define FKTADDR_vm_getStaticsAddr 0x0020da40
+#define FKTADDR_vm_getStaticsAddr 0x0020da70
 #define FKTSIZE_vm_getStaticsAddr2 0x0000006f
-#define FKTADDR_vm_getStaticsAddr2 0x0020dab0
+#define FKTADDR_vm_getStaticsAddr2 0x0020dae0
 #define FKTSIZE_vm_instanceof 0x00000126
-#define FKTADDR_vm_instanceof 0x0020ce20
+#define FKTADDR_vm_instanceof 0x0020ce50
 #define FKTSIZE_vm_isprimitive 0x00000021
-#define FKTADDR_vm_isprimitive 0x0020df60
+#define FKTADDR_vm_isprimitive 0x0020df90
 #define FKTSIZE_vm_monitorenter 0x00000028
-#define FKTADDR_vm_monitorenter 0x0020df90
+#define FKTADDR_vm_monitorenter 0x0020dfc0
 #define FKTSIZE_vm_monitorexit 0x00000028
-#define FKTADDR_vm_monitorexit 0x0020dfc0
+#define FKTADDR_vm_monitorexit 0x0020dff0
 #define FKTSIZE_vm_put_array_field32 0x0000009a
-#define FKTADDR_vm_put_array_field32 0x0020dd40
+#define FKTADDR_vm_put_array_field32 0x0020dd70
 #define FKTSIZE_vm_put_field32 0x00000137
-#define FKTADDR_vm_put_field32 0x0020db30
+#define FKTADDR_vm_put_field32 0x0020db60
 #define FKTSIZE_vm_put_static_field32 0x000000cc
-#define FKTADDR_vm_put_static_field32 0x0020dc70
+#define FKTADDR_vm_put_static_field32 0x0020dca0
 #define FKTSIZE_vm_test_cinit 0x00000052
-#define FKTADDR_vm_test_cinit 0x0020d9e0
+#define FKTADDR_vm_test_cinit 0x0020da10
 #define FKTSIZE_vm_unsupported 0x0000001f
-#define FKTADDR_vm_unsupported 0x0020e560
+#define FKTADDR_vm_unsupported 0x0020e590
 #define FKTSIZE_vmclass_equals 0x00000019
-#define FKTADDR_vmclass_equals 0x00235ef0
+#define FKTADDR_vmclass_equals 0x00235f20
 #define FKTSIZE_vmclass_getInstanceSize 0x00000033
-#define FKTADDR_vmclass_getInstanceSize 0x00235f10
+#define FKTADDR_vmclass_getInstanceSize 0x00235f40
 #define FKTSIZE_vmclass_getMethods 0x000000c6
-#define FKTADDR_vmclass_getMethods 0x00236020
+#define FKTADDR_vmclass_getMethods 0x00236050
 #define FKTSIZE_vmclass_getName 0x0000006a
-#define FKTADDR_vmclass_getName 0x00235e50
+#define FKTADDR_vmclass_getName 0x00235e80
 #define FKTSIZE_vmclass_isPrimitive 0x0000000a
-#define FKTADDR_vmclass_isPrimitive 0x00235ee0
+#define FKTADDR_vmclass_isPrimitive 0x00235f10
 #define FKTSIZE_vmclass_newInstance 0x000000cf
-#define FKTADDR_vmclass_newInstance 0x00235f50
+#define FKTADDR_vmclass_newInstance 0x00235f80
 #define FKTSIZE_vmmethod_getName 0x0000004c
-#define FKTADDR_vmmethod_getName 0x00236170
+#define FKTADDR_vmmethod_getName 0x002361a0
 #define FKTSIZE_vmmethod_getSignature 0x0000004c
-#define FKTADDR_vmmethod_getSignature 0x002361e0
+#define FKTADDR_vmmethod_getSignature 0x00236210
 #define FKTSIZE_vmmethod_invoke 0x000001f4
-#define FKTADDR_vmmethod_invoke 0x00236230
+#define FKTADDR_vmmethod_invoke 0x00236260
 #define FKTSIZE_vmobject_getFirstSubObject 0x00000045
-#define FKTADDR_vmobject_getFirstSubObject 0x00236730
+#define FKTADDR_vmobject_getFirstSubObject 0x00236760
 #define FKTSIZE_vmobject_getNextSubObject 0x00000047
-#define FKTADDR_vmobject_getNextSubObject 0x00236990
+#define FKTADDR_vmobject_getNextSubObject 0x002369c0
 #define FKTSIZE_vmobject_getPrimitiveData 0x0000002a
-#define FKTADDR_vmobject_getPrimitiveData 0x00236630
+#define FKTADDR_vmobject_getPrimitiveData 0x00236660
 #define FKTSIZE_vmobject_getString 0x000000cd
-#define FKTADDR_vmobject_getString 0x00236660
+#define FKTADDR_vmobject_getString 0x00236690
 #define FKTSIZE_vmobject_getVMClass 0x00000163
-#define FKTADDR_vmobject_getVMClass 0x002364a0
+#define FKTADDR_vmobject_getVMClass 0x002364d0
 #define FKTSIZE_vmSpecialAllocArray 0x00000070
-#define FKTADDR_vmSpecialAllocArray 0x0021d620
+#define FKTADDR_vmSpecialAllocArray 0x0021d650
 #define FKTSIZE_vmSpecialAllocMultiArray 0x0000007a
-#define FKTADDR_vmSpecialAllocMultiArray 0x0021d690
+#define FKTADDR_vmSpecialAllocMultiArray 0x0021d6c0
 #define FKTSIZE_vprintf 0x00000aba
-#define FKTADDR_vprintf 0x0023dce0
+#define FKTADDR_vprintf 0x0023dd20
 #define FKTSIZE_vsprintf 0x00000028
-#define FKTADDR_vsprintf 0x0023ec30
+#define FKTADDR_vsprintf 0x0023ecb0
 #define FKTSIZE_wait_8254_wraparound 0x0000004e
-#define FKTADDR_wait_8254_wraparound 0x00245b50
+#define FKTADDR_wait_8254_wraparound 0x00245c30
 #define FKTSIZE_wait_while_in_monitor 0x00000037
-#define FKTADDR_wait_while_in_monitor 0x0023cc90
+#define FKTADDR_wait_while_in_monitor 0x0023ccd0
 #define FKTSIZE_walkClass 0x000000ae
-#define FKTADDR_walkClass 0x00225db0
+#define FKTADDR_walkClass 0x00225de0
 #define FKTSIZE_walkInterrupHandlers 0x00000100
-#define FKTADDR_walkInterrupHandlers 0x002266c0
+#define FKTADDR_walkInterrupHandlers 0x002266f0
 #define FKTSIZE_walkPortals 0x000000fa
-#define FKTADDR_walkPortals 0x00225e60
+#define FKTADDR_walkPortals 0x00225e90
 #define FKTSIZE_walkRegistereds 0x000000c1
-#define FKTADDR_walkRegistereds 0x00225f60
+#define FKTADDR_walkRegistereds 0x00225f90
 #define FKTSIZE_walkRootSet 0x000000d3
-#define FKTADDR_walkRootSet 0x002267c0
+#define FKTADDR_walkRootSet 0x002267f0
 #define FKTSIZE_walkSchedulerObjects 0x000000c6
-#define FKTADDR_walkSchedulerObjects 0x00226530
+#define FKTADDR_walkSchedulerObjects 0x00226560
 #define FKTSIZE_walkSpecials 0x000004fb
-#define FKTADDR_walkSpecials 0x00226030
+#define FKTADDR_walkSpecials 0x00226060
 #define FKTSIZE_walkStack 0x000005b9
-#define FKTADDR_walkStack 0x00222ff0
+#define FKTADDR_walkStack 0x00223020
 #define FKTSIZE_walkStacks 0x000000a2
-#define FKTADDR_walkStacks 0x00225c50
+#define FKTADDR_walkStacks 0x00225c80
 #define FKTSIZE_walkStatics 0x000000af
-#define FKTADDR_walkStatics 0x00225d00
+#define FKTADDR_walkStatics 0x00225d30
 #define FKTSIZE_wrint 0x0000002c
-#define FKTADDR_wrint 0x0023cfe0
+#define FKTADDR_wrint 0x0023d020
 #define FKTSIZE_write 0x00000013
-#define FKTADDR_write 0x0023d800
+#define FKTADDR_write 0x0023d840
 #define FKTSIZE_write_data 0x0000037e
-#define FKTADDR_write_data 0x0023d240
+#define FKTADDR_write_data 0x0023d280
 #define FKTSIZE_wrlong 0x00000035
-#define FKTADDR_wrlong 0x0023d010
+#define FKTADDR_wrlong 0x0023d050
 #define FKTSIZE_wrstring 0x000000f7
-#define FKTADDR_wrstring 0x0023d050
+#define FKTADDR_wrstring 0x0023d090
 #define FKTSIZE_zip_init 0x0000012b
-#define FKTADDR_zip_init 0x00213e30
+#define FKTADDR_zip_init 0x00213e60
 #define FKTSIZE_zip_next_entry 0x00000290
-#define FKTADDR_zip_next_entry 0x00214080
+#define FKTADDR_zip_next_entry 0x002140b0
 #define FKTSIZE_zip_reset 0x00000031
-#define FKTADDR_zip_reset 0x00213df0
+#define FKTADDR_zip_reset 0x00213e20
 #define FKTSIZE_zread 0x0000003b
-#define FKTADDR_zread 0x00213fb0
+#define FKTADDR_zread 0x00213fe0
 #define FKTSIZE_zseek 0x00000048
-#define FKTADDR_zseek 0x00213f60
+#define FKTADDR_zseek 0x00213f90
 
-static char strings[] __attribute__ ((unused)) = "__divdi3\0__domainManager_createDomain\0__moddi3\0__qdivrem\0__stack_chk_fail\0__udivdi3\0_check_not_in_runq\0_return_to_continue_thread\0_SMPcpuManager_register_Scheduler\0abstract_method_error\0abstract_method_error_proxy\0ack_APIC_clock\0ack_APIC_irq\0ack_IO_APIC_irq\0ack8259IRQ\0ackIRQ\0acpi_checksum_ok\0acpi_find_madt\0acpi_find_rsdp\0add_to_history\0addHashKey\0addrCoreSymbol\0addToRefTable\0addVesaMode\0addZeroVtables\0allocArray\0allocArrayInDomain\0allocAtomicVariableProxyInDomain\0allocByteArray\0allocCASProxyInDomain\0allocChunk\0allocCredentialProxyInDomain\0allocDomainProxyInDomain\0allocMemoryProxyInDomain\0allocMemoryProxyInDomainDZM\0allocObject\0allocProxyInDomain\0allocReadOnlyMemory\0allocServiceDescInDomain\0allocThreadDescForeignProxyInDomain\0allocThreadDescProxyInDomain\0allocVMObjectProxyInDomain\0APIC_error_interrupt\0apic_read\0apic_write\0array_clone\0array_constructor\0array_equals\0array_finalize\0array_getClass\0array_hashCode\0array_notify\0array_notifyAll\0array_toString\0array_wait0\0array_wait1\0array_wait2\0assert_memory\0assign_irq_vector\0atexit\0atol\0atomic_inc\0atomicfn_init\0atomicvariable_activateListMode\0atomicvariable_atomicUpdateUnblock\0atomicvariable_blockIfEqual\0atomicvariable_blockIfNotEqual\0atomicvariable_get\0atomicvariable_set\0base_gdt_init\0base_gdt_load\0base_tss_init\0base_tss_load\0blubb\0bootfs_getFile\0bootfs_getReadWriteFile\0bootfs_lookup\0breakpoint_ex\0breakpoint_exception\0calibrate_APIC_clock\0call_function_ipi_handler\0call_java\0call_JAVA_method0\0call_JAVA_method1\0call_JAVA_method2\0callClassConstructor\0callClassConstructors\0callnative_handler\0callnative_irq\0callnative_special\0callnative_special_portal\0callnative_static\0cas\0cas_casObject\0check_assign\0check_dirbuf\0check_domain_not_in_runq\0check_eflags0\0check_eflags1\0check_notin_servicequeue\0check_runq\0check_serial\0check_serial_timer\0check_servicequeue\0check_thread_position\0check_threadindomain\0check_threads\0checkStackTrace\0checkStackTraceNew\0checkThreadsOfDomain\0class2Obj\0classDesc2Class\0clean_domainsys\0clear_IO_APIC\0clear_IO_APIC_pin\0clock_getCycles\0clock_getTicks\0clock_getTicks_high\0clock_getTicks_low\0clock_getTimeInMillis\0clock_subtract\0clock_toMicroSec\0clock_toMilliSec\0clock_toNanoSec\0cloneMethodInDomain\0close\0compare_eipinfo\0componentManager_load\0componentManager_registerLib\0componentManager_setInheritThread\0console\0construct_default_mpct\0continue_Thread_to_pos\0copy_array\0copy_cpustate\0copy_domainproxy\0copy_foreign_cpustate\0copy_memory\0copy_object\0copy_portal\0copy_reference\0copy_reference_internal\0copy_returnvalue\0copyFromCharArray\0copyIntoByteArray\0copyIntoCharArray\0cpu_dump\0cpu_getID\0cpu_load\0cpu_save\0cpu_toString\0cpuDesc2Obj\0CPUDesc2ObjectDesc\0cpuid\0cpuManager_allowScheduling\0cpuManager_assertInterruptEnabled\0cpuManager_attachToThread\0cpuManager_block\0cpuManager_blockIfNotUnblocked\0cpuManager_clearUnblockFlag\0cpuManager_createCPUState\0cpuManager_createNewEvent\0cpuManager_dump\0cpuManager_executeClassConstructors\0cpuManager_getAtomicVariable\0cpuManager_getAttachedObject\0cpuManager_getCAS\0cpuManager_getClass\0cpuManager_getCPUState\0cpuManager_getCredential\0cpuManager_getStackDepth\0cpuManager_getStackFrameBytecode\0cpuManager_getStackFrameClassName\0cpuManager_getStackFrameLine\0cpuManager_getStackFrameMethodName\0cpuManager_getVMClass\0cpuManager_getVMObject\0cpuManager_inheritServiceThread\0cpuManager_inhibitScheduling\0cpuManager_join\0cpuManager_notify\0cpuManager_notifyAll\0cpuManager_printStackTrace\0cpuManager_reboot\0cpuManager_receive\0cpuManager_recordEvent\0cpuManager_recordEventWithInfo\0cpuManager_setThreadName\0cpuManager_sleep\0cpuManager_start\0cpuManager_switchTo\0cpuManager_unblock\0cpuManager_wait\0cpuManager_waitUntilBlocked\0cpuManager_yield\0cpuState_getNext\0cpuState_getState\0cpuState_isPortalThread\0cpuState_setNext\0cpuState2thread\0create_CPUObjs\0createArrayClass\0createArrayObjectVTableProto\0createClassDescImplementingInterface\0createDomain\0createDZClass\0createDZMemory\0createExceptionInDomain\0createHLSchedDesc\0createInitialDomainThread\0createMemoryInstance\0createNewEvent\0createObjectClass\0createObjectClassDesc\0createPortalInDomain\0createPrimitiveClass\0createService\0createSharedArrayClassDesc\0createSharedArrayClassDescUsingElemClass\0createSubClass\0createThread\0createThreadInMem\0createVTable\0credentialvariable_get\0credentialvariable_getSignerDomainID\0credentialvariable_set\0cur_idle_thread\0curdom\0curthr\0curthrP\0dbg_print\0debug_ex\0debug_exception\0debug_read\0debug_write\0debug_writeBuf\0debugsupport_breakpoint\0debugsupport_dumpDomain\0debugsupport_dumpObject\0debugsupport_registerMonitorCommand\0debugsupport_sendBinary\0destroy_activate_nextDomain\0destroy_activate_nextThread\0destroy_call_java\0destroy_call_JAVA_function\0destroy_call_JAVA_method1\0destroy_call_JAVA_method2\0destroy_switch_to\0destroyCurrentThread\0destroyDomain\0detect_lAPIC\0direct_send_portal\0disable_APIC_clock\0disable_cache\0disable_IO_APIC_irq\0disable8259IRQ\0disableIRQ\0do_boot_cpu\0doAllocMultiArray\0domain_clearTCBflag\0domain_getID\0domain_getName\0domain_isActive\0domain_isTerminated\0domain_panic\0domainDesc2Obj\0domainManager_createDomain\0domainManager_freeze\0domainManager_gc\0domainManager_getCurrentDomain\0domainManager_getDomainZero\0domainManager_installInterceptor\0domainManager_terminate\0domainManager_terminateCaller\0domainManager_thaw\0DomZero_activated\0DomZero_addThread\0DomZero_blocked\0DomZero_blockedInPortalCall\0DomZero_created\0DomZero_destroyed\0DomZero_dump\0DomZero_HLSched_register\0DomZero_interrupted\0DomZero_portalCalled\0DomZero_preempted\0DomZero_switchedTo\0DomZero_switchTo\0DomZero_unblocked\0DomZero_yielded\0dprintf\0dtostr\0dummy_entry_point\0dump_context\0dump_critical_vars\0dump_data\0dump_irqhandlers\0dump_runq\0dump_runqOfDomain\0dumpDomainInfo\0dumpObject\0dumpPortalInfo\0dumpstack\0dumpThreadInfo\0dumpVTable\0dzmemory_alloc\0dzmemory_collector\0dzmemory_decRefcount\0dzmemory_free\0dzmemory_free_chunk\0dzmemory_gcdomain\0dzmemory_init\0dzmemory_join\0dzmemory_split2\0dzmemory_split3\0eip_in_last_stackframe\0enable_APIC_clock\0enable_cache\0enable_IO_APIC_irq\0enable_local_APIC\0enable8259IRQ\0enableIRQ\0errexception\0exception\0exception_msg\0exceptionHandler\0exceptionHandlerInternal\0exceptionHandlerMsg\0exec_addr_search_domain\0executeForallClasses\0executeInterface\0executeSpecial\0executeStatic\0executeVirtual\0exit\0fbemulation_checkEvent\0fbemulation_getBitsPerPixel\0fbemulation_getBytesPerLine\0fbemulation_getHeight\0fbemulation_getVideoMemory\0fbemulation_getWidth\0fbemulation_inputDevicesAvailable\0fbemulation_open\0fbemulation_update\0fill_descriptor\0fill_gate\0find_irq_entry\0find_stackmap\0findAddrOfMethodBytecode\0findByteCodePosition\0findClass\0findClassAndMethod\0findClassAndMethodInLib\0findClassDesc\0findClassDescAndMethod\0findClassDescAndMethodInClassDesc\0findClassDescAndMethodInLib\0findClassDescAndMethodInObject\0findClassDescInSharedLib\0findClassForMethod\0findClassInLib\0findClassOrPrimitive\0findCoreSymbol\0findDEPMethodIndex\0findDomain\0findDomainByName\0findFieldOffset\0findMethod\0findMethodAtAddr\0findMethodAtAddrInDomain\0findMethodAtFramePointer\0findMethodInLib\0findMethodInSharedLibs\0findMethodNearAddr\0findPrimitiveClass\0findProxyCode\0findProxyCodeInDomain\0findSharedArrayClassDesc\0findSharedArrayClassDescByElemClass\0findSharedLib\0findSubClasses\0findSubClassesInLib\0findThreadByID\0findThreadDesc\0findVirtualMethodCode\0findZeroLibMethodIndex\0foreachDomain\0foreachDomain1\0free_threadstack\0freeChunk\0freeThreadMem\0freezeDomain\0freezeThreads\0fstat\0gate_init\0gc_allocDataInDomain\0gc_checkHeap\0gc_checkHeap_ArrayCB\0gc_checkHeap_AtomVarCB\0gc_checkHeap_CASCB\0gc_checkHeap_CPUStateProxyCB\0gc_checkHeap_DomainProxyCB\0gc_checkHeap_MemoryCB\0gc_checkHeap_ObjectCB\0gc_checkHeap_PortalCB\0gc_checkHeap_ServiceCB\0gc_checkHeap_ServicePoolCB\0gc_checkHeap_StackCB\0gc_chunked_allocDataInDomain\0gc_chunked_allocHeap2\0gc_chunked_checkHeap\0gc_chunked_done\0gc_chunked_ensureInHeap\0gc_chunked_finalizeMemory\0gc_chunked_finalizeMemoryCB\0gc_chunked_finalizePortals\0gc_chunked_finalizePortalsCB\0gc_chunked_freeWords\0gc_chunked_gc\0gc_chunked_init\0gc_chunked_isInHeap\0gc_chunked_printInfo\0gc_chunked_totalWords\0gc_chunked_walkHeap\0gc_chunked_walkHeap2\0gc_common_move_array\0gc_common_move_atomvar\0gc_common_move_cas\0gc_common_move_cpustate\0gc_common_move_domain\0gc_common_move_memory\0gc_common_move_object\0gc_common_move_portal\0gc_common_move_reference\0gc_common_move_scan_heap2\0gc_common_move_scan_heap2_Array\0gc_common_move_scan_heap2_AtomVar\0gc_common_move_scan_heap2_CPUState\0gc_common_move_scan_heap2_Object\0gc_common_move_scan_heap2_Service\0gc_common_move_scan_heap2_ServicePool\0gc_common_move_scan_heap2_Stack\0gc_common_move_service\0gc_common_move_servicepool\0gc_common_move_stack\0gc_correct_irqHandlers\0gc_countInstances\0gc_countInstancesCB\0gc_done\0gc_findOnHeap\0gc_findOnHeapCB\0gc_freeWords\0gc_impl_shallowCopyArray\0gc_impl_shallowCopyAtomVar\0gc_impl_shallowCopyCAS\0gc_impl_shallowCopyCpuState\0gc_impl_shallowCopyDomain\0gc_impl_shallowCopyMemory\0gc_impl_shallowCopyObject\0gc_impl_shallowCopyPortal\0gc_impl_shallowCopyService\0gc_impl_shallowCopyServicePool\0gc_impl_walkContent\0gc_impl_walkContent2\0gc_impl_walkContentArray\0gc_impl_walkContentAtomVar\0gc_impl_walkContentCPUState\0gc_impl_walkContentDomainProxy\0gc_impl_walkContentForeignCPUState\0gc_impl_walkContentObject\0gc_impl_walkContentService\0gc_impl_walkContentServicePool\0gc_in\0gc_init\0gc_isValidHeapRef\0gc_mem\0gc_memcpy4\0gc_memrefArrCB\0gc_memrefObjCB\0gc_memrefRootCB\0gc_new_allocDataInDomain\0gc_new_allocHeap2\0gc_new_checkHeap\0gc_new_done\0gc_new_ensureInHeap\0gc_new_finalizeMemory\0gc_new_finalizeMemoryCB\0gc_new_finalizePortals\0gc_new_finalizePortalsCB\0gc_new_freeWords\0gc_new_gc\0gc_new_init\0gc_new_init1\0gc_new_isInHeap\0gc_new_printInfo\0gc_new_scan_heap2_Array\0gc_new_scan_heap2_AtomVar\0gc_new_scan_heap2_CPUState\0gc_new_scan_heap2_Object\0gc_new_scan_heap2_Service\0gc_new_scan_heap2_ServicePool\0gc_new_scan_heap2_Stack\0gc_new_totalWords\0gc_new_walkHeap\0gc_new_walkHeap2\0gc_objSize2\0gc_org_allocDataInDomain\0gc_org_allocHeap2\0gc_org_checkHeap\0gc_org_count_instances\0gc_org_done\0gc_org_finalizeMemory\0gc_org_finalizePortals\0gc_org_findOnHeap\0gc_org_freeWords\0gc_org_gc\0gc_org_init\0gc_org_isInHeap\0gc_org_isValidHeapRef\0gc_org_move_array\0gc_org_move_atomvar\0gc_org_move_cas\0gc_org_move_cpustate\0gc_org_move_memory\0gc_org_move_object\0gc_org_move_portal\0gc_org_move_reference\0gc_org_move_service\0gc_org_moveSchedulerObject\0gc_org_printInfo\0gc_org_scan_heap2\0gc_org_scan_stack\0gc_org_totalWords\0gc_printInfo\0gc_totalWords\0gc_walkContinuesBlock\0gc_walkContinuesBlock_Alt\0gc_zero_init\0gc_zero_panic\0get_8254_timer_count\0get_dr6\0get_dr7\0get_element_class\0get_flagname\0get_from_history\0get_IDString\0get_message\0get_processor_id\0get_state\0getArraySize\0getCaller\0getchar\0getEFlags\0getenv\0getIMR8259IRQ\0getInitialNaming\0getIRR8259IRQ\0getISR8259IRQ\0getMethodNameByEIP\0getNumberOfDomains\0getObjFlags\0getParameter\0getReferenceArrayElement\0getSubObject\0gettimeofday\0HandleInterrupt\0HLSched_register\0HLSched_unregister\0HLschedulerSupport_activateService\0HLschedulerSupport_activateThread\0HLschedulerSupport_clearMyRunnableFlag\0HLschedulerSupport_getTimeBaseInMicros\0HLschedulerSupport_setMyTimeslice\0HLschedulerSupport_setTimeslice\0HLschedulerSupport_yield\0hw_errexception\0hw_exception\0hwint\0hwint00\0icore_base_cpu_init\0icore_base_cpu_load\0idle\0idt_load\0implements_interface\0IN_jxbytecpy\0in_portalcall\0inb\0init_atomicvariable_portal\0init_bootfs_portal\0init_cas_portal\0init_clock_portal\0init_componentmanager_portal\0init_cpu_portal\0init_cpumanager_portal\0init_cpustate_portal\0init_credential_portal\0init_debugchannel_portal\0init_debugsupport_portal\0init_domain_portal\0init_domainmanager_portal\0init_domainsys\0init_fbemulation_portal\0init_framebuffer_emulation\0init_hlschedulersupport_portal\0init_interceptInboundInfo_portal\0init_IO_APIC_traps\0init_irq_data\0init_irq_portal\0init_javaschedulersupport_portal\0init_llschedulersupport_portal\0init_memory_portal\0init_memorymanager_portal\0init_mutex_portal\0init_naming_portal\0init_object\0init_ports_portal\0init_profiler_portal\0init_realmode\0init_scheduler_portal\0init_serial\0init_smpcpumanager_portal\0init_vmclass_portal\0init_vmmethod_portal\0init_vmobject_portal\0init_zero_class\0init_zero_dep\0init_zero_dep_without_thread\0init_zero_from_lib\0initPrimitiveClasses\0inl\0install_apicIRQs\0installHLSfromClassName\0installInitialNaming\0installInterceptor\0installObjectVtable\0installVtables\0int_gate\0interceptInboundInfo_getFirstParameter\0interceptInboundInfo_getMethod\0interceptInboundInfo_getNextParameter\0interceptInboundInfo_getServiceObject\0interceptInboundInfo_getSourceDomain\0interceptInboundInfo_getTargetDomain\0interceptPortalInfo_getServiceID\0interceptPortalInfo_getTargetDomain\0internal_switch_to\0internalallocMemoryProxyInDomain\0invalid_mem\0inw\0io_apic_read\0io_apic_read_route_entry\0io_apic_write\0io_apic_write_route_entry\0ipiint\0ipIRQfunc\0irq_destroy_switch_to\0irq_disableAll\0irq_disableIRQ\0irq_enableAll\0irq_enableIRQ\0irq_exit\0irq_first_level_handler\0irq_handler_new\0irq_happened\0irq_installFirstLevelHandler\0irq_irrnotok\0irq_missed\0irq_panic\0irq_picnotok\0irq_polarity\0irq_set_destination\0irq_trigger\0is_executable_addr\0is_interface\0is_kernel_text\0is_serial_event\0is_subclass_of\0is_subinterface_of\0isArrayClass\0isdigit\0isFree\0isRef\0isspace\0JAVAschedulerSupport_dumpThread\0JAVAschedulerSupport_getCPUState\0JAVAschedulerSupport_getIdleThread\0JAVAschedulerSupport_getThreadDomain\0JAVAschedulerSupport_getThreadInfo\0JAVAschedulerSupport_setTimeslice\0JAVAschedulerSupport_storeThreadInfo\0JAVAschedulerSupport_switchTo\0jxbcopy\0jxbytecpy\0jxfree\0jxfree_tmp\0jxmalloc\0jxmalloc_align\0jxmalloc_getTotalFreeMemory\0jxmalloc_getTotalMemory\0jxmalloc_init\0jxmalloc_internal\0jxmalloc_stat\0jxmalloc_tmp\0jxmemset\0jxwmemset\0jxwordcpy\0last_data\0libc_sendsig_init\0libcache_init\0libcache_lookup_jll\0libcache_new_entry\0libcache_register_jll\0linksharedlib\0list_stackmaps\0LLSched_register\0LLschedulerSupport_activateDomain\0LLschedulerSupport_activateIdleThread\0LLschedulerSupport_dumpDomain\0LLschedulerSupport_dumpHLSched\0LLschedulerSupport_getDomainTimeslice\0LLschedulerSupport_interruptCurrentThread\0LLschedulerSupport_isRunnable\0LLschedulerSupport_preemptCurrentThread\0LLschedulerSupport_printDomainName\0LLschedulerSupport_readTimeslice_oddtime\0load\0loadIt\0loadLib\0loadSharedLibrary\0locked_threadblock\0locked_threadunblock\0longCmp\0longDiv\0longMul\0longRem\0longShl\0longShr\0longUShr\0lookupPortal\0main\0makelong\0makestring\0makeword\0malloc_argsmap\0malloc_arrayclassdesc\0malloc_bytecodetable\0malloc_class\0malloc_classdesc\0malloc_classdescs\0malloc_classdesctable\0malloc_classes\0malloc_code\0malloc_cpudesc\0malloc_domainzero_namevalue\0malloc_exceptiondescs\0malloc_fielddescs\0malloc_libdesc\0malloc_metatable\0malloc_methoddesc\0malloc_methoddescs\0malloc_methods\0malloc_methodVtable\0malloc_nativecode\0malloc_objectmap\0malloc_primitiveclassdesc\0malloc_proxycode\0malloc_sharedlibdesc\0malloc_sharedlibdesctable\0malloc_sourcelinetable\0malloc_stackmap\0malloc_staticfields\0malloc_staticsmap\0malloc_string\0malloc_symbol\0malloc_symboltable\0malloc_threadstack\0malloc_tmp_stringtable\0malloc_vtable\0malloc_vtableSym\0markCurrentUsed\0markUnused\0markUsed\0MaybeRunnable\0mem_getDeviceMemoryClass\0memcpy\0memfs_close\0memfs_eof\0memfs_getFileName\0memfs_getPos\0memfs_getSize\0memfs_getString\0memfs_init\0memfs_link\0memfs_lookup\0memfs_mmap\0memfs_open\0memfs_readByte\0memfs_readCode\0memfs_readInt\0memfs_readString\0memfs_readStringData\0memfs_seek\0memfs_str2chr\0memfs_testChecksum\0memfs_unlink\0memory_clear\0memory_copy\0memory_copy_intradomain\0memory_copyFromByteArray\0memory_copyFromMemory\0memory_copyToByteArray\0memory_copyToMemory\0memory_deleted\0memory_extendFullRange\0memory_extendRange\0memory_fill16\0memory_fill32\0memory_get16\0memory_get32\0memory_get8\0memory_getBigEndian16\0memory_getBigEndian32\0memory_getLittleEndian16\0memory_getLittleEndian32\0memory_getMem\0memory_getOffset\0memory_getReadOnlySubRange\0memory_getSize\0memory_getStartAddress\0memory_getSubRange\0memory_isValid\0memory_joinAll\0memory_joinNext\0memory_joinPrevious\0memory_map\0memory_move\0memory_revoke\0memory_set16\0memory_set32\0memory_set8\0memory_setBigEndian16\0memory_setBigEndian32\0memory_setLittleEndian16\0memory_setLittleEndian32\0memory_size\0memory_sizeof_proxy\0memory_split2\0memory_split3\0memoryManager_alloc\0memoryManager_allocAligned\0memoryManager_allocDeviceMemory\0memoryManager_getFreeHeapMemory\0memoryManager_getTotalFreeMemory\0memoryManager_getTotalMemory\0memset\0memset16\0method2Obj\0methodName2str\0monchecksum\0monitor\0monitor_print_threadinfo\0mpb_checksum\0mpc_family\0multiboot_get_framebuffer\0multiboot_get_module\0multiboot_main\0Mutex_destroy\0Mutex_lock\0Mutex_trylock\0Mutex_unlock\0naming_lookup\0naming_lookupOrWait\0naming_registerPortal\0never_return\0newDomainZeroString\0newString\0newStringArray\0newStringFromClassname\0nextFree\0nonatomic_allocObjectInDomain\0nonatomic_handle2ClassDesc\0nonatomic_memoryGetMem\0nonatomic_memoryGetSize\0nonatomic_memoryGetValid\0nonatomic_memoryIsValid\0nonatomic_memorySetValid\0nonatomic_registerObject\0nonatomic_unregisterObject\0obj2class\0obj2cpuDesc\0obj2domainDesc\0obj2method\0object_clone\0object_constructor\0object_equals\0object_finalize\0object_getClass\0object_hashCode\0object_notify\0object_notifyAll\0object_toString\0object_wait0\0object_wait1\0object_wait2\0ObjectDesc2ptr\0open\0outb\0outb_p\0outl\0outw\0panic\0patchByte\0patchClassPointer\0patchConstant\0patchCurrentThreadPointer\0patchDirectMethodAddress\0patchMethodSymbols\0patchPrimitiveClassPointer\0patchRelativeAddress\0patchRelativeLongAddress\0patchStaticFieldAddress\0patchStringAddress\0patchUnresolvedJump\0pc_reset\0pc_reset0\0pcb_init\0pci_fixup_irq_lines\0pci_inl\0pci_outl\0pci_read32\0pci_write8\0percpu_gdt_load\0pic_disable_all\0pic_init_pmode\0pic_init_rmode\0piix_present\0pin_2_irq\0pinb\0pmc_log\0portal_abort_current_call\0portal_add_sender\0portal_auto_promo\0portal_dequeue_sender\0portal_remove_sender\0portal_set_recv\0portals_init\0ports_inb\0ports_inb_p\0ports_inl\0ports_inl_p\0ports_inw\0ports_inw_p\0ports_outb\0ports_outb_p\0ports_outl\0ports_outl_p\0ports_outw\0ports_outw_p\0poutb\0pprintf\0prepare_thread_using_code1\0print_code_chunks\0print_domaininfo\0print_domainmethods\0print_eip_info\0print_esp\0print_formatted_eip_info\0print_full_threadinfo\0print_IO_APIC\0print_memobj\0print_memref\0print_panic_context\0print_threadinfo\0printCoreSymbolInformation\0printf\0printfHex\0printfHex16\0printfHex32\0printHandle\0printHeapUsage\0printMemUsage\0printNStackTrace\0printnum\0printStackTrace\0printStackTraceNew\0printstr\0printTraceFromCtx\0printTraceFromStoredCtx\0profiler_end_calibration\0profiler_getAverageCyclesOfMethod\0profiler_isSampling\0profiler_restart\0profiler_shell\0profiler_start_calibration\0profiler_startSampling\0profiler_stopSampling\0promote_returned_service\0ptr2ObjectDesc\0putchar\0puts\0read\0read_APIC_clock\0read_APIC_ticks\0read_codefile\0read_line\0readline\0receive_dep\0receive_portal_init\0receive_portalcall\0receiveDomainDEP\0register_HLScheduler\0registerPortal\0reinit_service_thread\0remote_SMPcpuManager_dump\0remote_SMPcpuManager_register_Scheduler\0repatchMethodSymbols\0reschedule\0restartCopy\0restartCopy0\0return_from_java0\0return_from_java1\0return_from_java2\0return_to_continue_thread\0returnfrom_oneshot\0runq_init\0save\0save_context\0save_context2current\0save_timer\0scan_class_org\0Sched_activate_interrupt_thread\0Sched_block\0Sched_block_portal_sender\0Sched_blocked\0Sched_blockedInPortalCall\0Sched_created\0Sched_deactivate_interrupt_thread\0Sched_destroy_switch_to_nextThread\0Sched_destroy_switchTo\0Sched_destroyed\0Sched_domainLeave\0Sched_DomainTerminated\0Sched_GCdestroyed\0Sched_GCunblocked\0Sched_locked_blockedInPortalCall\0Sched_locked_created\0Sched_locked_portalCalled\0Sched_portal_destroy_handoff_to_sender\0Sched_portal_handoff_to_receiver\0Sched_portal_handoff_to_sender\0Sched_portal_waitfor_sender\0Sched_portalCalled\0Sched_startGCThread\0Sched_switch_to_nextThread\0Sched_switchTo\0Sched_switchToGCThread\0Sched_unblocked\0Sched_yielded\0scheduler_blockAndEnableThreadSwitching\0scheduler_disableThreadSwitching\0scheduler_enableThreadSwitching\0scheduler_thread\0send_binary\0send_IPI\0send_name\0ser_breakpoint_ex\0ser_dump\0ser_enable_break\0ser_getchar\0ser_getdata\0ser_putc\0ser_putchar\0ser_trygetchar\0ser_waitforchar\0service_decRefcount\0service_incRefcount\0set_APIC_clock\0set_APIC_ICR\0set_APIC_ticks\0set_b0\0set_b1\0set_breakpoint\0set_current\0set_dr0\0set_dr1\0set_dr6\0set_dr7\0set_irq_destination\0set_message\0set_processor_id\0setCodeStart\0setIRQdest\0setObjFlags\0setObjMagic\0setThreadName\0setTimer\0setup_APIC_LVTT\0setup_APIC_LVTT_remote\0setup_IO_APIC\0setup_IO_APIC_irqs\0setup_ioapic_IDs_from_mpt\0setup_smp_startup_entry\0sharedLib2Lib\0shl\0should_not_be_called\0sizeCoreSymbol\0smp_boot_cpus\0smp_call_function\0smp_callin\0smp_delay\0smp_detect\0smp_get_base_memory_kb\0smp_idle_threads_init\0smp_init\0smp_read_madt_processors\0smp_read_mpct\0smp_scheduler_init\0smp_search_config\0SMPcpuManager_dump\0SMPcpuManager_getCPU\0SMPcpuManager_getCPUState\0SMPcpuManager_getMyCPU\0SMPcpuManager_getNumCPUs\0SMPcpuManager_mutex_create\0SMPcpuManager_register_HLScheduler\0SMPcpuManager_register_LLScheduler\0SMPcpuManager_sendIPI\0SMPcpuManager_start\0SMPcpuManager_swap_HLScheduler\0SMPcpuManager_test\0SMPcpuManager_test_setAPICTimer\0SMPcpuManager_test2\0SMPcpuManager_unblock\0SMPcpuManager_unregister_HLScheduler\0snprintf\0softint_handler\0specialAllocArray\0specialAllocClass\0specialAllocCPUDesc\0specialAllocDomainDesc\0specialAllocObject\0specialAllocStaticFields\0spin_lock\0spin_trylock\0spin_unlock\0sprintf\0sprintnum\0stack_push\0stackMap\0start_domain_zero\0start_initial_thread\0start_irq_thread\0start_notify_thread\0start_secondary\0start_thread_using_code1\0start_thread_using_entry\0sti\0stop_this_cpu\0strcat\0strchr\0strcmp\0strcpy\0string_CompareChar\0string_Length\0string_replace_char\0stringToChar\0strlen\0strncmp\0strncpy\0strtod\0strtok\0strtol\0strtoul\0switch_to\0switch_to_nextDomain\0switch_to_nextThread\0sys_panic\0terminateDomain\0terminateThread\0terminateThread_internal\0test_and_set_bit\0test_irq_missed\0test_irq_no\0test_irq_yes\0test_static\0testCheckSumAndVersion\0testHashKey\0thawDomain\0thread_exit\0thread_inc_current_stack\0thread_prepare_to_copy\0thread_profile_irq\0thread2CPUState\0threadblock\0ThreadDesc2ObjectDesc\0threads_init\0threads_profile_init\0threadunblock\0threadyield\0throw_ArithmeticException\0throw_ArrayIndexOutOfBounds\0throw_exception\0throw_IndexOutOfBounds\0throw_NullPointerException\0throw_OutOfMemoryError\0throw_RuntimeException\0throw_StackOverflowError\0tiny_destroy_switch_to\0tiny_switch_to\0traceme\0tryAllocChunk\0unblock_thread_using_code1\0uncaught_exception\0undefIRQfunc\0untraceme\0useGrubFramebuffer\0validate_code_ptr\0vga_console_disable\0vga_console_init\0vga_putc\0vga_scroll\0vm_arraycopy\0vm_arraycopy_left\0vm_arraycopy_right\0vm_breakpoint\0vm_checkcast\0vm_getclassname\0vm_getinstancesize\0vm_getnaming\0vm_getStaticsAddr\0vm_getStaticsAddr2\0vm_instanceof\0vm_isprimitive\0vm_monitorenter\0vm_monitorexit\0vm_put_array_field32\0vm_put_field32\0vm_put_static_field32\0vm_test_cinit\0vm_unsupported\0vmclass_equals\0vmclass_getInstanceSize\0vmclass_getMethods\0vmclass_getName\0vmclass_isPrimitive\0vmclass_newInstance\0vmmethod_getName\0vmmethod_getSignature\0vmmethod_invoke\0vmobject_getFirstSubObject\0vmobject_getNextSubObject\0vmobject_getPrimitiveData\0vmobject_getString\0vmobject_getVMClass\0vmSpecialAllocArray\0vmSpecialAllocMultiArray\0vprintf\0vsprintf\0wait_8254_wraparound\0wait_while_in_monitor\0walkClass\0walkInterrupHandlers\0walkPortals\0walkRegistereds\0walkRootSet\0walkSchedulerObjects\0walkSpecials\0walkStack\0walkStacks\0walkStatics\0wrint\0write\0write_data\0wrlong\0wrstring\0zip_init\0zip_next_entry\0zip_reset\0zread\0zseek\0";
+static char strings[] __attribute__ ((unused)) = "__divdi3\0__domainManager_createDomain\0__moddi3\0__qdivrem\0__stack_chk_fail\0__udivdi3\0_check_not_in_runq\0_return_to_continue_thread\0_SMPcpuManager_register_Scheduler\0abstract_method_error\0abstract_method_error_proxy\0ack_APIC_clock\0ack_APIC_irq\0ack_IO_APIC_irq\0ack8259IRQ\0ackIRQ\0acpi_checksum_ok\0acpi_find_madt\0acpi_find_rsdp\0add_to_history\0addHashKey\0addrCoreSymbol\0addToRefTable\0addVesaMode\0addZeroVtables\0allocArray\0allocArrayInDomain\0allocAtomicVariableProxyInDomain\0allocByteArray\0allocCASProxyInDomain\0allocChunk\0allocCredentialProxyInDomain\0allocDomainProxyInDomain\0allocMemoryProxyInDomain\0allocMemoryProxyInDomainDZM\0allocObject\0allocProxyInDomain\0allocReadOnlyMemory\0allocServiceDescInDomain\0allocThreadDescForeignProxyInDomain\0allocThreadDescProxyInDomain\0allocVMObjectProxyInDomain\0APIC_error_interrupt\0apic_read\0apic_write\0array_clone\0array_constructor\0array_equals\0array_finalize\0array_getClass\0array_hashCode\0array_notify\0array_notifyAll\0array_toString\0array_wait0\0array_wait1\0array_wait2\0assert_memory\0assign_irq_vector\0atexit\0atol\0atomic_inc\0atomicfn_init\0atomicvariable_activateListMode\0atomicvariable_atomicUpdateUnblock\0atomicvariable_blockIfEqual\0atomicvariable_blockIfNotEqual\0atomicvariable_get\0atomicvariable_set\0base_gdt_init\0base_gdt_load\0base_tss_init\0base_tss_load\0blubb\0bootfs_getFile\0bootfs_getReadWriteFile\0bootfs_lookup\0breakpoint_ex\0breakpoint_exception\0calibrate_APIC_clock\0call_function_ipi_handler\0call_java\0call_JAVA_method0\0call_JAVA_method1\0call_JAVA_method2\0callClassConstructor\0callClassConstructors\0callnative_handler\0callnative_irq\0callnative_special\0callnative_special_portal\0callnative_static\0cas\0cas_casObject\0check_assign\0check_dirbuf\0check_domain_not_in_runq\0check_eflags0\0check_eflags1\0check_notin_servicequeue\0check_runq\0check_serial\0check_serial_timer\0check_servicequeue\0check_thread_position\0check_threadindomain\0check_threads\0checkStackTrace\0checkStackTraceNew\0checkThreadsOfDomain\0class2Obj\0classDesc2Class\0clean_domainsys\0clear_IO_APIC\0clear_IO_APIC_pin\0clock_getCycles\0clock_getTicks\0clock_getTicks_high\0clock_getTicks_low\0clock_getTimeInMillis\0clock_subtract\0clock_toMicroSec\0clock_toMilliSec\0clock_toNanoSec\0cloneMethodInDomain\0close\0compare_eipinfo\0componentManager_load\0componentManager_registerLib\0componentManager_setInheritThread\0console\0construct_default_mpct\0continue_Thread_to_pos\0copy_array\0copy_cpustate\0copy_domainproxy\0copy_foreign_cpustate\0copy_memory\0copy_object\0copy_portal\0copy_reference\0copy_reference_internal\0copy_returnvalue\0copyFromCharArray\0copyIntoByteArray\0copyIntoCharArray\0cpu_dump\0cpu_getID\0cpu_load\0cpu_save\0cpu_toString\0cpuDesc2Obj\0CPUDesc2ObjectDesc\0cpuid\0cpuManager_allowScheduling\0cpuManager_assertInterruptEnabled\0cpuManager_attachToThread\0cpuManager_block\0cpuManager_blockIfNotUnblocked\0cpuManager_clearUnblockFlag\0cpuManager_createCPUState\0cpuManager_createNewEvent\0cpuManager_dump\0cpuManager_executeClassConstructors\0cpuManager_getAtomicVariable\0cpuManager_getAttachedObject\0cpuManager_getCAS\0cpuManager_getClass\0cpuManager_getCPUState\0cpuManager_getCredential\0cpuManager_getStackDepth\0cpuManager_getStackFrameBytecode\0cpuManager_getStackFrameClassName\0cpuManager_getStackFrameLine\0cpuManager_getStackFrameMethodName\0cpuManager_getVMClass\0cpuManager_getVMObject\0cpuManager_inheritServiceThread\0cpuManager_inhibitScheduling\0cpuManager_join\0cpuManager_notify\0cpuManager_notifyAll\0cpuManager_printStackTrace\0cpuManager_reboot\0cpuManager_receive\0cpuManager_recordEvent\0cpuManager_recordEventWithInfo\0cpuManager_setThreadName\0cpuManager_sleep\0cpuManager_start\0cpuManager_switchTo\0cpuManager_unblock\0cpuManager_wait\0cpuManager_waitUntilBlocked\0cpuManager_yield\0cpuState_getNext\0cpuState_getState\0cpuState_isPortalThread\0cpuState_setNext\0cpuState2thread\0create_CPUObjs\0createArrayClass\0createArrayObjectVTableProto\0createClassDescImplementingInterface\0createDomain\0createDZClass\0createDZMemory\0createExceptionInDomain\0createHLSchedDesc\0createInitialDomainThread\0createMemoryInstance\0createNewEvent\0createObjectClass\0createObjectClassDesc\0createPortalInDomain\0createPrimitiveClass\0createService\0createSharedArrayClassDesc\0createSharedArrayClassDescUsingElemClass\0createSubClass\0createThread\0createThreadInMem\0createVTable\0credentialvariable_get\0credentialvariable_getSignerDomainID\0credentialvariable_set\0cur_idle_thread\0curdom\0curthr\0curthr_or_null\0curthrP\0dbg_print\0debug_ex\0debug_exception\0debug_read\0debug_write\0debug_writeBuf\0debugsupport_breakpoint\0debugsupport_dumpDomain\0debugsupport_dumpObject\0debugsupport_registerMonitorCommand\0debugsupport_sendBinary\0destroy_activate_nextDomain\0destroy_activate_nextThread\0destroy_call_java\0destroy_call_JAVA_function\0destroy_call_JAVA_method1\0destroy_call_JAVA_method2\0destroy_switch_to\0destroyCurrentThread\0destroyDomain\0detect_lAPIC\0direct_send_portal\0disable_APIC_clock\0disable_cache\0disable_IO_APIC_irq\0disable8259IRQ\0disableIRQ\0do_boot_cpu\0doAllocMultiArray\0domain_clearTCBflag\0domain_getID\0domain_getName\0domain_isActive\0domain_isTerminated\0domain_panic\0domainDesc2Obj\0domainManager_createDomain\0domainManager_freeze\0domainManager_gc\0domainManager_getCurrentDomain\0domainManager_getDomainZero\0domainManager_installInterceptor\0domainManager_terminate\0domainManager_terminateCaller\0domainManager_thaw\0DomZero_activated\0DomZero_addThread\0DomZero_blocked\0DomZero_blockedInPortalCall\0DomZero_created\0DomZero_destroyed\0DomZero_dump\0DomZero_HLSched_register\0DomZero_interrupted\0DomZero_portalCalled\0DomZero_preempted\0DomZero_switchedTo\0DomZero_switchTo\0DomZero_unblocked\0DomZero_yielded\0dprintf\0draw_cell\0draw_changes\0dtostr\0dummy_entry_point\0dump_context\0dump_critical_vars\0dump_data\0dump_irqhandlers\0dump_runq\0dump_runqOfDomain\0dumpDomainInfo\0dumpObject\0dumpPortalInfo\0dumpstack\0dumpThreadInfo\0dumpVTable\0dzmemory_alloc\0dzmemory_collector\0dzmemory_decRefcount\0dzmemory_free\0dzmemory_free_chunk\0dzmemory_gcdomain\0dzmemory_init\0dzmemory_join\0dzmemory_split2\0dzmemory_split3\0eip_in_last_stackframe\0enable_APIC_clock\0enable_cache\0enable_IO_APIC_irq\0enable_local_APIC\0enable8259IRQ\0enableIRQ\0errexception\0exception\0exception_msg\0exceptionHandler\0exceptionHandlerInternal\0exceptionHandlerMsg\0exec_addr_search_domain\0executeForallClasses\0executeInterface\0executeSpecial\0executeStatic\0executeVirtual\0exit\0fbcon_hide\0fbcon_init\0fbcon_putc\0fbcon_show\0fbemulation_checkEvent\0fbemulation_getBitsPerPixel\0fbemulation_getBytesPerLine\0fbemulation_getHeight\0fbemulation_getVideoMemory\0fbemulation_getWidth\0fbemulation_inputDevicesAvailable\0fbemulation_open\0fbemulation_update\0fill_descriptor\0fill_gate\0find_irq_entry\0find_stackmap\0findAddrOfMethodBytecode\0findByteCodePosition\0findClass\0findClassAndMethod\0findClassAndMethodInLib\0findClassDesc\0findClassDescAndMethod\0findClassDescAndMethodInClassDesc\0findClassDescAndMethodInLib\0findClassDescAndMethodInObject\0findClassDescInSharedLib\0findClassForMethod\0findClassInLib\0findClassOrPrimitive\0findCoreSymbol\0findDEPMethodIndex\0findDomain\0findDomainByName\0findFieldOffset\0findMethod\0findMethodAtAddr\0findMethodAtAddrInDomain\0findMethodAtFramePointer\0findMethodInLib\0findMethodInSharedLibs\0findMethodNearAddr\0findPrimitiveClass\0findProxyCode\0findProxyCodeInDomain\0findSharedArrayClassDesc\0findSharedArrayClassDescByElemClass\0findSharedLib\0findSubClasses\0findSubClassesInLib\0findThreadByID\0findThreadDesc\0findVirtualMethodCode\0findZeroLibMethodIndex\0foreachDomain\0foreachDomain1\0free_threadstack\0freeChunk\0freeThreadMem\0freezeDomain\0freezeThreads\0fstat\0gate_init\0gc_allocDataInDomain\0gc_checkHeap\0gc_checkHeap_ArrayCB\0gc_checkHeap_AtomVarCB\0gc_checkHeap_CASCB\0gc_checkHeap_CPUStateProxyCB\0gc_checkHeap_DomainProxyCB\0gc_checkHeap_MemoryCB\0gc_checkHeap_ObjectCB\0gc_checkHeap_PortalCB\0gc_checkHeap_ServiceCB\0gc_checkHeap_ServicePoolCB\0gc_checkHeap_StackCB\0gc_chunked_allocDataInDomain\0gc_chunked_allocHeap2\0gc_chunked_checkHeap\0gc_chunked_done\0gc_chunked_ensureInHeap\0gc_chunked_finalizeMemory\0gc_chunked_finalizeMemoryCB\0gc_chunked_finalizePortals\0gc_chunked_finalizePortalsCB\0gc_chunked_freeWords\0gc_chunked_gc\0gc_chunked_init\0gc_chunked_isInHeap\0gc_chunked_printInfo\0gc_chunked_totalWords\0gc_chunked_walkHeap\0gc_chunked_walkHeap2\0gc_common_move_array\0gc_common_move_atomvar\0gc_common_move_cas\0gc_common_move_cpustate\0gc_common_move_domain\0gc_common_move_memory\0gc_common_move_object\0gc_common_move_portal\0gc_common_move_reference\0gc_common_move_scan_heap2\0gc_common_move_scan_heap2_Array\0gc_common_move_scan_heap2_AtomVar\0gc_common_move_scan_heap2_CPUState\0gc_common_move_scan_heap2_Object\0gc_common_move_scan_heap2_Service\0gc_common_move_scan_heap2_ServicePool\0gc_common_move_scan_heap2_Stack\0gc_common_move_service\0gc_common_move_servicepool\0gc_common_move_stack\0gc_correct_irqHandlers\0gc_countInstances\0gc_countInstancesCB\0gc_done\0gc_findOnHeap\0gc_findOnHeapCB\0gc_freeWords\0gc_impl_shallowCopyArray\0gc_impl_shallowCopyAtomVar\0gc_impl_shallowCopyCAS\0gc_impl_shallowCopyCpuState\0gc_impl_shallowCopyDomain\0gc_impl_shallowCopyMemory\0gc_impl_shallowCopyObject\0gc_impl_shallowCopyPortal\0gc_impl_shallowCopyService\0gc_impl_shallowCopyServicePool\0gc_impl_walkContent\0gc_impl_walkContent2\0gc_impl_walkContentArray\0gc_impl_walkContentAtomVar\0gc_impl_walkContentCPUState\0gc_impl_walkContentDomainProxy\0gc_impl_walkContentForeignCPUState\0gc_impl_walkContentObject\0gc_impl_walkContentService\0gc_impl_walkContentServicePool\0gc_in\0gc_init\0gc_isValidHeapRef\0gc_mem\0gc_memcpy4\0gc_memrefArrCB\0gc_memrefObjCB\0gc_memrefRootCB\0gc_new_allocDataInDomain\0gc_new_allocHeap2\0gc_new_checkHeap\0gc_new_done\0gc_new_ensureInHeap\0gc_new_finalizeMemory\0gc_new_finalizeMemoryCB\0gc_new_finalizePortals\0gc_new_finalizePortalsCB\0gc_new_freeWords\0gc_new_gc\0gc_new_init\0gc_new_init1\0gc_new_isInHeap\0gc_new_printInfo\0gc_new_scan_heap2_Array\0gc_new_scan_heap2_AtomVar\0gc_new_scan_heap2_CPUState\0gc_new_scan_heap2_Object\0gc_new_scan_heap2_Service\0gc_new_scan_heap2_ServicePool\0gc_new_scan_heap2_Stack\0gc_new_totalWords\0gc_new_walkHeap\0gc_new_walkHeap2\0gc_objSize2\0gc_org_allocDataInDomain\0gc_org_allocHeap2\0gc_org_checkHeap\0gc_org_count_instances\0gc_org_done\0gc_org_finalizeMemory\0gc_org_finalizePortals\0gc_org_findOnHeap\0gc_org_freeWords\0gc_org_gc\0gc_org_init\0gc_org_isInHeap\0gc_org_isValidHeapRef\0gc_org_move_array\0gc_org_move_atomvar\0gc_org_move_cas\0gc_org_move_cpustate\0gc_org_move_memory\0gc_org_move_object\0gc_org_move_portal\0gc_org_move_reference\0gc_org_move_service\0gc_org_moveSchedulerObject\0gc_org_printInfo\0gc_org_scan_heap2\0gc_org_scan_stack\0gc_org_totalWords\0gc_printInfo\0gc_totalWords\0gc_walkContinuesBlock\0gc_walkContinuesBlock_Alt\0gc_zero_init\0gc_zero_panic\0get_8254_timer_count\0get_dr6\0get_dr7\0get_element_class\0get_flagname\0get_from_history\0get_IDString\0get_message\0get_processor_id\0get_state\0getArraySize\0getCaller\0getchar\0getEFlags\0getenv\0getIMR8259IRQ\0getInitialNaming\0getIRR8259IRQ\0getISR8259IRQ\0getMethodNameByEIP\0getNumberOfDomains\0getObjFlags\0getParameter\0getReferenceArrayElement\0getSubObject\0gettimeofday\0halt_forever\0HandleInterrupt\0HLSched_register\0HLSched_unregister\0HLschedulerSupport_activateService\0HLschedulerSupport_activateThread\0HLschedulerSupport_clearMyRunnableFlag\0HLschedulerSupport_getTimeBaseInMicros\0HLschedulerSupport_setMyTimeslice\0HLschedulerSupport_setTimeslice\0HLschedulerSupport_yield\0hw_errexception\0hw_exception\0hwint\0hwint00\0icore_base_cpu_init\0icore_base_cpu_load\0idle\0idt_load\0implements_interface\0IN_jxbytecpy\0in_portalcall\0inb\0init_atomicvariable_portal\0init_bootfs_portal\0init_cas_portal\0init_clock_portal\0init_componentmanager_portal\0init_cpu_portal\0init_cpumanager_portal\0init_cpustate_portal\0init_credential_portal\0init_debugchannel_portal\0init_debugsupport_portal\0init_domain_portal\0init_domainmanager_portal\0init_domainsys\0init_fbemulation_portal\0init_framebuffer_emulation\0init_hlschedulersupport_portal\0init_interceptInboundInfo_portal\0init_IO_APIC_traps\0init_irq_data\0init_irq_portal\0init_javaschedulersupport_portal\0init_llschedulersupport_portal\0init_memory_portal\0init_memorymanager_portal\0init_mutex_portal\0init_naming_portal\0init_object\0init_ports_portal\0init_profiler_portal\0init_realmode\0init_scheduler_portal\0init_serial\0init_smpcpumanager_portal\0init_vmclass_portal\0init_vmmethod_portal\0init_vmobject_portal\0init_zero_class\0init_zero_dep\0init_zero_dep_without_thread\0init_zero_from_lib\0initPrimitiveClasses\0inl\0install_apicIRQs\0installHLSfromClassName\0installInitialNaming\0installInterceptor\0installObjectVtable\0installVtables\0int_gate\0interceptInboundInfo_getFirstParameter\0interceptInboundInfo_getMethod\0interceptInboundInfo_getNextParameter\0interceptInboundInfo_getServiceObject\0interceptInboundInfo_getSourceDomain\0interceptInboundInfo_getTargetDomain\0interceptPortalInfo_getServiceID\0interceptPortalInfo_getTargetDomain\0internal_switch_to\0internalallocMemoryProxyInDomain\0invalid_mem\0inw\0io_apic_read\0io_apic_read_route_entry\0io_apic_write\0io_apic_write_route_entry\0ipiint\0ipIRQfunc\0irq_destroy_switch_to\0irq_disableAll\0irq_disableIRQ\0irq_enableAll\0irq_enableIRQ\0irq_exit\0irq_first_level_handler\0irq_handler_new\0irq_happened\0irq_installFirstLevelHandler\0irq_irrnotok\0irq_missed\0irq_panic\0irq_picnotok\0irq_polarity\0irq_set_destination\0irq_trigger\0is_executable_addr\0is_interface\0is_kernel_text\0is_serial_event\0is_subclass_of\0is_subinterface_of\0isArrayClass\0isdigit\0isFree\0isRef\0isspace\0JAVAschedulerSupport_dumpThread\0JAVAschedulerSupport_getCPUState\0JAVAschedulerSupport_getIdleThread\0JAVAschedulerSupport_getThreadDomain\0JAVAschedulerSupport_getThreadInfo\0JAVAschedulerSupport_setTimeslice\0JAVAschedulerSupport_storeThreadInfo\0JAVAschedulerSupport_switchTo\0jxbcopy\0jxbytecpy\0jxfree\0jxfree_tmp\0jxmalloc\0jxmalloc_align\0jxmalloc_getTotalFreeMemory\0jxmalloc_getTotalMemory\0jxmalloc_init\0jxmalloc_internal\0jxmalloc_stat\0jxmalloc_tmp\0jxmemset\0jxwmemset\0jxwordcpy\0last_data\0libc_sendsig_init\0libcache_init\0libcache_lookup_jll\0libcache_new_entry\0libcache_register_jll\0linksharedlib\0list_stackmaps\0LLSched_register\0LLschedulerSupport_activateDomain\0LLschedulerSupport_activateIdleThread\0LLschedulerSupport_dumpDomain\0LLschedulerSupport_dumpHLSched\0LLschedulerSupport_getDomainTimeslice\0LLschedulerSupport_interruptCurrentThread\0LLschedulerSupport_isRunnable\0LLschedulerSupport_preemptCurrentThread\0LLschedulerSupport_printDomainName\0LLschedulerSupport_readTimeslice_oddtime\0load\0loadIt\0loadLib\0loadSharedLibrary\0locked_threadblock\0locked_threadunblock\0longCmp\0longDiv\0longMul\0longRem\0longShl\0longShr\0longUShr\0lookupPortal\0main\0makelong\0makestring\0makeword\0malloc_argsmap\0malloc_arrayclassdesc\0malloc_bytecodetable\0malloc_class\0malloc_classdesc\0malloc_classdescs\0malloc_classdesctable\0malloc_classes\0malloc_code\0malloc_cpudesc\0malloc_domainzero_namevalue\0malloc_exceptiondescs\0malloc_fielddescs\0malloc_libdesc\0malloc_metatable\0malloc_methoddesc\0malloc_methoddescs\0malloc_methods\0malloc_methodVtable\0malloc_nativecode\0malloc_objectmap\0malloc_primitiveclassdesc\0malloc_proxycode\0malloc_sharedlibdesc\0malloc_sharedlibdesctable\0malloc_sourcelinetable\0malloc_stackmap\0malloc_staticfields\0malloc_staticsmap\0malloc_string\0malloc_symbol\0malloc_symboltable\0malloc_threadstack\0malloc_tmp_stringtable\0malloc_vtable\0malloc_vtableSym\0markCurrentUsed\0markUnused\0markUsed\0MaybeRunnable\0mem_getDeviceMemoryClass\0memcpy\0memfs_close\0memfs_eof\0memfs_getFileName\0memfs_getPos\0memfs_getSize\0memfs_getString\0memfs_init\0memfs_link\0memfs_lookup\0memfs_mmap\0memfs_open\0memfs_readByte\0memfs_readCode\0memfs_readInt\0memfs_readString\0memfs_readStringData\0memfs_seek\0memfs_str2chr\0memfs_testChecksum\0memfs_unlink\0memory_clear\0memory_copy\0memory_copy_intradomain\0memory_copyFromByteArray\0memory_copyFromMemory\0memory_copyToByteArray\0memory_copyToMemory\0memory_deleted\0memory_extendFullRange\0memory_extendRange\0memory_fill16\0memory_fill32\0memory_get16\0memory_get32\0memory_get8\0memory_getBigEndian16\0memory_getBigEndian32\0memory_getLittleEndian16\0memory_getLittleEndian32\0memory_getMem\0memory_getOffset\0memory_getReadOnlySubRange\0memory_getSize\0memory_getStartAddress\0memory_getSubRange\0memory_isValid\0memory_joinAll\0memory_joinNext\0memory_joinPrevious\0memory_map\0memory_move\0memory_revoke\0memory_set16\0memory_set32\0memory_set8\0memory_setBigEndian16\0memory_setBigEndian32\0memory_setLittleEndian16\0memory_setLittleEndian32\0memory_size\0memory_sizeof_proxy\0memory_split2\0memory_split3\0memoryManager_alloc\0memoryManager_allocAligned\0memoryManager_allocDeviceMemory\0memoryManager_getFreeHeapMemory\0memoryManager_getTotalFreeMemory\0memoryManager_getTotalMemory\0memset\0memset16\0method2Obj\0methodName2str\0monchecksum\0monitor\0monitor_print_threadinfo\0mpb_checksum\0mpc_family\0multiboot_get_framebuffer\0multiboot_get_module\0multiboot_main\0Mutex_destroy\0Mutex_lock\0Mutex_trylock\0Mutex_unlock\0naming_lookup\0naming_lookupOrWait\0naming_registerPortal\0never_return\0newDomainZeroString\0newString\0newStringArray\0newStringFromClassname\0nextFree\0nonatomic_allocObjectInDomain\0nonatomic_handle2ClassDesc\0nonatomic_memoryGetMem\0nonatomic_memoryGetSize\0nonatomic_memoryGetValid\0nonatomic_memoryIsValid\0nonatomic_memorySetValid\0nonatomic_registerObject\0nonatomic_unregisterObject\0obj2class\0obj2cpuDesc\0obj2domainDesc\0obj2method\0object_clone\0object_constructor\0object_equals\0object_finalize\0object_getClass\0object_hashCode\0object_notify\0object_notifyAll\0object_toString\0object_wait0\0object_wait1\0object_wait2\0ObjectDesc2ptr\0open\0outb\0outb_p\0outl\0outw\0panic\0patchByte\0patchClassPointer\0patchConstant\0patchCurrentThreadPointer\0patchDirectMethodAddress\0patchMethodSymbols\0patchPrimitiveClassPointer\0patchRelativeAddress\0patchRelativeLongAddress\0patchStaticFieldAddress\0patchStringAddress\0patchUnresolvedJump\0pc_reset\0pc_reset0\0pcb_init\0pci_fixup_irq_lines\0pci_inl\0pci_outl\0pci_read32\0pci_write8\0percpu_gdt_load\0pic_disable_all\0pic_init_pmode\0pic_init_rmode\0piix_present\0pin_2_irq\0pinb\0pmc_log\0portal_abort_current_call\0portal_add_sender\0portal_auto_promo\0portal_dequeue_sender\0portal_remove_sender\0portal_set_recv\0portals_init\0ports_inb\0ports_inb_p\0ports_inl\0ports_inl_p\0ports_inw\0ports_inw_p\0ports_outb\0ports_outb_p\0ports_outl\0ports_outl_p\0ports_outw\0ports_outw_p\0poutb\0pprintf\0prepare_thread_using_code1\0print_code_chunks\0print_domaininfo\0print_domainmethods\0print_eip_info\0print_esp\0print_formatted_eip_info\0print_full_threadinfo\0print_IO_APIC\0print_memobj\0print_memref\0print_panic_context\0print_threadinfo\0printCoreSymbolInformation\0printf\0printfHex\0printfHex16\0printfHex32\0printHandle\0printHeapUsage\0printMemUsage\0printNStackTrace\0printnum\0printStackTrace\0printStackTraceNew\0printstr\0printTraceFromCtx\0printTraceFromStoredCtx\0probe_serial\0profiler_end_calibration\0profiler_getAverageCyclesOfMethod\0profiler_isSampling\0profiler_restart\0profiler_shell\0profiler_start_calibration\0profiler_startSampling\0profiler_stopSampling\0promote_returned_service\0ptr2ObjectDesc\0put_cell\0putchar\0puts\0read\0read_APIC_clock\0read_APIC_ticks\0read_codefile\0read_line\0readline\0receive_dep\0receive_portal_init\0receive_portalcall\0receiveDomainDEP\0register_HLScheduler\0registerPortal\0reinit_service_thread\0remote_SMPcpuManager_dump\0remote_SMPcpuManager_register_Scheduler\0repatchMethodSymbols\0reschedule\0restartCopy\0restartCopy0\0return_from_java0\0return_from_java1\0return_from_java2\0return_to_continue_thread\0returnfrom_oneshot\0runq_init\0save\0save_context\0save_context2current\0save_timer\0scan_class_org\0Sched_activate_interrupt_thread\0Sched_block\0Sched_block_portal_sender\0Sched_blocked\0Sched_blockedInPortalCall\0Sched_created\0Sched_deactivate_interrupt_thread\0Sched_destroy_switch_to_nextThread\0Sched_destroy_switchTo\0Sched_destroyed\0Sched_domainLeave\0Sched_DomainTerminated\0Sched_GCdestroyed\0Sched_GCunblocked\0Sched_locked_blockedInPortalCall\0Sched_locked_created\0Sched_locked_portalCalled\0Sched_portal_destroy_handoff_to_sender\0Sched_portal_handoff_to_receiver\0Sched_portal_handoff_to_sender\0Sched_portal_waitfor_sender\0Sched_portalCalled\0Sched_startGCThread\0Sched_switch_to_nextThread\0Sched_switchTo\0Sched_switchToGCThread\0Sched_unblocked\0Sched_yielded\0scheduler_blockAndEnableThreadSwitching\0scheduler_disableThreadSwitching\0scheduler_enableThreadSwitching\0scheduler_thread\0scroll\0send_binary\0send_IPI\0send_name\0ser_breakpoint_ex\0ser_dump\0ser_enable_break\0ser_getchar\0ser_getdata\0ser_putc\0ser_putchar\0ser_trygetchar\0ser_waitforchar\0serial_present\0service_decRefcount\0service_incRefcount\0set_APIC_clock\0set_APIC_ICR\0set_APIC_ticks\0set_b0\0set_b1\0set_breakpoint\0set_current\0set_dr0\0set_dr1\0set_dr6\0set_dr7\0set_irq_destination\0set_message\0set_processor_id\0setCodeStart\0setIRQdest\0setObjFlags\0setObjMagic\0setThreadName\0setTimer\0setup_APIC_LVTT\0setup_APIC_LVTT_remote\0setup_IO_APIC\0setup_IO_APIC_irqs\0setup_ioapic_IDs_from_mpt\0setup_smp_startup_entry\0sharedLib2Lib\0shl\0should_not_be_called\0sizeCoreSymbol\0smp_boot_cpus\0smp_call_function\0smp_callin\0smp_delay\0smp_detect\0smp_get_base_memory_kb\0smp_idle_threads_init\0smp_init\0smp_read_madt_processors\0smp_read_mpct\0smp_scheduler_init\0smp_search_config\0SMPcpuManager_dump\0SMPcpuManager_getCPU\0SMPcpuManager_getCPUState\0SMPcpuManager_getMyCPU\0SMPcpuManager_getNumCPUs\0SMPcpuManager_mutex_create\0SMPcpuManager_register_HLScheduler\0SMPcpuManager_register_LLScheduler\0SMPcpuManager_sendIPI\0SMPcpuManager_start\0SMPcpuManager_swap_HLScheduler\0SMPcpuManager_test\0SMPcpuManager_test_setAPICTimer\0SMPcpuManager_test2\0SMPcpuManager_unblock\0SMPcpuManager_unregister_HLScheduler\0snprintf\0softint_handler\0specialAllocArray\0specialAllocClass\0specialAllocCPUDesc\0specialAllocDomainDesc\0specialAllocObject\0specialAllocStaticFields\0spin_lock\0spin_trylock\0spin_unlock\0sprintf\0sprintnum\0stack_push\0stackMap\0start_domain_zero\0start_initial_thread\0start_irq_thread\0start_notify_thread\0start_secondary\0start_thread_using_code1\0start_thread_using_entry\0sti\0stop_this_cpu\0strcat\0strchr\0strcmp\0strcpy\0string_CompareChar\0string_Length\0string_replace_char\0stringToChar\0strlen\0strncmp\0strncpy\0strtod\0strtok\0strtol\0strtoul\0switch_to\0switch_to_nextDomain\0switch_to_nextThread\0sys_panic\0terminateDomain\0terminateThread\0terminateThread_internal\0test_and_set_bit\0test_irq_missed\0test_irq_no\0test_irq_yes\0test_static\0testCheckSumAndVersion\0testHashKey\0thawDomain\0thread_exit\0thread_inc_current_stack\0thread_prepare_to_copy\0thread_profile_irq\0thread2CPUState\0threadblock\0ThreadDesc2ObjectDesc\0threads_init\0threads_profile_init\0threadunblock\0threadyield\0throw_ArithmeticException\0throw_ArrayIndexOutOfBounds\0throw_exception\0throw_IndexOutOfBounds\0throw_NullPointerException\0throw_OutOfMemoryError\0throw_RuntimeException\0throw_StackOverflowError\0tiny_destroy_switch_to\0tiny_switch_to\0traceme\0transmit\0tryAllocChunk\0unblock_thread_using_code1\0uncaught_exception\0undefIRQfunc\0untraceme\0useGrubFramebuffer\0validate_code_ptr\0vga_console_disable\0vga_console_init\0vga_console_restore\0vga_putc\0vga_scroll\0vm_arraycopy\0vm_arraycopy_left\0vm_arraycopy_right\0vm_breakpoint\0vm_checkcast\0vm_getclassname\0vm_getinstancesize\0vm_getnaming\0vm_getStaticsAddr\0vm_getStaticsAddr2\0vm_instanceof\0vm_isprimitive\0vm_monitorenter\0vm_monitorexit\0vm_put_array_field32\0vm_put_field32\0vm_put_static_field32\0vm_test_cinit\0vm_unsupported\0vmclass_equals\0vmclass_getInstanceSize\0vmclass_getMethods\0vmclass_getName\0vmclass_isPrimitive\0vmclass_newInstance\0vmmethod_getName\0vmmethod_getSignature\0vmmethod_invoke\0vmobject_getFirstSubObject\0vmobject_getNextSubObject\0vmobject_getPrimitiveData\0vmobject_getString\0vmobject_getVMClass\0vmSpecialAllocArray\0vmSpecialAllocMultiArray\0vprintf\0vsprintf\0wait_8254_wraparound\0wait_while_in_monitor\0walkClass\0walkInterrupHandlers\0walkPortals\0walkRegistereds\0walkRootSet\0walkSchedulerObjects\0walkSpecials\0walkStack\0walkStacks\0walkStatics\0wrint\0write\0write_data\0wrlong\0wrstring\0zip_init\0zip_next_entry\0zip_reset\0zread\0zseek\0";
 
-static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x0023f740, 0x000000f1 },
-{ 9, 0x0022c330, 0x000005c9 },
-{ 38, 0x0023f890, 0x000000ea },
-{ 47, 0x0023f0a0, 0x0000061e },
-{ 57, 0x00234740, 0x00000005 },
-{ 74, 0x0023f840, 0x0000004e },
-{ 84, 0x0021a3d0, 0x00000075 },
-{ 103, 0x00222850, 0x0000007b },
-{ 130, 0x002352c0, 0x0000010a },
-{ 164, 0x0020e720, 0x00000100 },
-{ 186, 0x00212460, 0x00000035 },
-{ 214, 0x00241ea0, 0x0000001f },
-{ 229, 0x00241cd0, 0x00000041 },
-{ 242, 0x00243810, 0x0000001f },
-{ 258, 0x00240830, 0x0000007a },
-{ 269, 0x00240740, 0x00000034 },
-{ 276, 0x00244e10, 0x0000004b },
-{ 293, 0x00244bf0, 0x0000012a },
-{ 308, 0x00244d20, 0x000000ec },
-{ 323, 0x00246140, 0x00000089 },
+static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x0023f7c0, 0x000000f1 },
+{ 9, 0x0022c360, 0x000005c9 },
+{ 38, 0x0023f910, 0x000000ea },
+{ 47, 0x0023f120, 0x0000061e },
+{ 57, 0x00234770, 0x00000005 },
+{ 74, 0x0023f8c0, 0x0000004e },
+{ 84, 0x0021a400, 0x00000075 },
+{ 103, 0x00222880, 0x0000007b },
+{ 130, 0x002352f0, 0x0000010a },
+{ 164, 0x0020e750, 0x00000100 },
+{ 186, 0x00212490, 0x00000035 },
+{ 214, 0x00241f80, 0x0000001f },
+{ 229, 0x00241db0, 0x00000041 },
+{ 242, 0x002438f0, 0x0000001f },
+{ 258, 0x002408b0, 0x0000007a },
+{ 269, 0x002407c0, 0x00000034 },
+{ 276, 0x00244ef0, 0x0000004b },
+{ 293, 0x00244cd0, 0x0000012a },
+{ 308, 0x00244e00, 0x000000ec },
+{ 323, 0x00246220, 0x00000089 },
 { 338, 0x00201e70, 0x00000066 },
-{ 349, 0x00247460, 0x00000096 },
-{ 364, 0x00210d60, 0x00000092 },
-{ 378, 0x0022d5b0, 0x0000013a },
-{ 390, 0x0020c360, 0x0000009c },
-{ 405, 0x0021da40, 0x0000007e },
-{ 416, 0x0021d5a0, 0x0000007a },
-{ 435, 0x0021cca0, 0x0000008f },
-{ 468, 0x0021d8d0, 0x00000164 },
-{ 483, 0x0021cd30, 0x0000007d },
-{ 505, 0x00226c00, 0x000000a3 },
-{ 516, 0x0021ce70, 0x00000087 },
-{ 545, 0x0021cf00, 0x000000cf },
-{ 570, 0x0022fc30, 0x00000059 },
-{ 595, 0x00231800, 0x0000003b },
+{ 349, 0x00247ea0, 0x00000096 },
+{ 364, 0x00210d90, 0x00000092 },
+{ 378, 0x0022d5e0, 0x0000013a },
+{ 390, 0x0020c390, 0x0000009c },
+{ 405, 0x0021da70, 0x0000007e },
+{ 416, 0x0021d5d0, 0x0000007a },
+{ 435, 0x0021ccd0, 0x0000008f },
+{ 468, 0x0021d900, 0x00000164 },
+{ 483, 0x0021cd60, 0x0000007d },
+{ 505, 0x00226c30, 0x000000a3 },
+{ 516, 0x0021cea0, 0x00000087 },
+{ 545, 0x0021cf30, 0x000000cf },
+{ 570, 0x0022fc60, 0x00000059 },
+{ 595, 0x00231830, 0x0000003b },
 { 623, 0x002026f0, 0x0000007f },
-{ 635, 0x0021cb70, 0x000000d2 },
-{ 654, 0x0022fb50, 0x000000d2 },
-{ 674, 0x0021d310, 0x0000008c },
-{ 699, 0x0021d0a0, 0x0000017d },
-{ 735, 0x0021cfd0, 0x000000c2 },
-{ 764, 0x0021cdb0, 0x000000b8 },
-{ 791, 0x00242290, 0x00000193 },
-{ 812, 0x00241c80, 0x0000001f },
-{ 822, 0x00235d70, 0x00000027 },
-{ 833, 0x00237090, 0x00000022 },
-{ 845, 0x00237040, 0x00000008 },
-{ 863, 0x00237290, 0x00000019 },
-{ 876, 0x002372b0, 0x00000022 },
-{ 891, 0x00237050, 0x00000025 },
-{ 906, 0x00237080, 0x0000000b },
-{ 921, 0x00237150, 0x00000022 },
-{ 934, 0x00237180, 0x00000022 },
-{ 950, 0x002371b0, 0x000000dd },
-{ 965, 0x002370c0, 0x00000022 },
-{ 977, 0x002370f0, 0x00000022 },
-{ 989, 0x00237120, 0x00000022 },
-{ 1001, 0x0022fa30, 0x00000086 },
-{ 1015, 0x00243760, 0x000000a1 },
-{ 1033, 0x0023d7f0, 0x0000000d },
-{ 1040, 0x0023ed60, 0x0000005c },
-{ 1045, 0x00245a90, 0x00000011 },
-{ 1056, 0x00216e40, 0x000000a7 },
-{ 1070, 0x00228670, 0x00000012 },
-{ 1102, 0x00228290, 0x000001cb },
-{ 1137, 0x002284f0, 0x000000c0 },
-{ 1165, 0x002285b0, 0x000000c0 },
-{ 1196, 0x00228280, 0x0000000e },
-{ 1215, 0x00228260, 0x00000014 },
-{ 1234, 0x0023fc80, 0x000001cb },
-{ 1248, 0x0023ffc0, 0x00000053 },
-{ 1262, 0x0023ff50, 0x0000004d },
-{ 1276, 0x00240020, 0x00000047 },
-{ 1290, 0x0020db20, 0x00000005 },
-{ 1296, 0x00228770, 0x00000148 },
-{ 1311, 0x002288c0, 0x000000b7 },
-{ 1335, 0x00228730, 0x00000038 },
-{ 1349, 0x00240c20, 0x000000a7 },
+{ 635, 0x0021cba0, 0x000000d2 },
+{ 654, 0x0022fb80, 0x000000d2 },
+{ 674, 0x0021d340, 0x0000008c },
+{ 699, 0x0021d0d0, 0x0000017d },
+{ 735, 0x0021d000, 0x000000c2 },
+{ 764, 0x0021cde0, 0x000000b8 },
+{ 791, 0x00242370, 0x00000193 },
+{ 812, 0x00241d60, 0x0000001f },
+{ 822, 0x00235da0, 0x00000027 },
+{ 833, 0x002370c0, 0x00000022 },
+{ 845, 0x00237070, 0x00000008 },
+{ 863, 0x002372c0, 0x00000019 },
+{ 876, 0x002372e0, 0x00000022 },
+{ 891, 0x00237080, 0x00000025 },
+{ 906, 0x002370b0, 0x0000000b },
+{ 921, 0x00237180, 0x00000022 },
+{ 934, 0x002371b0, 0x00000022 },
+{ 950, 0x002371e0, 0x000000dd },
+{ 965, 0x002370f0, 0x00000022 },
+{ 977, 0x00237120, 0x00000022 },
+{ 989, 0x00237150, 0x00000022 },
+{ 1001, 0x0022fa60, 0x00000086 },
+{ 1015, 0x00243840, 0x000000a1 },
+{ 1033, 0x0023d830, 0x0000000d },
+{ 1040, 0x0023ede0, 0x0000005c },
+{ 1045, 0x00245b70, 0x00000011 },
+{ 1056, 0x00216e70, 0x000000a7 },
+{ 1070, 0x002286a0, 0x00000012 },
+{ 1102, 0x002282c0, 0x000001cb },
+{ 1137, 0x00228520, 0x000000c0 },
+{ 1165, 0x002285e0, 0x000000c0 },
+{ 1196, 0x002282b0, 0x0000000e },
+{ 1215, 0x00228290, 0x00000014 },
+{ 1234, 0x0023fd00, 0x000001cb },
+{ 1248, 0x00240040, 0x00000053 },
+{ 1262, 0x0023ffd0, 0x0000004d },
+{ 1276, 0x002400a0, 0x00000047 },
+{ 1290, 0x0020db50, 0x00000005 },
+{ 1296, 0x002287a0, 0x00000148 },
+{ 1311, 0x002288f0, 0x000000b7 },
+{ 1335, 0x00228760, 0x00000038 },
+{ 1349, 0x00240ca0, 0x000000a7 },
 { 1363, 0x0020025a, 0x00000012 },
-{ 1384, 0x00241f70, 0x00000141 },
-{ 1405, 0x002459c0, 0x000000c6 },
+{ 1384, 0x00242050, 0x00000141 },
+{ 1405, 0x00245aa0, 0x000000c6 },
 { 1431, 0x00200708, 0x00000027 },
-{ 1441, 0x00214580, 0x000002d2 },
-{ 1459, 0x002148b0, 0x000002ec },
-{ 1477, 0x00214ba0, 0x00000316 },
+{ 1441, 0x002145b0, 0x000002d2 },
+{ 1459, 0x002148e0, 0x000002ec },
+{ 1477, 0x00214bd0, 0x00000316 },
 { 1495, 0x00208710, 0x000000d9 },
 { 1516, 0x00208640, 0x000000ce },
 { 1538, 0x00200585, 0x0000000e },
@@ -2666,1194 +2694,1208 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x0023f740, 0
 { 1591, 0x00200510, 0x00000031 },
 { 1617, 0x00200542, 0x0000002b },
 { 1635, 0x00209320, 0x00000030 },
-{ 1639, 0x002289d0, 0x00000070 },
-{ 1653, 0x0020cf50, 0x000001e8 },
-{ 1666, 0x00213d90, 0x00000059 },
-{ 1679, 0x0021a3c0, 0x00000008 },
+{ 1639, 0x00228a00, 0x00000070 },
+{ 1653, 0x0020cf80, 0x000001e8 },
+{ 1666, 0x00213dc0, 0x00000059 },
+{ 1679, 0x0021a3f0, 0x00000008 },
 { 1704, 0x00208de0, 0x0000007e },
 { 1718, 0x00208e60, 0x0000007e },
-{ 1732, 0x0020f680, 0x00000065 },
-{ 1757, 0x0021a450, 0x00000086 },
-{ 1768, 0x002465d0, 0x00000049 },
-{ 1781, 0x00246560, 0x0000006a },
-{ 1800, 0x0020f4f0, 0x00000187 },
-{ 1819, 0x002228d0, 0x0000023a },
-{ 1841, 0x0020b520, 0x000000a6 },
-{ 1862, 0x0020afe0, 0x0000006a },
-{ 1876, 0x00237f40, 0x0000000b },
-{ 1892, 0x00238620, 0x00000005 },
-{ 1911, 0x00237eb0, 0x0000008a },
-{ 1932, 0x0022a370, 0x0000000e },
+{ 1732, 0x0020f6b0, 0x00000065 },
+{ 1757, 0x0021a480, 0x00000086 },
+{ 1768, 0x002467a0, 0x00000049 },
+{ 1781, 0x00246730, 0x0000006a },
+{ 1800, 0x0020f520, 0x00000187 },
+{ 1819, 0x00222900, 0x0000023a },
+{ 1841, 0x0020b550, 0x000000a6 },
+{ 1862, 0x0020b010, 0x0000006a },
+{ 1876, 0x00237f70, 0x0000000b },
+{ 1892, 0x00238650, 0x00000005 },
+{ 1911, 0x00237ee0, 0x0000008a },
+{ 1932, 0x0022a3a0, 0x0000000e },
 { 1942, 0x00202180, 0x000001c6 },
-{ 1958, 0x0020b390, 0x00000025 },
-{ 1974, 0x00242df0, 0x00000079 },
-{ 1988, 0x00243350, 0x00000074 },
-{ 2006, 0x00228ba0, 0x00000052 },
-{ 2022, 0x00228b40, 0x0000001c },
-{ 2037, 0x00228b80, 0x00000019 },
-{ 2057, 0x00228b60, 0x0000001e },
-{ 2076, 0x00228ad0, 0x0000006a },
-{ 2098, 0x00228c00, 0x00000092 },
-{ 2113, 0x00228ca0, 0x00000081 },
-{ 2130, 0x00228dd0, 0x000000a4 },
-{ 2147, 0x00228d30, 0x0000009f },
+{ 1958, 0x0020b3c0, 0x00000025 },
+{ 1974, 0x00242ed0, 0x00000079 },
+{ 1988, 0x00243430, 0x00000074 },
+{ 2006, 0x00228bd0, 0x00000052 },
+{ 2022, 0x00228b70, 0x0000001c },
+{ 2037, 0x00228bb0, 0x00000019 },
+{ 2057, 0x00228b90, 0x0000001e },
+{ 2076, 0x00228b00, 0x0000006a },
+{ 2098, 0x00228c30, 0x00000092 },
+{ 2113, 0x00228cd0, 0x00000081 },
+{ 2130, 0x00228e00, 0x000000a4 },
+{ 2147, 0x00228d60, 0x0000009f },
 { 2163, 0x00207c10, 0x000000e3 },
-{ 2183, 0x0023d860, 0x0000000a },
-{ 2189, 0x0023a260, 0x00000031 },
-{ 2205, 0x00228f40, 0x000000b3 },
-{ 2227, 0x00229000, 0x0000000e },
-{ 2256, 0x00229010, 0x0000008e },
-{ 2290, 0x0023d610, 0x000000a2 },
-{ 2298, 0x00243fe0, 0x000002c5 },
-{ 2321, 0x00222b10, 0x00000241 },
-{ 2344, 0x00211f00, 0x00000204 },
-{ 2355, 0x00211dc0, 0x0000013d },
-{ 2369, 0x00211ca0, 0x000000ef },
-{ 2386, 0x00211d90, 0x0000002b },
-{ 2408, 0x002334f0, 0x000001f0 },
-{ 2420, 0x00211780, 0x00000365 },
-{ 2432, 0x00211af0, 0x000001a5 },
-{ 2444, 0x0020fad0, 0x00000090 },
-{ 2459, 0x00210e00, 0x00000481 },
-{ 2483, 0x0020fa70, 0x00000051 },
+{ 2183, 0x0023d8a0, 0x0000000a },
+{ 2189, 0x0023a290, 0x00000031 },
+{ 2205, 0x00228f70, 0x000000b3 },
+{ 2227, 0x00229030, 0x0000000e },
+{ 2256, 0x00229040, 0x0000008e },
+{ 2290, 0x0023d650, 0x000000a2 },
+{ 2298, 0x002440c0, 0x000002c5 },
+{ 2321, 0x00222b40, 0x00000241 },
+{ 2344, 0x00211f30, 0x00000204 },
+{ 2355, 0x00211df0, 0x0000013d },
+{ 2369, 0x00211cd0, 0x000000ef },
+{ 2386, 0x00211dc0, 0x0000002b },
+{ 2408, 0x00233520, 0x000001f0 },
+{ 2420, 0x002117b0, 0x00000365 },
+{ 2432, 0x00211b20, 0x000001a5 },
+{ 2444, 0x0020fb00, 0x00000090 },
+{ 2459, 0x00210e30, 0x00000481 },
+{ 2483, 0x0020faa0, 0x00000051 },
 { 2500, 0x002028a0, 0x00000088 },
 { 2518, 0x00202930, 0x0000004a },
 { 2536, 0x00202820, 0x0000007e },
-{ 2554, 0x00229100, 0x00000025 },
-{ 2563, 0x00229130, 0x00000081 },
-{ 2573, 0x002290a0, 0x00000028 },
-{ 2582, 0x002290d0, 0x00000025 },
-{ 2591, 0x002291c0, 0x000000a2 },
-{ 2604, 0x0020cdf0, 0x0000000e },
-{ 2616, 0x0021d460, 0x0000000e },
-{ 2635, 0x00245ba0, 0x00000109 },
-{ 2641, 0x0022ab80, 0x00000008 },
-{ 2668, 0x0022a4b0, 0x0000005c },
-{ 2702, 0x0022a0a0, 0x00000031 },
-{ 2728, 0x00229840, 0x0000001f },
-{ 2745, 0x00229860, 0x00000046 },
-{ 2776, 0x002298b0, 0x00000029 },
-{ 2804, 0x00229b90, 0x0000008f },
-{ 2830, 0x0022a1a0, 0x00000010 },
-{ 2856, 0x00229460, 0x00000334 },
-{ 2872, 0x0022a510, 0x000000f4 },
-{ 2908, 0x00229e00, 0x00000043 },
-{ 2937, 0x0022a0e0, 0x00000025 },
-{ 2966, 0x00229e50, 0x000001ad },
-{ 2984, 0x0022a1b0, 0x000001b1 },
-{ 3004, 0x002297e0, 0x0000002f },
-{ 3027, 0x0022a110, 0x00000059 },
-{ 3052, 0x0022a650, 0x00000090 },
-{ 3077, 0x0022aa70, 0x000000fa },
-{ 3110, 0x0022a6e0, 0x00000131 },
-{ 3144, 0x0022a970, 0x000000fa },
-{ 3173, 0x0022a820, 0x0000014e },
-{ 3208, 0x0022a380, 0x000000fa },
-{ 3230, 0x0022a480, 0x0000002f },
-{ 3253, 0x0022a610, 0x0000000a },
-{ 3285, 0x0022ab70, 0x00000008 },
-{ 3314, 0x00229a10, 0x00000091 },
-{ 3330, 0x002293a0, 0x00000022 },
-{ 3348, 0x002293d0, 0x00000022 },
-{ 3369, 0x00229db0, 0x0000004b },
-{ 3396, 0x0022a620, 0x00000022 },
-{ 3414, 0x002292f0, 0x00000024 },
-{ 3433, 0x0022a170, 0x0000000b },
-{ 3456, 0x0022a180, 0x0000000e },
-{ 3487, 0x0022a000, 0x0000009f },
-{ 3512, 0x00229340, 0x00000028 },
-{ 3529, 0x00229cb0, 0x000000fe },
-{ 3546, 0x002297b0, 0x00000025 },
-{ 3566, 0x00229ab0, 0x000000df },
-{ 3585, 0x00229370, 0x00000022 },
-{ 3601, 0x002298e0, 0x00000091 },
-{ 3629, 0x00229320, 0x0000001f },
-{ 3646, 0x0022ae20, 0x000000dc },
-{ 3663, 0x0022ac00, 0x00000070 },
-{ 3681, 0x0022ac70, 0x00000070 },
-{ 3705, 0x0022ace0, 0x0000013e },
-{ 3722, 0x0021a7d0, 0x00000090 },
-{ 3738, 0x0020cd60, 0x0000008f },
+{ 2554, 0x00229130, 0x00000025 },
+{ 2563, 0x00229160, 0x00000081 },
+{ 2573, 0x002290d0, 0x00000028 },
+{ 2582, 0x00229100, 0x00000025 },
+{ 2591, 0x002291f0, 0x000000a2 },
+{ 2604, 0x0020ce20, 0x0000000e },
+{ 2616, 0x0021d490, 0x0000000e },
+{ 2635, 0x00245c80, 0x00000109 },
+{ 2641, 0x0022abb0, 0x00000008 },
+{ 2668, 0x0022a4e0, 0x0000005c },
+{ 2702, 0x0022a0d0, 0x00000031 },
+{ 2728, 0x00229870, 0x0000001f },
+{ 2745, 0x00229890, 0x00000046 },
+{ 2776, 0x002298e0, 0x00000029 },
+{ 2804, 0x00229bc0, 0x0000008f },
+{ 2830, 0x0022a1d0, 0x00000010 },
+{ 2856, 0x00229490, 0x00000334 },
+{ 2872, 0x0022a540, 0x000000f4 },
+{ 2908, 0x00229e30, 0x00000043 },
+{ 2937, 0x0022a110, 0x00000025 },
+{ 2966, 0x00229e80, 0x000001ad },
+{ 2984, 0x0022a1e0, 0x000001b1 },
+{ 3004, 0x00229810, 0x0000002f },
+{ 3027, 0x0022a140, 0x00000059 },
+{ 3052, 0x0022a680, 0x00000090 },
+{ 3077, 0x0022aaa0, 0x000000fa },
+{ 3110, 0x0022a710, 0x00000131 },
+{ 3144, 0x0022a9a0, 0x000000fa },
+{ 3173, 0x0022a850, 0x0000014e },
+{ 3208, 0x0022a3b0, 0x000000fa },
+{ 3230, 0x0022a4b0, 0x0000002f },
+{ 3253, 0x0022a640, 0x0000000a },
+{ 3285, 0x0022aba0, 0x00000008 },
+{ 3314, 0x00229a40, 0x00000091 },
+{ 3330, 0x002293d0, 0x00000022 },
+{ 3348, 0x00229400, 0x00000022 },
+{ 3369, 0x00229de0, 0x0000004b },
+{ 3396, 0x0022a650, 0x00000022 },
+{ 3414, 0x00229320, 0x00000024 },
+{ 3433, 0x0022a1a0, 0x0000000b },
+{ 3456, 0x0022a1b0, 0x0000000e },
+{ 3487, 0x0022a030, 0x0000009f },
+{ 3512, 0x00229370, 0x00000028 },
+{ 3529, 0x00229ce0, 0x000000fe },
+{ 3546, 0x002297e0, 0x00000025 },
+{ 3566, 0x00229ae0, 0x000000df },
+{ 3585, 0x002293a0, 0x00000022 },
+{ 3601, 0x00229910, 0x00000091 },
+{ 3629, 0x00229350, 0x0000001f },
+{ 3646, 0x0022ae50, 0x000000dc },
+{ 3663, 0x0022ac30, 0x00000070 },
+{ 3681, 0x0022aca0, 0x00000070 },
+{ 3705, 0x0022ad10, 0x0000013e },
+{ 3722, 0x0021a800, 0x00000090 },
+{ 3738, 0x0020cd90, 0x0000008f },
 { 3753, 0x00201490, 0x00000120 },
-{ 3770, 0x002376c0, 0x000001a9 },
-{ 3799, 0x0020bbe0, 0x00000170 },
-{ 3836, 0x0020a520, 0x000002a4 },
-{ 3849, 0x0020be10, 0x00000140 },
-{ 3863, 0x0022fad0, 0x00000076 },
-{ 3878, 0x002153b0, 0x00000284 },
-{ 3902, 0x00219ab0, 0x00000602 },
+{ 3770, 0x002376f0, 0x000001a9 },
+{ 3799, 0x0020bc10, 0x00000170 },
+{ 3836, 0x0020a550, 0x000002a4 },
+{ 3849, 0x0020be40, 0x00000140 },
+{ 3863, 0x0022fb00, 0x00000076 },
+{ 3878, 0x002153e0, 0x00000284 },
+{ 3902, 0x00219ae0, 0x00000602 },
 { 3920, 0x00208f80, 0x00000063 },
-{ 3946, 0x0022fc90, 0x000000c3 },
-{ 3967, 0x0022a190, 0x0000000d },
-{ 3982, 0x00237660, 0x0000005f },
-{ 4000, 0x002372e0, 0x00000376 },
-{ 4022, 0x0020e820, 0x00000137 },
+{ 3946, 0x0022fcc0, 0x000000c3 },
+{ 3967, 0x0022a1c0, 0x0000000d },
+{ 3982, 0x00237690, 0x0000005f },
+{ 4000, 0x00237310, 0x00000376 },
+{ 4022, 0x0020e850, 0x00000137 },
 { 4043, 0x00200e80, 0x000000a8 },
-{ 4064, 0x0020e5a0, 0x0000016a },
+{ 4064, 0x0020e5d0, 0x0000016a },
 { 4078, 0x002010b0, 0x000001a5 },
 { 4105, 0x002012e0, 0x000001a8 },
-{ 4146, 0x0020bd50, 0x000000b7 },
+{ 4146, 0x0020bd80, 0x000000b7 },
 { 4161, 0x00209270, 0x00000071 },
 { 4174, 0x00208ff0, 0x0000027a },
 { 4192, 0x002070e0, 0x00000117 },
-{ 4205, 0x0022b0c0, 0x0000000e },
-{ 4228, 0x0022b0d0, 0x0000000e },
-{ 4265, 0x0022b040, 0x00000078 },
+{ 4205, 0x0022b0f0, 0x0000000e },
+{ 4228, 0x0022b100, 0x0000000e },
+{ 4265, 0x0022b070, 0x00000078 },
 { 4288, 0x00209f10, 0x0000002b },
-{ 4304, 0x0020a0e0, 0x00000055 },
-{ 4311, 0x0020a020, 0x00000079 },
-{ 4318, 0x0020a0a0, 0x00000037 },
-{ 4326, 0x00246a60, 0x0000004d },
-{ 4336, 0x00240cd0, 0x0000020f },
-{ 4345, 0x00200244, 0x00000012 },
-{ 4361, 0x0022b150, 0x0000000d },
-{ 4372, 0x0022b160, 0x0000004c },
-{ 4384, 0x0022b1b0, 0x0000009a },
-{ 4399, 0x0022b4d0, 0x00000009 },
-{ 4423, 0x0022b340, 0x0000003e },
-{ 4447, 0x0022b390, 0x00000028 },
-{ 4471, 0x0022b4c0, 0x0000000e },
-{ 4507, 0x0022b3c0, 0x000000fa },
-{ 4531, 0x00219640, 0x000000ce },
-{ 4559, 0x002191f0, 0x000000ce },
-{ 4587, 0x00200730, 0x00000022 },
-{ 4605, 0x00214ed0, 0x00000185 },
-{ 4632, 0x00215060, 0x0000018f },
-{ 4658, 0x002151f0, 0x000001b5 },
-{ 4684, 0x00200640, 0x00000050 },
-{ 4702, 0x0020a390, 0x00000070 },
-{ 4723, 0x0020a910, 0x00000008 },
-{ 4737, 0x00241a10, 0x000000a4 },
-{ 4750, 0x0020e960, 0x000007e4 },
-{ 4769, 0x00241f20, 0x0000004f },
-{ 4788, 0x002004ad, 0x00000013 },
-{ 4802, 0x002438e0, 0x000000b0 },
-{ 4822, 0x00240990, 0x000000a4 },
-{ 4837, 0x002407e0, 0x0000004c },
-{ 4848, 0x002451b0, 0x000004bb },
-{ 4860, 0x0021d710, 0x00000172 },
-{ 4878, 0x0022b530, 0x00000008 },
-{ 4898, 0x0022b620, 0x0000000e },
-{ 4911, 0x0022b610, 0x0000000a },
-{ 4926, 0x0022b540, 0x0000005e },
-{ 4942, 0x0022b5a0, 0x00000069 },
-{ 4962, 0x0020b3e0, 0x000000ab },
-{ 4975, 0x00217720, 0x0000009f },
-{ 4990, 0x0022bff0, 0x00000336 },
-{ 5017, 0x0022ccd0, 0x0000002d },
-{ 5038, 0x0022cd40, 0x000000aa },
-{ 5055, 0x0022c9c0, 0x000000af },
-{ 5086, 0x0022c900, 0x000000b4 },
-{ 5114, 0x0022cba0, 0x0000002a },
-{ 5147, 0x0022cc00, 0x00000055 },
-{ 5171, 0x0022cc60, 0x00000070 },
-{ 5201, 0x0022cd10, 0x0000002d },
-{ 5220, 0x002192c0, 0x00000373 },
-{ 5238, 0x002182c0, 0x0000020e },
-{ 5256, 0x0021a650, 0x00000061 },
-{ 5272, 0x0021a6c0, 0x0000000b },
-{ 5300, 0x0021a720, 0x00000099 },
-{ 5316, 0x0021a7c0, 0x0000000b },
-{ 5334, 0x00217670, 0x00000068 },
-{ 5347, 0x002173a0, 0x00000181 },
-{ 5372, 0x0021a380, 0x00000031 },
-{ 5392, 0x0021a6d0, 0x0000003d },
-{ 5413, 0x0021a340, 0x00000031 },
-{ 5431, 0x0021a710, 0x0000000b },
-{ 5450, 0x00218c90, 0x00000089 },
-{ 5467, 0x0021a5b0, 0x00000099 },
-{ 5485, 0x0021a520, 0x00000089 },
-{ 5501, 0x0020b920, 0x0000004e },
-{ 5509, 0x0020b890, 0x00000090 },
-{ 5516, 0x00200b90, 0x0000001f },
-{ 5534, 0x00237fb0, 0x000003b5 },
-{ 5547, 0x00200850, 0x000000e8 },
-{ 5566, 0x00239a20, 0x00000039 },
-{ 5576, 0x00241460, 0x00000316 },
-{ 5593, 0x002175e0, 0x00000082 },
-{ 5603, 0x002176e0, 0x0000003f },
-{ 5621, 0x00239f60, 0x000002fc },
-{ 5636, 0x00239870, 0x000001a8 },
-{ 5647, 0x00239d40, 0x00000211 },
-{ 5662, 0x00238d60, 0x00000098 },
-{ 5672, 0x00239a60, 0x000002d4 },
-{ 5687, 0x00229400, 0x0000005c },
-{ 5698, 0x00233e10, 0x00000098 },
-{ 5713, 0x00233eb0, 0x0000016a },
-{ 5732, 0x0022f850, 0x00000071 },
-{ 5753, 0x00233d70, 0x0000009c },
-{ 5767, 0x00233a00, 0x0000036d },
-{ 5787, 0x00234020, 0x000000d7 },
-{ 5805, 0x00234120, 0x000000d9 },
-{ 5819, 0x00231f90, 0x000002d1 },
-{ 5833, 0x00231370, 0x0000020d },
-{ 5849, 0x00231580, 0x00000280 },
-{ 5865, 0x002475f0, 0x0000009b },
-{ 5888, 0x00241ec0, 0x00000060 },
-{ 5906, 0x002004c0, 0x00000015 },
-{ 5919, 0x00243830, 0x000000ae },
-{ 5938, 0x00241ac0, 0x000001ba },
-{ 5956, 0x002408b0, 0x000000d2 },
-{ 5970, 0x00240780, 0x00000057 },
-{ 5980, 0x002002f8, 0x00000047 },
-{ 5993, 0x002002b0, 0x00000045 },
-{ 6003, 0x00240f10, 0x00000227 },
-{ 6017, 0x00215bf0, 0x0000002b },
-{ 6034, 0x00215b90, 0x00000057 },
-{ 6059, 0x00215c20, 0x000004ef },
-{ 6079, 0x00214420, 0x000000a7 },
-{ 6103, 0x00213d00, 0x00000086 },
-{ 6124, 0x002089c0, 0x0000013b },
-{ 6141, 0x002088d0, 0x000000e5 },
-{ 6156, 0x002087f0, 0x000000d8 },
-{ 6170, 0x00208b00, 0x00000138 },
-{ 6185, 0x0023ea60, 0x00000038 },
-{ 6190, 0x0022d290, 0x0000000d },
-{ 6213, 0x0022d250, 0x0000001a },
-{ 6241, 0x0022d230, 0x0000001a },
-{ 6269, 0x0022d210, 0x0000001a },
-{ 6291, 0x0022d180, 0x00000063 },
-{ 6318, 0x0022d1f0, 0x0000001a },
-{ 6339, 0x0022d280, 0x0000000a },
-{ 6373, 0x0022ce70, 0x00000308 },
-{ 6390, 0x0022d270, 0x00000008 },
-{ 6409, 0x0023f9b0, 0x0000010e },
-{ 6425, 0x0023fac0, 0x000000b4 },
-{ 6435, 0x002433d0, 0x000000a8 },
-{ 6450, 0x00222d60, 0x0000015e },
-{ 6464, 0x00202640, 0x0000005c },
-{ 6489, 0x0020aaa0, 0x00000083 },
-{ 6510, 0x00201bb0, 0x00000173 },
-{ 6520, 0x00207e40, 0x0000017b },
-{ 6539, 0x00207d00, 0x00000137 },
-{ 6563, 0x00201730, 0x0000016a },
-{ 6577, 0x00206870, 0x00000217 },
-{ 6600, 0x002080a0, 0x000000c1 },
-{ 6634, 0x00207fc0, 0x000000d9 },
-{ 6662, 0x00237870, 0x0000011f },
-{ 6693, 0x002019b0, 0x000000ef },
-{ 6718, 0x0020a920, 0x00000149 },
-{ 6737, 0x00201aa0, 0x0000010a },
-{ 6752, 0x002015b0, 0x00000178 },
-{ 6773, 0x00247310, 0x000000a2 },
-{ 6788, 0x002084b0, 0x00000185 },
-{ 6807, 0x0020b120, 0x0000008f },
-{ 6818, 0x0020b1b0, 0x000000ad },
-{ 6835, 0x00201f70, 0x0000009c },
-{ 6851, 0x002081e0, 0x0000019d },
-{ 6862, 0x0020ad40, 0x000000e5 },
-{ 6879, 0x0020ab30, 0x00000208 },
-{ 6904, 0x0020aa70, 0x00000028 },
-{ 6929, 0x00208170, 0x00000066 },
-{ 6945, 0x002026a0, 0x00000050 },
-{ 6968, 0x0020ae30, 0x000001ac },
-{ 6987, 0x002018a0, 0x00000106 },
-{ 7006, 0x0020b050, 0x000000c3 },
-{ 7020, 0x00210c90, 0x000000c8 },
-{ 7042, 0x00201010, 0x0000009b },
-{ 7067, 0x00201260, 0x00000078 },
-{ 7103, 0x00202ed0, 0x00000064 },
-{ 7117, 0x002023f0, 0x000000a0 },
-{ 7132, 0x00202350, 0x0000009e },
-{ 7152, 0x00209450, 0x000000a1 },
-{ 7167, 0x00209500, 0x00000136 },
-{ 7182, 0x00208380, 0x00000121 },
-{ 7204, 0x0022ca70, 0x00000129 },
-{ 7227, 0x0020b260, 0x0000009a },
-{ 7241, 0x0020b300, 0x00000085 },
-{ 7256, 0x00213a80, 0x00000034 },
-{ 7273, 0x00226d40, 0x000000a0 },
-{ 7283, 0x00209350, 0x000000cf },
-{ 7297, 0x0020b4c0, 0x00000024 },
-{ 7310, 0x00225bb0, 0x00000098 },
-{ 7324, 0x0023d840, 0x0000000a },
-{ 7330, 0x0023fb80, 0x00000084 },
-{ 7340, 0x0021cc50, 0x00000043 },
-{ 7361, 0x0021dd30, 0x0000013e },
-{ 7374, 0x0021dfe0, 0x000000c3 },
-{ 7395, 0x0021e400, 0x000000c3 },
-{ 7418, 0x0021e350, 0x000000ae },
-{ 7437, 0x0021e5a0, 0x000000c3 },
-{ 7466, 0x0021e4d0, 0x000000c3 },
-{ 7493, 0x0021e160, 0x00000116 },
-{ 7515, 0x0021de70, 0x00000163 },
-{ 7537, 0x0021e0b0, 0x000000ae },
-{ 7559, 0x0021e280, 0x000000c3 },
-{ 7582, 0x0021e670, 0x000000c3 },
-{ 7609, 0x0021e740, 0x000000c3 },
-{ 7630, 0x00226de0, 0x00000384 },
-{ 7659, 0x00227db0, 0x0000026e },
-{ 7681, 0x00227630, 0x00000081 },
-{ 7702, 0x00227a40, 0x000000e1 },
-{ 7718, 0x00228140, 0x00000100 },
-{ 7742, 0x002273a0, 0x00000083 },
-{ 7768, 0x00227430, 0x0000009c },
-{ 7796, 0x002274d0, 0x00000083 },
-{ 7823, 0x00227560, 0x000000c4 },
-{ 7852, 0x00227890, 0x00000011 },
-{ 7873, 0x002276c0, 0x000001ce },
-{ 7887, 0x00227b30, 0x00000276 },
-{ 7903, 0x00227320, 0x00000077 },
-{ 7923, 0x002278d0, 0x00000169 },
-{ 7944, 0x002278b0, 0x00000011 },
-{ 7966, 0x00227200, 0x0000011e },
-{ 7986, 0x00228020, 0x0000011e },
-{ 8007, 0x00223f40, 0x000000fd },
-{ 8028, 0x00224180, 0x000000cd },
-{ 8051, 0x00224250, 0x000000cd },
-{ 8070, 0x002243f0, 0x000000fa },
-{ 8094, 0x00224320, 0x000000cd },
-{ 8116, 0x00223e00, 0x0000013c },
-{ 8138, 0x00223bc0, 0x0000016d },
-{ 8160, 0x00223d30, 0x000000cd },
-{ 8182, 0x002235b0, 0x000005f6 },
-{ 8207, 0x00224540, 0x000000b1 },
-{ 8233, 0x00224620, 0x00000041 },
-{ 8265, 0x002246c0, 0x00000041 },
-{ 8299, 0x00224710, 0x00000041 },
-{ 8334, 0x00224600, 0x00000011 },
-{ 8367, 0x00224670, 0x00000041 },
-{ 8401, 0x00224760, 0x00000041 },
-{ 8439, 0x002247b0, 0x00000011 },
-{ 8471, 0x00224040, 0x00000106 },
-{ 8494, 0x00224150, 0x00000025 },
-{ 8521, 0x002244f0, 0x00000025 },
-{ 8542, 0x00241780, 0x0000019f },
-{ 8565, 0x0021a9a0, 0x000000d1 },
-{ 8583, 0x0021aa80, 0x00000267 },
-{ 8603, 0x0021b300, 0x00000058 },
-{ 8611, 0x0021acf0, 0x0000010c },
-{ 8625, 0x0021ae00, 0x0000019e },
-{ 8641, 0x00221aa0, 0x0000002b },
-{ 8654, 0x0021bc00, 0x000000e1 },
-{ 8679, 0x0021c0e0, 0x000000b6 },
-{ 8706, 0x0021bea0, 0x000000aa },
-{ 8729, 0x0021c010, 0x000000c9 },
-{ 8757, 0x0021bf50, 0x000000b6 },
-{ 8783, 0x0021b3c0, 0x00000074 },
-{ 8809, 0x0021b4a0, 0x00000191 },
-{ 8835, 0x0021bde0, 0x000000b6 },
-{ 8861, 0x0021b840, 0x000000bd },
-{ 8888, 0x0021b900, 0x000000a5 },
-{ 8919, 0x0021ca10, 0x00000157 },
-{ 8939, 0x0021c840, 0x000001b9 },
-{ 8960, 0x0021bcf0, 0x000000ee },
-{ 8985, 0x0021c1a0, 0x0000008b },
-{ 9012, 0x0021c280, 0x000005bf },
-{ 9040, 0x0021c230, 0x0000000e },
-{ 9071, 0x0021c240, 0x00000037 },
-{ 9106, 0x0021b640, 0x000001fa },
-{ 9132, 0x0021b9b0, 0x0000010e },
-{ 9159, 0x0021bb80, 0x00000073 },
-{ 9190, 0x0021afa0, 0x000000f8 },
-{ 9196, 0x0021b1f0, 0x00000110 },
-{ 9204, 0x0021dae0, 0x00000236 },
-{ 9222, 0x0021b100, 0x0000000a },
-{ 9229, 0x0021b380, 0x0000003e },
-{ 9240, 0x00226b10, 0x000000cb },
-{ 9255, 0x00226a10, 0x000000f1 },
-{ 9270, 0x002268a0, 0x00000087 },
-{ 9286, 0x00224860, 0x000002a9 },
-{ 9311, 0x002259a0, 0x00000098 },
-{ 9329, 0x00225030, 0x00000081 },
-{ 9346, 0x00224ce0, 0x000000b8 },
-{ 9358, 0x00225a40, 0x00000145 },
-{ 9378, 0x00224da0, 0x00000083 },
-{ 9400, 0x00224e30, 0x0000009c },
-{ 9424, 0x00224ed0, 0x00000083 },
-{ 9447, 0x00224f60, 0x000000c4 },
-{ 9472, 0x002255b0, 0x0000001f },
-{ 9489, 0x002250d0, 0x0000020b },
-{ 9499, 0x00225760, 0x00000239 },
-{ 9511, 0x002250c0, 0x00000008 },
-{ 9524, 0x00224ca0, 0x0000003c },
-{ 9540, 0x002255f0, 0x00000102 },
-{ 9557, 0x00225430, 0x00000041 },
-{ 9581, 0x002254d0, 0x00000041 },
-{ 9607, 0x00225520, 0x00000041 },
-{ 9634, 0x002253e0, 0x00000041 },
-{ 9659, 0x00225480, 0x00000041 },
-{ 9685, 0x00225570, 0x00000011 },
-{ 9715, 0x00225590, 0x00000011 },
-{ 9739, 0x002255d0, 0x0000001f },
-{ 9757, 0x00224ba0, 0x000000f1 },
-{ 9773, 0x002252e0, 0x000000f1 },
-{ 9790, 0x00221cf0, 0x000001f5 },
-{ 9802, 0x0021f630, 0x00000275 },
-{ 9827, 0x0021ed70, 0x000000a4 },
-{ 9845, 0x002218e0, 0x00000010 },
-{ 9862, 0x00220ea0, 0x00000405 },
-{ 9885, 0x00220de0, 0x000000bd },
-{ 9897, 0x00220b10, 0x0000029e },
-{ 9919, 0x00220db0, 0x00000022 },
-{ 9942, 0x002212b0, 0x0000039f },
-{ 9960, 0x00221930, 0x0000001c },
-{ 9977, 0x002201b0, 0x000008a4 },
-{ 9987, 0x00221ad0, 0x0000016d },
-{ 9999, 0x002218f0, 0x0000003c },
-{ 10015, 0x00221650, 0x00000282 },
-{ 10037, 0x0021f1d0, 0x000001ac },
-{ 10055, 0x0021f4a0, 0x000000c1 },
-{ 10075, 0x0021f570, 0x0000008c },
-{ 10091, 0x0021f600, 0x00000025 },
-{ 10112, 0x0021f390, 0x00000028 },
-{ 10131, 0x0021ee80, 0x0000027e },
-{ 10150, 0x0021f100, 0x000000c7 },
-{ 10169, 0x0021e900, 0x00000466 },
-{ 10191, 0x0021f3c0, 0x000000d4 },
-{ 10211, 0x0021e830, 0x000000c1 },
-{ 10238, 0x00221970, 0x000000f9 },
-{ 10255, 0x0021fe50, 0x0000035b },
-{ 10273, 0x0021f8e0, 0x0000056e },
-{ 10291, 0x00221950, 0x0000001c },
-{ 10309, 0x0021b0a0, 0x0000005b },
-{ 10322, 0x00221a70, 0x0000002b },
-{ 10336, 0x00222010, 0x00000478 },
-{ 10358, 0x002224c0, 0x0000037b },
-{ 10384, 0x0021b110, 0x000000aa },
-{ 10397, 0x0021b1c0, 0x00000022 },
-{ 10411, 0x00245ab0, 0x0000005f },
-{ 10432, 0x00240ee0, 0x00000012 },
-{ 10440, 0x002402f0, 0x00000012 },
-{ 10448, 0x0020e060, 0x0000000e },
-{ 10466, 0x00221ef0, 0x00000111 },
-{ 10479, 0x002461d0, 0x000000ab },
-{ 10496, 0x00237e10, 0x00000093 },
-{ 10509, 0x00208c50, 0x0000000d },
-{ 10521, 0x002004a7, 0x00000006 },
-{ 10538, 0x00238480, 0x00000151 },
-{ 10548, 0x00202770, 0x0000003c },
-{ 10561, 0x0020b810, 0x00000074 },
-{ 10571, 0x0023edf0, 0x0000000a },
-{ 10579, 0x00208d60, 0x00000011 },
-{ 10589, 0x0023dc80, 0x0000000a },
-{ 10596, 0x002406c0, 0x00000076 },
-{ 10610, 0x0020bad0, 0x00000066 },
-{ 10627, 0x00240610, 0x000000a4 },
-{ 10641, 0x00240520, 0x000000a4 },
-{ 10655, 0x00238a50, 0x00000088 },
-{ 10674, 0x0020b3c0, 0x00000017 },
-{ 10693, 0x0020c1c0, 0x0000000e },
-{ 10705, 0x00237b30, 0x000000d2 },
-{ 10718, 0x002027b0, 0x00000065 },
-{ 10743, 0x00236780, 0x0000020a },
-{ 10756, 0x0023d820, 0x0000000d },
-{ 10769, 0x0021a870, 0x0000000a },
-{ 10785, 0x0021a0c0, 0x00000157 },
-{ 10802, 0x0021a220, 0x0000011f },
-{ 10821, 0x0022e360, 0x0000003b },
-{ 10856, 0x0022e270, 0x000000eb },
-{ 10890, 0x0022e3e0, 0x00000046 },
-{ 10929, 0x0022e430, 0x0000000d },
-{ 10968, 0x0022e440, 0x00000086 },
-{ 11002, 0x0022e4d0, 0x0000006e },
-{ 11034, 0x0022e3a0, 0x0000003f },
-{ 11059, 0x002412f0, 0x00000056 },
-{ 11075, 0x00241140, 0x000001a3 },
-{ 11088, 0x002000e0, 0x00000056 },
-{ 11094, 0x00200368, 0x00000001 },
-{ 11102, 0x0023ffa0, 0x0000001c },
-{ 11122, 0x00240070, 0x00000027 },
-{ 11142, 0x00208d80, 0x0000002d },
-{ 11147, 0x002403e0, 0x00000136 },
-{ 11156, 0x0020e350, 0x0000017e },
-{ 11177, 0x00200404, 0x00000013 },
-{ 11190, 0x00247690, 0x00000053 },
-{ 11204, 0x0023ea20, 0x00000019 },
-{ 11208, 0x00228690, 0x00000065 },
-{ 11235, 0x00228980, 0x0000004f },
-{ 11254, 0x00228a40, 0x00000065 },
-{ 11270, 0x00228e80, 0x0000004f },
-{ 11288, 0x00228ef0, 0x0000004f },
-{ 11317, 0x00229270, 0x00000067 },
-{ 11333, 0x0022ab90, 0x0000004f },
-{ 11356, 0x0022af00, 0x00000067 },
-{ 11377, 0x0022b0e0, 0x00000065 },
-{ 11400, 0x0022b280, 0x00000097 },
-{ 11425, 0x0022b4e0, 0x0000004f },
-{ 11450, 0x0022b630, 0x00000067 },
-{ 11469, 0x0022cdf0, 0x0000004f },
-{ 11495, 0x0020a400, 0x0000011d },
-{ 11510, 0x0022d700, 0x0000004f },
-{ 11534, 0x0022d6f0, 0x00000005 },
-{ 11561, 0x0022e540, 0x0000004f },
-{ 11592, 0x00237d40, 0x000000aa },
-{ 11625, 0x00243250, 0x000000ab },
-{ 11644, 0x0022d860, 0x000001f3 },
-{ 11658, 0x0022e1b0, 0x0000004f },
-{ 11674, 0x0022eac0, 0x0000004f },
-{ 11707, 0x0022f700, 0x0000004f },
-{ 11738, 0x002338d0, 0x000000f7 },
-{ 11757, 0x002344e0, 0x0000004f },
-{ 11783, 0x002345d0, 0x00000065 },
-{ 11801, 0x00234a00, 0x0000005d },
-{ 11820, 0x00237990, 0x0000005e },
-{ 11832, 0x00234eb0, 0x0000004f },
-{ 11850, 0x00234fe0, 0x0000004f },
-{ 11871, 0x0022d2a0, 0x00000307 },
-{ 11885, 0x002350f0, 0x0000004f },
-{ 11907, 0x00246280, 0x00000245 },
-{ 11919, 0x00235ad0, 0x0000004f },
-{ 11945, 0x00236100, 0x00000065 },
-{ 11965, 0x00236430, 0x00000065 },
-{ 11986, 0x002369e0, 0x00000065 },
-{ 12007, 0x0020bf50, 0x00000099 },
-{ 12023, 0x0020bff0, 0x000001cc },
-{ 12037, 0x0020c1d0, 0x00000145 },
-{ 12066, 0x0020cbc0, 0x0000019c },
-{ 12085, 0x00200f30, 0x000000d6 },
-{ 12106, 0x00234d20, 0x00000018 },
-{ 12110, 0x00242430, 0x000000f5 },
-{ 12127, 0x0022bcb0, 0x00000334 },
-{ 12151, 0x0020bb40, 0x00000061 },
-{ 12172, 0x0022cbd0, 0x0000002b },
-{ 12191, 0x00236f60, 0x000000df },
-{ 12211, 0x0020f150, 0x00000392 },
-{ 12226, 0x00240330, 0x000000a3 },
-{ 12235, 0x00237ae0, 0x00000045 },
-{ 12274, 0x00237a50, 0x00000022 },
-{ 12305, 0x00237c10, 0x00000047 },
-{ 12343, 0x00237a80, 0x0000005c },
-{ 12381, 0x002379f0, 0x00000022 },
-{ 12418, 0x00237a20, 0x00000022 },
-{ 12455, 0x00237c60, 0x0000000e },
-{ 12488, 0x00237c70, 0x00000028 },
-{ 12524, 0x002005d8, 0x00000063 },
-{ 12543, 0x002337d0, 0x000000a8 },
-{ 12576, 0x0022f7b0, 0x0000006b },
-{ 12588, 0x00234e50, 0x0000001b },
-{ 12592, 0x00242aa0, 0x00000047 },
-{ 12605, 0x00242af0, 0x00000065 },
-{ 12630, 0x00243300, 0x0000004d },
-{ 12644, 0x00242c40, 0x00000069 },
-{ 12670, 0x002003b0, 0x00000010 },
-{ 12677, 0x00242530, 0x00000022 },
-{ 12687, 0x00200370, 0x00000000 },
-{ 12709, 0x0022e150, 0x00000009 },
-{ 12724, 0x0022e130, 0x0000000b },
-{ 12739, 0x0022e140, 0x00000009 },
-{ 12753, 0x0022e0b0, 0x00000076 },
-{ 12767, 0x0022dd30, 0x00000111 },
-{ 12776, 0x0022de50, 0x0000023d },
-{ 12800, 0x00209c80, 0x00000042 },
-{ 12816, 0x00209ac0, 0x0000000b },
-{ 12829, 0x0022da60, 0x0000027d },
-{ 12858, 0x00209bb0, 0x00000045 },
-{ 12871, 0x00209ad0, 0x00000078 },
-{ 12882, 0x0022dd10, 0x0000001f },
-{ 12892, 0x00209b50, 0x0000005b },
-{ 12905, 0x00243580, 0x000000f4 },
-{ 12918, 0x0022e160, 0x00000049 },
-{ 12938, 0x00243480, 0x000000f7 },
-{ 12950, 0x00214360, 0x0000006c },
-{ 12969, 0x0020e4d0, 0x00000067 },
-{ 12982, 0x002143d0, 0x00000047 },
-{ 12997, 0x00246510, 0x00000048 },
-{ 13013, 0x0020e070, 0x00000151 },
-{ 13028, 0x0020e1d0, 0x00000174 },
-{ 13047, 0x0020dff0, 0x0000006c },
-{ 13060, 0x0023db50, 0x00000029 },
-{ 13068, 0x00213b20, 0x0000010c },
-{ 13075, 0x00221c60, 0x00000087 },
-{ 13081, 0x0023daf0, 0x00000055 },
-{ 13089, 0x0022e8d0, 0x0000003e },
-{ 13121, 0x0022e910, 0x00000040 },
-{ 13154, 0x0022e9e0, 0x00000040 },
-{ 13189, 0x0022ea20, 0x00000093 },
-{ 13226, 0x0022e840, 0x0000008b },
-{ 13261, 0x0022e6d0, 0x0000004e },
-{ 13295, 0x0022e720, 0x00000084 },
-{ 13332, 0x0022e950, 0x0000008c },
-{ 13362, 0x002003e0, 0x00000000 },
-{ 13370, 0x0020c320, 0x0000003b },
-{ 13380, 0x00212bf0, 0x0000009e },
-{ 13387, 0x00212de0, 0x00000033 },
-{ 13398, 0x00212a60, 0x0000004f },
-{ 13407, 0x00212bb0, 0x0000003b },
-{ 13422, 0x00212a40, 0x0000001a },
-{ 13450, 0x00212a20, 0x0000001f },
-{ 13474, 0x002124a0, 0x00000347 },
-{ 13488, 0x00212ab0, 0x000000f4 },
-{ 13506, 0x00212880, 0x00000191 },
-{ 13520, 0x00212d60, 0x00000075 },
-{ 13533, 0x0020042c, 0x00000000 },
-{ 13542, 0x00200474, 0x00000000 },
-{ 13552, 0x00200418, 0x00000013 },
-{ 13562, 0x0023d6c0, 0x0000003f },
-{ 13572, 0x0023f980, 0x00000005 },
-{ 13590, 0x00200c10, 0x0000001b },
-{ 13604, 0x00200c30, 0x000000d1 },
-{ 13624, 0x00200bb0, 0x00000060 },
-{ 13643, 0x00200d10, 0x0000009d },
-{ 13665, 0x00205b20, 0x000003a2 },
-{ 13679, 0x00222ec0, 0x00000130 },
-{ 13694, 0x00219710, 0x00000365 },
-{ 13711, 0x0022f210, 0x00000248 },
-{ 13745, 0x0022f460, 0x0000009b },
-{ 13783, 0x0022f650, 0x00000055 },
-{ 13813, 0x0022eee0, 0x000000b8 },
-{ 13844, 0x0022ee90, 0x00000041 },
-{ 13882, 0x0022ec10, 0x00000247 },
-{ 13924, 0x0022f500, 0x00000100 },
-{ 13954, 0x0022efb0, 0x00000254 },
-{ 13994, 0x0022f6b0, 0x0000004e },
-{ 14029, 0x0022f600, 0x00000041 },
-{ 14070, 0x00201d30, 0x0000013e },
-{ 14075, 0x002061f0, 0x000000a7 },
-{ 14082, 0x00205ed0, 0x00000319 },
-{ 14090, 0x00202f40, 0x00002bde },
-{ 14108, 0x00209a80, 0x00000032 },
-{ 14127, 0x00209a00, 0x0000003b },
-{ 14148, 0x00206d80, 0x0000005b },
-{ 14156, 0x00206b00, 0x000000a1 },
-{ 14164, 0x00206de0, 0x0000002f },
-{ 14172, 0x00206bb0, 0x000000a1 },
-{ 14180, 0x00206ca0, 0x00000031 },
-{ 14188, 0x00206c60, 0x0000003e },
-{ 14196, 0x00206ce0, 0x0000009f },
-{ 14205, 0x002346a0, 0x0000006c },
-{ 14218, 0x00200980, 0x00000205 },
-{ 14223, 0x00213ff0, 0x0000005c },
-{ 14232, 0x00214310, 0x0000004e },
-{ 14243, 0x00214050, 0x0000002b },
-{ 14252, 0x00213690, 0x00000031 },
-{ 14267, 0x00213100, 0x00000090 },
-{ 14289, 0x00213810, 0x00000032 },
-{ 14310, 0x00213190, 0x0000002f },
-{ 14323, 0x00213000, 0x00000071 },
-{ 14340, 0x002132b0, 0x00000032 },
-{ 14358, 0x002133b0, 0x00000034 },
-{ 14380, 0x002131c0, 0x00000034 },
-{ 14395, 0x00212e20, 0x000001a3 },
-{ 14407, 0x002137d0, 0x00000031 },
-{ 14422, 0x00213950, 0x0000004e },
-{ 14450, 0x00213270, 0x0000003a },
-{ 14472, 0x00213430, 0x00000032 },
-{ 14490, 0x00212fd0, 0x0000002f },
-{ 14505, 0x002138d0, 0x00000034 },
-{ 14522, 0x00213200, 0x0000002f },
-{ 14540, 0x00213230, 0x00000032 },
-{ 14559, 0x00213330, 0x00000032 },
-{ 14574, 0x00213370, 0x00000034 },
-{ 14594, 0x00213910, 0x0000003a },
-{ 14612, 0x00213650, 0x00000031 },
-{ 14629, 0x00213080, 0x00000071 },
-{ 14655, 0x00213790, 0x00000031 },
-{ 14672, 0x00213530, 0x0000009e },
-{ 14693, 0x002133f0, 0x00000034 },
-{ 14719, 0x00213850, 0x00000034 },
-{ 14742, 0x00213750, 0x00000031 },
-{ 14758, 0x00213890, 0x00000034 },
-{ 14778, 0x00213610, 0x00000031 },
-{ 14796, 0x002135d0, 0x00000037 },
-{ 14810, 0x00213710, 0x00000031 },
-{ 14824, 0x002136d0, 0x00000034 },
-{ 14843, 0x002139a0, 0x000000dc },
-{ 14862, 0x00213470, 0x00000072 },
-{ 14885, 0x002134f0, 0x00000034 },
-{ 14899, 0x002132f0, 0x00000035 },
-{ 14916, 0x00213ac0, 0x0000005f },
-{ 14932, 0x00212cb0, 0x0000009e },
-{ 14943, 0x002127f0, 0x00000083 },
-{ 14952, 0x00217a80, 0x0000004d },
-{ 14966, 0x002334a0, 0x00000017 },
-{ 14991, 0x0023eb40, 0x0000004f },
-{ 14998, 0x00216db0, 0x00000081 },
-{ 15010, 0x002166c0, 0x00000079 },
-{ 15020, 0x00216bb0, 0x0000005e },
-{ 15038, 0x00216b50, 0x0000005e },
-{ 15051, 0x00216c10, 0x0000005e },
-{ 15065, 0x00216990, 0x000000fd },
-{ 15081, 0x002162f0, 0x00000005 },
-{ 15092, 0x002163e0, 0x00000010 },
-{ 15103, 0x00216350, 0x00000084 },
-{ 15116, 0x00216400, 0x000000b7 },
-{ 15127, 0x002164c0, 0x00000143 },
-{ 15138, 0x00216610, 0x000000a1 },
-{ 15153, 0x00216a90, 0x000000b5 },
-{ 15168, 0x00216740, 0x000000a1 },
-{ 15182, 0x002168b0, 0x000000d3 },
-{ 15199, 0x002167f0, 0x000000bf },
-{ 15220, 0x00216c70, 0x00000066 },
-{ 15231, 0x00216300, 0x00000045 },
-{ 15245, 0x00216ce0, 0x000000c3 },
-{ 15264, 0x002163f0, 0x0000000d },
-{ 15277, 0x00230760, 0x000000e2 },
-{ 15290, 0x002309c0, 0x000000da },
-{ 15302, 0x002336e0, 0x000000e6 },
-{ 15326, 0x00230bc0, 0x0000016a },
-{ 15351, 0x00230f00, 0x000001e9 },
-{ 15373, 0x00230aa0, 0x0000011b },
-{ 15396, 0x00230d30, 0x000001c9 },
-{ 15416, 0x0022f820, 0x00000025 },
-{ 15431, 0x002328c0, 0x00000022 },
-{ 15454, 0x00232890, 0x00000028 },
-{ 15473, 0x00230520, 0x00000112 },
-{ 15487, 0x00230640, 0x00000117 },
-{ 15501, 0x00230260, 0x000000e9 },
-{ 15514, 0x00230440, 0x000000d7 },
-{ 15527, 0x00230050, 0x00000108 },
-{ 15539, 0x00232e20, 0x000000ab },
-{ 15561, 0x00232c80, 0x00000099 },
-{ 15583, 0x00232aa0, 0x000000e8 },
-{ 15608, 0x00232920, 0x0000008e },
-{ 15633, 0x002334e0, 0x0000000e },
-{ 15647, 0x00233430, 0x00000022 },
-{ 15664, 0x00232860, 0x00000028 },
-{ 15691, 0x002334d0, 0x0000000e },
-{ 15706, 0x00230940, 0x00000054 },
-{ 15729, 0x002310f0, 0x00000272 },
-{ 15748, 0x00233460, 0x00000032 },
-{ 15763, 0x00232440, 0x00000417 },
-{ 15778, 0x00232270, 0x000001ca },
-{ 15794, 0x00231d60, 0x0000022f },
-{ 15814, 0x002328f0, 0x00000025 },
-{ 15825, 0x00230850, 0x000000e2 },
-{ 15837, 0x00232fe0, 0x00000447 },
-{ 15851, 0x00230160, 0x000000f1 },
-{ 15864, 0x00230350, 0x000000e3 },
-{ 15877, 0x0022fec0, 0x0000018c },
-{ 15889, 0x00232ed0, 0x0000010a },
-{ 15911, 0x00232d20, 0x000000f2 },
-{ 15933, 0x00232b90, 0x000000f0 },
-{ 15958, 0x002329b0, 0x000000ed },
-{ 15983, 0x002309a0, 0x00000018 },
-{ 15995, 0x002334c0, 0x0000000a },
-{ 16015, 0x00231840, 0x00000239 },
-{ 16029, 0x00231a80, 0x000002d9 },
-{ 16043, 0x00234200, 0x000000af },
-{ 16063, 0x002342b0, 0x000000c6 },
-{ 16090, 0x00234380, 0x00000083 },
-{ 16122, 0x00234450, 0x00000053 },
-{ 16154, 0x00234430, 0x0000001c },
-{ 16187, 0x00234410, 0x0000001f },
-{ 16216, 0x0023eaa0, 0x00000044 },
-{ 16223, 0x0023eaf0, 0x00000046 },
-{ 16232, 0x002360f0, 0x0000000e },
-{ 16243, 0x00202490, 0x000001ac },
-{ 16258, 0x0023d150, 0x00000063 },
-{ 16270, 0x0023a2e0, 0x00002989 },
-{ 16278, 0x0023ce30, 0x0000004d },
-{ 16303, 0x00243f90, 0x00000044 },
-{ 16316, 0x00244aa0, 0x00000145 },
-{ 16327, 0x0023d780, 0x0000006e },
-{ 16353, 0x0023d710, 0x00000063 },
-{ 16374, 0x002400a0, 0x0000015c },
-{ 16389, 0x002345c0, 0x0000000d },
-{ 16403, 0x00234530, 0x0000002d },
-{ 16414, 0x00234560, 0x00000028 },
-{ 16428, 0x00234590, 0x0000002d },
-{ 16441, 0x00234750, 0x000000d6 },
-{ 16455, 0x00234710, 0x00000025 },
-{ 16475, 0x00234910, 0x000000ee },
-{ 16497, 0x00214ec0, 0x00000007 },
-{ 16510, 0x00202dc0, 0x00000067 },
-{ 16530, 0x00202aa0, 0x00000111 },
-{ 16540, 0x00202bc0, 0x000000ad },
-{ 16555, 0x00202c70, 0x00000147 },
-{ 16578, 0x00213c30, 0x000000ab },
-{ 16587, 0x0021d220, 0x000000ef },
-{ 16617, 0x002020b0, 0x000000d0 },
-{ 16644, 0x0022fd90, 0x00000010 },
-{ 16667, 0x0022fda0, 0x00000010 },
-{ 16691, 0x0022fdb0, 0x00000013 },
-{ 16716, 0x0022fd60, 0x00000026 },
-{ 16740, 0x0022fdd0, 0x000000e6 },
-{ 16765, 0x0021a880, 0x000000a1 },
-{ 16790, 0x0021a930, 0x0000006a },
-{ 16817, 0x0020df10, 0x00000011 },
-{ 16827, 0x002292e0, 0x0000000e },
-{ 16839, 0x0022b380, 0x0000000e },
-{ 16854, 0x002361c0, 0x00000011 },
-{ 16865, 0x00236c20, 0x00000128 },
-{ 16878, 0x00236a50, 0x00000008 },
-{ 16897, 0x00236f10, 0x00000019 },
-{ 16911, 0x00236f30, 0x00000022 },
-{ 16927, 0x00236a60, 0x0000018b },
-{ 16943, 0x00236c10, 0x0000000b },
-{ 16959, 0x00236de0, 0x00000022 },
-{ 16973, 0x00236e10, 0x00000022 },
-{ 16990, 0x00236e40, 0x000000cc },
-{ 17006, 0x00236d50, 0x00000022 },
-{ 17019, 0x00236d80, 0x00000022 },
-{ 17032, 0x00236db0, 0x00000022 },
-{ 17045, 0x00209420, 0x00000011 },
-{ 17060, 0x0023d830, 0x00000010 },
-{ 17065, 0x0020ba90, 0x00000014 },
-{ 17070, 0x00234a80, 0x00000053 },
-{ 17077, 0x00234c80, 0x00000014 },
-{ 17082, 0x00234dc0, 0x00000017 },
-{ 17087, 0x0023edc0, 0x00000022 },
-{ 17093, 0x00206380, 0x0000002d },
-{ 17103, 0x00206600, 0x000000a9 },
-{ 17121, 0x002063b0, 0x00000066 },
-{ 17135, 0x002077a0, 0x000000e8 },
-{ 17161, 0x002066d0, 0x000001a0 },
-{ 17186, 0x00207210, 0x00000589 },
-{ 17205, 0x00206e60, 0x0000010a },
-{ 17232, 0x00206420, 0x0000004e },
-{ 17253, 0x00206e10, 0x00000048 },
-{ 17278, 0x00206470, 0x00000189 },
-{ 17302, 0x00206a90, 0x0000006c },
-{ 17321, 0x00206f70, 0x00000050 },
-{ 17341, 0x0023e990, 0x0000001a },
-{ 17350, 0x0023e9b0, 0x0000006d },
-{ 17360, 0x00208ee0, 0x00000094 },
-{ 17369, 0x00245cd0, 0x0000024d },
-{ 17389, 0x00246120, 0x00000018 },
-{ 17397, 0x00246100, 0x00000014 },
-{ 17406, 0x00245fc0, 0x0000006d },
-{ 17417, 0x00246030, 0x000000cf },
-{ 17428, 0x0023fe50, 0x000000fb },
-{ 17444, 0x0023fc10, 0x00000047 },
-{ 17460, 0x00240a40, 0x000001db },
-{ 17475, 0x00241350, 0x00000107 },
-{ 17490, 0x00245f20, 0x0000009a },
-{ 17503, 0x00243680, 0x000000d3 },
-{ 17513, 0x00234ba0, 0x00000019 },
-{ 17518, 0x00238d10, 0x00000005 },
-{ 17526, 0x0020f9b0, 0x00000015 },
-{ 17552, 0x0020f790, 0x00000116 },
-{ 17570, 0x00211290, 0x000003fe },
-{ 17588, 0x0020f8e0, 0x0000005b },
-{ 17610, 0x0020f940, 0x0000006a },
-{ 17631, 0x0020f6f0, 0x00000093 },
-{ 17647, 0x00212430, 0x00000005 },
-{ 17660, 0x00234b60, 0x00000033 },
-{ 17670, 0x00234c00, 0x00000035 },
-{ 17682, 0x00234ce0, 0x00000033 },
-{ 17692, 0x00234d40, 0x00000035 },
-{ 17704, 0x00234e20, 0x0000002b },
-{ 17714, 0x00234e70, 0x00000037 },
-{ 17726, 0x00234b00, 0x00000038 },
-{ 17737, 0x00234bc0, 0x0000003a },
-{ 17750, 0x00234c40, 0x0000003a },
-{ 17761, 0x00234ca0, 0x0000003c },
-{ 17774, 0x00234d80, 0x00000039 },
-{ 17785, 0x00234de0, 0x0000003b },
-{ 17798, 0x00234b40, 0x00000014 },
-{ 17804, 0x0020e710, 0x00000008 },
-{ 17812, 0x00217100, 0x00000135 },
-{ 17839, 0x0023cee0, 0x000000ef },
-{ 17857, 0x0023ce80, 0x00000058 },
-{ 17874, 0x0023ccd0, 0x00000155 },
-{ 17894, 0x00238770, 0x00000190 },
-{ 17909, 0x002097b0, 0x0000002e },
-{ 17919, 0x00238900, 0x00000150 },
-{ 17944, 0x00238370, 0x00000106 },
-{ 17966, 0x00242560, 0x00000531 },
-{ 17980, 0x0022f8d0, 0x00000158 },
-{ 17993, 0x00226940, 0x000000cf },
-{ 18006, 0x00238ae0, 0x00000225 },
-{ 18026, 0x00237f50, 0x0000005f },
-{ 18043, 0x00247500, 0x000000e8 },
-{ 18070, 0x0023dc90, 0x0000004e },
-{ 18077, 0x00238630, 0x0000006b },
-{ 18087, 0x002386a0, 0x0000004e },
-{ 18099, 0x002386f0, 0x0000007d },
-{ 18111, 0x00239310, 0x000000d0 },
-{ 18123, 0x00239440, 0x000003cf },
-{ 18138, 0x002393e0, 0x00000056 },
-{ 18152, 0x00239030, 0x00000179 },
-{ 18169, 0x0023ec90, 0x00000092 },
-{ 18178, 0x00238e80, 0x000001a5 },
-{ 18194, 0x00238e00, 0x0000007f },
-{ 18213, 0x0023eb90, 0x00000095 },
-{ 18222, 0x002391f0, 0x00000085 },
-{ 18240, 0x00239280, 0x00000085 },
-{ 18264, 0x00234f40, 0x00000013 },
-{ 18289, 0x00234f60, 0x00000010 },
-{ 18323, 0x00234fd0, 0x0000000a },
-{ 18343, 0x00234f00, 0x00000022 },
-{ 18360, 0x00234f70, 0x00000033 },
-{ 18375, 0x00234f30, 0x00000008 },
-{ 18402, 0x00234fb0, 0x00000008 },
-{ 18425, 0x00234fc0, 0x00000008 },
-{ 18447, 0x00210980, 0x000002fc },
-{ 18472, 0x0021b440, 0x00000011 },
-{ 18487, 0x00246890, 0x00000031 },
-{ 18495, 0x00246a20, 0x00000031 },
-{ 18500, 0x0023d850, 0x0000000a },
-{ 18505, 0x00242230, 0x00000056 },
-{ 18521, 0x00242200, 0x00000023 },
-{ 18537, 0x00202e50, 0x00000078 },
-{ 18551, 0x00246ee0, 0x0000025b },
-{ 18561, 0x0023a2a0, 0x0000003b },
-{ 18570, 0x0020bbb0, 0x0000002d },
-{ 18582, 0x00212110, 0x00000028 },
-{ 18602, 0x0020fb60, 0x00000e16 },
-{ 18621, 0x00209c00, 0x00000019 },
-{ 18638, 0x002353d0, 0x000000cd },
-{ 18659, 0x00234830, 0x000000c1 },
-{ 18674, 0x00212140, 0x000000ac },
-{ 18696, 0x00235560, 0x0000003b },
-{ 18722, 0x00235b20, 0x00000051 },
-{ 18762, 0x00207890, 0x00000380 },
-{ 18783, 0x00209c20, 0x0000001f },
-{ 18794, 0x00211740, 0x00000040 },
-{ 18806, 0x00211690, 0x000000ad },
-{ 18819, 0x00200792, 0x00000002 },
-{ 18837, 0x00200791, 0x00000003 },
-{ 18855, 0x00200790, 0x00000004 },
-{ 18873, 0x00222840, 0x0000000a },
-{ 18899, 0x00216ef0, 0x000000a5 },
-{ 18918, 0x00217320, 0x00000076 },
-{ 18928, 0x00209cd0, 0x000000bd },
-{ 18933, 0x002007a6, 0x00000020 },
-{ 18946, 0x00200798, 0x0000002e },
-{ 18967, 0x00209d90, 0x000000bd },
-{ 18978, 0x00220a60, 0x000000ae },
-{ 18993, 0x00218a20, 0x00000008 },
-{ 19025, 0x0020f9d0, 0x0000009a },
-{ 19037, 0x00218560, 0x0000007b },
-{ 19063, 0x00217ad0, 0x00000137 },
-{ 19077, 0x00217fe0, 0x00000137 },
-{ 19103, 0x00218120, 0x0000019e },
-{ 19117, 0x00218a30, 0x00000008 },
-{ 19151, 0x00218a00, 0x0000001f },
-{ 19186, 0x00218a90, 0x00000200 },
-{ 19209, 0x00217c10, 0x00000137 },
-{ 19225, 0x002190e0, 0x00000067 },
-{ 19243, 0x00219150, 0x00000022 },
-{ 19266, 0x00217ea0, 0x00000137 },
-{ 19284, 0x00217d50, 0x00000145 },
-{ 19302, 0x00218520, 0x0000003b },
-{ 19335, 0x002184d0, 0x00000045 },
-{ 19356, 0x00218a40, 0x00000041 },
-{ 19382, 0x002189a0, 0x0000005b },
-{ 19421, 0x00218660, 0x00000114 },
-{ 19454, 0x002188e0, 0x000000b1 },
-{ 19485, 0x002185e0, 0x0000007b },
-{ 19513, 0x00218780, 0x0000011d },
-{ 19532, 0x00218d60, 0x0000037c },
-{ 19552, 0x00219180, 0x00000063 },
-{ 19579, 0x002006b0, 0x0000000b },
-{ 19594, 0x002006c0, 0x0000000b },
-{ 19617, 0x00217930, 0x00000145 },
-{ 19633, 0x002177c0, 0x00000137 },
-{ 19647, 0x002350a0, 0x00000041 },
-{ 19687, 0x00235050, 0x00000022 },
-{ 19720, 0x00235080, 0x00000020 },
-{ 19752, 0x0021a500, 0x0000001f },
-{ 19769, 0x0023d5c0, 0x0000004d },
-{ 19781, 0x00241e20, 0x00000078 },
-{ 19790, 0x0023d1c0, 0x0000007b },
-{ 19800, 0x00246770, 0x00000112 },
-{ 19818, 0x00246dd0, 0x000000a7 },
-{ 19827, 0x00246620, 0x00000141 },
-{ 19844, 0x00247140, 0x000000d3 },
-{ 19856, 0x00246e80, 0x00000054 },
-{ 19868, 0x00247220, 0x00000035 },
-{ 19877, 0x002468d0, 0x00000146 },
-{ 19889, 0x00246d60, 0x0000006f },
-{ 19904, 0x00246cd0, 0x00000082 },
-{ 19920, 0x002123c0, 0x00000069 },
-{ 19940, 0x00212210, 0x00000056 },
-{ 19960, 0x00242160, 0x0000003f },
-{ 19975, 0x00241dc0, 0x00000058 },
-{ 19988, 0x002421d0, 0x0000002f },
-{ 20003, 0x00240210, 0x00000066 },
-{ 20010, 0x00240280, 0x00000060 },
-{ 20017, 0x00208c60, 0x00000074 },
-{ 20032, 0x0020a140, 0x0000007d },
-{ 20044, 0x002402e0, 0x0000000e },
-{ 20052, 0x00240320, 0x0000000e },
-{ 20060, 0x00240200, 0x0000000e },
-{ 20068, 0x00240310, 0x0000000e },
-{ 20076, 0x00242b60, 0x000000d6 },
-{ 20096, 0x00208c40, 0x0000000b },
-{ 20108, 0x00241d20, 0x00000035 },
-{ 20125, 0x00206fc0, 0x00000113 },
-{ 20138, 0x00241d60, 0x0000005b },
-{ 20149, 0x00202e30, 0x00000014 },
-{ 20161, 0x0021b480, 0x00000014 },
-{ 20173, 0x002097e0, 0x000000ce },
-{ 20187, 0x0020ba00, 0x00000087 },
-{ 20196, 0x002420c0, 0x0000009e },
-{ 20212, 0x002421a0, 0x00000027 },
-{ 20235, 0x00242cb0, 0x00000134 },
-{ 20249, 0x00243010, 0x00000240 },
-{ 20268, 0x00242e90, 0x00000177 },
-{ 20294, 0x00245690, 0x00000045 },
-{ 20318, 0x00202010, 0x0000009f },
-{ 20332, 0x0023f6c0, 0x0000007c },
-{ 20336, 0x002066b0, 0x0000001f },
-{ 20357, 0x002473c0, 0x00000096 },
-{ 20372, 0x00244eb0, 0x0000011f },
-{ 20386, 0x00245850, 0x0000013f },
-{ 20404, 0x00245050, 0x00000119 },
-{ 20415, 0x00245740, 0x00000041 },
-{ 20425, 0x00243990, 0x00000129 },
-{ 20436, 0x00243ac0, 0x00000081 },
-{ 20459, 0x00209f40, 0x000000d9 },
-{ 20481, 0x00244e60, 0x0000004c },
-{ 20490, 0x00243d50, 0x0000023e },
-{ 20515, 0x002442b0, 0x000007e9 },
-{ 20529, 0x00217530, 0x000000ad },
-{ 20548, 0x00243b50, 0x000001f5 },
-{ 20566, 0x002354a0, 0x000000be },
-{ 20585, 0x00235920, 0x000000fc },
-{ 20606, 0x002357e0, 0x00000022 },
-{ 20632, 0x00235810, 0x0000009b },
-{ 20655, 0x002358b0, 0x00000061 },
-{ 20680, 0x00235aa0, 0x00000024 },
-{ 20707, 0x00235ca0, 0x000000a1 },
-{ 20742, 0x00235160, 0x0000014e },
-{ 20777, 0x00235a20, 0x00000074 },
-{ 20799, 0x002356f0, 0x00000066 },
-{ 20819, 0x002355a0, 0x000000a3 },
-{ 20850, 0x00235650, 0x00000022 },
-{ 20869, 0x002356b0, 0x0000003c },
-{ 20901, 0x00235680, 0x00000022 },
-{ 20921, 0x00235760, 0x0000007c },
-{ 20943, 0x00235b90, 0x00000104 },
-{ 20980, 0x0023ed30, 0x00000028 },
-{ 20989, 0x00209c40, 0x00000032 },
-{ 21005, 0x0021d500, 0x00000094 },
-{ 21023, 0x00200db0, 0x000000ca },
-{ 21041, 0x0021d3a0, 0x000000ba },
-{ 21061, 0x0020a7d0, 0x00000137 },
-{ 21084, 0x0021d4b0, 0x00000043 },
-{ 21103, 0x0021d890, 0x00000031 },
-{ 21128, 0x00209690, 0x0000001b },
-{ 21138, 0x00234660, 0x00000025 },
-{ 21151, 0x002097a0, 0x0000000e },
-{ 21163, 0x0023e7a0, 0x00000025 },
-{ 21171, 0x0020b970, 0x0000008d },
-{ 21181, 0x002121f0, 0x0000001f },
-{ 21192, 0x00207200, 0x0000000b },
-{ 21201, 0x0020c400, 0x000007aa },
-{ 21219, 0x0022b6c0, 0x000005ec },
-{ 21240, 0x0022e250, 0x0000001f },
-{ 21257, 0x002122a0, 0x0000011c },
-{ 21277, 0x00244fd0, 0x00000079 },
-{ 21293, 0x00216fa0, 0x00000159 },
-{ 21318, 0x00229c20, 0x00000083 },
-{ 21343, 0x0020cbb0, 0x00000006 },
-{ 21347, 0x00245790, 0x000000a5 },
-{ 21361, 0x0023dc20, 0x00000051 },
-{ 21368, 0x0023e8c0, 0x00000044 },
-{ 21375, 0x0023e7d0, 0x0000006d },
-{ 21382, 0x0023dbe0, 0x0000003c },
-{ 21389, 0x002029a0, 0x00000047 },
-{ 21408, 0x00202980, 0x00000011 },
-{ 21422, 0x002029f0, 0x0000005b },
-{ 21442, 0x00202a50, 0x00000044 },
-{ 21455, 0x0023dbb0, 0x0000002f },
-{ 21462, 0x0023e840, 0x0000007e },
-{ 21470, 0x0023e910, 0x00000071 },
-{ 21478, 0x0023db80, 0x00000025 },
-{ 21485, 0x0023ee00, 0x00000107 },
-{ 21492, 0x0023d870, 0x0000027d },
-{ 21499, 0x0023ef10, 0x00000183 },
-{ 21507, 0x0020a1c0, 0x000000fb },
-{ 21517, 0x002006a0, 0x0000000b },
-{ 21538, 0x00200690, 0x0000000b },
-{ 21559, 0x0020b5f0, 0x00000217 },
-{ 21569, 0x0020b490, 0x00000022 },
-{ 21585, 0x00209640, 0x0000004c },
-{ 21601, 0x002096b0, 0x000000e8 },
-{ 21626, 0x0023ec60, 0x00000021 },
-{ 21643, 0x00208d00, 0x00000058 },
-{ 21659, 0x00208ce0, 0x00000005 },
-{ 21671, 0x00208cf0, 0x00000005 },
-{ 21684, 0x0020d950, 0x00000090 },
-{ 21696, 0x002062a0, 0x000000d8 },
-{ 21719, 0x00201ee0, 0x0000008e },
-{ 21731, 0x0020b4f0, 0x00000022 },
-{ 21742, 0x00208db0, 0x0000002e },
-{ 21754, 0x002092f0, 0x00000022 },
-{ 21779, 0x0020a2c0, 0x000000a7 },
-{ 21802, 0x00238d20, 0x00000008 },
-{ 21821, 0x00217900, 0x00000027 },
-{ 21837, 0x00209a40, 0x00000039 },
-{ 21849, 0x00209440, 0x0000000e },
-{ 21871, 0x00209e50, 0x000000b7 },
-{ 21884, 0x00238d30, 0x00000025 },
-{ 21905, 0x00209940, 0x000000b4 },
-{ 21919, 0x002098b0, 0x00000081 },
-{ 21931, 0x00215b30, 0x00000060 },
-{ 21957, 0x00215a90, 0x00000060 },
-{ 21985, 0x002156b0, 0x00000366 },
-{ 22001, 0x00215a30, 0x00000060 },
-{ 22024, 0x00215650, 0x00000060 },
-{ 22051, 0x00215a20, 0x00000008 },
-{ 22074, 0x00215640, 0x00000008 },
-{ 22097, 0x00215af0, 0x00000039 },
-{ 22122, 0x002006d8, 0x0000002c },
-{ 22145, 0x002006d0, 0x00000034 },
-{ 22160, 0x00200940, 0x0000001e },
-{ 22168, 0x00226cb0, 0x00000089 },
-{ 22182, 0x00217240, 0x00000094 },
-{ 22209, 0x00216110, 0x000001b1 },
-{ 22228, 0x0022e200, 0x00000022 },
-{ 22241, 0x00200960, 0x0000001e },
-{ 22251, 0x0022d770, 0x000000e7 },
-{ 22270, 0x002144d0, 0x000000a7 },
-{ 22288, 0x00246b20, 0x0000001b },
-{ 22308, 0x00246ab0, 0x00000064 },
-{ 22325, 0x00246b40, 0x0000018a },
-{ 22334, 0x00247260, 0x00000082 },
-{ 22345, 0x0020d2d0, 0x000003c6 },
-{ 22358, 0x0020d900, 0x00000043 },
-{ 22376, 0x0020d6a0, 0x00000259 },
-{ 22395, 0x0020dde0, 0x0000003c },
-{ 22409, 0x0020d140, 0x0000018d },
-{ 22422, 0x0020de20, 0x000000ed },
-{ 22438, 0x0020df30, 0x00000021 },
-{ 22457, 0x0020e540, 0x0000001f },
-{ 22470, 0x0020da40, 0x00000063 },
-{ 22488, 0x0020dab0, 0x0000006f },
-{ 22507, 0x0020ce20, 0x00000126 },
-{ 22521, 0x0020df60, 0x00000021 },
-{ 22536, 0x0020df90, 0x00000028 },
-{ 22552, 0x0020dfc0, 0x00000028 },
-{ 22567, 0x0020dd40, 0x0000009a },
-{ 22588, 0x0020db30, 0x00000137 },
-{ 22603, 0x0020dc70, 0x000000cc },
-{ 22625, 0x0020d9e0, 0x00000052 },
-{ 22639, 0x0020e560, 0x0000001f },
-{ 22654, 0x00235ef0, 0x00000019 },
-{ 22669, 0x00235f10, 0x00000033 },
-{ 22693, 0x00236020, 0x000000c6 },
-{ 22712, 0x00235e50, 0x0000006a },
-{ 22728, 0x00235ee0, 0x0000000a },
-{ 22748, 0x00235f50, 0x000000cf },
-{ 22768, 0x00236170, 0x0000004c },
-{ 22785, 0x002361e0, 0x0000004c },
-{ 22807, 0x00236230, 0x000001f4 },
-{ 22823, 0x00236730, 0x00000045 },
-{ 22850, 0x00236990, 0x00000047 },
-{ 22876, 0x00236630, 0x0000002a },
-{ 22902, 0x00236660, 0x000000cd },
-{ 22921, 0x002364a0, 0x00000163 },
-{ 22941, 0x0021d620, 0x00000070 },
-{ 22961, 0x0021d690, 0x0000007a },
-{ 22986, 0x0023dce0, 0x00000aba },
-{ 22994, 0x0023ec30, 0x00000028 },
-{ 23003, 0x00245b50, 0x0000004e },
-{ 23024, 0x0023cc90, 0x00000037 },
-{ 23046, 0x00225db0, 0x000000ae },
-{ 23056, 0x002266c0, 0x00000100 },
-{ 23077, 0x00225e60, 0x000000fa },
-{ 23089, 0x00225f60, 0x000000c1 },
-{ 23105, 0x002267c0, 0x000000d3 },
-{ 23117, 0x00226530, 0x000000c6 },
-{ 23138, 0x00226030, 0x000004fb },
-{ 23151, 0x00222ff0, 0x000005b9 },
-{ 23161, 0x00225c50, 0x000000a2 },
-{ 23172, 0x00225d00, 0x000000af },
-{ 23184, 0x0023cfe0, 0x0000002c },
-{ 23190, 0x0023d800, 0x00000013 },
-{ 23196, 0x0023d240, 0x0000037e },
-{ 23207, 0x0023d010, 0x00000035 },
-{ 23214, 0x0023d050, 0x000000f7 },
-{ 23223, 0x00213e30, 0x0000012b },
-{ 23232, 0x00214080, 0x00000290 },
-{ 23247, 0x00213df0, 0x00000031 },
-{ 23257, 0x00213fb0, 0x0000003b },
-{ 23263, 0x00213f60, 0x00000048 },
+{ 4304, 0x0020a110, 0x00000055 },
+{ 4311, 0x0020a050, 0x00000079 },
+{ 4318, 0x0020a020, 0x0000002b },
+{ 4333, 0x0020a0d0, 0x00000037 },
+{ 4341, 0x00246b70, 0x0000004d },
+{ 4351, 0x00240d50, 0x0000020f },
+{ 4360, 0x00200244, 0x00000012 },
+{ 4376, 0x0022b180, 0x0000000d },
+{ 4387, 0x0022b190, 0x0000004c },
+{ 4399, 0x0022b1e0, 0x0000009a },
+{ 4414, 0x0022b500, 0x00000009 },
+{ 4438, 0x0022b370, 0x0000003e },
+{ 4462, 0x0022b3c0, 0x00000028 },
+{ 4486, 0x0022b4f0, 0x0000000e },
+{ 4522, 0x0022b3f0, 0x000000fa },
+{ 4546, 0x00219670, 0x000000ce },
+{ 4574, 0x00219220, 0x000000ce },
+{ 4602, 0x00200730, 0x00000022 },
+{ 4620, 0x00214f00, 0x00000185 },
+{ 4647, 0x00215090, 0x0000018f },
+{ 4673, 0x00215220, 0x000001b5 },
+{ 4699, 0x00200640, 0x00000050 },
+{ 4717, 0x0020a3c0, 0x00000070 },
+{ 4738, 0x0020a940, 0x00000008 },
+{ 4752, 0x00241af0, 0x000000a4 },
+{ 4765, 0x0020e990, 0x000007e4 },
+{ 4784, 0x00242000, 0x0000004f },
+{ 4803, 0x002004ad, 0x00000013 },
+{ 4817, 0x002439c0, 0x000000b0 },
+{ 4837, 0x00240a10, 0x000000a4 },
+{ 4852, 0x00240860, 0x0000004c },
+{ 4863, 0x00245290, 0x000004bb },
+{ 4875, 0x0021d740, 0x00000172 },
+{ 4893, 0x0022b560, 0x00000008 },
+{ 4913, 0x0022b650, 0x0000000e },
+{ 4926, 0x0022b640, 0x0000000a },
+{ 4941, 0x0022b570, 0x0000005e },
+{ 4957, 0x0022b5d0, 0x00000069 },
+{ 4977, 0x0020b410, 0x000000ab },
+{ 4990, 0x00217750, 0x0000009f },
+{ 5005, 0x0022c020, 0x00000336 },
+{ 5032, 0x0022cd00, 0x0000002d },
+{ 5053, 0x0022cd70, 0x000000aa },
+{ 5070, 0x0022c9f0, 0x000000af },
+{ 5101, 0x0022c930, 0x000000b4 },
+{ 5129, 0x0022cbd0, 0x0000002a },
+{ 5162, 0x0022cc30, 0x00000055 },
+{ 5186, 0x0022cc90, 0x00000070 },
+{ 5216, 0x0022cd40, 0x0000002d },
+{ 5235, 0x002192f0, 0x00000373 },
+{ 5253, 0x002182f0, 0x0000020e },
+{ 5271, 0x0021a680, 0x00000061 },
+{ 5287, 0x0021a6f0, 0x0000000b },
+{ 5315, 0x0021a750, 0x00000099 },
+{ 5331, 0x0021a7f0, 0x0000000b },
+{ 5349, 0x002176a0, 0x00000068 },
+{ 5362, 0x002173d0, 0x00000181 },
+{ 5387, 0x0021a3b0, 0x00000031 },
+{ 5407, 0x0021a700, 0x0000003d },
+{ 5428, 0x0021a370, 0x00000031 },
+{ 5446, 0x0021a740, 0x0000000b },
+{ 5465, 0x00218cc0, 0x00000089 },
+{ 5482, 0x0021a5e0, 0x00000099 },
+{ 5500, 0x0021a550, 0x00000089 },
+{ 5516, 0x0020b950, 0x0000004e },
+{ 5524, 0x00247bc0, 0x0000018b },
+{ 5534, 0x00247800, 0x000000ab },
+{ 5547, 0x0020b8c0, 0x00000090 },
+{ 5554, 0x00200b90, 0x0000001f },
+{ 5572, 0x00237fe0, 0x000003b5 },
+{ 5585, 0x00200850, 0x000000e8 },
+{ 5604, 0x00239a50, 0x00000039 },
+{ 5614, 0x00241540, 0x00000316 },
+{ 5631, 0x00217610, 0x00000082 },
+{ 5641, 0x00217710, 0x0000003f },
+{ 5659, 0x00239f90, 0x000002fc },
+{ 5674, 0x002398a0, 0x000001a8 },
+{ 5685, 0x00239d70, 0x00000211 },
+{ 5700, 0x00238d90, 0x00000098 },
+{ 5710, 0x00239a90, 0x000002d4 },
+{ 5725, 0x00229430, 0x0000005c },
+{ 5736, 0x00233e40, 0x00000098 },
+{ 5751, 0x00233ee0, 0x0000016a },
+{ 5770, 0x0022f880, 0x00000071 },
+{ 5791, 0x00233da0, 0x0000009c },
+{ 5805, 0x00233a30, 0x0000036d },
+{ 5825, 0x00234050, 0x000000d7 },
+{ 5843, 0x00234150, 0x000000d9 },
+{ 5857, 0x00231fc0, 0x000002d1 },
+{ 5871, 0x002313a0, 0x0000020d },
+{ 5887, 0x002315b0, 0x00000280 },
+{ 5903, 0x00248030, 0x0000009b },
+{ 5926, 0x00241fa0, 0x00000060 },
+{ 5944, 0x002004c0, 0x00000015 },
+{ 5957, 0x00243910, 0x000000ae },
+{ 5976, 0x00241ba0, 0x000001ba },
+{ 5994, 0x00240930, 0x000000d2 },
+{ 6008, 0x00240800, 0x00000057 },
+{ 6018, 0x002002f8, 0x00000047 },
+{ 6031, 0x002002b0, 0x00000045 },
+{ 6041, 0x00240f90, 0x00000227 },
+{ 6055, 0x00215c20, 0x0000002b },
+{ 6072, 0x00215bc0, 0x00000057 },
+{ 6097, 0x00215c50, 0x000004ef },
+{ 6117, 0x00214450, 0x000000a7 },
+{ 6141, 0x00213d30, 0x00000086 },
+{ 6162, 0x002089c0, 0x0000013b },
+{ 6179, 0x002088d0, 0x000000e5 },
+{ 6194, 0x002087f0, 0x000000d8 },
+{ 6208, 0x00208b00, 0x00000138 },
+{ 6223, 0x0023eab0, 0x0000006d },
+{ 6228, 0x002478b0, 0x0000001b },
+{ 6239, 0x00247520, 0x000001e2 },
+{ 6250, 0x002478d0, 0x00000124 },
+{ 6261, 0x00247710, 0x000000e3 },
+{ 6272, 0x0022d2c0, 0x0000000d },
+{ 6295, 0x0022d280, 0x0000001a },
+{ 6323, 0x0022d260, 0x0000001a },
+{ 6351, 0x0022d240, 0x0000001a },
+{ 6373, 0x0022d1b0, 0x00000063 },
+{ 6400, 0x0022d220, 0x0000001a },
+{ 6421, 0x0022d2b0, 0x0000000a },
+{ 6455, 0x0022cea0, 0x00000310 },
+{ 6472, 0x0022d2a0, 0x00000008 },
+{ 6491, 0x0023fa30, 0x0000010e },
+{ 6507, 0x0023fb40, 0x000000b4 },
+{ 6517, 0x002434b0, 0x000000a8 },
+{ 6532, 0x00222d90, 0x0000015e },
+{ 6546, 0x00202640, 0x0000005c },
+{ 6571, 0x0020aad0, 0x00000083 },
+{ 6592, 0x00201bb0, 0x00000173 },
+{ 6602, 0x00207e40, 0x0000017b },
+{ 6621, 0x00207d00, 0x00000137 },
+{ 6645, 0x00201730, 0x0000016a },
+{ 6659, 0x00206870, 0x00000217 },
+{ 6682, 0x002080a0, 0x000000c1 },
+{ 6716, 0x00207fc0, 0x000000d9 },
+{ 6744, 0x002378a0, 0x0000011f },
+{ 6775, 0x002019b0, 0x000000ef },
+{ 6800, 0x0020a950, 0x00000149 },
+{ 6819, 0x00201aa0, 0x0000010a },
+{ 6834, 0x002015b0, 0x00000178 },
+{ 6855, 0x00247d50, 0x000000a2 },
+{ 6870, 0x002084b0, 0x00000185 },
+{ 6889, 0x0020b150, 0x0000008f },
+{ 6900, 0x0020b1e0, 0x000000ad },
+{ 6917, 0x00201f70, 0x0000009c },
+{ 6933, 0x002081e0, 0x0000019d },
+{ 6944, 0x0020ad70, 0x000000e5 },
+{ 6961, 0x0020ab60, 0x00000208 },
+{ 6986, 0x0020aaa0, 0x00000028 },
+{ 7011, 0x00208170, 0x00000066 },
+{ 7027, 0x002026a0, 0x00000050 },
+{ 7050, 0x0020ae60, 0x000001ac },
+{ 7069, 0x002018a0, 0x00000106 },
+{ 7088, 0x0020b080, 0x000000c3 },
+{ 7102, 0x00210cc0, 0x000000c8 },
+{ 7124, 0x00201010, 0x0000009b },
+{ 7149, 0x00201260, 0x00000078 },
+{ 7185, 0x00202ed0, 0x00000064 },
+{ 7199, 0x002023f0, 0x000000a0 },
+{ 7214, 0x00202350, 0x0000009e },
+{ 7234, 0x00209450, 0x000000a1 },
+{ 7249, 0x00209500, 0x00000136 },
+{ 7264, 0x00208380, 0x00000121 },
+{ 7286, 0x0022caa0, 0x00000129 },
+{ 7309, 0x0020b290, 0x0000009a },
+{ 7323, 0x0020b330, 0x00000085 },
+{ 7338, 0x00213ab0, 0x00000034 },
+{ 7355, 0x00226d70, 0x000000a0 },
+{ 7365, 0x00209350, 0x000000cf },
+{ 7379, 0x0020b4f0, 0x00000024 },
+{ 7392, 0x00225be0, 0x00000098 },
+{ 7406, 0x0023d880, 0x0000000a },
+{ 7412, 0x0023fc00, 0x00000084 },
+{ 7422, 0x0021cc80, 0x00000043 },
+{ 7443, 0x0021dd60, 0x0000013e },
+{ 7456, 0x0021e010, 0x000000c3 },
+{ 7477, 0x0021e430, 0x000000c3 },
+{ 7500, 0x0021e380, 0x000000ae },
+{ 7519, 0x0021e5d0, 0x000000c3 },
+{ 7548, 0x0021e500, 0x000000c3 },
+{ 7575, 0x0021e190, 0x00000116 },
+{ 7597, 0x0021dea0, 0x00000163 },
+{ 7619, 0x0021e0e0, 0x000000ae },
+{ 7641, 0x0021e2b0, 0x000000c3 },
+{ 7664, 0x0021e6a0, 0x000000c3 },
+{ 7691, 0x0021e770, 0x000000c3 },
+{ 7712, 0x00226e10, 0x00000384 },
+{ 7741, 0x00227de0, 0x0000026e },
+{ 7763, 0x00227660, 0x00000081 },
+{ 7784, 0x00227a70, 0x000000e1 },
+{ 7800, 0x00228170, 0x00000100 },
+{ 7824, 0x002273d0, 0x00000083 },
+{ 7850, 0x00227460, 0x0000009c },
+{ 7878, 0x00227500, 0x00000083 },
+{ 7905, 0x00227590, 0x000000c4 },
+{ 7934, 0x002278c0, 0x00000011 },
+{ 7955, 0x002276f0, 0x000001ce },
+{ 7969, 0x00227b60, 0x00000276 },
+{ 7985, 0x00227350, 0x00000077 },
+{ 8005, 0x00227900, 0x00000169 },
+{ 8026, 0x002278e0, 0x00000011 },
+{ 8048, 0x00227230, 0x0000011e },
+{ 8068, 0x00228050, 0x0000011e },
+{ 8089, 0x00223f70, 0x000000fd },
+{ 8110, 0x002241b0, 0x000000cd },
+{ 8133, 0x00224280, 0x000000cd },
+{ 8152, 0x00224420, 0x000000fa },
+{ 8176, 0x00224350, 0x000000cd },
+{ 8198, 0x00223e30, 0x0000013c },
+{ 8220, 0x00223bf0, 0x0000016d },
+{ 8242, 0x00223d60, 0x000000cd },
+{ 8264, 0x002235e0, 0x000005f6 },
+{ 8289, 0x00224570, 0x000000b1 },
+{ 8315, 0x00224650, 0x00000041 },
+{ 8347, 0x002246f0, 0x00000041 },
+{ 8381, 0x00224740, 0x00000041 },
+{ 8416, 0x00224630, 0x00000011 },
+{ 8449, 0x002246a0, 0x00000041 },
+{ 8483, 0x00224790, 0x00000041 },
+{ 8521, 0x002247e0, 0x00000011 },
+{ 8553, 0x00224070, 0x00000106 },
+{ 8576, 0x00224180, 0x00000025 },
+{ 8603, 0x00224520, 0x00000025 },
+{ 8624, 0x00241860, 0x0000019f },
+{ 8647, 0x0021a9d0, 0x000000d1 },
+{ 8665, 0x0021aab0, 0x00000267 },
+{ 8685, 0x0021b330, 0x00000058 },
+{ 8693, 0x0021ad20, 0x0000010c },
+{ 8707, 0x0021ae30, 0x0000019e },
+{ 8723, 0x00221ad0, 0x0000002b },
+{ 8736, 0x0021bc30, 0x000000e1 },
+{ 8761, 0x0021c110, 0x000000b6 },
+{ 8788, 0x0021bed0, 0x000000aa },
+{ 8811, 0x0021c040, 0x000000c9 },
+{ 8839, 0x0021bf80, 0x000000b6 },
+{ 8865, 0x0021b3f0, 0x00000074 },
+{ 8891, 0x0021b4d0, 0x00000191 },
+{ 8917, 0x0021be10, 0x000000b6 },
+{ 8943, 0x0021b870, 0x000000bd },
+{ 8970, 0x0021b930, 0x000000a5 },
+{ 9001, 0x0021ca40, 0x00000157 },
+{ 9021, 0x0021c870, 0x000001b9 },
+{ 9042, 0x0021bd20, 0x000000ee },
+{ 9067, 0x0021c1d0, 0x0000008b },
+{ 9094, 0x0021c2b0, 0x000005bf },
+{ 9122, 0x0021c260, 0x0000000e },
+{ 9153, 0x0021c270, 0x00000037 },
+{ 9188, 0x0021b670, 0x000001fa },
+{ 9214, 0x0021b9e0, 0x0000010e },
+{ 9241, 0x0021bbb0, 0x00000073 },
+{ 9272, 0x0021afd0, 0x000000f8 },
+{ 9278, 0x0021b220, 0x00000110 },
+{ 9286, 0x0021db10, 0x00000236 },
+{ 9304, 0x0021b130, 0x0000000a },
+{ 9311, 0x0021b3b0, 0x0000003e },
+{ 9322, 0x00226b40, 0x000000cb },
+{ 9337, 0x00226a40, 0x000000f1 },
+{ 9352, 0x002268d0, 0x00000087 },
+{ 9368, 0x00224890, 0x000002a9 },
+{ 9393, 0x002259d0, 0x00000098 },
+{ 9411, 0x00225060, 0x00000081 },
+{ 9428, 0x00224d10, 0x000000b8 },
+{ 9440, 0x00225a70, 0x00000145 },
+{ 9460, 0x00224dd0, 0x00000083 },
+{ 9482, 0x00224e60, 0x0000009c },
+{ 9506, 0x00224f00, 0x00000083 },
+{ 9529, 0x00224f90, 0x000000c4 },
+{ 9554, 0x002255e0, 0x0000001f },
+{ 9571, 0x00225100, 0x0000020b },
+{ 9581, 0x00225790, 0x00000239 },
+{ 9593, 0x002250f0, 0x00000008 },
+{ 9606, 0x00224cd0, 0x0000003c },
+{ 9622, 0x00225620, 0x00000102 },
+{ 9639, 0x00225460, 0x00000041 },
+{ 9663, 0x00225500, 0x00000041 },
+{ 9689, 0x00225550, 0x00000041 },
+{ 9716, 0x00225410, 0x00000041 },
+{ 9741, 0x002254b0, 0x00000041 },
+{ 9767, 0x002255a0, 0x00000011 },
+{ 9797, 0x002255c0, 0x00000011 },
+{ 9821, 0x00225600, 0x0000001f },
+{ 9839, 0x00224bd0, 0x000000f1 },
+{ 9855, 0x00225310, 0x000000f1 },
+{ 9872, 0x00221d20, 0x000001f5 },
+{ 9884, 0x0021f660, 0x00000275 },
+{ 9909, 0x0021eda0, 0x000000a4 },
+{ 9927, 0x00221910, 0x00000010 },
+{ 9944, 0x00220ed0, 0x00000405 },
+{ 9967, 0x00220e10, 0x000000bd },
+{ 9979, 0x00220b40, 0x0000029e },
+{ 10001, 0x00220de0, 0x00000022 },
+{ 10024, 0x002212e0, 0x0000039f },
+{ 10042, 0x00221960, 0x0000001c },
+{ 10059, 0x002201e0, 0x000008a4 },
+{ 10069, 0x00221b00, 0x0000016d },
+{ 10081, 0x00221920, 0x0000003c },
+{ 10097, 0x00221680, 0x00000282 },
+{ 10119, 0x0021f200, 0x000001ac },
+{ 10137, 0x0021f4d0, 0x000000c1 },
+{ 10157, 0x0021f5a0, 0x0000008c },
+{ 10173, 0x0021f630, 0x00000025 },
+{ 10194, 0x0021f3c0, 0x00000028 },
+{ 10213, 0x0021eeb0, 0x0000027e },
+{ 10232, 0x0021f130, 0x000000c7 },
+{ 10251, 0x0021e930, 0x00000466 },
+{ 10273, 0x0021f3f0, 0x000000d4 },
+{ 10293, 0x0021e860, 0x000000c1 },
+{ 10320, 0x002219a0, 0x000000f9 },
+{ 10337, 0x0021fe80, 0x0000035b },
+{ 10355, 0x0021f910, 0x0000056e },
+{ 10373, 0x00221980, 0x0000001c },
+{ 10391, 0x0021b0d0, 0x0000005b },
+{ 10404, 0x00221aa0, 0x0000002b },
+{ 10418, 0x00222040, 0x00000478 },
+{ 10440, 0x002224f0, 0x0000037b },
+{ 10466, 0x0021b140, 0x000000aa },
+{ 10479, 0x0021b1f0, 0x00000022 },
+{ 10493, 0x00245b90, 0x0000005f },
+{ 10514, 0x00240f60, 0x00000012 },
+{ 10522, 0x00240370, 0x00000012 },
+{ 10530, 0x0020e090, 0x0000000e },
+{ 10548, 0x00221f20, 0x00000111 },
+{ 10561, 0x002462b0, 0x000000ab },
+{ 10578, 0x00237e40, 0x00000093 },
+{ 10591, 0x00208c50, 0x0000000d },
+{ 10603, 0x002004a7, 0x00000006 },
+{ 10620, 0x002384b0, 0x00000151 },
+{ 10630, 0x00202770, 0x0000003c },
+{ 10643, 0x0020b840, 0x00000074 },
+{ 10653, 0x0023ee70, 0x0000000a },
+{ 10661, 0x00208d60, 0x00000011 },
+{ 10671, 0x0023dcc0, 0x0000000a },
+{ 10678, 0x00240740, 0x00000076 },
+{ 10692, 0x0020bb00, 0x00000066 },
+{ 10709, 0x00240690, 0x000000a4 },
+{ 10723, 0x002405a0, 0x000000a4 },
+{ 10737, 0x00238a80, 0x00000088 },
+{ 10756, 0x0020b3f0, 0x00000017 },
+{ 10775, 0x0020c1f0, 0x0000000e },
+{ 10787, 0x00237b60, 0x000000d2 },
+{ 10800, 0x002027b0, 0x00000065 },
+{ 10825, 0x002367b0, 0x0000020a },
+{ 10838, 0x0023d860, 0x0000000d },
+{ 10851, 0x0023eaa0, 0x00000007 },
+{ 10864, 0x0021a8a0, 0x0000000a },
+{ 10880, 0x0021a0f0, 0x00000157 },
+{ 10897, 0x0021a250, 0x0000011f },
+{ 10916, 0x0022e390, 0x0000003b },
+{ 10951, 0x0022e2a0, 0x000000eb },
+{ 10985, 0x0022e410, 0x00000046 },
+{ 11024, 0x0022e460, 0x0000000d },
+{ 11063, 0x0022e470, 0x00000086 },
+{ 11097, 0x0022e500, 0x0000006e },
+{ 11129, 0x0022e3d0, 0x0000003f },
+{ 11154, 0x002413d0, 0x00000056 },
+{ 11170, 0x002411c0, 0x00000206 },
+{ 11183, 0x002000e0, 0x00000056 },
+{ 11189, 0x00200368, 0x00000001 },
+{ 11197, 0x00240020, 0x0000001c },
+{ 11217, 0x002400f0, 0x00000027 },
+{ 11237, 0x00208d80, 0x0000002d },
+{ 11242, 0x00240460, 0x00000136 },
+{ 11251, 0x0020e380, 0x0000017e },
+{ 11272, 0x00200404, 0x00000013 },
+{ 11285, 0x002480d0, 0x00000053 },
+{ 11299, 0x0023ea60, 0x00000019 },
+{ 11303, 0x002286c0, 0x00000065 },
+{ 11330, 0x002289b0, 0x0000004f },
+{ 11349, 0x00228a70, 0x00000065 },
+{ 11365, 0x00228eb0, 0x0000004f },
+{ 11383, 0x00228f20, 0x0000004f },
+{ 11412, 0x002292a0, 0x00000067 },
+{ 11428, 0x0022abc0, 0x0000004f },
+{ 11451, 0x0022af30, 0x00000067 },
+{ 11472, 0x0022b110, 0x00000065 },
+{ 11495, 0x0022b2b0, 0x00000097 },
+{ 11520, 0x0022b510, 0x0000004f },
+{ 11545, 0x0022b660, 0x00000067 },
+{ 11564, 0x0022ce20, 0x0000004f },
+{ 11590, 0x0020a430, 0x0000011d },
+{ 11605, 0x0022d730, 0x0000004f },
+{ 11629, 0x0022d720, 0x00000005 },
+{ 11656, 0x0022e570, 0x0000004f },
+{ 11687, 0x00237d70, 0x000000aa },
+{ 11720, 0x00243330, 0x000000ab },
+{ 11739, 0x0022d890, 0x000001f3 },
+{ 11753, 0x0022e1e0, 0x0000004f },
+{ 11769, 0x0022eaf0, 0x0000004f },
+{ 11802, 0x0022f730, 0x0000004f },
+{ 11833, 0x00233900, 0x000000f7 },
+{ 11852, 0x00234510, 0x0000004f },
+{ 11878, 0x00234600, 0x00000065 },
+{ 11896, 0x00234a30, 0x0000005d },
+{ 11915, 0x002379c0, 0x0000005e },
+{ 11927, 0x00234ee0, 0x0000004f },
+{ 11945, 0x00235010, 0x0000004f },
+{ 11966, 0x0022d2d0, 0x00000307 },
+{ 11980, 0x00235120, 0x0000004f },
+{ 12002, 0x00246380, 0x00000259 },
+{ 12014, 0x00235b00, 0x0000004f },
+{ 12040, 0x00236130, 0x00000065 },
+{ 12060, 0x00236460, 0x00000065 },
+{ 12081, 0x00236a10, 0x00000065 },
+{ 12102, 0x0020bf80, 0x00000099 },
+{ 12118, 0x0020c020, 0x000001cc },
+{ 12132, 0x0020c200, 0x00000145 },
+{ 12161, 0x0020cbf0, 0x0000019c },
+{ 12180, 0x00200f30, 0x000000d6 },
+{ 12201, 0x00234d50, 0x00000018 },
+{ 12205, 0x00242510, 0x000000f5 },
+{ 12222, 0x0022bce0, 0x00000334 },
+{ 12246, 0x0020bb70, 0x00000061 },
+{ 12267, 0x0022cc00, 0x0000002b },
+{ 12286, 0x00236f90, 0x000000df },
+{ 12306, 0x0020f180, 0x00000392 },
+{ 12321, 0x002403b0, 0x000000a3 },
+{ 12330, 0x00237b10, 0x00000045 },
+{ 12369, 0x00237a80, 0x00000022 },
+{ 12400, 0x00237c40, 0x00000047 },
+{ 12438, 0x00237ab0, 0x0000005c },
+{ 12476, 0x00237a20, 0x00000022 },
+{ 12513, 0x00237a50, 0x00000022 },
+{ 12550, 0x00237c90, 0x0000000e },
+{ 12583, 0x00237ca0, 0x00000028 },
+{ 12619, 0x002005d8, 0x00000063 },
+{ 12638, 0x00233800, 0x000000a8 },
+{ 12671, 0x0022f7e0, 0x0000006b },
+{ 12683, 0x00234e80, 0x0000001b },
+{ 12687, 0x00242b80, 0x00000047 },
+{ 12700, 0x00242bd0, 0x00000065 },
+{ 12725, 0x002433e0, 0x0000004d },
+{ 12739, 0x00242d20, 0x00000069 },
+{ 12765, 0x002003b0, 0x00000010 },
+{ 12772, 0x00242610, 0x00000022 },
+{ 12782, 0x00200370, 0x00000000 },
+{ 12804, 0x0022e180, 0x00000009 },
+{ 12819, 0x0022e160, 0x0000000b },
+{ 12834, 0x0022e170, 0x00000009 },
+{ 12848, 0x0022e0e0, 0x00000076 },
+{ 12862, 0x0022dd60, 0x00000111 },
+{ 12871, 0x0022de80, 0x0000023d },
+{ 12895, 0x00209c80, 0x00000042 },
+{ 12911, 0x00209ac0, 0x0000000b },
+{ 12924, 0x0022da90, 0x0000027d },
+{ 12953, 0x00209bb0, 0x00000045 },
+{ 12966, 0x00209ad0, 0x00000078 },
+{ 12977, 0x0022dd40, 0x0000001f },
+{ 12987, 0x00209b50, 0x0000005b },
+{ 13000, 0x00243660, 0x000000f4 },
+{ 13013, 0x0022e190, 0x00000049 },
+{ 13033, 0x00243560, 0x000000f7 },
+{ 13045, 0x00214390, 0x0000006c },
+{ 13064, 0x0020e500, 0x00000067 },
+{ 13077, 0x00214400, 0x00000047 },
+{ 13092, 0x002466e0, 0x00000048 },
+{ 13108, 0x0020e0a0, 0x00000151 },
+{ 13123, 0x0020e200, 0x00000174 },
+{ 13142, 0x0020e020, 0x0000006c },
+{ 13155, 0x0023db90, 0x00000029 },
+{ 13163, 0x00213b50, 0x0000010c },
+{ 13170, 0x00221c90, 0x00000087 },
+{ 13176, 0x0023db30, 0x00000055 },
+{ 13184, 0x0022e900, 0x0000003e },
+{ 13216, 0x0022e940, 0x00000040 },
+{ 13249, 0x0022ea10, 0x00000040 },
+{ 13284, 0x0022ea50, 0x00000093 },
+{ 13321, 0x0022e870, 0x0000008b },
+{ 13356, 0x0022e700, 0x0000004e },
+{ 13390, 0x0022e750, 0x00000084 },
+{ 13427, 0x0022e980, 0x0000008c },
+{ 13457, 0x002003e0, 0x00000000 },
+{ 13465, 0x0020c350, 0x0000003b },
+{ 13475, 0x00212c20, 0x0000009e },
+{ 13482, 0x00212e10, 0x00000033 },
+{ 13493, 0x00212a90, 0x0000004f },
+{ 13502, 0x00212be0, 0x0000003b },
+{ 13517, 0x00212a70, 0x0000001a },
+{ 13545, 0x00212a50, 0x0000001f },
+{ 13569, 0x002124d0, 0x00000347 },
+{ 13583, 0x00212ae0, 0x000000f4 },
+{ 13601, 0x002128b0, 0x00000191 },
+{ 13615, 0x00212d90, 0x00000075 },
+{ 13628, 0x0020042c, 0x00000000 },
+{ 13637, 0x00200474, 0x00000000 },
+{ 13647, 0x00200418, 0x00000013 },
+{ 13657, 0x0023d700, 0x0000003f },
+{ 13667, 0x0023fa00, 0x00000005 },
+{ 13685, 0x00200c10, 0x0000001b },
+{ 13699, 0x00200c30, 0x000000d1 },
+{ 13719, 0x00200bb0, 0x00000060 },
+{ 13738, 0x00200d10, 0x0000009d },
+{ 13760, 0x00205b20, 0x000003a2 },
+{ 13774, 0x00222ef0, 0x00000130 },
+{ 13789, 0x00219740, 0x00000365 },
+{ 13806, 0x0022f240, 0x00000248 },
+{ 13840, 0x0022f490, 0x0000009b },
+{ 13878, 0x0022f680, 0x00000055 },
+{ 13908, 0x0022ef10, 0x000000b8 },
+{ 13939, 0x0022eec0, 0x00000041 },
+{ 13977, 0x0022ec40, 0x00000247 },
+{ 14019, 0x0022f530, 0x00000100 },
+{ 14049, 0x0022efe0, 0x00000254 },
+{ 14089, 0x0022f6e0, 0x0000004e },
+{ 14124, 0x0022f630, 0x00000041 },
+{ 14165, 0x00201d30, 0x0000013e },
+{ 14170, 0x002061f0, 0x000000a7 },
+{ 14177, 0x00205ed0, 0x00000319 },
+{ 14185, 0x00202f40, 0x00002bde },
+{ 14203, 0x00209a80, 0x00000032 },
+{ 14222, 0x00209a00, 0x0000003b },
+{ 14243, 0x00206d80, 0x0000005b },
+{ 14251, 0x00206b00, 0x000000a1 },
+{ 14259, 0x00206de0, 0x0000002f },
+{ 14267, 0x00206bb0, 0x000000a1 },
+{ 14275, 0x00206ca0, 0x00000031 },
+{ 14283, 0x00206c60, 0x0000003e },
+{ 14291, 0x00206ce0, 0x0000009f },
+{ 14300, 0x002346d0, 0x0000006c },
+{ 14313, 0x00200980, 0x00000205 },
+{ 14318, 0x00214020, 0x0000005c },
+{ 14327, 0x00214340, 0x0000004e },
+{ 14338, 0x00214080, 0x0000002b },
+{ 14347, 0x002136c0, 0x00000031 },
+{ 14362, 0x00213130, 0x00000090 },
+{ 14384, 0x00213840, 0x00000032 },
+{ 14405, 0x002131c0, 0x0000002f },
+{ 14418, 0x00213030, 0x00000071 },
+{ 14435, 0x002132e0, 0x00000032 },
+{ 14453, 0x002133e0, 0x00000034 },
+{ 14475, 0x002131f0, 0x00000034 },
+{ 14490, 0x00212e50, 0x000001a3 },
+{ 14502, 0x00213800, 0x00000031 },
+{ 14517, 0x00213980, 0x0000004e },
+{ 14545, 0x002132a0, 0x0000003a },
+{ 14567, 0x00213460, 0x00000032 },
+{ 14585, 0x00213000, 0x0000002f },
+{ 14600, 0x00213900, 0x00000034 },
+{ 14617, 0x00213230, 0x0000002f },
+{ 14635, 0x00213260, 0x00000032 },
+{ 14654, 0x00213360, 0x00000032 },
+{ 14669, 0x002133a0, 0x00000034 },
+{ 14689, 0x00213940, 0x0000003a },
+{ 14707, 0x00213680, 0x00000031 },
+{ 14724, 0x002130b0, 0x00000071 },
+{ 14750, 0x002137c0, 0x00000031 },
+{ 14767, 0x00213560, 0x0000009e },
+{ 14788, 0x00213420, 0x00000034 },
+{ 14814, 0x00213880, 0x00000034 },
+{ 14837, 0x00213780, 0x00000031 },
+{ 14853, 0x002138c0, 0x00000034 },
+{ 14873, 0x00213640, 0x00000031 },
+{ 14891, 0x00213600, 0x00000037 },
+{ 14905, 0x00213740, 0x00000031 },
+{ 14919, 0x00213700, 0x00000034 },
+{ 14938, 0x002139d0, 0x000000dc },
+{ 14957, 0x002134a0, 0x00000072 },
+{ 14980, 0x00213520, 0x00000034 },
+{ 14994, 0x00213320, 0x00000035 },
+{ 15011, 0x00213af0, 0x0000005f },
+{ 15027, 0x00212ce0, 0x0000009e },
+{ 15038, 0x00212820, 0x00000083 },
+{ 15047, 0x00217ab0, 0x0000004d },
+{ 15061, 0x002334d0, 0x00000017 },
+{ 15086, 0x0023ebc0, 0x0000004f },
+{ 15093, 0x00216de0, 0x00000081 },
+{ 15105, 0x002166f0, 0x00000079 },
+{ 15115, 0x00216be0, 0x0000005e },
+{ 15133, 0x00216b80, 0x0000005e },
+{ 15146, 0x00216c40, 0x0000005e },
+{ 15160, 0x002169c0, 0x000000fd },
+{ 15176, 0x00216320, 0x00000005 },
+{ 15187, 0x00216410, 0x00000010 },
+{ 15198, 0x00216380, 0x00000084 },
+{ 15211, 0x00216430, 0x000000b7 },
+{ 15222, 0x002164f0, 0x00000143 },
+{ 15233, 0x00216640, 0x000000a1 },
+{ 15248, 0x00216ac0, 0x000000b5 },
+{ 15263, 0x00216770, 0x000000a1 },
+{ 15277, 0x002168e0, 0x000000d3 },
+{ 15294, 0x00216820, 0x000000bf },
+{ 15315, 0x00216ca0, 0x00000066 },
+{ 15326, 0x00216330, 0x00000045 },
+{ 15340, 0x00216d10, 0x000000c3 },
+{ 15359, 0x00216420, 0x0000000d },
+{ 15372, 0x00230790, 0x000000e2 },
+{ 15385, 0x002309f0, 0x000000da },
+{ 15397, 0x00233710, 0x000000e6 },
+{ 15421, 0x00230bf0, 0x0000016a },
+{ 15446, 0x00230f30, 0x000001e9 },
+{ 15468, 0x00230ad0, 0x0000011b },
+{ 15491, 0x00230d60, 0x000001c9 },
+{ 15511, 0x0022f850, 0x00000025 },
+{ 15526, 0x002328f0, 0x00000022 },
+{ 15549, 0x002328c0, 0x00000028 },
+{ 15568, 0x00230550, 0x00000112 },
+{ 15582, 0x00230670, 0x00000117 },
+{ 15596, 0x00230290, 0x000000e9 },
+{ 15609, 0x00230470, 0x000000d7 },
+{ 15622, 0x00230080, 0x00000108 },
+{ 15634, 0x00232e50, 0x000000ab },
+{ 15656, 0x00232cb0, 0x00000099 },
+{ 15678, 0x00232ad0, 0x000000e8 },
+{ 15703, 0x00232950, 0x0000008e },
+{ 15728, 0x00233510, 0x0000000e },
+{ 15742, 0x00233460, 0x00000022 },
+{ 15759, 0x00232890, 0x00000028 },
+{ 15786, 0x00233500, 0x0000000e },
+{ 15801, 0x00230970, 0x00000054 },
+{ 15824, 0x00231120, 0x00000272 },
+{ 15843, 0x00233490, 0x00000032 },
+{ 15858, 0x00232470, 0x00000417 },
+{ 15873, 0x002322a0, 0x000001ca },
+{ 15889, 0x00231d90, 0x0000022f },
+{ 15909, 0x00232920, 0x00000025 },
+{ 15920, 0x00230880, 0x000000e2 },
+{ 15932, 0x00233010, 0x00000447 },
+{ 15946, 0x00230190, 0x000000f1 },
+{ 15959, 0x00230380, 0x000000e3 },
+{ 15972, 0x0022fef0, 0x0000018c },
+{ 15984, 0x00232f00, 0x0000010a },
+{ 16006, 0x00232d50, 0x000000f2 },
+{ 16028, 0x00232bc0, 0x000000f0 },
+{ 16053, 0x002329e0, 0x000000ed },
+{ 16078, 0x002309d0, 0x00000018 },
+{ 16090, 0x002334f0, 0x0000000a },
+{ 16110, 0x00231870, 0x00000239 },
+{ 16124, 0x00231ab0, 0x000002d9 },
+{ 16138, 0x00234230, 0x000000af },
+{ 16158, 0x002342e0, 0x000000c6 },
+{ 16185, 0x002343b0, 0x00000083 },
+{ 16217, 0x00234480, 0x00000053 },
+{ 16249, 0x00234460, 0x0000001c },
+{ 16282, 0x00234440, 0x0000001f },
+{ 16311, 0x0023eb20, 0x00000044 },
+{ 16318, 0x0023eb70, 0x00000046 },
+{ 16327, 0x00236120, 0x0000000e },
+{ 16338, 0x00202490, 0x000001ac },
+{ 16353, 0x0023d190, 0x00000063 },
+{ 16365, 0x0023a310, 0x00002994 },
+{ 16373, 0x0023ce70, 0x0000004d },
+{ 16398, 0x00244070, 0x00000044 },
+{ 16411, 0x00244b80, 0x00000145 },
+{ 16422, 0x0023d7c0, 0x0000006e },
+{ 16448, 0x0023d750, 0x00000063 },
+{ 16469, 0x00240120, 0x0000015c },
+{ 16484, 0x002345f0, 0x0000000d },
+{ 16498, 0x00234560, 0x0000002d },
+{ 16509, 0x00234590, 0x00000028 },
+{ 16523, 0x002345c0, 0x0000002d },
+{ 16536, 0x00234780, 0x000000d6 },
+{ 16550, 0x00234740, 0x00000025 },
+{ 16570, 0x00234940, 0x000000ee },
+{ 16592, 0x00214ef0, 0x00000007 },
+{ 16605, 0x00202dc0, 0x00000067 },
+{ 16625, 0x00202aa0, 0x00000111 },
+{ 16635, 0x00202bc0, 0x000000ad },
+{ 16650, 0x00202c70, 0x00000147 },
+{ 16673, 0x00213c60, 0x000000ab },
+{ 16682, 0x0021d250, 0x000000ef },
+{ 16712, 0x002020b0, 0x000000d0 },
+{ 16739, 0x0022fdc0, 0x00000010 },
+{ 16762, 0x0022fdd0, 0x00000010 },
+{ 16786, 0x0022fde0, 0x00000013 },
+{ 16811, 0x0022fd90, 0x00000026 },
+{ 16835, 0x0022fe00, 0x000000e6 },
+{ 16860, 0x0021a8b0, 0x000000a1 },
+{ 16885, 0x0021a960, 0x0000006a },
+{ 16912, 0x0020df40, 0x00000011 },
+{ 16922, 0x00229310, 0x0000000e },
+{ 16934, 0x0022b3b0, 0x0000000e },
+{ 16949, 0x002361f0, 0x00000011 },
+{ 16960, 0x00236c50, 0x00000128 },
+{ 16973, 0x00236a80, 0x00000008 },
+{ 16992, 0x00236f40, 0x00000019 },
+{ 17006, 0x00236f60, 0x00000022 },
+{ 17022, 0x00236a90, 0x0000018b },
+{ 17038, 0x00236c40, 0x0000000b },
+{ 17054, 0x00236e10, 0x00000022 },
+{ 17068, 0x00236e40, 0x00000022 },
+{ 17085, 0x00236e70, 0x000000cc },
+{ 17101, 0x00236d80, 0x00000022 },
+{ 17114, 0x00236db0, 0x00000022 },
+{ 17127, 0x00236de0, 0x00000022 },
+{ 17140, 0x00209420, 0x00000011 },
+{ 17155, 0x0023d870, 0x00000010 },
+{ 17160, 0x0020bac0, 0x00000014 },
+{ 17165, 0x00234ab0, 0x00000053 },
+{ 17172, 0x00234cb0, 0x00000014 },
+{ 17177, 0x00234df0, 0x00000017 },
+{ 17182, 0x0023ee40, 0x00000022 },
+{ 17188, 0x00206380, 0x0000002d },
+{ 17198, 0x00206600, 0x000000a9 },
+{ 17216, 0x002063b0, 0x00000066 },
+{ 17230, 0x002077a0, 0x000000e8 },
+{ 17256, 0x002066d0, 0x000001a0 },
+{ 17281, 0x00207210, 0x00000589 },
+{ 17300, 0x00206e60, 0x0000010a },
+{ 17327, 0x00206420, 0x0000004e },
+{ 17348, 0x00206e10, 0x00000048 },
+{ 17373, 0x00206470, 0x00000189 },
+{ 17397, 0x00206a90, 0x0000006c },
+{ 17416, 0x00206f70, 0x00000050 },
+{ 17436, 0x0023e9d0, 0x0000001a },
+{ 17445, 0x0023e9f0, 0x0000006d },
+{ 17455, 0x00208ee0, 0x00000094 },
+{ 17464, 0x00245db0, 0x0000024d },
+{ 17484, 0x00246200, 0x00000018 },
+{ 17492, 0x002461e0, 0x00000014 },
+{ 17501, 0x002460a0, 0x0000006d },
+{ 17512, 0x00246110, 0x000000cf },
+{ 17523, 0x0023fed0, 0x000000fb },
+{ 17539, 0x0023fc90, 0x00000047 },
+{ 17555, 0x00240ac0, 0x000001db },
+{ 17570, 0x00241430, 0x00000107 },
+{ 17585, 0x00246000, 0x0000009a },
+{ 17598, 0x00243760, 0x000000d3 },
+{ 17608, 0x00234bd0, 0x00000019 },
+{ 17613, 0x00238d40, 0x00000005 },
+{ 17621, 0x0020f9e0, 0x00000015 },
+{ 17647, 0x0020f7c0, 0x00000116 },
+{ 17665, 0x002112c0, 0x000003fe },
+{ 17683, 0x0020f910, 0x0000005b },
+{ 17705, 0x0020f970, 0x0000006a },
+{ 17726, 0x0020f720, 0x00000093 },
+{ 17742, 0x00212460, 0x00000005 },
+{ 17755, 0x00234b90, 0x00000033 },
+{ 17765, 0x00234c30, 0x00000035 },
+{ 17777, 0x00234d10, 0x00000033 },
+{ 17787, 0x00234d70, 0x00000035 },
+{ 17799, 0x00234e50, 0x0000002b },
+{ 17809, 0x00234ea0, 0x00000037 },
+{ 17821, 0x00234b30, 0x00000038 },
+{ 17832, 0x00234bf0, 0x0000003a },
+{ 17845, 0x00234c70, 0x0000003a },
+{ 17856, 0x00234cd0, 0x0000003c },
+{ 17869, 0x00234db0, 0x00000039 },
+{ 17880, 0x00234e10, 0x0000003b },
+{ 17893, 0x00234b70, 0x00000014 },
+{ 17899, 0x0020e740, 0x00000008 },
+{ 17907, 0x00217130, 0x00000135 },
+{ 17934, 0x0023cf20, 0x000000ef },
+{ 17952, 0x0023cec0, 0x00000058 },
+{ 17969, 0x0023cd10, 0x00000155 },
+{ 17989, 0x002387a0, 0x00000190 },
+{ 18004, 0x002097b0, 0x0000002e },
+{ 18014, 0x00238930, 0x00000150 },
+{ 18039, 0x002383a0, 0x00000106 },
+{ 18061, 0x00242640, 0x00000531 },
+{ 18075, 0x0022f900, 0x00000158 },
+{ 18088, 0x00226970, 0x000000cf },
+{ 18101, 0x00238b10, 0x00000225 },
+{ 18121, 0x00237f80, 0x0000005f },
+{ 18138, 0x00247f40, 0x000000e8 },
+{ 18165, 0x0023dcd0, 0x0000004e },
+{ 18172, 0x00238660, 0x0000006b },
+{ 18182, 0x002386d0, 0x0000004e },
+{ 18194, 0x00238720, 0x0000007d },
+{ 18206, 0x00239340, 0x000000d0 },
+{ 18218, 0x00239470, 0x000003cf },
+{ 18233, 0x00239410, 0x00000056 },
+{ 18247, 0x00239060, 0x00000179 },
+{ 18264, 0x0023ed10, 0x00000092 },
+{ 18273, 0x00238eb0, 0x000001a5 },
+{ 18289, 0x00238e30, 0x0000007f },
+{ 18308, 0x0023ec10, 0x00000095 },
+{ 18317, 0x00239220, 0x00000085 },
+{ 18335, 0x002392b0, 0x00000085 },
+{ 18359, 0x002465e0, 0x000000b9 },
+{ 18372, 0x00234f70, 0x00000013 },
+{ 18397, 0x00234f90, 0x00000010 },
+{ 18431, 0x00235000, 0x0000000a },
+{ 18451, 0x00234f30, 0x00000022 },
+{ 18468, 0x00234fa0, 0x00000033 },
+{ 18483, 0x00234f60, 0x00000008 },
+{ 18510, 0x00234fe0, 0x00000008 },
+{ 18533, 0x00234ff0, 0x00000008 },
+{ 18555, 0x002109b0, 0x000002fc },
+{ 18580, 0x0021b470, 0x00000011 },
+{ 18595, 0x00247a00, 0x000000b4 },
+{ 18604, 0x00246a60, 0x00000031 },
+{ 18612, 0x00246b30, 0x00000031 },
+{ 18617, 0x0023d890, 0x0000000a },
+{ 18622, 0x00242310, 0x00000056 },
+{ 18638, 0x002422e0, 0x00000023 },
+{ 18654, 0x00202e50, 0x00000078 },
+{ 18668, 0x002470f0, 0x0000025b },
+{ 18678, 0x0023a2d0, 0x0000003b },
+{ 18687, 0x0020bbe0, 0x0000002d },
+{ 18699, 0x00212140, 0x00000028 },
+{ 18719, 0x0020fb90, 0x00000e16 },
+{ 18738, 0x00209c00, 0x00000019 },
+{ 18755, 0x00235400, 0x000000cd },
+{ 18776, 0x00234860, 0x000000c1 },
+{ 18791, 0x00212170, 0x000000ac },
+{ 18813, 0x00235590, 0x0000003b },
+{ 18839, 0x00235b50, 0x00000051 },
+{ 18879, 0x00207890, 0x00000380 },
+{ 18900, 0x00209c20, 0x0000001f },
+{ 18911, 0x00211770, 0x00000040 },
+{ 18923, 0x002116c0, 0x000000ad },
+{ 18936, 0x00200792, 0x00000002 },
+{ 18954, 0x00200791, 0x00000003 },
+{ 18972, 0x00200790, 0x00000004 },
+{ 18990, 0x00222870, 0x0000000a },
+{ 19016, 0x00216f20, 0x000000a5 },
+{ 19035, 0x00217350, 0x00000076 },
+{ 19045, 0x00209cd0, 0x000000bd },
+{ 19050, 0x002007a6, 0x00000020 },
+{ 19063, 0x00200798, 0x0000002e },
+{ 19084, 0x00209d90, 0x000000bd },
+{ 19095, 0x00220a90, 0x000000ae },
+{ 19110, 0x00218a50, 0x00000008 },
+{ 19142, 0x0020fa00, 0x0000009a },
+{ 19154, 0x00218590, 0x0000007b },
+{ 19180, 0x00217b00, 0x00000137 },
+{ 19194, 0x00218010, 0x00000137 },
+{ 19220, 0x00218150, 0x0000019e },
+{ 19234, 0x00218a60, 0x00000008 },
+{ 19268, 0x00218a30, 0x0000001f },
+{ 19303, 0x00218ac0, 0x00000200 },
+{ 19326, 0x00217c40, 0x00000137 },
+{ 19342, 0x00219110, 0x00000067 },
+{ 19360, 0x00219180, 0x00000022 },
+{ 19383, 0x00217ed0, 0x00000137 },
+{ 19401, 0x00217d80, 0x00000145 },
+{ 19419, 0x00218550, 0x0000003b },
+{ 19452, 0x00218500, 0x00000045 },
+{ 19473, 0x00218a70, 0x00000041 },
+{ 19499, 0x002189d0, 0x0000005b },
+{ 19538, 0x00218690, 0x00000114 },
+{ 19571, 0x00218910, 0x000000b1 },
+{ 19602, 0x00218610, 0x0000007b },
+{ 19630, 0x002187b0, 0x0000011d },
+{ 19649, 0x00218d90, 0x0000037c },
+{ 19669, 0x002191b0, 0x00000063 },
+{ 19696, 0x002006b0, 0x0000000b },
+{ 19711, 0x002006c0, 0x0000000b },
+{ 19734, 0x00217960, 0x00000145 },
+{ 19750, 0x002177f0, 0x00000137 },
+{ 19764, 0x002350d0, 0x00000041 },
+{ 19804, 0x00235080, 0x00000022 },
+{ 19837, 0x002350b0, 0x00000020 },
+{ 19869, 0x0021a530, 0x0000001f },
+{ 19886, 0x00247ac0, 0x000000f4 },
+{ 19893, 0x0023d600, 0x0000004d },
+{ 19905, 0x00241f00, 0x00000078 },
+{ 19914, 0x0023d200, 0x0000007b },
+{ 19924, 0x00246940, 0x00000112 },
+{ 19942, 0x00247020, 0x00000065 },
+{ 19951, 0x002467f0, 0x00000141 },
+{ 19968, 0x00247350, 0x000000d3 },
+{ 19980, 0x00247090, 0x00000054 },
+{ 19992, 0x00247430, 0x00000035 },
+{ 20001, 0x00246aa0, 0x00000087 },
+{ 20013, 0x00246f90, 0x00000084 },
+{ 20028, 0x00246ef0, 0x00000095 },
+{ 20044, 0x00246360, 0x00000017 },
+{ 20059, 0x002123f0, 0x00000069 },
+{ 20079, 0x00212240, 0x00000056 },
+{ 20099, 0x00242240, 0x0000003f },
+{ 20114, 0x00241ea0, 0x00000058 },
+{ 20127, 0x002422b0, 0x0000002f },
+{ 20142, 0x00240290, 0x00000066 },
+{ 20149, 0x00240300, 0x00000060 },
+{ 20156, 0x00208c60, 0x00000074 },
+{ 20171, 0x0020a170, 0x0000007d },
+{ 20183, 0x00240360, 0x0000000e },
+{ 20191, 0x002403a0, 0x0000000e },
+{ 20199, 0x00240280, 0x0000000e },
+{ 20207, 0x00240390, 0x0000000e },
+{ 20215, 0x00242c40, 0x000000d6 },
+{ 20235, 0x00208c40, 0x0000000b },
+{ 20247, 0x00241e00, 0x00000035 },
+{ 20264, 0x00206fc0, 0x00000113 },
+{ 20277, 0x00241e40, 0x0000005b },
+{ 20288, 0x00202e30, 0x00000014 },
+{ 20300, 0x0021b4b0, 0x00000014 },
+{ 20312, 0x002097e0, 0x000000ce },
+{ 20326, 0x0020ba30, 0x00000087 },
+{ 20335, 0x002421a0, 0x0000009e },
+{ 20351, 0x00242280, 0x00000027 },
+{ 20374, 0x00242d90, 0x00000134 },
+{ 20388, 0x002430f0, 0x00000240 },
+{ 20407, 0x00242f70, 0x00000177 },
+{ 20433, 0x00245770, 0x00000045 },
+{ 20457, 0x00202010, 0x0000009f },
+{ 20471, 0x0023f740, 0x0000007c },
+{ 20475, 0x002066b0, 0x0000001f },
+{ 20496, 0x00247e00, 0x00000096 },
+{ 20511, 0x00244f90, 0x0000011f },
+{ 20525, 0x00245930, 0x0000013f },
+{ 20543, 0x00245130, 0x00000119 },
+{ 20554, 0x00245820, 0x00000041 },
+{ 20564, 0x00243a70, 0x00000129 },
+{ 20575, 0x00243ba0, 0x00000081 },
+{ 20598, 0x00209f40, 0x000000d9 },
+{ 20620, 0x00244f40, 0x0000004c },
+{ 20629, 0x00243e30, 0x0000023e },
+{ 20654, 0x00244390, 0x000007e9 },
+{ 20668, 0x00217560, 0x000000ad },
+{ 20687, 0x00243c30, 0x000001f5 },
+{ 20705, 0x002354d0, 0x000000be },
+{ 20724, 0x00235950, 0x000000fc },
+{ 20745, 0x00235810, 0x00000022 },
+{ 20771, 0x00235840, 0x0000009b },
+{ 20794, 0x002358e0, 0x00000061 },
+{ 20819, 0x00235ad0, 0x00000024 },
+{ 20846, 0x00235cd0, 0x000000a1 },
+{ 20881, 0x00235190, 0x0000014e },
+{ 20916, 0x00235a50, 0x00000074 },
+{ 20938, 0x00235720, 0x00000066 },
+{ 20958, 0x002355d0, 0x000000a3 },
+{ 20989, 0x00235680, 0x00000022 },
+{ 21008, 0x002356e0, 0x0000003c },
+{ 21040, 0x002356b0, 0x00000022 },
+{ 21060, 0x00235790, 0x0000007c },
+{ 21082, 0x00235bc0, 0x00000104 },
+{ 21119, 0x0023edb0, 0x00000028 },
+{ 21128, 0x00209c40, 0x00000032 },
+{ 21144, 0x0021d530, 0x00000094 },
+{ 21162, 0x00200db0, 0x000000ca },
+{ 21180, 0x0021d3d0, 0x000000ba },
+{ 21200, 0x0020a800, 0x00000137 },
+{ 21223, 0x0021d4e0, 0x00000043 },
+{ 21242, 0x0021d8c0, 0x00000031 },
+{ 21267, 0x00209690, 0x0000001b },
+{ 21277, 0x00234690, 0x00000025 },
+{ 21290, 0x002097a0, 0x0000000e },
+{ 21302, 0x0023e7e0, 0x00000025 },
+{ 21310, 0x0020b9a0, 0x0000008d },
+{ 21320, 0x00212220, 0x0000001f },
+{ 21331, 0x00207200, 0x0000000b },
+{ 21340, 0x0020c430, 0x000007aa },
+{ 21358, 0x0022b6f0, 0x000005ec },
+{ 21379, 0x0022e280, 0x0000001f },
+{ 21396, 0x002122d0, 0x0000011c },
+{ 21416, 0x002450b0, 0x00000079 },
+{ 21432, 0x00216fd0, 0x00000159 },
+{ 21457, 0x00229c50, 0x00000083 },
+{ 21482, 0x0020cbe0, 0x00000006 },
+{ 21486, 0x00245870, 0x000000a5 },
+{ 21500, 0x0023dc60, 0x00000051 },
+{ 21507, 0x0023e900, 0x00000044 },
+{ 21514, 0x0023e810, 0x0000006d },
+{ 21521, 0x0023dc20, 0x0000003c },
+{ 21528, 0x002029a0, 0x00000047 },
+{ 21547, 0x00202980, 0x00000011 },
+{ 21561, 0x002029f0, 0x0000005b },
+{ 21581, 0x00202a50, 0x00000044 },
+{ 21594, 0x0023dbf0, 0x0000002f },
+{ 21601, 0x0023e880, 0x0000007e },
+{ 21609, 0x0023e950, 0x00000071 },
+{ 21617, 0x0023dbc0, 0x00000025 },
+{ 21624, 0x0023ee80, 0x00000107 },
+{ 21631, 0x0023d8b0, 0x0000027d },
+{ 21638, 0x0023ef90, 0x00000183 },
+{ 21646, 0x0020a1f0, 0x000000fb },
+{ 21656, 0x002006a0, 0x0000000b },
+{ 21677, 0x00200690, 0x0000000b },
+{ 21698, 0x0020b620, 0x0000021f },
+{ 21708, 0x0020b4c0, 0x00000022 },
+{ 21724, 0x00209640, 0x0000004c },
+{ 21740, 0x002096b0, 0x000000e8 },
+{ 21765, 0x0023ece0, 0x00000021 },
+{ 21782, 0x00208d00, 0x00000058 },
+{ 21798, 0x00208ce0, 0x00000005 },
+{ 21810, 0x00208cf0, 0x00000005 },
+{ 21823, 0x0020d980, 0x00000090 },
+{ 21835, 0x002062a0, 0x000000d8 },
+{ 21858, 0x00201ee0, 0x0000008e },
+{ 21870, 0x0020b520, 0x00000022 },
+{ 21881, 0x00208db0, 0x0000002e },
+{ 21893, 0x002092f0, 0x00000022 },
+{ 21918, 0x0020a2f0, 0x000000a7 },
+{ 21941, 0x00238d50, 0x00000008 },
+{ 21960, 0x00217930, 0x00000027 },
+{ 21976, 0x00209a40, 0x00000039 },
+{ 21988, 0x00209440, 0x0000000e },
+{ 22010, 0x00209e50, 0x000000b7 },
+{ 22023, 0x00238d60, 0x00000025 },
+{ 22044, 0x00209940, 0x000000b4 },
+{ 22058, 0x002098b0, 0x00000081 },
+{ 22070, 0x00215b60, 0x00000060 },
+{ 22096, 0x00215ac0, 0x00000060 },
+{ 22124, 0x002156e0, 0x00000366 },
+{ 22140, 0x00215a60, 0x00000060 },
+{ 22163, 0x00215680, 0x00000060 },
+{ 22190, 0x00215a50, 0x00000008 },
+{ 22213, 0x00215670, 0x00000008 },
+{ 22236, 0x00215b20, 0x00000039 },
+{ 22261, 0x002006d8, 0x0000002c },
+{ 22284, 0x002006d0, 0x00000034 },
+{ 22299, 0x00200940, 0x0000001e },
+{ 22307, 0x00246c90, 0x000000a4 },
+{ 22316, 0x00226ce0, 0x00000089 },
+{ 22330, 0x00217270, 0x00000094 },
+{ 22357, 0x00216140, 0x000001b1 },
+{ 22376, 0x0022e230, 0x00000022 },
+{ 22389, 0x00200960, 0x0000001e },
+{ 22399, 0x0022d7a0, 0x000000e7 },
+{ 22418, 0x00214500, 0x000000a7 },
+{ 22436, 0x00246c40, 0x00000026 },
+{ 22456, 0x00246bc0, 0x0000007f },
+{ 22473, 0x00246c70, 0x0000001c },
+{ 22493, 0x00246d40, 0x000001a9 },
+{ 22502, 0x00247470, 0x00000082 },
+{ 22513, 0x0020d300, 0x000003c6 },
+{ 22526, 0x0020d930, 0x00000043 },
+{ 22544, 0x0020d6d0, 0x00000259 },
+{ 22563, 0x0020de10, 0x0000003c },
+{ 22577, 0x0020d170, 0x0000018d },
+{ 22590, 0x0020de50, 0x000000ed },
+{ 22606, 0x0020df60, 0x00000021 },
+{ 22625, 0x0020e570, 0x0000001f },
+{ 22638, 0x0020da70, 0x00000063 },
+{ 22656, 0x0020dae0, 0x0000006f },
+{ 22675, 0x0020ce50, 0x00000126 },
+{ 22689, 0x0020df90, 0x00000021 },
+{ 22704, 0x0020dfc0, 0x00000028 },
+{ 22720, 0x0020dff0, 0x00000028 },
+{ 22735, 0x0020dd70, 0x0000009a },
+{ 22756, 0x0020db60, 0x00000137 },
+{ 22771, 0x0020dca0, 0x000000cc },
+{ 22793, 0x0020da10, 0x00000052 },
+{ 22807, 0x0020e590, 0x0000001f },
+{ 22822, 0x00235f20, 0x00000019 },
+{ 22837, 0x00235f40, 0x00000033 },
+{ 22861, 0x00236050, 0x000000c6 },
+{ 22880, 0x00235e80, 0x0000006a },
+{ 22896, 0x00235f10, 0x0000000a },
+{ 22916, 0x00235f80, 0x000000cf },
+{ 22936, 0x002361a0, 0x0000004c },
+{ 22953, 0x00236210, 0x0000004c },
+{ 22975, 0x00236260, 0x000001f4 },
+{ 22991, 0x00236760, 0x00000045 },
+{ 23018, 0x002369c0, 0x00000047 },
+{ 23044, 0x00236660, 0x0000002a },
+{ 23070, 0x00236690, 0x000000cd },
+{ 23089, 0x002364d0, 0x00000163 },
+{ 23109, 0x0021d650, 0x00000070 },
+{ 23129, 0x0021d6c0, 0x0000007a },
+{ 23154, 0x0023dd20, 0x00000aba },
+{ 23162, 0x0023ecb0, 0x00000028 },
+{ 23171, 0x00245c30, 0x0000004e },
+{ 23192, 0x0023ccd0, 0x00000037 },
+{ 23214, 0x00225de0, 0x000000ae },
+{ 23224, 0x002266f0, 0x00000100 },
+{ 23245, 0x00225e90, 0x000000fa },
+{ 23257, 0x00225f90, 0x000000c1 },
+{ 23273, 0x002267f0, 0x000000d3 },
+{ 23285, 0x00226560, 0x000000c6 },
+{ 23306, 0x00226060, 0x000004fb },
+{ 23319, 0x00223020, 0x000005b9 },
+{ 23329, 0x00225c80, 0x000000a2 },
+{ 23340, 0x00225d30, 0x000000af },
+{ 23352, 0x0023d020, 0x0000002c },
+{ 23358, 0x0023d840, 0x00000013 },
+{ 23364, 0x0023d280, 0x0000037e },
+{ 23375, 0x0023d050, 0x00000035 },
+{ 23382, 0x0023d090, 0x000000f7 },
+{ 23391, 0x00213e60, 0x0000012b },
+{ 23400, 0x002140b0, 0x00000290 },
+{ 23415, 0x00213e20, 0x00000031 },
+{ 23425, 0x00213fe0, 0x0000003b },
+{ 23431, 0x00213f90, 0x00000048 },
 
 };
-static int n_symbols __attribute__ ((unused)) = 1280;
+static int n_symbols __attribute__ ((unused)) = 1294;
 #endif

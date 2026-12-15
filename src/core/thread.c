@@ -767,6 +767,13 @@ void smp_idle_threads_init()
 #ifdef DEBUG
 //int check_current = 1;
 
+/* The current thread for error handling: NULL until the first thread runs.
+ * curthr() would fail an assertion then, which ends in error handling again. */
+ThreadDesc *curthr_or_null(void)
+{
+	return __current[get_processor_id()];
+}
+
 #ifdef DEBUG
 char *emergency_stack[1024];
 #endif

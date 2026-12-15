@@ -337,8 +337,21 @@ void pc_reset0()
 }
 
 
+void halt_forever()
+{
+	asm volatile ("cli");
+	for (;;)
+		asm volatile ("hlt");
+}
+
 void exit(int code)
 {
+	if (!serial_present()) {
+		/* The screen is the only record, so do not wipe it by rebooting. */
+		vga_console_restore();
+		printf("Exited with return code %d.\nSystem halted.\n", code);
+		halt_forever();
+	}
 	printf("Exited with return code %d.\nRebooting.\n", code);
 
 	pc_reset();

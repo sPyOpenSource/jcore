@@ -263,6 +263,8 @@ void set_current(ThreadDesc * t);
 DomainDesc *curdom();
 #endif
 
+ThreadDesc *curthr_or_null(void);
+
 extern int check_current;
 
 extern ThreadDesc *__idle_thread[MAX_NR_CPUS];

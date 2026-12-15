@@ -861,6 +861,7 @@ void monitor(struct sigcontext *ctx)
 #ifndef KERNEL
 	DISABLE_IRQ;
 #else
+	vga_console_restore();
 #  ifdef SMP
 	printf("\nCPU%d will halt all cpus\n", get_processor_id());
 	spin_lock(&in_monitor);
@@ -2120,6 +2121,7 @@ void dumpDomainInfo(DomainDesc * domain)
 #ifdef KERNEL
 void monitor(struct irqcontext_timer *ctx)
 {
+	vga_console_restore();
 	exit(2);
 }
 #else

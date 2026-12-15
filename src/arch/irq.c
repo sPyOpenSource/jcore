@@ -769,6 +769,11 @@ void hw_exception(int exc, unsigned int cpu)
 		printf("STACK: %p: %p\n", sp, *sp);
 		sp++;
 	}
+	if (curthr_or_null() == NULL) {
+		printf("CPU%d: HARDWARE EXCEPTION 0x%x: %s, before the first thread\n", cpu, exc, exception_msg(exc));
+		monitor(NULL);
+		halt_forever();
+	}
 	printf("%p ", (char *) curthr()->context[PCB_EIP]);
 	print_eip_info((char *) curthr()->context[PCB_EIP]);
 	printf("\n");

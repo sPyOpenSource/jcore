@@ -169,6 +169,7 @@ jboolean fbemulation_open(ObjectDesc * self, int mode)
 	/* Under UEFI there is no VESA BIOS; use the framebuffer GRUB already
 	   set up through GOP instead of switching modes ourselves. */
 	if (grubFramebuffer != NULL) {
+		vga_console_disable();	/* the caller draws on it from now on */
 		framebuffer = grubFramebuffer;
 		width = grubWidth;
 		height = grubHeight;

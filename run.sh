@@ -53,7 +53,7 @@ qemu-system-x86_64 \
     -bios OVMF.bin \
     -cdrom Compiler/app/MyOS.iso -boot order=dc \
     -machine pc \
- ß   -m 2G \
+    -m 2G \
     -smp 2 \
     -usb \
     -device usb-tablet,bus=usb-bus.0 \

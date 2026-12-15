@@ -11,6 +11,7 @@
 #include "core/lock.h"
 #include "all.h"
 #include "debug/serialdbg.h"
+#include "debug/fbcon.h"
 #include "core/minilzo.h"
 
 int debug_port = -1;
@@ -51,6 +52,42 @@ int get_from_history(int pastindex, char *str, int len)
 static int ser_io_base[] = { 0x3f8, 0x2f8, 0x3e8, 0x2e8 };
 static int ser_irq[] = { 4, 3, -1, -1 };
 
+/* Without a UART the ports read as 0xff, which looks like "ready", "character
+ * received" and "break" all at once.  Nothing may be read from it then. */
+static int have_serial = 0;
+
+int serial_present(void)
+{
+	return have_serial;
+}
+
+/* The scratch register of a UART keeps what is written to it. */
+static int probe_serial(int port)
+{
+	outb(ser_io_base[port] + 7, 0x5a);
+	if (inb(ser_io_base[port] + 7) != 0x5a)
+		return 0;
+	outb(ser_io_base[port] + 7, 0xa5);
+	return inb(ser_io_base[port] + 7) == 0xa5;
+}
+
+/* Send one character, but never wait forever for a port that does not work. */
+#define TRANSMIT_POLLS 100000	/* about 0.1 s; a character takes 0.3 ms */
+static void transmit(int port, int ch)
+{
+	int i;
+
+	if (!have_serial)
+		return;
+	for (i = 0; i < TRANSMIT_POLLS; i++) {
+		if (inb(ser_io_base[port] + 5) & 0x20) {
+			outb(ser_io_base[port] + 0, ch);
+			return;
+		}
+	}
+	have_serial = 0;
+}
+
  /* init to 8N1 9600 */
  /* port=0..3 (COM1..COM4) */
 void init_serial(int port)
@@ -76,6 +113,8 @@ void init_serial(int port)
 	divisor = 115200 / 38400;
 #endif
 #endif
+
+	have_serial = probe_serial(port);
 
 	/* Initialize the serial port.  */
 	outb(ser_io_base[port] + 3, 0x80 | dfr);	/* DLAB = 1 */
@@ -175,7 +214,8 @@ void puts(char *s)
 #endif
 
 /*
- * VGA text console.
+ * Console on the screen: VGA text, or the framebuffer (debug/fbcon.c) if GRUB
+ * has switched to a graphics mode.
  *
  * The kernel wipes 0xb8000 at boot (multiboot_main) and afterwards used to
  * write everything to the serial line only, so the screen stayed black for
@@ -194,11 +234,16 @@ void puts(char *s)
 static int vga_row = 0;
 static int vga_col = 0;
 static int vga_active = 0;
+static int on_framebuffer = 0;
 
 void vga_console_init(void)
 {
 	int i;
 
+	if (fbcon_init()) {
+		on_framebuffer = 1;
+		return;
+	}
 	for (i = 0; i < VGA_COLS * VGA_ROWS; i++)
 		VGA_TEXT[i] = VGA_ATTR;
 	vga_row = 0;
@@ -209,6 +254,13 @@ void vga_console_init(void)
 void vga_console_disable(void)
 {
 	vga_active = 0;
+	fbcon_hide();
+}
+
+/* Bring the messages back on the screen, for a panic. */
+void vga_console_restore(void)
+{
+	fbcon_show();
 }
 
 static void vga_scroll(void)
@@ -224,6 +276,10 @@ static void vga_scroll(void)
 
 static void vga_putc(int ch)
 {
+	if (on_framebuffer) {
+		fbcon_putc(ch);
+		return;
+	}
 	if (!vga_active)
 		vga_console_init();
 
@@ -261,8 +317,6 @@ static void vga_putc(int ch)
 		vga_scroll();
 }
 
-#define TRANSMIT(ch) while (!(inb(ser_io_base[port] + 5) & 0x20)); outb(ser_io_base[port] + 0, ch);
-
 void ser_putchar(int port, int ch)
 {
 #ifdef CHECK_SERIAL
@@ -275,10 +329,10 @@ void ser_putchar(int port, int ch)
 	//  DISABLE_IRQ;
 
 	if (ch == '\n') {
-		TRANSMIT('\r');
-		TRANSMIT('\n');
+		transmit(port, '\r');
+		transmit(port, '\n');
 	} else {
-		TRANSMIT(ch);
+		transmit(port, ch);
 	}
 
 	/* mirror the very same stream on the VGA text screen */
@@ -306,6 +360,9 @@ void ser_putchar(int port, int ch)
 unsigned char ser_waitforchar(int port)
 {
 	int ch;
+
+	if (!have_serial)
+		halt_forever();	/* nobody can answer; keep the screen readable */
 
 	/* Wait for a character to arrive.  */
 	for (;;) {
@@ -354,6 +411,8 @@ int ser_trygetchar(int port)
 {
 	int ch;
 
+	if (!have_serial)
+		return -1;
 	if (inb(ser_io_base[port] + 5) & 0x01) {
 		ch = inb(ser_io_base[port] + 0);
 		return ch;
@@ -369,16 +428,11 @@ void dbg_print(int port, char *s)
 	}
 }
 
-#define SLOW_DOWN __asm__ __volatile__("outb %%al, $0x80": :)
-
 void ser_dump(int port, const char *ptr, unsigned int size)
 {
 	DISABLE_IRQ;
 	while (size--) {
-		/* Wait for the transmit buffer to become available.  */
-		while (!(inb(ser_io_base[port] + 5) & 0x20))
-			SLOW_DOWN;
-		outb(ser_io_base[port] + 0, *ptr++);
+		transmit(port, *ptr++);
 	}
 	RESTORE_IRQ;
 }

@@ -12,6 +12,7 @@
 
 void sys_panic(char *msg, ...) __attribute__ ((noreturn));
 void exit(int code) __attribute__ ((noreturn));
+void halt_forever() __attribute__ ((noreturn));
 
 #define MAX(a,b) (((a)<(b))?(b):(a))
 
