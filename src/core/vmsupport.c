@@ -358,6 +358,7 @@ jint vm_breakpoint(jint a)
 	printf("BREAKPOINT:\n");
 #endif
 	asm("int $3");
+	return 0;
 }
 
 /*

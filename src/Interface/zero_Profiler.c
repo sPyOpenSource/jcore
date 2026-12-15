@@ -127,6 +127,8 @@ jint profiler_getAverageCyclesOfMethod(ObjectDesc * self, ObjectDesc * methodNam
 	free_entry_lst(p_lst);
 
 	return result;
+#else
+	return -1;		/* no profiling data */
 #endif
 }
 
@@ -171,6 +173,8 @@ jboolean profiler_isSampling(ObjectDesc * self)
 {
 #ifdef PROFILE_SAMPLE
 	return do_sampling;
+#else
+	return JNI_FALSE;
 #endif
 }
 

@@ -69,7 +69,7 @@ ObjectDesc *naming_lookupOrWait(ObjectDesc * self, ObjectDesc * name)
 extern int do_sampling;
 #endif
 
-__stack_chk_fail(void) {}
+void __stack_chk_fail(void) {}
 
 ObjectDesc *naming_lookup(ObjectDesc * self, ObjectDesc * name)
 {

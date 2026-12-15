@@ -176,4 +176,5 @@ static char *makestring(char *buf, char *b, int offset, int len)
 {
 	strncpy(buf, b + offset, len);
 	buf[len] = '\0';
+	return buf;
 }

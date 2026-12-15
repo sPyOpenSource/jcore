@@ -1322,7 +1322,7 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 		curthr()->portalReturnType = 0;
 		return (jint) curthr()->portalReturn;	//ret;
 	}
-
+	return 0;		/* not reached: exceptionHandler throws */
 }
 
 

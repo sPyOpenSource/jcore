@@ -727,6 +727,7 @@ static int wait_while_in_monitor(void *nix)
 	/*printf("\nCPU%d halted\n",get_processor_id()); */
 	sti();
 	spin_unlock_wait(in_monitor);
+	return 0;
 }
 #endif
 
