@@ -55,7 +55,7 @@ switch_to_nextThread:
 	.size switch_to_nextThread, .Lswitch_to_nextThred_end-switch_to_nextThread
 #endif
 	
-#if 0  //used code
+#if 1  //used code
 	/* saves the current context, and activates the next Domain
 	   the current thread is not added to any Scheduler */
 	/* Prototype:	 jint switchfully_to_nextDomain(void);  */
