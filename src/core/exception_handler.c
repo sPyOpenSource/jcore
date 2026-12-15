@@ -15,7 +15,7 @@
 #define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
 #define VERBOSE_STACKTRACE 1  /* always print stack trace */
 
-static void uncaught_exception(ObjectDesc * self);
+static void uncaught_exception(ObjectDesc * self) __attribute__ ((noreturn));
 
 ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, const char *details)
 {

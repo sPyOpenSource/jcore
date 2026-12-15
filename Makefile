@@ -130,7 +130,8 @@ analyze:
 # Type checks that the clang settings above switch off; reported as
 # warnings (not errors) so that every file is checked.  Builds nothing.
 TYPECHECKS = incompatible-pointer-types int-conversion incompatible-function-pointer-types \
-	pointer-sign return-type compare-distinct-pointer-types pointer-integer-compare
+	pointer-sign return-type compare-distinct-pointer-types pointer-integer-compare \
+	implicit-function-declaration
 TYPECHECKFLAGS = $(foreach w,$(TYPECHECKS),-W$(w) -Wno-error=$(w))
 
 typecheck:

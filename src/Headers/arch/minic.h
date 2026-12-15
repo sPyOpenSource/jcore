@@ -65,6 +65,28 @@ int strncmp(const char *s1, const char *s2, size_t n);
 int vprintf(const char *fmt, va_list args);
 char *strncpy(char *to, const char *from, size_t count);
 
+/* The rest of the C library in arch/minic.c */
+long strtol(const char *nptr, char **endptr, int base);
+unsigned long strtoul(const char *p, char **out_p, int base);
+long atol(const char *str);
+double strtod(const char *s, char **p);
+size_t strlen(const char *string);
+char *strcpy(char *to, const char *from);
+char *strcat(char *s, const char *add);
+int strcmp(const char *s1, const char *s2);
+char *strchr(const char *s, int c);
+char *strtok(char *s, const char *delim);
+char *getenv(const char *name);
+void *memset(void *tov, int c, size_t len);
+void *memset16(void *tov, int c, size_t len);
+void *memcpy(void *tov, const void *fromv, size_t length);
+int sprintf(char *str, char const *fmt, ...);
+int snprintf(char *str, int n, const char *fmt, ...);
+int vsprintf(char *buf, const char *fmt, va_list args);
+int isdigit(int d);
+int isspace(int c);
+int getchar(void);
+
 #ifdef NO_PRINTF
 static inline int printf(const char *fmt, ...)
 {

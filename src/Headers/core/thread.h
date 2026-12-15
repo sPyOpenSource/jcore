@@ -229,7 +229,7 @@ void print_eip_info(char *addr);
 #ifdef SMP
 void smp_idle_threads_init();
 #endif
-void thread_exit();
+void thread_exit() __attribute__ ((noreturn));
 void terminateThread(ThreadDesc * t);
 
 ThreadDesc *findThreadDesc(ThreadDescForeignProxy *proxy);
@@ -343,5 +343,11 @@ static inline void stack_push(u4_t ** sp, u4_t data)
 
 #endif				/* ASSEMBLER */
 
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ThreadDesc *findThreadByID(DomainDesc * domain, u4_t id);
+#endif
 
 #endif

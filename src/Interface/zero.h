@@ -261,4 +261,17 @@ DomainProxy *domainManager_createDomain(ObjectDesc * self,
 					jint gcImpl,
 					ArrayDesc *schedinfo);
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ArrayDesc *allocArray(ClassDesc * elemClass, jint size);
+AtomicVariableProxy *allocAtomicVariableProxyInDomain(DomainDesc * domain, ClassDesc * c);
+CASProxy *allocCASProxyInDomain(DomainDesc * domain, ClassDesc * c, u4_t index);
+VMObjectProxy *allocVMObjectProxyInDomain(DomainDesc * domain);
+ObjectDesc *init_zero_dep(char *ifname, char *depname, MethodInfoDesc * methods, jint size, char *subname);
+ObjectDesc *init_zero_dep_without_thread(char *ifname, char *depname, MethodInfoDesc * methods, jint size, char *subname);
+ClassDesc *mem_getDeviceMemoryClass();
+ObjectDesc *memoryManager_allocDeviceMemory(ObjectDesc * self, jint start, jint size);
+#endif
+
 #endif				/* ZERO_H */

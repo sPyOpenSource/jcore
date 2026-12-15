@@ -51,7 +51,7 @@ ObjectDesc *domain_getName(DomainProxy * self)
 	return NULL;
 }
 
-ObjectDesc *domain_getID(DomainProxy * self)
+jint domain_getID(DomainProxy * self)
 {
 	return self->domainID;
 }

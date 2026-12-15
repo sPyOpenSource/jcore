@@ -89,4 +89,11 @@ void walkRootSet(DomainDesc * domain,
 
 #define MOVETCB(x) if (x) {tpr = thread2CPUState(x); handler(domain, (ObjectDesc **) & (tpr)); x = cpuState2thread(tpr);}
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ObjectDesc *gc_impl_shallowCopyCpuState(u4_t * dst, ThreadDescProxy * srcObj);
+DomainProxy *gc_impl_shallowCopyDomain(u4_t * dst, DomainProxy * srcObj);
+#endif
+
 #endif				/* GC_IMP_H */
