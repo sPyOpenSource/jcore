@@ -127,6 +127,17 @@ analyze:
 		$(CC) --analyze --analyzer-output text $(CORECCFLAGS) $(COREDEFINES) $(COREINCLUDE) -o /dev/null src/$$f || exit 1; \
 	done
 
+# Type checks that the clang settings above switch off; reported as
+# warnings (not errors) so that every file is checked.  Builds nothing.
+TYPECHECKS = incompatible-pointer-types int-conversion incompatible-function-pointer-types \
+	pointer-sign return-type compare-distinct-pointer-types pointer-integer-compare
+TYPECHECKFLAGS = $(foreach w,$(TYPECHECKS),-W$(w) -Wno-error=$(w))
+
+typecheck:
+	@for f in $(CORESRC); do \
+		$(CC) -fsyntax-only $(CORECCFLAGS) $(TYPECHECKFLAGS) $(COREDEFINES) $(COREINCLUDE) src/$$f || exit 1; \
+	done
+
 .kernel/valid-symbols: src/Headers/symbols.h
 	$(COREBUILD)
 	$(MKSYMTAB) jxcore src/Headers/symbols.h
