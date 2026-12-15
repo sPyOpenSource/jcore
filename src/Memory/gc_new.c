@@ -546,7 +546,7 @@ void gc_new_gc(DomainDesc * domain)
 			 gc_new_scan_heap2_Stack);
 	/* all reachable objects are moved now: delete services that nobody can call any more */
 	for (;;) {
-		u4_t *scanned = GCM_NEW(domain).heapTop2;
+		u4_t *scanned = (u4_t *) GCM_NEW(domain).heapTop2;
 		if (!sweepPortals(domain, gc_common_move_reference))
 			break;
 		gc_walkContinuesBlock(domain, scanned, (u4_t **) & GCM_NEW(domain).heapTop2, gc_new_scan_heap2_Object,

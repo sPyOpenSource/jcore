@@ -1946,7 +1946,7 @@ ObjectDesc *copy_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy * obj, u
 	ASSERT(o->dz != NULL);
 	dzmemory_incRefcount(o);	/* also if the copy is restarted: the GC will release o */
 	if (gcEpoch != dst->gc.epoch)
-		return restartCopy();	/* the objects that are already copied were moved */
+		return (ObjectDesc *) restartCopy();	/* the objects that are already copied were moved */
 	addToRefTable(obj, o);
 	//  ASSERT(o->mem != NULL);  mem is NULL if memory is invalidated
 	//  printf("  copied memory = %p %d -> %d\n", o->dz, src->id, dst->id);
@@ -1985,7 +1985,7 @@ ObjectDesc *copy_shallow_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy 
 	ASSERT(o->dz != NULL);
 	dzmemory_incRefcount(o);	/* also if the copy is restarted: the GC will release o */
 	if (gcEpoch != dst->gc.epoch)
-		return restartCopy();	/* the objects that are already copied were moved */
+		return (ObjectDesc *) restartCopy();	/* the objects that are already copied were moved */
 	addToRefTable(obj, o);
 	//  ASSERT(o->mem != NULL);  mem is NULL if memory is invalidated
 	//  printf("  copied memory = %p %d -> %d\n", o->dz, src->id, dst->id);
