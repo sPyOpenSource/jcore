@@ -50,6 +50,7 @@ cd ../../..
 # NOTE: we use legacy BIOS (no -bios/UEFI pflash) so -boot d boots from the ISO
 # CD-ROM rather than from bbai-sd.img, which holds a stale kernel image.
 qemu-system-x86_64 \
+    -bios OVMF.bin \
     -cdrom Compiler/app/MyOS.iso -boot order=dc \
     -machine pc \
     -m 2G \

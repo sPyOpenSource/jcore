@@ -197,8 +197,6 @@ static DomainDesc *__domainManager_createDomain(ObjectDesc * self, ObjectDesc * 
 						jint codeSize, ArrayDesc * argv, ObjectDesc * naming, ArrayDesc * moreArgs,
 						jint gcImpl, ArrayDesc * schedInfo)
 {
-	//console(linenumber, "dmc");
-	//linenumber++;
 	char value[80];
 	char value1[80];
 	DomainDesc *domain;
