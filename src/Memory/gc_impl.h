@@ -92,7 +92,7 @@ void walkRootSet(DomainDesc * domain,
 /* Correct a pointer to a TCB. The pointer may also point to a thread of another domain
  * or may have been corrected already: both are outside the heap that is collected and
  * must not be touched. */
-#define MOVETCB(x) if ((x) && domain->gc.isInHeap(domain, (ObjectDesc *) thread2CPUState(x))) {tpr = thread2CPUState(x); handler(domain, (ObjectDesc **) & (tpr)); (x) = cpuState2thread(tpr);}
+#define MOVETCB(x) if ((x) && domain->gc.isInHeap(domain, (ObjectDesc *) thread2CPUState(x))) {tpr = (ThreadDescProxy *) thread2CPUState(x); handler(domain, (ObjectDesc **) & (tpr)); (x) = cpuState2thread((ObjectDesc *) tpr);}
 
 #ifndef ASSEMBLER
 /* Defined in the .c files of this module; declared here so that callers
