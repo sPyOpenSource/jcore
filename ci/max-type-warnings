@@ -1,7 +1,7 @@
 -Wincompatible-pointer-types 299
 -Wint-conversion 112
--Wincompatible-function-pointer-types 106
+-Wincompatible-function-pointer-types 104
 -Wpointer-sign 100
--Wreturn-type 28
+-Wreturn-type 0
 -Wcompare-distinct-pointer-types 8
 -Wpointer-integer-compare 26
