@@ -658,12 +658,16 @@ HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain, ObjectDesc * SchedObj)
 	new_HLSched = jxmalloc(sizeof(HLSchedDesc) MEMTYPE_OTHER);
 	memset(new_HLSched, 0, sizeof(HLSchedDesc));
 	new_HLSched->SchedObj = SchedObj;
+	/* createThread and setThreadName must run with interrupts off; this is
+	   also called from start_initial_thread, where they are on. */
+	DISABLE_IRQ;
 	new_HLSched->SchedThread = createThread(ObjDomain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
 	setThreadName(new_HLSched->SchedThread, "HLSWorker", NULL);
 	new_HLSched->SchedThread->isInterruptHandlerThread = 1;
 	new_HLSched->SchedActivateThread = createThread(ObjDomain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
 	setThreadName(new_HLSched->SchedActivateThread, "HLSScheduling", NULL);
 	new_HLSched->SchedActivateThread->state = STATE_AVAILABLE;
+	RESTORE_IRQ;
 	sched_dprintf(3, "SchedThread: %p; SchedActivateThread:%p \n", new_HLSched->SchedThread,
 		      new_HLSched->SchedActivateThread);
 	new_HLSched->resume = JNI_FALSE;
