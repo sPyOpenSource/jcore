@@ -38,7 +38,7 @@ INCLUDES = Headers/config.h Headers/core/thread.h Headers/core/load.h Interface/
            Memory/gc_stack.h Memory/gc_impl.h Memory/gc_compacting.h \
            Headers/core/ekhz.h Headers/core/code.h Headers/core/libcache.h
 
-ESSENTIALCORESOURCES =  arch/minic.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c
+ESSENTIALCORESOURCES =  arch/minic.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c arch/pci_irq.c
 CORESOURCES = $(SOURCES) $(ESSENTIALCORESOURCES) debug/serialdbg.c debug/symfind.c
 
 LINUXSOURCES = $(SOURCES) symfind.c
