@@ -93,7 +93,7 @@ static jbyte interceptInboundInfoTypeMap[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 jint interceptPortalInfo_getServiceID(InterceptPortalInfoProxy * self)
 {
 	//sys_panic("use plugin for InterceptPortalInfo");
-	return domainDesc2Obj(self->index);
+	return self->index;
 }
 
 ObjectDesc *interceptPortalInfo_getTargetDomain(InterceptPortalInfoProxy * self)
