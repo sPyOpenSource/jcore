@@ -35,10 +35,11 @@ int dprintf(const char *fmt, ...)
 	DISABLE_IRQ;
 
 	va_start(args, fmt);
-	vprintf(fmt, args);
+	err = vprintf(fmt, args);
 	va_end(args);
 
 	RESTORE_IRQ;
+	return err;
 }
 
 #else
