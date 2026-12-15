@@ -16,6 +16,7 @@
 jint cpuManager_receive(ObjectDesc * self, ObjectDesc * obj)
 {
 	exceptionHandler(THROW_RuntimeException);
+	return 0;		/* not reached: exceptionHandler throws */
 }
 
 void cpuManager_yield(ObjectDesc * self)

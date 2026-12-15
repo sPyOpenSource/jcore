@@ -65,6 +65,8 @@ static u4_t *gc_common_move_servicepool(DomainDesc * domain, ObjectDesc ** refPt
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_SERVICEPOOL);
 	return (u4_t *) gc_impl_shallowCopyServicePool(dst, obj);
+#else
+	sys_panic("GC: service pool object without NEW_PORTALCALL");
 #endif
 }
 
@@ -138,6 +140,8 @@ static u4_t *gc_common_move_stack(DomainDesc * domain, ObjectDesc ** refPtr)
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_STACK(obj->size));
 	return (u4_t *) gc_impl_shallowCopyStack(dst, obj);
+#else
+	sys_panic("GC: stack object without STACK_ON_HEAP");
 #endif				/* STACK_ON_HEAP */
 }
 
