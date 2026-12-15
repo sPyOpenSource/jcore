@@ -229,7 +229,7 @@ void print_eip_info(char *addr);
 #ifdef SMP
 void smp_idle_threads_init();
 #endif
-void thread_exit();
+void thread_exit() __attribute__ ((noreturn));
 void terminateThread(ThreadDesc * t);
 
 ThreadDesc *findThreadDesc(ThreadDescForeignProxy *proxy);
