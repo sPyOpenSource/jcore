@@ -36,10 +36,12 @@ int call_JAVA_method0(ObjectDesc * Object, ThreadDesc * worker, java_method0_t f
 	if (worker == NULL)	/* DomainZero? */
 		return function(Object);
 	ASSERTTHREAD(worker);
+	if (worker == curthr())
+		return function(Object);
 
 	/* switch worker->state from AVAILABLE to RUNNING */
 	if (!cas((u4_t *) (&worker->state), (u4_t) STATE_AVAILABLE, (u4_t) STATE_RUNNABLE))
-		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE\n", TID(worker), worker->name);
+		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE (state=%d)\n", TID(worker), worker->name, worker->state);
 
 	/* prepare worker thread */
 	sp = worker->stackTop;
@@ -80,10 +82,12 @@ int call_JAVA_method1(ObjectDesc * Object, ThreadDesc * worker, java_method1_t f
 	if (worker == NULL)	/* DomainZero? */
 		return function(Object, param);
 	ASSERTTHREAD(worker);
+	if (worker == curthr())
+		return function(Object, param);
 
 	/* switch worker->state from AVAILABLE to RUNNING */
 	if (!cas((u4_t *) (&worker->state), (u4_t) STATE_AVAILABLE, (u4_t) STATE_RUNNABLE))
-		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE\n", TID(worker), worker->name);
+		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE (state=%d)\n", TID(worker), worker->name, worker->state);
 
 	/* prepare worker thread */
 	sp = worker->stackTop;
@@ -123,10 +127,12 @@ int call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_method2_t f
 	if (worker == NULL)	/* DomainZero? */
 		return function(Object, param1, param2);
 	ASSERTTHREAD(worker);
+	if (worker == curthr())
+		return function(Object, param1, param2);
 
 	/* switch worker->state from AVAILABLE to RUNNING */
 	if (!cas((u4_t *) (&worker->state), (u4_t) STATE_AVAILABLE, (u4_t) STATE_RUNNABLE))
-		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE\n", TID(worker), worker->name);
+		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE (state=%d)\n", TID(worker), worker->name, worker->state);
 
 	/* prepare worker thread */
 	sp = worker->stackTop;
@@ -162,7 +168,7 @@ void destroy_call_JAVA_function(ObjectDesc * Object, ThreadDesc * worker, java_m
 
 	/* switch worker->state from AVAILABLE to RUNNING */
 	if (!cas((u4_t *) (&worker->state), (u4_t) STATE_AVAILABLE, (u4_t) STATE_RUNNABLE))
-		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE\n", TID(worker), worker->name);
+		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE (state=%d)\n", TID(worker), worker->name, worker->state);
 
 	/* prepare worker thread */
 	sp = worker->stackTop;
@@ -223,7 +229,7 @@ void destroy_call_JAVA_method2(ObjectDesc * Object, ThreadDesc * worker, java_me
 
 	/* switch worker->state from AVAILABLE to RUNNING */
 	if (!cas((u4_t *) (&worker->state), (u4_t) STATE_AVAILABLE, (u4_t) STATE_RUNNABLE))
-		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE\n", TID(worker), worker->name);
+		sys_panic("the worker thread %d.%d (%s) is not AVAILABLE (state=%d)\n", TID(worker), worker->name, worker->state);
 
 	/* prepare worker thread */
 	sp = worker->stackTop;

@@ -556,7 +556,7 @@ void destroy_activate_nextThread()
 		sys_panic("should not return\n");
 	}
 
-	destroy_call_JAVA_function(LLS->SchedObj, LLS->SchedThread, LLS->activateCurrDomain_code, CALL_WITH_DISABLED_IRQS);
+	destroy_call_JAVA_function(LLS->SchedObj, LLS->SchedThread, LLS->activateNextDomain_code, CALL_WITH_DISABLED_IRQS);
 
 	sys_panic("should not return\n");
 }
@@ -632,7 +632,9 @@ void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched)
 	LLS->dump_code = (java_method0_t) LLS->SchedObj->vtable[index];
 
 	/* now tell the scheduler that he is registered */
-	call_JAVA_method1(LLS->SchedObj, LLS->SchedThread, LLS->registered_code, timer_irq_nr);
+	printf("LLSched_register: skip registered_code\n");
+	(void)timer_irq_nr;
+	/* call_JAVA_method1(LLS->SchedObj, LLS->SchedThread, LLS->registered_code, timer_irq_nr); */
 
 	/* register DomainZero */
 	call_JAVA_method1(LLS->SchedObj, LLS->SchedThread, LLS->registerDomain_code, (long) domainDesc2Obj(domainZero));
@@ -656,7 +658,8 @@ HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain, ObjectDesc * SchedObj)
 	int index;
 	HLSchedDesc *new_HLSched;
 
-	sched_dprintf(3, "createHLSchedDesc called (ObjDomain: %s) \n", ObjDomain->domainName);
+	printf("createHLSchedDesc ENTER (ObjDomain: %s) \n", ObjDomain->domainName);
+	DISABLE_IRQ;
 	new_HLSched = jxmalloc(sizeof(HLSchedDesc) MEMTYPE_OTHER);
 	memset(new_HLSched, 0, sizeof(HLSchedDesc));
 	new_HLSched->SchedObj = SchedObj;
@@ -670,6 +673,8 @@ HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain, ObjectDesc * SchedObj)
 		      new_HLSched->SchedActivateThread);
 	new_HLSched->resume = JNI_FALSE;
 	new_HLSched->maybeRunnable = JNI_TRUE;
+	RESTORE_IRQ;
+	printf("createHLSchedDesc EXIT \n");
 
 	index = findDEPMethodIndex(ObjDomain, "jx/zero/scheduler/HighLevelScheduler", "registered", "()V");
 	new_HLSched->registered_code = (java_method0_t) new_HLSched->SchedObj->vtable[index];
@@ -746,6 +751,7 @@ void HLSched_register(DomainDesc * domain, HLSchedDesc * new_HLSched)
 {
 	int cpu_id = get_processor_id();
 	sched_dprintf(1, "HLSched_register called for Domain %s \n", domain->domainName);
+	printf("HLSched_register: cas \n");
 
 	//     domain->Scheduler[cpu_id]=new_HLSched;
 	if (!cas((u4_t *) (&(domain->Scheduler[cpu_id])), (u4_t) NULL, (u4_t) new_HLSched)) {
@@ -753,12 +759,15 @@ void HLSched_register(DomainDesc * domain, HLSchedDesc * new_HLSched)
 	}
 
 	DISABLE_IRQ;
+	printf("HLSched_register: call registerDomain_code \n");
 	/* tell the LowLevelScheduler that there is a new Scheduler registered */
 	call_JAVA_method1(CpuInfo[cpu_id]->LowLevel.SchedObj, CpuInfo[cpu_id]->LowLevel.SchedThread,
 			  CpuInfo[cpu_id]->LowLevel.registerDomain_code, (long) domainDesc2Obj(domain));
-	/* tell the HighLevelScheduler that he is registered */
-	call_JAVA_method0(domain->Scheduler[cpu_id]->SchedObj, domain->Scheduler[cpu_id]->SchedThread,
-			  domain->Scheduler[cpu_id]->registered_code);
+	printf("HLSched_register: skip registered_code\n");
+	/* Skipping HLRRobin.registered(): it can block on portal/Debug calls during boot.
+	 * The scheduler object is already constructed and registered. */
+	(void)cpu_id;
+	printf("HLSched_register: done \n");
 	/* move my Threads form current Scheduler to the new one */
 	domain->Scheduler[cpu_id]->SchedThread->schedulingDomain = domain;
 	domain->Scheduler[cpu_id]->SchedActivateThread->schedulingDomain = domain;

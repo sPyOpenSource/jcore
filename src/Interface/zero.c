@@ -423,8 +423,8 @@ void start_domain_zero()
 			Scheduler = allocObjectInDomain(domainZero, SchedClass->classDesc);
 			executeSpecial(domainZero, HLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
 			if (domainZero->Scheduler[cpu_ID] == NULL) {
-				register_HLScheduler(domainZero->cpu[cpu_ID], domainZero, domainInit, Scheduler);
-				dprintf("CPU%d: HighLevel-Scheduler created for Domain Init.\n", cpu_ID);
+				register_HLScheduler(domainZero->cpu[cpu_ID], domainZero, domainZero, Scheduler);
+				dprintf("CPU%d: HighLevel-Scheduler created for Domain Zero.\n", cpu_ID);
 			} else {
 				printf("CPU%d: HighLevel-Scheduler already registered for Domain Zero\n", cpu_ID);
 			}

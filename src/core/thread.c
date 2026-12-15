@@ -370,8 +370,15 @@ static void destroyCurrentThread()
 	Sched_destroyed_current(domain);
 #endif
 
-	RESTORE_IRQ;		/* dummy */
-	sys_panic("switched back to DEAD thread");
+	/* No runnable thread left to switch to (e.g. the only domain init
+	 * thread died because a native method was not found). Halt this CPU
+	 * gracefully instead of panicking the whole system. */
+	RESTORE_IRQ;
+	printf("destroyCurrentThread: no runnable thread, halting CPU\n");
+	CLI
+	for (;;) {
+		asm("hlt");
+	}
 }
 
 /* thread must not be in any queue !! caller of terminateThread must ensure this! */
