@@ -21,8 +21,8 @@ qemu: kernel-qemu.elf
 # === jcore kernel ===
 
 JCORE_SRCS = \
-	src/start.S \
-	src/switch_asm.S \
+	src/asm/start.S \
+	src/asm/switch_asm.S \
 	src/serial.c \
 	src/gic.c \
 	src/timer.c \
