@@ -280,4 +280,10 @@ char **malloc_tmp_stringtable(DomainDesc * domain, TempMemory * mem,
 int findMethodAtAddrInDomain(DomainDesc * domain, u1_t * addr,
 			     MethodDesc ** method, ClassDesc ** classInfo,
 			     jint * bytecodePos, jint * lineNumber);
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+DomainDesc *findDomain(u4_t id);
+#endif
+
 #endif				/* DOMAIN_H */

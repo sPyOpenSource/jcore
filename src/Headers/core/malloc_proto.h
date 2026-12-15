@@ -30,3 +30,13 @@ ClassDesc *malloc_classdescs(DomainDesc * domain, u4_t number);
 ArrayClassDesc *malloc_arrayclassdesc(DomainDesc * domain, u4_t namelen);
 u4_t *malloc_threadstack(DomainDesc * domain, u4_t size, u4_t align);
 u1_t *malloc_nativecode(DomainDesc * domain, u4_t size);
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ClassDesc **malloc_classdesctable(DomainDesc * domain, u4_t number);
+ExceptionDesc *malloc_exceptiondescs(DomainDesc * domain, u4_t number);
+FieldDesc *malloc_fielddescs(DomainDesc * domain, u4_t number);
+struct meta_s *malloc_metatable(DomainDesc * domain, u4_t number);
+MethodDesc *malloc_methoddescs(DomainDesc * domain, u4_t number);
+#endif

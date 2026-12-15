@@ -41,6 +41,11 @@ void receive_portalcall(u4_t serviceIndex);
 #endif
 jint send_portalcall(jint methodIndex, jint numParams, jint ** paramlist);
 
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+Proxy *portal_auto_promo(DomainDesc * domain, ObjectDesc * obj);
+Proxy *lookupPortal(char *name);
+
 #endif				/*ASSEMBLER */
 
 #endif

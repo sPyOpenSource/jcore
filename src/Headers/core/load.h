@@ -96,6 +96,13 @@ extern code_t *array_vtable;
 
 #define obj2ClassDescFAST(obj) ( *(ClassDesc**)(((ObjectDesc*)(obj))->vtable-1) )
 
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+MethodDesc *findMethod(DomainDesc * domain, char *classname, char *methodname, char *signature);
+ObjectDesc *newStringFromClassname(DomainDesc * domain, char *value);
+LibDesc *sharedLib2Lib(DomainDesc * domain, SharedLibDesc * slib);
+ObjectDesc *string_replace_char(ObjectDesc * str, jint c1, jint c2);
+
 #endif				/* ASSEMBLER */
 
 #endif				/* LOAD_H */
