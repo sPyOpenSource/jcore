@@ -1,24 +1,26 @@
 #include "includes/led_debug.h"
 
 #ifndef QEMU
-#define GPIO4_BASE         0x4805D000
+/* USR0 LED on the BeagleBone AI: GPIO3_17 */
+#define GPIO3_BASE         0x48057000
 #define GPIO_OE            0x134
 #define GPIO_SETDATAOUT    0x194
 #define GPIO_CLEARDATAOUT  0x190
-#define LED_PIN            (1 << 22)
+#define LED_PIN            (1 << 17)
 
 static void led_init(void) {
-    volatile unsigned int *gpio_oe = (volatile unsigned int *)(GPIO4_BASE + GPIO_OE);
+    volatile unsigned int *gpio_oe = (volatile unsigned int *)(GPIO3_BASE + GPIO_OE);
     *gpio_oe &= ~LED_PIN;
 }
 
 void led_on(void) {
-    volatile unsigned int *set_reg = (volatile unsigned int *)(GPIO4_BASE + GPIO_SETDATAOUT);
+    led_init();
+    volatile unsigned int *set_reg = (volatile unsigned int *)(GPIO3_BASE + GPIO_SETDATAOUT);
     *set_reg = LED_PIN;
 }
 
 void led_off(void) {
-    volatile unsigned int *clear_reg = (volatile unsigned int *)(GPIO4_BASE + GPIO_CLEARDATAOUT);
+    volatile unsigned int *clear_reg = (volatile unsigned int *)(GPIO3_BASE + GPIO_CLEARDATAOUT);
     *clear_reg = LED_PIN;
 }
 

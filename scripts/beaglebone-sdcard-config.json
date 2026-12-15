@@ -1,7 +1,7 @@
 {
     "total_sectors": 262144,
     "volume_label": "JCOREBOOT",
-    "out_path": "/tmp/jcore-sdcard-bootable.img",
+    "out_path": "build/bbai/sdcard.img",
     "files": [
         {
             "name": "MLO",
@@ -10,6 +10,13 @@
         {
             "name": "u-boot.img",
             "data_file": "usr/lib/u-boot/am57xx_evm/u-boot.img"
+        },
+        {
+            "name": "boot.scr",
+            "uboot_script": [
+                "echo Loading jcore kernel ...",
+                "if load ${devtype} ${devnum}:${distro_bootpart} 0x80200000 KERNEL.BIN; then go 0x80200000; fi"
+            ]
         },
         {
             "name": "KERNEL.BIN",

@@ -1,9 +1,13 @@
 #include "types.h"
 #include "misc.h"
 
-#define GIC_BASE       0x08000000
-#define GICD_BASE      (GIC_BASE + 0x0000)
-#define GICC_BASE      (GIC_BASE + 0x10000)
+#ifdef QEMU
+#define GICD_BASE      0x08000000
+#define GICC_BASE      0x08010000
+#else /* AM5729 */
+#define GICD_BASE      0x48211000
+#define GICC_BASE      0x48212000
+#endif
 
 #define GICD_CTLR      (GICD_BASE + 0x000)
 #define GICD_TYPER     (GICD_BASE + 0x004)

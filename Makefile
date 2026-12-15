@@ -6,129 +6,96 @@ LDFLAGS = -nostartfiles -nostdlib -fuse-ld=lld
 
 JCORE_WARN = -Wall -Wno-deprecated-non-prototype -Wno-visibility -Wno-unused-variable -Wno-implicit-function-declaration -Wno-int-conversion -Wno-unused-function -Wno-shift-count-overflow
 JCORE_CFLAGS = $(JCORE_WARN) -O2 -nostdlib -ffreestanding -marm -mabi=aapcs -mcpu=cortex-a15 \
-               -DQEMU -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -Isrc/includes -Isrc -I.
+               -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -Isrc/includes -Isrc -I.
 JCORE_AFLAGS = $(AFLAGS) -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -I. -DASSEMBLER
 
 MODEL_DIR = models
 
-.PHONY: all clean run-jcore-qemu
+.PHONY: all qemu sdcard clean run model-260K
 
+# kernel-jcore.* is the BeagleBone AI kernel; kernel-qemu.elf is for "make run".
+# They need different UART/GIC/load addresses, so never share objects.
 all: kernel-jcore.bin
+qemu: kernel-qemu.elf
 
 # === jcore kernel ===
 
-JCORE_ARM_OBJS = \
-	start-jcore.o \
-	switch_asm-jcore.o \
-	serial-jcore.o \
-	gic-jcore.o \
-	timer-jcore.o \
-	exception-jcore.o \
-	main-jcore.o \
-	prcm-jcore.o \
-	pinmux-jcore.o \
-	mmc2-jcore.o \
-	ram_blk-jcore.o \
-	dss-jcore.o \
-	hdmi-jcore.o
+JCORE_SRCS = \
+	src/start.S \
+	src/switch_asm.S \
+	src/serial.c \
+	src/gic.c \
+	src/timer.c \
+	src/exception.c \
+	src/main.c \
+	src/drivers/prcm.c \
+	src/drivers/pinmux.c \
+	src/drivers/mmc2.c \
+	src/drivers/ram_blk.c \
+	src/drivers/dss.c \
+	src/drivers/hdmi.c \
+	src/minirun.c \
+	src/sched.c \
+	src/jcore/minic.c \
+	src/llama2.c \
+	src/llm.c \
+	src/led_debug.c \
+	src/aeabi.c \
+	src/fs/fat32.c \
+	src/fs/vfs.c \
+	src/fs/fat32_vfs.c
 
-JCORE_LIB_OBJS = \
-	minirun-jcore.o \
-	sched-jcore.o \
-	minic-jcore.o \
-	llama2-jcore.o \
-	llm-jcore.o \
-	led_debug-jcore.o \
-	aeabi-jcore.o \
-	fat32-jcore.o \
-	vfs-jcore.o \
-	fat32_vfs-jcore.o
+JCORE_OBJS = $(patsubst src/%,%.o,$(JCORE_SRCS)) model_bin.S.o
+BBAI_OBJS  = $(addprefix build/bbai/,$(JCORE_OBJS))
+QEMU_OBJS  = $(addprefix build/qemu/,$(JCORE_OBJS))
 
-$(JCORE_ARM_OBJS) $(JCORE_LIB_OBJS): Makefile
+$(BBAI_OBJS) $(QEMU_OBJS): Makefile
 
-start-jcore.o: src/start.S
+build/bbai/%.c.o: src/%.c
+	@mkdir -p $(@D)
+	$(CC) $(JCORE_CFLAGS) -MMD -MP -c $< -o $@
+
+build/qemu/%.c.o: src/%.c
+	@mkdir -p $(@D)
+	$(CC) $(JCORE_CFLAGS) -DQEMU -MMD -MP -c $< -o $@
+
+build/bbai/%.S.o: src/%.S
+	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
-switch_asm-jcore.o: src/switch_asm.S
+build/qemu/%.S.o: src/%.S
+	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
-serial-jcore.o: src/serial.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-gic-jcore.o: src/gic.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-timer-jcore.o: src/timer.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-exception-jcore.o: src/exception.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-main-jcore.o: src/main.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-prcm-jcore.o: src/drivers/prcm.c src/drivers/prcm.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-pinmux-jcore.o: src/drivers/pinmux.c src/drivers/pinmux.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-mmc2-jcore.o: src/drivers/mmc2.c src/drivers/mmc2.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-ram_blk-jcore.o: src/drivers/ram_blk.c src/drivers/ram_blk.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-dss-jcore.o: src/drivers/dss.c src/drivers/dss.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-hdmi-jcore.o: src/drivers/hdmi.c src/drivers/hdmi.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-minirun-jcore.o: src/minirun.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-sched-jcore.o: src/sched.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-minic-jcore.o: src/jcore/minic.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-llama2-jcore.o: src/llama2.c src/includes/llama2.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-llm-jcore.o: src/llm.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-led_debug-jcore.o: src/led_debug.c src/includes/led_debug.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-aeabi-jcore.o: src/aeabi.c
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-fat32-jcore.o: src/fs/fat32.c src/fs/fat32.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-vfs-jcore.o: src/fs/vfs.c src/fs/vfs.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-fat32_vfs-jcore.o: src/fs/fat32_vfs.c src/fs/fat32.h src/fs/vfs.h
-	$(CC) $(JCORE_CFLAGS) -c $< -o $@
-
-model_bin-jcore.o: model_bin.S
+build/bbai/model_bin.S.o build/qemu/model_bin.S.o: model_bin.S model.bin
+	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
-JCORE_OBJS = $(JCORE_ARM_OBJS) $(JCORE_LIB_OBJS) model_bin-jcore.o
+-include $(patsubst %.o,%.d,$(BBAI_OBJS) $(QEMU_OBJS))
 
-kernel-jcore.elf: $(JCORE_OBJS) linker-jcore.ld
-	$(CC) $(LDFLAGS) -Wl,-T,linker-jcore.ld $(filter %.o,$^) -o $@
+kernel-jcore.elf: $(BBAI_OBJS) linker-jcore.ld
+	$(CC) $(LDFLAGS) -Wl,-T,linker-jcore.ld $(BBAI_OBJS) -o $@
+
+kernel-qemu.elf: $(QEMU_OBJS) linker-qemu.ld
+	$(CC) $(LDFLAGS) -Wl,-T,linker-qemu.ld $(QEMU_OBJS) -o $@
 
 kernel-jcore.bin: kernel-jcore.elf
 	$(ARMGNU_OBJCOPY) -O binary $< $@
 
+# === BeagleBone AI SD card image ===
+
+SDCARD_IMG = build/bbai/sdcard.img
+
+sdcard: $(SDCARD_IMG)
+
+$(SDCARD_IMG): kernel-jcore.bin scripts/mksd-beaglebone.py scripts/beaglebone-sdcard-config.json
+	python3 scripts/mksd-beaglebone.py scripts/beaglebone-sdcard-config.json
+
+# === QEMU ===
+
 FAT32_IMG = models/fat32-test.img
 
-run: kernel-jcore.elf $(FAT32_IMG)
+run: kernel-qemu.elf $(FAT32_IMG)
 	qemu-system-arm -M virt -cpu cortex-a15 -m 128M -nographic \
 		-device loader,file=$(FAT32_IMG),addr=0x45000000,force-raw=on \
 		-kernel $<
@@ -159,5 +126,6 @@ model-260K: $(MODEL_DIR)/stories260K.bin
 
 clean:
 	rm -f *.o *.elf *.bin model_bin.S
+	rm -rf build/bbai build/qemu
 
 MODEL_260K_URL = https://huggingface.co/karpathy/tinyllamas/resolve/main/stories260K/stories260K.bin

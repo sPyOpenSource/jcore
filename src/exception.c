@@ -56,7 +56,7 @@ void arch_irq_handler(unsigned int *frame)
     (void)frame;
     id = gic_acknowledge();
 
-    if (id == 30) {
+    if (id == 30 || id == 29) {
         arch_timer_tick();
         gic_end_interrupt(id);
         Sched_preempted();

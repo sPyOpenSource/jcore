@@ -24,6 +24,17 @@ _irq_vector:          .word irq_handler_asm
 _fiq_vector:          .word fiq_handler_asm
 
 reset_handler:
+    @ U-Boot's "go" gives us SVC mode, MMU and caches on. Keep the MMU and
+    @ caches: with them off all memory is strongly-ordered and the unaligned
+    @ accesses the compiler emits would fault.
+    cpsid if
+
+    @ Take exceptions in ARM state, through VBAR (clear SCTLR.TE and SCTLR.V)
+    mrc p15, 0, r0, c1, c0, 0
+    bic r0, r0, #(1 << 30)
+    bic r0, r0, #(1 << 13)
+    mcr p15, 0, r0, c1, c0, 0
+
     @ Set VBAR to our vector table
     ldr r0, =_start
     mcr p15, 0, r0, c12, c0, 0
@@ -65,6 +76,12 @@ reset_handler:
     msr cpsr, r0
     ldr sp, =stack_top_fiq
     isb
+
+    @ Abort and undefined mode stacks, so a fault can be reported
+    cps #0x17
+    ldr sp, =stack_top_abt
+    cps #0x1b
+    ldr sp, =stack_top_und
 
     @ Back to SVC mode
     mrs r0, cpsr

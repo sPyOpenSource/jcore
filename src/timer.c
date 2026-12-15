@@ -2,7 +2,16 @@
 #include "misc.h"
 #include "config.h"
 
-#define TIMER_IRQ 30
+/* CNTP raises PPI 30 in non-secure state and PPI 29 in secure state */
+#define TIMER_IRQ_NS 30
+#define TIMER_IRQ_S  29
+
+/* Used when the boot firmware left CNTFRQ unset */
+#ifdef QEMU
+#define TIMER_DEFAULT_FREQ 100000000
+#else
+#define TIMER_DEFAULT_FREQ 6144000
+#endif
 
 #define CNTFRQ  0x00
 #define CNTPCT  0x00
@@ -50,7 +59,7 @@ void setTimer(void)
 
     freq = timer_reg_read(0);
     if (freq == 0)
-        freq = 100000000;
+        freq = TIMER_DEFAULT_FREQ;
 
     ticks = freq / TIMER_HZ;
     timer_reload_value = ticks;
@@ -64,7 +73,8 @@ extern void gic_enable_irq(int irq);
 void arch_timer_init(void)
 {
     setTimer();
-    gic_enable_irq(TIMER_IRQ);
+    gic_enable_irq(TIMER_IRQ_NS);
+    gic_enable_irq(TIMER_IRQ_S);
 }
 
 void arch_timer_tick(void)

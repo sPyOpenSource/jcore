@@ -5,8 +5,18 @@ import struct
 import sys
 import os
 import math
+import zlib
 
 SECTOR_SIZE = 512
+
+def make_uboot_script(commands):
+    """Wrap U-Boot commands in a legacy script image, like "mkimage -T script"."""
+    text = ('\n'.join(commands) + '\n').encode('ascii')
+    data = struct.pack('>II', len(text), 0) + text
+    def header(hcrc):
+        return struct.pack('>7I4B32s', 0x27051956, hcrc, 0, len(data), 0, 0,
+                           zlib.crc32(data), 5, 2, 6, 0, b'jcore boot')
+    return header(zlib.crc32(header(0))) + data
 
 def make_mbr_fat32_image(total_sectors, volume_label, files, out_path):
     SPC = 1            # sectors per cluster
@@ -41,7 +51,7 @@ def make_mbr_fat32_image(total_sectors, volume_label, files, out_path):
     mbr[0:3] = b'\xEB\x3C\x90'
     # Partition table entry 1 (offset 0x1BE)
     mbr[0x1BE] = 0x80  # Bootable flag
-    mbr[0x1BF:0x1C2] = b'\x00\x00\x00'  # CHS start placeholder
+    mbr[0x1BF:0x1C2] = b'\xFE\xFF\xFF'  # CHS start placeholder
     mbr[0x1C2] = 0x0C  # FAT32 LBA
     mbr[0x1C3:0x1C6] = b'\xFE\xFF\xFF'  # CHS end placeholder
     struct.pack_into('<I', mbr, 0x1C6, partition_start)  # LBA start
@@ -53,7 +63,7 @@ def make_mbr_fat32_image(total_sectors, volume_label, files, out_path):
     bs = bytearray(512)
     # Jump instruction
     bs[0:3] = b'\xEB\x58\x90'
-    bs[3:11] = b'MKFAT32  '
+    bs[3:11] = b'MKFAT32 '
     struct.pack_into('<H', bs, 11, SECTOR_SIZE)  # BPB_BytsPerSec
     bs[13] = SPC                                 # BPB_SecPerClus
     struct.pack_into('<H', bs, 14, RSVD)       # BPB_RsvdSecCnt
@@ -62,8 +72,8 @@ def make_mbr_fat32_image(total_sectors, volume_label, files, out_path):
     struct.pack_into('<H', bs, 19, 0)           # BPB_TotSec16
     bs[21] = 0xF8                                 # BPB_Media
     struct.pack_into('<H', bs, 22, 0)           # BPB_FATSz16
-    struct.pack_into('<H', bs, 24, 0)           # BPB_SecPerTrk
-    struct.pack_into('<H', bs, 26, 0)           # BPB_NumHeads
+    struct.pack_into('<H', bs, 24, 63)          # BPB_SecPerTrk
+    struct.pack_into('<H', bs, 26, 255)          # BPB_NumHeads
     struct.pack_into('<I', bs, 28, partition_start)  # BPB_HiddSec
     struct.pack_into('<I', bs, 32, partition_sectors) # BPB_TotSec32
 
@@ -75,24 +85,25 @@ def make_mbr_fat32_image(total_sectors, volume_label, files, out_path):
     struct.pack_into('<I', bs, 44, root_cluster)  # BPB_RootClus
     struct.pack_into('<H', bs, 48, 1)             # BPB_FSInfo
     struct.pack_into('<H', bs, 50, 6)             # BPB_BkBootSec
-    bs[53] = 0x80                                 # BPB_DrvNum
-    bs[54] = 0                                     # BPB_Reserved1
-    bs[55] = 0x29                                 # BPB_BootSig
-    struct.pack_into('<I', bs, 56, 0x12345678)    # BS_VolID
-    vol_label_padded = volume_label.ljust(11, ' ')[:11].upper().encode('ascii')
-    bs[59:71] = vol_label_padded
-    bs[71:82] = b'FAT32   '
-    bs[82:510] = b'\x00' * (510 - 82)
+    bs[64] = 0x80                                 # BS_DrvNum
+    bs[66] = 0x29                                 # BS_BootSig
+    struct.pack_into('<I', bs, 67, 0x12345678)    # BS_VolID
+    bs[71:82] = volume_label.ljust(11)[:11].upper().encode('ascii')
+    bs[82:90] = b'FAT32   '                       # BS_FilSysType: U-Boot checks this
     bs[510:512] = b'\x55\xAA'
 
+    assert len(bs) == SECTOR_SIZE
+
     img[partition_start * SECTOR_SIZE:(partition_start + 1) * SECTOR_SIZE] = bs
+
+    used_clusters = 1 + sum(math.ceil(len(c) / (SECTOR_SIZE * SPC)) for _, c in files)
 
     # === FSInfo sector (LBA partition_start + 1) ===
     fsi = bytearray(512)
     struct.pack_into('<I', fsi, 0, 0x41615252)       # FSI_LeadSig
     struct.pack_into('<I', fsi, 484, 0x61417272)     # FSI_StrucSig
-    struct.pack_into('<I', fsi, 488, data_clusters)  # FSI_Free_Count
-    struct.pack_into('<I', fsi, 492, 3)              # FSI_Nxt_Free
+    struct.pack_into('<I', fsi, 488, data_clusters - used_clusters)  # FSI_Free_Count
+    struct.pack_into('<I', fsi, 492, root_cluster + used_clusters)              # FSI_Nxt_Free
     struct.pack_into('<I', fsi, 508, 0xAA550000)     # FSI_TrailSig
     img[(partition_start + 1) * SECTOR_SIZE:(partition_start + 2) * SECTOR_SIZE] = fsi
 
@@ -181,6 +192,8 @@ if __name__ == '__main__':
     for f in config['files']:
         if 'data_hex' in f:
             files.append((f['name'], bytes.fromhex(f['data_hex'])))
+        elif 'uboot_script' in f:
+            files.append((f['name'], make_uboot_script(f['uboot_script'])))
         elif 'data_file' in f:
             with open(f['data_file'], 'rb') as bf:
                 files.append((f['name'], bf.read()))

@@ -29,4 +29,6 @@ SECTIONS
     stack_top_svc = ORIGIN(ram) + LENGTH(ram);
     stack_top_irq = stack_top_svc - 0x1000;
     stack_top_fiq = stack_top_irq - 0x1000;
+    stack_top_abt = stack_top_fiq - 0x1000;
+    stack_top_und = stack_top_abt - 0x1000;
 }

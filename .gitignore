@@ -3,6 +3,7 @@ build/
 *.o
 *.elf
 *.bin
+.DS_Store
 
 # Generated assembly wrappers for model weights
 model_bin.S
