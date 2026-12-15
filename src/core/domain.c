@@ -435,6 +435,7 @@ int findMethodNearAddr(u4_t addr, MethodDesc **method, ClassDesc **classInfo)
 {
 	DomainDesc *domain;
 	char *mem;
+	int h, i, j;
 	int found = 0;
 	u4_t bestDist = 0xFFFFFFFF;
 	MethodDesc *bestMethod = NULL;
@@ -446,12 +447,12 @@ int findMethodNearAddr(u4_t addr, MethodDesc **method, ClassDesc **classInfo)
 		domain = (DomainDesc *)(mem + DOMAINDESC_OFFSETBYTES);
 		if (domain->state == DOMAIN_STATE_FREE)
 			continue;
-		for (int h = 0; h < domain->numberOfLibs; h++) {
+		for (h = 0; h < domain->numberOfLibs; h++) {
 			LibDesc *lib = domain->libs[h];
 			Class *allClasses = lib->allClasses;
-			for (int i = 0; i < lib->numberOfClasses; i++) {
+			for (i = 0; i < lib->numberOfClasses; i++) {
 				ClassDesc *cd = allClasses[i].classDesc;
-				for (int j = 0; j < cd->numberOfMethods; j++) {
+				for (j = 0; j < cd->numberOfMethods; j++) {
 					code_t mc = cd->methods[j].code;
 					if (mc != NULL && (u4_t)mc <= addr) {
 						u4_t dist = addr - (u4_t)mc;
