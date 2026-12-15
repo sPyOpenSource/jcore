@@ -98,7 +98,7 @@ void atomicvariable_activateListMode(AtomicVariableProxy * self)
 MethodInfoDesc atomicvariableMethods[] = {
 	{"set", "", atomicvariable_set}
 	,
-	{"get", "", atomicvariable_get}
+	{"get", "", (code_t) atomicvariable_get}
 	,
 	{"atomicUpdateUnblock", "", atomicvariable_atomicUpdateUnblock}
 	,

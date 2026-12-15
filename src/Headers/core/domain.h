@@ -62,7 +62,7 @@ typedef void (*HandleObject_t) (struct DomainDesc_s * domain,
 				ObjectDesc * obj, u4_t objSize,
 				u4_t flags);
 
-typedef u4_t *(*HandleReference_t) (struct DomainDesc_s *, struct ObjectDesc_s **);
+typedef u4_t *(*HandleReference_t) (struct DomainDesc_s *, ObjectDesc **);
 
 
 typedef struct GCDesc_s {

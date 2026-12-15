@@ -104,23 +104,23 @@ jint clock_toMilliSec(ObjectDesc * self, ObjectDesc * a)
 }
 
 MethodInfoDesc clockMethods[] = {
-	{"getTimeInMillis", "", clock_getTimeInMillis}
+	{"getTimeInMillis", "", (code_t) clock_getTimeInMillis}
 	,
-	{"getTicks", "", clock_getTicks}
+	{"getTicks", "", (code_t) clock_getTicks}
 	,
-	{"getTicks_low", "", clock_getTicks_low}
+	{"getTicks_low", "", (code_t) clock_getTicks_low}
 	,
-	{"getTicks_high", "", clock_getTicks_high}
+	{"getTicks_high", "", (code_t) clock_getTicks_high}
 	,
 	{"getCycles", "", clock_getCycles}
 	,
 	{"subtract", "", clock_subtract}
 	,
-	{"toMicroSec", "", clock_toMicroSec}
+	{"toMicroSec", "", (code_t) clock_toMicroSec}
 	,
-	{"toNanoSec", "", clock_toNanoSec}
+	{"toNanoSec", "", (code_t) clock_toNanoSec}
 	,
-	{"toMilliSec", "", clock_toMilliSec}
+	{"toMilliSec", "", (code_t) clock_toMilliSec}
 	,
 };
 

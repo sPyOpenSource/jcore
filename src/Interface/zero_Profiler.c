@@ -185,15 +185,15 @@ MethodInfoDesc profilerMethods[] = {
 	,
 	{"startCalibration", "", profiler_start_calibration}
 	,
-	{"endCalibration", "", profiler_end_calibration}
+	{"endCalibration", "", (code_t) profiler_end_calibration}
 	,
-	{"getAverageCyclesOfMethod", "", profiler_getAverageCyclesOfMethod}
+	{"getAverageCyclesOfMethod", "", (code_t) profiler_getAverageCyclesOfMethod}
 	,
 	{"startSampling", "", profiler_startSampling}
 	,
 	{"stopSampling", "", profiler_stopSampling}
 	,
-	{"isSampling", "", profiler_isSampling}
+	{"isSampling", "", (code_t) profiler_isSampling}
 	,
 };
 

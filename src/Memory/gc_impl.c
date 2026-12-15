@@ -346,7 +346,7 @@ void walkRootSet(DomainDesc * domain, HandleReference_t stackHandler, HandleRefe
 
 #endif				/* ENABLE_GC */
 
-static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, jint flags)
+static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, u4_t flags)
 {
 	ClassDesc *cl = *(ClassDesc **) (((ObjectDesc *) (obj))->vtable - 1);
 	//printf("%s\n",cl->name);
@@ -360,7 +360,7 @@ static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, 
 		  ;});
 	//printf("OK\n");
 }
-static void gc_memrefArrCB(DomainDesc * domain, ObjectDesc * object, u4_t objsize, jint flags)
+static void gc_memrefArrCB(DomainDesc * domain, ObjectDesc * object, u4_t objsize, u4_t flags)
 {
 	ArrayDesc *obj = (ArrayDesc *) object;
 	int index;

@@ -211,6 +211,15 @@ static void setup_APIC_LVTT(unsigned int clocks)
 	apic_write(APIC_TMICT, clocks);
 }
 
+#ifdef SMP
+/* setup_APIC_LVTT for smp_call_function: the clocks come in the info pointer. */
+static int setup_APIC_LVTT_remote(void *clocks)
+{
+	setup_APIC_LVTT((unsigned int) clocks);
+	return 0;
+}
+#endif
+
 void calibrate_APIC_clock(void)
 {
 
@@ -245,7 +254,7 @@ void calibrate_APIC_clock(void)
 	set_APIC_clock(10);
 #ifdef SMP
 	wait_8254_wraparound();	//ttt
-	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT, (void *) (10 * calibration_result), 1, NULL);
+	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT_remote, (void *) (10 * calibration_result), 1, NULL);
 #endif
 	dprintf("..... host bus clock speed is %ld.%04ld MHz.\n", (calibration_result * APIC_DIVISOR) / (1000000 / HZ),
 		(calibration_result * APIC_DIVISOR) % (1000000 / HZ));

@@ -211,7 +211,7 @@ Proxy *createPortalInDomain(DomainDesc * domain, ClassDesc * depClass, DomainDes
 				/*printf("CODE %s %d %p\n", depClass->name, j, code); */
 				vtable[j] = code;
 #else				/* DIRECT_SEND_PORTAL */
-				vtable[j] = direct_send_portal;
+				vtable[j] = (code_t) direct_send_portal;
 #endif				/* DIRECT_SEND_PORTAL */
 			}
 		}
