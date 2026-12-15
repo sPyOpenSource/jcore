@@ -267,6 +267,7 @@ static void smp_callin(void)
 
 	enable_local_APIC();
 
+	percpu_gdt_load(cpuid);	/* %fs:0 is this CPU's current thread */
 	idt_load();
 	sti();
 

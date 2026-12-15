@@ -51,5 +51,6 @@ typedef unsigned long ContextDesc[14];
 #define USER_CS		0x43	/* User-defined descriptor, RPL=3 */
 #define USER_DS		0x4b	/* User-defined descriptor, RPL=3 */
 #define KERNEL_TRAP_TSS 0x50	/* Used by stack-overflow detection code */
+#define PERCPU_DS	0x58	/* 4 bytes at &__current[this CPU]; each CPU has its own GDT */
 
 #endif				/* CONTEXT_H */

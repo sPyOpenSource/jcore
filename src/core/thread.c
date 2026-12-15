@@ -67,7 +67,7 @@ void check_eflags1(ThreadDesc * t, u4_t flags)
 void pcb_init(ThreadDesc * thread)
 {
 	thread->context[PCB_GS] = KERNEL_DS;
-	thread->context[PCB_FS] = KERNEL_DS;
+	thread->context[PCB_FS] = PERCPU_DS;	/* compiled code reads the current thread at %fs:0 */
 	thread->context[PCB_ES] = KERNEL_DS;	/* used by C */
 	thread->context[PCB_DS] = KERNEL_DS;	/* data segment, dont touch */
 	thread->context[PCB_EDI] = 0;
