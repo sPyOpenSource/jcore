@@ -136,7 +136,7 @@ void sprintnum(char *s, u4_t u, int base)
 code_t getCaller(u4_t nup)
 {
 	u4_t i;
-	u4_t *eip, *ebp, *sp;
+	u4_t *eip = NULL, *ebp, *sp;
 	sp = &nup - 2;
 	for (i = 0; i < nup + 1; i++) {
 		if (sp == NULL)

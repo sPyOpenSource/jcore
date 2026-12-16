@@ -797,13 +797,13 @@ int vprintf(const char *fmt, va_list args)
 		case 'r':
 			truncate = _doprnt_truncates;
 		case 'R':
-			base = radix;
+			base = radix ? radix : 16;
 			goto print_signed;
 
 		case 'n':
 			truncate = _doprnt_truncates;
 		case 'N':
-			base = radix;
+			base = radix ? radix : 16;
 			goto print_unsigned;
 
 		      print_signed:
