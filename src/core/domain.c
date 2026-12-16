@@ -491,9 +491,9 @@ void check_threads()
 	UNLOCK_DOMAINS;
 }
 
-int findProxyCode(DomainDesc * domain, char *addr, char **method, char **sig, ClassDesc ** classInfo)
+int findProxyCode(char *addr, char **method, char **sig, ClassDesc ** classInfo)
 {
-	//DomainDesc *domain;
+	DomainDesc *domain;
 	char *mem;
 	int ret = -1;
 
