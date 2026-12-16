@@ -182,7 +182,7 @@ static void print_class_statistics(Class *c) {
 */
 
 /*
-extern code_t extern_panic;
+extern panic_fn_t extern_panic;
 extern code_t extern_printf;
 extern int_code_t extern_getCaller;
 */
