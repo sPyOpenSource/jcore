@@ -287,4 +287,12 @@ int findMethodAtAddrInDomain(DomainDesc * domain, u1_t * addr,
 DomainDesc *findDomain(u4_t id);
 #endif
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void clean_domainsys(void);
+int findProxyCode(char *addr, char **method, char **sig, ClassDesc ** classInfo);
+void terminateDomain(DomainDesc * domain);
+#endif
+
 #endif				/* DOMAIN_H */

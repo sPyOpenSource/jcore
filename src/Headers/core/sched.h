@@ -116,4 +116,18 @@ typedef struct sched_local_functions_s {
 } sched_local_functions_t;
 
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void check_domain_not_in_runq(DomainDesc * cd);
+void runq_init(void);
+void Sched_destroy_switch_to_nextThread(DomainDesc * currentDomain);
+void Sched_portal_destroy_handoff_to_sender(ThreadDesc * sender);
+void Sched_portal_handoff_to_receiver(ThreadDesc * receiver);
+void Sched_portal_handoff_to_sender(ThreadDesc * sender, int isRunnable);
+void HLSched_unregister(DomainDesc * domain);
+int Sched_switch_to_nextThread(void);
+void Sched_GCunblocked(struct ThreadDesc_s *thread);	/* GENERATE_WARPER in javascheduler.c */
+#endif
+
 #endif

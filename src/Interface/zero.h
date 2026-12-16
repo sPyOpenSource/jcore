@@ -275,4 +275,60 @@ ClassDesc *mem_getDeviceMemoryClass();
 ObjectDesc *memoryManager_allocDeviceMemory(ObjectDesc * self, jint start, jint size);
 #endif
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void init_atomicvariable_portal(void);
+void init_bootfs_portal(void);
+void init_cas_portal(void);
+void init_clock_portal(void);
+void init_componentmanager_portal(void);
+void init_cpu_portal(void);
+void init_cpustate_portal(void);
+void init_credential_portal(void);
+void init_debugchannel_portal(void);
+void init_debugsupport_portal(void);
+void init_domain_portal(void);
+void init_domainmanager_portal(void);
+void init_hlschedulersupport_portal(void);
+void init_interceptInboundInfo_portal(void);
+void init_irq_portal(void);
+void init_javaschedulersupport_portal(void);
+void init_memorymanager_portal(void);
+void init_mutex_portal(void);
+void init_naming_portal(void);
+void init_scheduler_portal(void);
+void init_vmclass_portal(void);
+void init_vmmethod_portal(void);
+void init_vmobject_portal(void);
+void init_cpumanager_portal(void);
+void init_smpcpumanager_portal(void);
+void init_llschedulersupport_portal(void);
+void init_fbemulation_portal(void);
+void init_ports_portal(void);
+void cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref);
+jboolean cpuManager_start(ObjectDesc * self, CPUStateProxy * cpuStateProxy);
+jboolean cpuManager_unblock(ObjectDesc * self, CPUStateProxy * cpuStateProxy);
+void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj);
+void register_HLScheduler(CPUDesc * cpu, DomainDesc * InstallDomain, DomainDesc * ObjDomain, ObjectDesc * new_sched);
+void LLschedulerSupport_dumpHLSched(ObjectDesc * self, ObjectDesc * domainObj);
+void findClassDescAndMethodInObject(SharedLibDesc * lib, char *classname, char *methodname, char *signature, ClassDesc ** classFound, MethodDesc ** methodFound);
+void init_object(void);
+void init_realmode(void);
+void outb_p(u2_t port, u1_t v);
+void jxbytecpy(void *source, void *target, jint nbytes);
+#ifdef MEMORY_USE_ORG	/* the memory implementation in zero_Memory_org.c */
+MemoryProxyHandle allocReadOnlyMemory(ObjectDesc * self, jint start, jint size);
+MemoryProxyHandle createMemoryInstance(DomainDesc * domain, jint size, jint bytes);
+void init_memory_portal(void);
+void memory_copy_intradomain(struct MemoryProxy_s *dstObj, struct MemoryProxy_s *srcObj);
+void memory_deleted(struct MemoryProxy_s *obj);
+void assert_memory(struct MemoryProxy_s * x);
+jint memory_size(ObjectDesc * self);
+jint memory_getStartAddress(ObjectDesc * self);
+u4_t memory_getMem(struct MemoryProxy_s * obj);
+void print_memobj(jint domainID);
+#endif
+#endif
+
 #endif				/* ZERO_H */

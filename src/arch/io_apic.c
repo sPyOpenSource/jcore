@@ -3,6 +3,7 @@
 
 #include "arch/smp_detect.h"
 #include "misc.h"
+#include "arch/minic.h"
 #include "arch/smp_detect.h"
 #include "arch/irq.h"
 #include "arch/lapic.h"

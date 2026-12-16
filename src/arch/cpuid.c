@@ -25,6 +25,7 @@
  */
 
 #include "arch/cpuid.h"
+#include "arch/minic.h"
 #include "misc.h"
 
 /* i386 flags register  */

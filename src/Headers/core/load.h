@@ -105,4 +105,12 @@ ObjectDesc *string_replace_char(ObjectDesc * str, jint c1, jint c2);
 
 #endif				/* ASSEMBLER */
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void callClassConstructor(Class * cl);
+u4_t executeVirtual(DomainDesc * domain, char *className, char *methodname, char *signature, ObjectDesc * obj, jint * params, int params_size);
+u4_t findFieldOffset(ClassDesc * c, char *fieldname);
+#endif
+
 #endif				/* LOAD_H */

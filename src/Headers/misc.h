@@ -147,4 +147,10 @@ void setTimer();
 
 #endif				/* ASSEMBLER */
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+code_t getCaller(u4_t nup);
+#endif
+
 #endif				/* MISC_H */

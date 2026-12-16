@@ -4,6 +4,9 @@
 #include "core/lock.h"
 #include "debug/debug_reg.h"
 #include "debug/serialdbg.h"
+#include "arch/minic.h"
+#include "arch/irq.h"
+#include "core/malloc.h"
 
 #define assert(x)
 

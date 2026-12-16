@@ -29,4 +29,14 @@ void printHeapUsage(DomainDesc * d);
 
 void register_command(char *name, ObjectHandle cmd, DomainDesc * domain);
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void console(int line, char *msg);
+void dumpDomainInfo(DomainDesc * domain);
+void dumpObject(ObjectDesc * o);
+void printStackTraceNew(char *prefix);
+void send_binary(char *name, char * data, u4_t size);
+#endif
+
 #endif				/* MONITOR_H */

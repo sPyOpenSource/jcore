@@ -19,4 +19,11 @@ jboolean is_interface(ClassDesc * c);
 jboolean implements_interface(ClassDesc * c, ClassDesc * ifa);
 jboolean check_assign(ClassDesc * variable_class, ClassDesc * reference_class);
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+jboolean isArrayClass(ClassDesc * c);
+jboolean vm_instanceof(ObjectDesc * obj, ClassDesc * c);
+#endif
+
 #endif
