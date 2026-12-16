@@ -84,6 +84,7 @@ extern char eventTypes[MAX_EVENT_TYPES][MAX_EVENT_TYPE_SIZE];
 #endif				/* EVENT_LOG */
 
 extern code_t extern_panic;
+extern DomainDesc *(*extern_dom) ();	/* core/misc.c: a pointer, call it through the pointer */
 
 /***************/
 /* conversions */
