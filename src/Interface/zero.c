@@ -13,7 +13,7 @@ static spinlock_t memory_revoke_lock = SPIN_LOCK_UNLOCKED;
 
 void registerPortal(DomainDesc * domain, ObjectDesc * dep, char *name);
 void receiveDomainDEPThread(void *arg);
-void jxbytecpy(char *source, char *target, jint nbytes);
+void jxbytecpy(void *source, void *target, jint nbytes);
 inline ThreadDesc *cpuState2thread(ObjectDesc * obj);
 
 ClassDesc *portalInterface = NULL;
@@ -174,7 +174,7 @@ ObjectDesc *init_zero_dep_without_thread(char *ifname, char *depname, MethodInfo
 
 void IN_jxbytecpy(char *source, char *target, jint nbytes);
 
-void jxbytecpy(char *source, char *target, jint nbytes)
+void jxbytecpy(void *source, void *target, jint nbytes)
 {
 #ifdef SAMPLE_FASTPATH
 	if (do_sampling)

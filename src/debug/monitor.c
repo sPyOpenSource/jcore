@@ -1189,7 +1189,7 @@ void monitor(struct sigcontext *ctx)
 			printf("   Runqueue:\n");
 #ifdef SMP
 			for (cpu = 0; cpu < num_processors_online; cpu++)
-				SMPcpuManager_dump(NULL, domainZero->cpu[online_cpu_ID[cpu]]);
+				SMPcpuManager_dump(NULL, (ObjectDesc *) domainZero->cpu[online_cpu_ID[cpu]]);
 #else
 #ifndef NEW_SCHED
 #else
@@ -2260,7 +2260,7 @@ void write_data(char *data, u4_t len)
 			ser_dump(debug_port, &checksum, 2);
 		}
 		console(0, "WAIT");
-		ser_getdata(debug_port, &seq, 4);
+		ser_getdata(debug_port, (char *) &seq, 4);
 		printstr(str, seq, 10);
 		console(1, str);
 		printstr(str, sequence, 10);

@@ -352,4 +352,17 @@ static inline void stack_push(u4_t ** sp, u4_t data)
 ThreadDesc *findThreadByID(DomainDesc * domain, u4_t id);
 #endif
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void save_timer(struct irqcontext_timer *sc);
+void setThreadName(ThreadDesc * thread, char *n1, char *n2);
+void thread_inc_current_stack(u4_t inc);
+void thread_prepare_to_copy(void);
+void checkThreadsOfDomain(DomainDesc * domain);
+void print_full_threadinfo(ThreadDesc * t);
+void print_threadinfo(ThreadDesc * t);
+void threads_profile_init(void);
+#endif
+
 #endif

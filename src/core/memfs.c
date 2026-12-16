@@ -82,7 +82,7 @@ MemoryProxyHandle memfs_mmap(FileDesc * fd, DomainDesc * domain, int flag)
 	}
 
 	if (fd->mem == NULL) {
-		fd->mem = allocReadOnlyMemory(domain, fd->data, fd->size);
+		fd->mem = allocReadOnlyMemory((ObjectDesc *) domain, (jint) fd->data, fd->size);
 	}
 	return fd->mem;
 }

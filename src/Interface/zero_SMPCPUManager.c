@@ -233,7 +233,7 @@ static jboolean SMPcpuManager_start(ObjectDesc * self, ObjectDesc * cpuState, Ob
 	sys_panic("SMPCPUManager::start: to be implemented\n");
 	//     thread->curCpuId = cpu->cpu_id;
 #endif
-	return cpuManager_start(self, cpuState);
+	return cpuManager_start(self, (CPUStateProxy *) cpuState);
 }
 static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, ObjectDesc * cpuObj)
 {
@@ -250,7 +250,7 @@ static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, 
 #ifdef SMP
 	thread->curCpuId = cpu->cpu_id;
 #endif
-	return cpuManager_unblock(self, cpuState);
+	return cpuManager_unblock(self, (CPUStateProxy *) cpuState);
 }
 
 void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj)

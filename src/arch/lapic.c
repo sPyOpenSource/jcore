@@ -1,6 +1,7 @@
 #include "config.h"
 #ifdef APIC
 #include "arch/lapic.h"
+#include "arch/minic.h"
 #include "misc.h"
 #include "arch/irq.h"
 #include "arch/smp.h"

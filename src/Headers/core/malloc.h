@@ -77,4 +77,13 @@ void free_threadstack(struct DomainDesc_s *domain, u4_t * m, u4_t size);
 
 char *malloc_code(struct DomainDesc_s *domain, u4_t size);
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+u4_t jxmalloc_getTotalFreeMemory(void);
+u4_t jxmalloc_getTotalMemory(void);
+void jxmalloc_init(void);
+void jxmalloc_stat(void);
+#endif
+
 #endif				/* MALLOC_H */

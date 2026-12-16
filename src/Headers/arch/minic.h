@@ -95,4 +95,11 @@ static inline int printf(const char *fmt, ...)
 int printf(const char *fmt, ...);
 #endif
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void pc_reset(void);
+void printstr(char *str, u4_t u, int base);
+#endif
+
 #endif

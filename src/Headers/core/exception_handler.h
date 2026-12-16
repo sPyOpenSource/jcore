@@ -47,4 +47,10 @@ void exceptionHandlerMsg(jint * p, char *msg) __attribute__ ((noreturn));
 void exceptionHandler(jint * p) __attribute__ ((noreturn));
 #endif
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void exceptionHandlerInternal(char *msg);
+#endif
+
 #endif
