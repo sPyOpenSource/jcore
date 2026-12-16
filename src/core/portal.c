@@ -259,7 +259,7 @@ void installVtables(DomainDesc * domain, ClassDesc * c, MethodInfoDesc * methods
 		for (k = 0; k < numMethods; k++) {
 			if (strcmp(methods[k].name, c->vtableSym[j * 3 + 1]) == 0) {
 				c->vtable[j] = methods[k].code;
-				if (cl != NULL) {
+				if (cl != NULL && cl->methodVtable[j] != NULL) {
 					c->methodVtable[j] = malloc_methoddesc(domain);
 					memset(c->methodVtable[j], 0, sizeof(MethodDesc));
 					c->methodVtable[j]->name = cl->methodVtable[j]->name;

@@ -799,7 +799,7 @@ char *nonatomic_memoryGetMem(MemoryProxyHandle handle)
 	return (*handle)->mem;
 }
 
-extern code_t extern_panic;
+extern panic_fn_t extern_panic;
 extern code_t extern_printf;
 
 /** THIS FUNCTION MUST NOT BE INTERRUPTED BY A GC */

@@ -2183,6 +2183,7 @@ void wrstring(u1_t ** data, u4_t * len, char *str)
 		*data += 1;
 	}
 	if (strlen(str) & 1) {	/* pad to 2-byte border */
+		*(u1_t *) (*data) = 0;
 		*len += 1;
 		*data += 1;
 	}

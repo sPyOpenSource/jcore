@@ -121,7 +121,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 	int i, k;
 	u4_t *ebp, *eip, *sp, *s, *prevSP;
 	ClassDesc *classInfo;
-	MethodDesc *method, *prevMethod;
+	MethodDesc *method = NULL, *prevMethod;
 	char *sig;
 	jint bytecodePos, lineNumber;
 	jint numSlots;
@@ -344,7 +344,7 @@ void walkStack(DomainDesc * domain, ThreadDesc * thread, HandleReference_t handl
 
 #endif				/* DBG_STACKMAP */
 					if (handleReference) {
-						if (stackmap[k]) {	/* found reference */
+						if (k < numSlots && stackmap[k]) {	/* found reference (slots past the stack map are not) */
 #ifdef MOVE_ONLY_IF_INHEAP
 							if (domain->gc.isInHeap(domain, *s)) {
 								handleReference(domain, (ObjectDesc **) s);

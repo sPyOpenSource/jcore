@@ -88,8 +88,11 @@ static inline void io_apic_write_route_entry(unsigned int apic, unsigned int pin
 static inline void io_apic_read_route_entry(unsigned int apic, unsigned int pin, struct IO_APIC_route_entry
 					    *entry)
 {
-	*(((int *) entry) + 0) = io_apic_read(apic, IO_APIC_REDTBLReg + pin * 2);
-	*(((int *) entry) + 1) = io_apic_read(apic, IO_APIC_REDTBLReg + 1 + pin * 2);
+	u4_t v[2];
+
+	v[0] = io_apic_read(apic, IO_APIC_REDTBLReg + pin * 2);
+	v[1] = io_apic_read(apic, IO_APIC_REDTBLReg + 1 + pin * 2);
+	memcpy(entry, v, sizeof(v));
 }
 
 static void clear_IO_APIC_pin(unsigned int apic, unsigned int pin)
@@ -289,9 +292,18 @@ void print_IO_APIC(void)
 				 nr_ioapic_irq_pins[i]);
 
 	for (apic = 0; apic < num_io_apic_entries; apic++) {
-		*(int *) &id_reg = io_apic_read(apic, IO_APIC_IDReg);
-		*(int *) &ver_reg = io_apic_read(apic, IO_APIC_VERReg);
-		*(int *) &arb_reg = io_apic_read(apic, IO_APIC_ARBReg);
+		{
+			u4_t v = io_apic_read(apic, IO_APIC_IDReg);
+			memcpy(&id_reg, &v, sizeof(v));
+		}
+		{
+			u4_t v = io_apic_read(apic, IO_APIC_VERReg);
+			memcpy(&ver_reg, &v, sizeof(v));
+		}
+		{
+			u4_t v = io_apic_read(apic, IO_APIC_ARBReg);
+			memcpy(&arb_reg, &v, sizeof(v));
+		}
 		smp_debug_printf(SMP_DEBUG_ALL, "\nIO APIC #%d......\n", io_apics[apic].apicid);
 		smp_debug_printf(SMP_DEBUG_ALL, ".... ID register: %08X\n", *(int *) &id_reg);
 		smp_debug_printf(SMP_DEBUG_ALL, ".......    : physical APIC id: %02X\n", id_reg.ID);
@@ -463,7 +475,10 @@ static void setup_ioapic_IDs_from_mpt(void)
 	int apic;
 	for (apic = 0; apic < num_io_apic_entries; apic++) {
 		/* Read the ID register value */
-		*(int *) &ID_reg = io_apic_read(apic, IO_APIC_IDReg);
+		{
+			u4_t v = io_apic_read(apic, IO_APIC_IDReg);
+			memcpy(&ID_reg, &v, sizeof(v));
+		}
 
 		if (ID_reg.ID != io_apics[apic].apicid) {
 			if (io_apics[apic].apicid > 15)
@@ -478,7 +493,10 @@ static void setup_ioapic_IDs_from_mpt(void)
 				io_apic_write(apic, IO_APIC_IDReg, *(int *) &ID_reg);
 
 				// Sanity check
-				*(int *) &ID_reg = io_apic_read(apic, IO_APIC_IDReg);
+				{
+					u4_t v = io_apic_read(apic, IO_APIC_IDReg);
+					memcpy(&ID_reg, &v, sizeof(v));
+				}
 				if (ID_reg.ID != io_apics[apic].apicid)
 					sys_panic("could not set IO-APIC ID");
 			}
@@ -499,7 +517,10 @@ void setup_IO_APIC(void)
 
 	// save the number of IO-APIC IRQ pins
 	for (i = 0; i < num_io_apic_entries; i++) {
-		*(int *) &ver_reg = io_apic_read(i, IO_APIC_VERReg);
+		{
+			u4_t v = io_apic_read(i, IO_APIC_VERReg);
+			memcpy(&ver_reg, &v, sizeof(v));
+		}
 		nr_ioapic_irq_pins[i] = ver_reg.entries + 1;
 	}
 
