@@ -634,7 +634,9 @@ ClassDesc *findClassDesc(char *name)
 	SharedLibDesc *sharedLib;
 	ClassDesc *cl;
 
-	if (name != NULL && strcmp(name, "java/lang/Object") == 0)
+	if (name == NULL)
+		return NULL;
+	if (strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object;
 
 	sharedLib = sharedLibs;
@@ -783,8 +785,8 @@ Class *classDesc2Class(DomainDesc * domain, ClassDesc * classDesc)
 	} else {
 
 		Class *acl = domain->arrayClasses;
-		for (; acl != NULL; acl = ((ArrayClassDesc *) (acl->classDesc))->nextInDomain) {
-			if (acl->classDesc != NULL && acl->classDesc->name != NULL && strcmp(acl->classDesc->name, name) == 0) {
+		for (; acl != NULL && acl->classDesc != NULL; acl = ((ArrayClassDesc *) (acl->classDesc))->nextInDomain) {
+			if (acl->classDesc->name != NULL && strcmp(acl->classDesc->name, name) == 0) {
 				return (Class *) acl;
 			}
 		}
@@ -1453,7 +1455,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	readInt(lib->numberOfNeededLibs);
 
 	if (lib->numberOfNeededLibs == 0) {
-		lib->neededLibs == NULL;
+		lib->neededLibs = NULL;
 	} else {
 		lib->neededLibs = malloc_sharedlibdesctable(domain, lib->numberOfNeededLibs);
 	}
@@ -1470,7 +1472,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 			//printf("slib %s load %s\n",lib->name,libname);
 			neededLib = loadSharedLibrary(domain, libname, tmp_mem);
 			if (neededLib == NULL) {
-				//printf("Could not load shared library %s needed by %s!\n",libname,filename);
+				sys_panic("Could not load shared library %s needed by %s", libname, lib->name);
 			} else {
 				//printf("link %s ",libname);
 				linksharedlib(domain, neededLib, (jint) specialAllocObject, (jint) vmSpecialAllocArray, tmp_mem);
