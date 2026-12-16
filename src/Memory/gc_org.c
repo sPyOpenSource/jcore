@@ -666,7 +666,7 @@ void gc_org_scan_stack(DomainDesc * domain, ThreadDesc * thread, jboolean testOn
 	int i, k;		//j,ret;
 	u4_t *ebp, *eip, *sp, *s, *prevSP;
 	ClassDesc *classInfo;
-	MethodDesc *method, *prevMethod;
+	MethodDesc *method = NULL, *prevMethod;
 	char *sig;
 	jint bytecodePos, lineNumber;
 	//char *proxyMethod, *proxySig;
@@ -896,7 +896,7 @@ void gc_org_scan_stack(DomainDesc * domain, ThreadDesc * thread, jboolean testOn
 
 #endif				/* DBG_STACKMAP */
 					if (!testOnly) {
-						if (stackmap[k]) {	/* found reference */
+						if (k < numSlots && stackmap[k]) {	/* found reference (slots past the stack map are not) */
 							gc_org_move_reference(domain, (ObjectDesc **) s);
 #ifdef DBG_STACKMAP
 							printf("  moved to %p", (void *) *s);
