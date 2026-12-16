@@ -144,7 +144,7 @@ ClassDesc *deviceMemoryClass = NULL;
 void invalid_mem(MemoryProxy * _x_)
 {
 	printf("INVALMEM: %p %p\n", _x_->dz, _x_->mem);
-	cpuManager_dump(NULL, NULL, _x_);
+	cpuManager_dump(NULL, NULL, (ObjectDesc *) (_x_));
 
 	//  sys_panic("INVAL");
 	exceptionHandler(THROW_InvalidMemory);
@@ -1947,7 +1947,7 @@ ObjectDesc *copy_memory(DomainDesc * src, DomainDesc * dst, MemoryProxy * obj, u
 	dzmemory_incRefcount(o);	/* also if the copy is restarted: the GC will release o */
 	if (gcEpoch != dst->gc.epoch)
 		return (ObjectDesc *) restartCopy();	/* the objects that are already copied were moved */
-	addToRefTable(obj, o);
+	addToRefTable((ObjectDesc *) obj, (ObjectDesc *) o);
 	//  ASSERT(o->mem != NULL);  mem is NULL if memory is invalidated
 	//  printf("  copied memory = %p %d -> %d\n", o->dz, src->id, dst->id);
 

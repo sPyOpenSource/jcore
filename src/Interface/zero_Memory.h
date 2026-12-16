@@ -17,7 +17,7 @@ ObjectDesc *copy_memory(struct DomainDesc_s *src, struct DomainDesc_s *dst,
 
 
 #if defined (USE_QMAGIC) && defined (NORMAL_MAGIC)
-#define ASSERTDZMEM(x) assert_memory(x);
+#define ASSERTDZMEM(x) assert_memory((struct MemoryProxy_s *) (x));
 #define ASSERTMEMORY(x) {ASSERTOBJECT(x); ASSERTDZMEM(x); }
 #else
 #define ASSERTMEMORY(x)

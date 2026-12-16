@@ -20,7 +20,7 @@ void debugsupport_sendBinary(ObjectDesc * self, ObjectDesc * name, struct Memory
 	if (name == 0 || data == 0)
 		return;
 	stringToChar(name, value, sizeof(value));
-	ASSERT(size <= memory_size(data));
+	ASSERT(size <= memory_size((ObjectDesc *) data));
 	send_binary(value, memory_getMem(data), size);
 #endif
 }

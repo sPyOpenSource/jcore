@@ -197,7 +197,7 @@ u4_t *gc_common_move_reference(DomainDesc * domain, ObjectDesc ** refPtr)
 	// FIXME
 	if ((u4_t) ref <= 0xfff) {
 		printf("MOVE STRANGE REF   %p  (%p)\n", ref, getCaller(1));
-		print_eip_info(getCaller(1));
+		print_eip_info((char *) getCaller(1));
 		printf("\n");
 		return NULL;
 	}
@@ -313,7 +313,7 @@ static void gc_common_move_scan_heap2_Service(DomainDesc * domain, ObjectDesc * 
 
 static void gc_common_move_scan_heap2_ServicePool(DomainDesc * domain, ObjectDesc * obj, u4_t objSize, u4_t flags)
 {
-	gc_impl_walkContentServicePool(domain, (DEPDesc *) obj, gc_common_move_reference);
+	gc_impl_walkContentServicePool(domain, (ServiceThreadPool *) obj, gc_common_move_reference);
 }
 
 static void gc_common_move_scan_heap2_AtomVar(DomainDesc * domain, ObjectDesc * obj, u4_t objSize, u4_t flags)

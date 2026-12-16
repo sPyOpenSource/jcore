@@ -25,7 +25,7 @@ typedef struct filedesc_s {
 	u4_t size;
 	char *filename;
 	DomainDesc *domain;
-	MemoryProxyHandle *mem;
+	MemoryProxyHandle mem;
 } FileDesc;
 
 
