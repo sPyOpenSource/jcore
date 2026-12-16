@@ -44,11 +44,12 @@ JCORE_SRCS = \
 	src/aeabi.c \
 	src/fs/fat32.c \
 	src/fs/vfs.c \
-	src/fs/fat32_vfs.c
+	src/fs/fat32_vfs.c \
+	src/run_model.c
 
 JCORE_OBJS = $(patsubst src/%,%.o,$(JCORE_SRCS)) model_bin.S.o
-BBAI_OBJS  = $(addprefix build/bbai/,$(JCORE_OBJS))
-QEMU_OBJS  = $(addprefix build/qemu/,$(JCORE_OBJS))
+BBAI_OBJS  = $(addprefix build/bbai/,$(JCORE_OBJS)) build/bbai/model_kernel_bin.S.o
+QEMU_OBJS  = $(addprefix build/qemu/,$(JCORE_OBJS)) build/qemu/model_kernel_bin.S.o
 
 $(BBAI_OBJS) $(QEMU_OBJS): Makefile
 
@@ -69,6 +70,26 @@ build/qemu/%.S.o: src/%.S
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
 build/bbai/model_bin.S.o build/qemu/model_bin.S.o: model_bin.S model.bin
+	@mkdir -p $(@D)
+	$(CC) -c $(JCORE_AFLAGS) $< -o $@
+
+model_kernel.bin: $(MODEL_DIR)/model.json $(MODEL_DIR)/config.json tools/export_model.py
+	python3 tools/export_model.py $(MODEL_DIR)/model.json $@ $(MODEL_DIR)/config.json
+
+model_kernel_bin.S: model_kernel.bin
+	@echo '	.section .data' > $@
+	@echo '	.balign 16' >> $@
+	@echo '	.global _binary_model_kernel_bin_start' >> $@
+	@echo '	.global _binary_model_kernel_bin_end' >> $@
+	@echo '_binary_model_kernel_bin_start:' >> $@
+	@echo '	.incbin "model_kernel.bin"' >> $@
+	@echo '_binary_model_kernel_bin_end:' >> $@
+
+build/bbai/model_kernel_bin.S.o: model_kernel_bin.S model_kernel.bin
+	@mkdir -p $(@D)
+	$(CC) -c $(JCORE_AFLAGS) $< -o $@
+
+build/qemu/model_kernel_bin.S.o: model_kernel_bin.S model_kernel.bin
 	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
@@ -126,7 +147,7 @@ model-260K: $(MODEL_DIR)/stories260K.bin
 # === Clean ===
 
 clean:
-	rm -f *.o *.elf *.bin model_bin.S
+	rm -f *.o *.elf *.bin model_bin.S model_kernel.bin model_kernel_bin.S
 	rm -rf build/bbai build/qemu
 
 MODEL_260K_URL = https://huggingface.co/karpathy/tinyllamas/resolve/main/stories260K/stories260K.bin

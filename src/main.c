@@ -17,6 +17,7 @@
 #include "fs/vfs.h"
 #include "fs/fat32.h"
 #include "drivers/ram_blk.h"
+#include "run_model.h"
 
 struct multiboot_info boot_info;
 
@@ -27,6 +28,10 @@ extern void irq_enable(void);
 
 extern void llm_from_data(const char *model_data);
 extern const char _binary_model_bin_start[];
+
+/* RunModel (GMOD binary) linked into the kernel image. */
+extern const char _binary_model_kernel_bin_start[];
+extern const char _binary_model_kernel_bin_end[];
 
 static void worker_thread(void *param)
 {
@@ -80,6 +85,16 @@ static void vfs_llm_thread(void *param)
     thread_exit();
 }
 
+static void run_model_thread(void *param)
+{
+    (void)param;
+    unsigned long model_len = (unsigned long)(
+        _binary_model_kernel_bin_end - _binary_model_kernel_bin_start);
+    dprintf("run_model: model blob %d bytes\n", (int)model_len);
+    run_model_default_prompt(_binary_model_kernel_bin_start, model_len);
+    thread_exit();
+}
+
 void start_domain_zero(void *dummy)
 {
     ThreadDesc *t;
@@ -90,8 +105,11 @@ void start_domain_zero(void *dummy)
     t = createThread(domainZero, worker_thread, (void *)0x1234, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
     setThreadName(t, "Worker", NULL);
 
-    t = createThread(domainZero, vfs_llm_thread, (void *)0, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
-    setThreadName(t, "VFS_LLM", NULL);
+    //t = createThread(domainZero, vfs_llm_thread, (void *)0, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
+    //setThreadName(t, "VFS_LLM", NULL);
+
+    t = createThread(domainZero, run_model_thread, (void *)0, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
+    setThreadName(t, "RUN_MODEL", NULL);
 
     thread_exit();
 }
