@@ -36,6 +36,30 @@ struct multiboot_module *multiboot_get_module()
 	return NULL;
 }
 
+/* Is this word on the kernel command line (tag type 1)? Example: "multiboot2 /jxcore nosmp" in grub.cfg */
+int multiboot_has_option(const char *option)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+	u4_t len = strlen(option);
+	char *s;
+
+	while (tag->type != 0 && tag->type != 1)
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	if (tag->type == 0)
+		return 0;
+
+	s = (char *) (tag + 1);
+	while (*s != '\0') {
+		while (*s == ' ')
+			s++;
+		if (strncmp(s, option, len) == 0 && (s[len] == ' ' || s[len] == '\0'))
+			return 1;
+		while (*s != ' ' && *s != '\0')
+			s++;
+	}
+	return 0;
+}
+
 /* Locate the framebuffer tag (type 8) GRUB provides from VBE or UEFI GOP. */
 struct multiboot_framebuffer *multiboot_get_framebuffer()
 {

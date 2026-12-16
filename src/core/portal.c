@@ -596,8 +596,10 @@ void receive_portalcall(u4_t serviceIndex)
 
 	thread_prepare_to_copy();
 
-	myparams = jxmalloc(MYPARAMS_SIZE MEMTYPE_OTHER);	/* FIXME: how do we choose a good size? no malloc! USE DIRECT POINTER TO NEXT STACKFRAME!!! */
-	curthr()->myparams = myparams;
+	/* a service thread that starts again after an exception already has the memory */
+	if (curthr()->myparams == NULL)
+		curthr()->myparams = jxmalloc(MYPARAMS_SIZE MEMTYPE_OTHER);	/* FIXME: how do we choose a good size? no malloc! USE DIRECT POINTER TO NEXT STACKFRAME!!! */
+	myparams = curthr()->myparams;
 
 #ifdef DEBUG
 	//  check_domain_not_in_runq(curdom());
@@ -2618,23 +2620,36 @@ char *copy_content_array(DomainDesc * src, DomainDesc * dst, ObjectDesc * obj, u
 }
 #endif
 
-void receive_portal_init(DEPDesc * svc)
-{
-	receive_portalcall(svc->serviceIndex);
-}
-
-void reinit_service_thread()
+/* Ends the current call of a service thread after an exception: the sender (if not NULL)
+ * becomes runnable and this thread starts again in receive_portalcall with an empty stack.
+ * Must be called with IRQs disabled.  Does not return. */
+void reinit_service_thread(ThreadDesc * sender)
 {
 	jint *sp;
-	DEPDesc *svc = curthr()->processingDEP;
 	ThreadDesc *thread = curthr();
+#ifdef NEW_PORTALCALL
+	u4_t index = thread->processingDEP->pool->index;
+#else
+	u4_t index = thread->processingDEP->serviceIndex;
+#endif
 
+	ASSERTCLI;
+
+	/* the call is over, its parameters are garbage */
+	thread->processingDEP = NULL;
+	thread->mostRecentlyCalledBy = NULL;
+
+	/* This thread must run again to wait for the next sender.  Without this every later
+	 * call of the service waits forever. */
+	threadunblock(thread);
+
+	/* the index and not the DEPDesc, because a GC can move the DEPDesc */
 	sp = thread->stackTop;
-	stack_push(&sp, svc);
+	stack_push(&sp, index);
 	stack_push(&sp, thread_exit);
 	thread->context[PCB_ESP] = sp;
 	thread->context[PCB_EBP] = NULL;
-	thread->context[PCB_EIP] = receive_portal_init;
+	thread->context[PCB_EIP] = receive_portalcall;
 #ifdef KERNEL
 	thread->context[PCB_EFLAGS] &= ~0x00000200;
 #else
@@ -2642,7 +2657,7 @@ void reinit_service_thread()
 #endif
 
 	/* finally activate ourself from the TCB and notify sender */
-	Sched_portal_destroy_handoff_to_sender(curthr()->mostRecentlyCalledBy);
+	Sched_portal_destroy_handoff_to_sender(sender);
 }
 
 void service_incRefcount(DEPDesc * p)

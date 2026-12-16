@@ -12,6 +12,11 @@
 
 unsigned int boot_info;
 
+/* GRUB puts its boot information anywhere in free memory, where the heap or the
+   real-mode code could overwrite it.  The kernel uses this copy instead. */
+#define BOOT_INFO_MAX (64 * 1024)
+static char boot_info_copy[BOOT_INFO_MAX] __attribute__ ((aligned(8)));
+
 extern addr_t return_address;
 
 extern int main(int argc, char *argv[], char *envp[]);
@@ -530,7 +535,12 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 
 	/* Copy the multiboot_info structure into our pre-reserved area.
 	   This avoids one loose fragment of memory that has to be avoided. */
-	boot_info = boot_info_pa;
+	if (magic == 0x36D76289 && *(u4_t *) boot_info_pa <= BOOT_INFO_MAX) {
+		memcpy(boot_info_copy, (void *) boot_info_pa, *(u4_t *) boot_info_pa);
+		boot_info = (unsigned int) boot_info_copy;
+	} else {
+		boot_info = boot_info_pa;
+	}
 
 	/* Wipe the text screen (including whatever GRUB left behind) and
 	   start mirroring all further debug output onto it. */

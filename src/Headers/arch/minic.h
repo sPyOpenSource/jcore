@@ -59,6 +59,7 @@ extern int printf2mem;
 
 // Prototypes
 struct multiboot_module *multiboot_get_module();
+int multiboot_has_option(const char *option);
 struct multiboot_framebuffer;
 struct multiboot_framebuffer *multiboot_get_framebuffer();
 int strncmp(const char *s1, const char *s2, size_t n);

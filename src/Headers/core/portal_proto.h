@@ -53,7 +53,7 @@ char *restartCopy(void);	/* the copy must be restarted: returns (char *) 0xfffff
 /* Defined in the .c files of this module; declared here so that callers
    do not get an implicit int declaration. */
 void addToRefTable(ObjectDesc * src, ObjectDesc * dst);
-void reinit_service_thread(void);
+void reinit_service_thread(struct ThreadDesc_s *sender);
 void service_decRefcount(DomainDesc * domain, u4_t index);
 void service_incRefcount(DEPDesc * p);
 #endif

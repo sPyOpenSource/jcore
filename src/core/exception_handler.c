@@ -101,7 +101,7 @@ void throw_ArrayIndexOutOfBounds(jint dummy)
 	u4_t *base;
 	ObjectDesc *self;
 	base = (u4_t *) & dummy - 2;	/* stackpointer */
-	self = createExceptionInDomain(curdom(), "java/lang/IndexOutOfBoundsException", "array index out of bounds");
+	self = createExceptionInDomain(curdom(), "java/lang/ArrayIndexOutOfBoundsException", "array index out of bounds");
 	throw_exception(self, base);
 }
 
@@ -217,7 +217,7 @@ printf(msg);
 	} else if (((jint) p) == THROW_StackJam) {
 		printf("STACK MIXUP EXCEPTION\n");
 	} else if (((jint) p) == THROW_ArrayIndexOutOfBounds) {
-		self = createExceptionInDomain(curdom(), "java/lang/IndexOutOfBoundsException", "array index out of bounds");
+		self = createExceptionInDomain(curdom(), "java/lang/ArrayIndexOutOfBoundsException", "array index out of bounds");
 	} else if (((jint) p) == THROW_UnsupportedByteCode) {
 		self =
 		    createExceptionInDomain(curdom(), "java/lang/RuntimeException", "unsupported bytecode (long/double/float)");
@@ -311,7 +311,10 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 				break;
 			/* catch all exceptions that reach a service entry point (callnative_special_portal) */
 			if (in_portalcall(eip)) {
-				ThreadDesc *source = curthr()->mostRecentlyCalledBy;
+				ThreadDesc *source;
+
+				CLI;	/* for the copy and the scheduler; reinit_service_thread does not return */
+				source = curthr()->mostRecentlyCalledBy;
 				/* check if domain still exists */
 				if (curthr()->callerDomainID != curthr()->callerDomain->id
 				    || curthr()->callerDomain->state != DOMAIN_STATE_ACTIVE) {
@@ -319,16 +322,29 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 					printf("CALLER DOMAIN WAS TERMINATED!!!!");
 					printf("CANNOT DELIVER THE FOLLOWING EXCEPTION.");
 					printStackTraceNew("EXCEPTION");
+					source = NULL;
 				} else {
-					u4_t quota = RECEIVE_PORTAL_QUOTA;
-					source->portalReturn = copy_reference(curdom(), source->domain, exception, &quota);
+					u4_t quota;
+					ObjectDesc *copy;
+					ObjectHandle handle = registerObject(curdom(), exception);
+
+					source->state = STATE_PORTAL_WAIT_FOR_RETCOPY;
+					do {	/* the copy starts again if it caused a GC */
+						quota = RECEIVE_PORTAL_QUOTA;
+						curthr()->n_copied = 0;
+						source = curthr()->mostRecentlyCalledBy;
+						copy = copy_reference(curdom(), source->domain, *handle, &quota);
+					} while ((u4_t) copy == 0xffffffff);
+					unregisterObject(curdom(), handle);
+					source = curthr()->mostRecentlyCalledBy;
+					source->portalReturn = copy;
 					source->portalReturnType = PORTAL_RETURN_TYPE_EXCEPTION;
 #ifdef VERBOSE_DOMAINCROSSING_EXCEPTION
 					printf("CATCH AND RETHROW IN CALLER DOMAIN\n");
 					printStackTraceNew("EXCEPTION");
 #endif				/* VERBOSE_EXCEPTION */
 				}
-				reinit_service_thread();
+				reinit_service_thread(source);
 				//} else if (in_fastportalcall(eip)) {
 				//printf("CATCH IN FASTPORTAL AND THROW IN CALLER DOMAIN\n");
 			} else {

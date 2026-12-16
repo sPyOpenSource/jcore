@@ -176,10 +176,11 @@ realmode: src/Assembly/asm.S
 .kernel/%.o: src/%.asm
 	$(AS) $(COREASFLAGS) $(COREINCLUDE) -c -nostdinc -o .kernel/$(@F) $<
 
-src/Interface/zero_FastMemory.asm: src/Interface/zero_FastMemory.S
+# These files depend on the DEFINES: without SMP every CPU takes itself for CPU 0
+src/Interface/zero_FastMemory.asm: src/Interface/zero_FastMemory.S settings.makefile
 	$(CC) -E $< $(CORECCFLAGS) -DASSEMBLER $(COREDEFINES) $(COREINCLUDE) > src/Interface/$(@F)
 
-src/%.asm: src/%.S
+src/%.asm: src/%.S settings.makefile
 	$(CC) -E $< $(CORECCFLAGS) -DASSEMBLER $(COREDEFINES) $(COREINCLUDE) > src/Assembly/$(@F)
 
 #.kernel/%.asm: src/%.c
@@ -213,7 +214,7 @@ wc:
 	wc -l $(ESSENTIALSOURCES) $(ZEROSOURCES) $(ESSENTIALCORESOURCES) | sort -n
 
 clean:
-	rm -rf .kernel *.o *.d thread lock *~ jxcore src/Assembly/*.s src/zero/*.s
+	rm -rf .kernel *.o *.d thread lock *~ jxcore src/Assembly/*.s src/zero/*.s src/Assembly/*.asm src/Interface/*.asm
 
 print:
 	rm -rf .print ; mkdir .print

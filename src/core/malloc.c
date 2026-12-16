@@ -76,10 +76,45 @@ static void test_mem();
 #ifdef KERNEL
 #include "arch/multiboot.h"
 extern unsigned int boot_info;
+extern char end[];		/* end of the kernel, see linker.ld */
 #endif
 
 #ifdef PROFILE_EVENT_JXMALLOC
 u4_t event_jxmalloc, event_jxfree;
+#endif
+
+#ifdef KERNEL
+/*
+ * Find the largest usable range of the Multiboot2 memory map that lies behind the kernel and the
+ * boot modules and below 4 GB. The heap must not cross the end of a range: the gap may contain
+ * ACPI tables, memory of the BIOS or device registers. GRUB already joins adjacent ranges.
+ */
+static void find_heap_region(struct multiboot_tag *mmap, u4_t modsEnd, u4_t * heapStart, u4_t * heapEnd)
+{
+	u4_t entrySize = *(u4_t *) ((u4_t) mmap + 8);
+	u4_t p = (u4_t) mmap + 16;
+
+	if (entrySize < 24)
+		return;
+	for (; p + entrySize <= (u4_t) mmap + mmap->size; p += entrySize) {
+		u8_t base = *(u8_t *) p;
+		u8_t end = base + *(u8_t *) (p + 8);
+		u4_t type = *(u4_t *) (p + 16);
+
+		printf("Memory map: %08x%08x-%08x%08x type %d\n", (u4_t) (base >> 32), (u4_t) base,
+		       (u4_t) (end >> 32), (u4_t) end, type);
+		if (type != MB_ARD_MEMORY)
+			continue;
+		if (base < modsEnd)
+			base = modsEnd;
+		if (end > 0xfffff000)
+			end = 0xfffff000;
+		if (end > base && end - base > *heapEnd - *heapStart) {
+			*heapStart = (u4_t) base;
+			*heapEnd = (u4_t) end;
+		}
+	}
+}
 #endif
 
 static int inited = 0;
@@ -95,7 +130,7 @@ void jxmalloc_init()
 		struct multiboot_tag *mmap = NULL;
 		struct multiboot_module *m[2] = { NULL, NULL };
 		int mods_count = 0;
-		u4_t usableEnd = 0;
+		u4_t modsEnd, heapStart = 0, heapEnd = 0;
 
 		while (tag->type != 0) {
 			if (tag->type == 4) {
@@ -119,43 +154,26 @@ void jxmalloc_init()
 			sys_panic("Max 2 modules expected");
 		}
 
+		if (mods_count == 0)
+			sys_panic("No boot module found");
+		modsEnd = m[0]->mod_end;
+		if (mods_count == 2 && m[1]->mod_end > modsEnd)
+			modsEnd = m[1]->mod_end;
+
+		if (modsEnd < (u4_t) end)
+			modsEnd = (u4_t) end;
+
 		/* The basic memory tag only reports conventional BIOS memory. Under
-		   UEFI GRUB leaves most RAM out of it, so use the Multiboot2 memory
-		   map to find the top of the largest region usable by the kernel. */
-		if (mmap != NULL) {
-			u4_t entrySize = *(u4_t *) ((u4_t) mmap + 8);
-			if (entrySize >= 24 && mmap->size > 16) {
-				u4_t p = (u4_t) mmap + 16;
-				u4_t n = (mmap->size - 16) / entrySize;
-				u4_t i;
-
-				for (i = 0; i < n; i++) {
-					u8_t base = *(u8_t *) p;
-					u8_t len = *(u8_t *) (p + 8);
-					u4_t type = *(u4_t *) (p + 16);
-					u8_t end = base + len;
-
-					if (type == 1 && (base >> 32) == 0 && (end >> 32) == 0 &&
-					    base >= 0x100000 && (u4_t) end > usableEnd) {
-						usableEnd = (u4_t) end;
-					}
-					p += entrySize;
-				}
-			}
+		   UEFI GRUB leaves most RAM out of it, so use the Multiboot2 memory map. */
+		if (mmap != NULL)
+			find_heap_region(mmap, modsEnd, &heapStart, &heapEnd);
+		if (heapEnd == 0) {
+			printf("No usable memory map, using the basic memory information\n");
+			heapStart = modsEnd;
+			heapEnd = 0x100000 + meminfo->mem_upper * 1024;
 		}
-
-		if (usableEnd != 0)
-			jxmem_end = (char *) ALIGN_PREV_BLOCK(usableEnd);
-		else
-			jxmem_end = (char *) ALIGN_PREV_BLOCK(0x100000 + meminfo->mem_upper * 1024);
-
-		if (mods_count == 1) {
-			jxmem_start = (char *) ALIGN_NEXT_BLOCK(m[0]->mod_end + 1);
-		} else if (mods_count == 2) {
-			jxmem_start = (char *) ALIGN_NEXT_BLOCK(m[1]->mod_end + 1);
-		} else {
-			sys_panic("max 2 modules expected");
-		}
+		jxmem_start = (char *) ALIGN_NEXT_BLOCK(heapStart + 1);
+		jxmem_end = (char *) ALIGN_PREV_BLOCK(heapEnd);
 	}
 #else
 	{
@@ -313,7 +331,7 @@ static struct alloc_stat_s alloc_stat;
 
 void jxmalloc_stat()
 {
-	printf("Memory start=%p end=%p size=%ld\n", jxmem_start, jxmem_end, (u4_t) (jxmem_end - jxmem_start));
+	printf("Memory start=%p end=%p size=%lu\n", jxmem_start, jxmem_end, (u4_t) (jxmem_end - jxmem_start));
 	printf("Block size: %ld\n", BLOCKSIZE);
 	printf("Bitmap size (bytes): %ld\n", bitmap_size);
 	printf("Bitmap size (blocks): %ld\n", bitmap_size_blocks);
