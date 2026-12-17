@@ -250,6 +250,8 @@ static int js_is(const char *s, int n, const char *lit) {
 
 /* __metadata__ values are strings by spec; accept bare numbers too. */
 static void st_metadata(Js *j, Gmod *g) {
+    js_ws(j);
+    if (j->end - j->p >= 4 && js_is(j->p, 4, "null")) { j->p += 4; return; }  /* MLX, no metadata */
     js_need(j, '{');
     if (js_eat(j, '}')) return;
     do {
@@ -433,15 +435,20 @@ static int model_check(Gmod *g) {
         wname(nm, sizeof(nm), l, ".mlp.c_proj.weight");
         if (need_lin(g, nm, 4 * C, C)) return -1;
     }
+    Tensor *x0s = wget(g, "x0_scale");
+    if (x0s && x0s->rows * x0s->cols != g->n_layer) {
+        dprintf("run_model: x0_scale has %d values, want %d\n", x0s->rows * x0s->cols, g->n_layer);
+        return -1;
+    }
     return need_lin(g, "lm_head.weight", C, V);
 }
 
 /* ---- scratch memory (bump allocator, no malloc) ---- */
 
-/* One forward pass over T tokens needs about T * 19.7 KB + 8 * T^2 bytes:
-   2.6 MB at the longest window run_model makes (prompt + MAX_NEW). */
+/* One forward pass over T tokens needs about T * 20.7 KB + 8 * T^2 bytes:
+   4.1 MB at the longest window run_model makes (MAX_PROMPT + MAX_NEW). */
 #ifdef QEMU
-#define RM_SCRATCH_SIZE (4 * 1024 * 1024)
+#define RM_SCRATCH_SIZE (6 * 1024 * 1024)
 #else
 #define RM_SCRATCH_SIZE (6 * 1024 * 1024)
 #endif
@@ -534,18 +541,26 @@ static void rm_mat_rmsnorm(const Mat *x, float eps, Mat *out) {
     }
 }
 
-/* RoPE: row t rotated by angle = t * base^(-2i/D). base=10000. */
-static void rm_mat_rope(const Mat *x, Mat *out) {
-    int T = x->rows, D = x->cols;
-    const double ln_base = 9.210340371976184; /* ln(10000) */
+/* Per head, as MLX nn.RoPE(head_dim, traditional=True, base=10000) and
+   then norm() in train.py: pairs (2i, 2i+1) of each D-wide head slice of
+   row t are rotated by t * 10000^(-2i/D), then the slice is RMS-normed. */
+static void rm_rope_norm_heads(Mat *x, int H) {
+    int T = x->rows, C = x->cols, D = C / H;
+    const float ln_base = 9.210340371976184f; /* ln(10000) */
     for (int t = 0; t < T; t++) {
-        for (int i = 0; i < D / 2; i++) {
-            float angle = (float)((double)t * expf_(-2.0 * (float)i * (float)ln_base / (double)D));
-            float ca = cosf_(angle), sa = sinf_(angle);
-            float x0 = x->data[t * D + 2 * i];
-            float x1 = x->data[t * D + 2 * i + 1];
-            out->data[t * D + 2 * i] = x0 * ca - x1 * sa;
-            out->data[t * D + 2 * i + 1] = x0 * sa + x1 * ca;
+        for (int h = 0; h < H; h++) {
+            float *v = x->data + (size_t)t * C + h * D;
+            for (int i = 0; i < D / 2; i++) {
+                float angle = (float)t * expf_(-2.0f * (float)i * ln_base / (float)D);
+                float ca = cosf_(angle), sa = sinf_(angle);
+                float x0 = v[2 * i], x1 = v[2 * i + 1];
+                v[2 * i] = x0 * ca - x1 * sa;
+                v[2 * i + 1] = x0 * sa + x1 * ca;
+            }
+            float sq = 0.0f;
+            for (int j = 0; j < D; j++) sq += v[j] * v[j];
+            float scale = 1.0f / sqrtf_(sq / (float)D + 1e-5f);
+            for (int j = 0; j < D; j++) v[j] *= scale;
         }
     }
 }
@@ -578,13 +593,14 @@ static void rm_mat_apply_causal_mask(Mat *scores) {
 
 typedef struct {
     Gmod *g;
-    Mat *x, *normed, *qkv, *qR, *kR, *attnOut, *x2, *normed2, *h, *mlpOut, *x3, *rn, *logits;
+    Mat *x, *x0, *normed, *qkv, *qR, *kR, *attnOut, *x2, *normed2, *h, *mlpOut, *x3, *rn, *logits;
     Mat *qH, *kH, *vH, *kT, *scores, *probs, *outH;
 } Fwd;
 
 static int fwd_alloc(Fwd *f, int T, int C, int H, int D, int vocab) {
     int fourC = C * 4;
     f->x = rm_mat_create(T, C);
+    f->x0 = rm_mat_create(T, C);
     f->normed = rm_mat_create(T, C);
     f->qkv = rm_mat_create(T, 3 * C);
     f->qR = rm_mat_create(T, C);
@@ -604,7 +620,7 @@ static int fwd_alloc(Fwd *f, int T, int C, int H, int D, int vocab) {
     f->scores = rm_mat_create(T, T);
     f->probs = rm_mat_create(T, T);
     f->outH = rm_mat_create(T, D);
-    return f->x && f->normed && f->qkv && f->qR && f->kR && f->attnOut &&
+    return f->x && f->x0 && f->normed && f->qkv && f->qR && f->kR && f->attnOut &&
            f->x2 && f->normed2 && f->h && f->mlpOut && f->x3 && f->rn &&
            f->logits && f->qH && f->kH && f->vH && f->kT && f->scores &&
            f->probs && f->outH;
@@ -637,8 +653,8 @@ static void model_attn(Fwd *f, Gmod *g, int layer, int T, int C, int H, int D,
         __builtin_memcpy(f->qR->data + t * C, f->qkv->data + t * 3 * C, (size_t)C * 4u);
         __builtin_memcpy(f->kR->data + t * C, f->qkv->data + t * 3 * C + C, (size_t)C * 4u);
     }
-    rm_mat_rope(f->qR, f->qR);
-    rm_mat_rope(f->kR, f->kR);
+    rm_rope_norm_heads(f->qR, H);
+    rm_rope_norm_heads(f->kR, H);
 
     __builtin_memset(output->data, 0, (size_t)T * C * 4u);
 
@@ -722,7 +738,17 @@ static int model_forward(Fwd *f, Gmod *g, const int *idx, int T) {
     if (!fwd_alloc(f, T, C, H, D, vocab)) return -1;
 
     model_embed(f, g, idx, T);
-    for (int l = 0; l < g->n_layer; l++) model_block(f, g, l, T, C, H, D);
+    /* x0_scale (train.py): block i sees x + x0_scale[i] * x0, x0 = embedding.
+       Optional: older exports (model.json) do not have it. */
+    Tensor *x0s = wget(g, "x0_scale");
+    if (x0s) __builtin_memcpy(f->x0->data, f->x->data, (size_t)T * C * 4u);
+    for (int l = 0; l < g->n_layer; l++) {
+        if (x0s) {
+            float sc = x0s->data[l];
+            for (int i = 0; i < T * C; i++) f->x->data[i] += sc * f->x0->data[i];
+        }
+        model_block(f, g, l, T, C, H, D);
+    }
     rm_mat_rmsnorm(f->x, 1e-5f, f->rn);
     __builtin_memcpy(f->x->data, f->rn->data, (size_t)T * C * 4u);
 
@@ -734,33 +760,79 @@ static int model_forward(Fwd *f, Gmod *g, const int *idx, int T) {
     return 0;
 }
 
-/* Sample next byte from logits (length V), temperature scaling. */
-static int model_sample(const float *logits, int V, float temperature, unsigned int *seed) {
-    float max = -__builtin_inff();
-    for (int j = 0; j < V; j++)
-        if (logits[j] > max) max = logits[j];
-    float probs[256];  /* vocab_size is 256; stack buffer avoids scratch use */
+/* Sampling settings. TOP_K 0 or TOP_P 1.0 turns that filter off. */
+#define TEMPERATURE 0.8f
+#define TOP_K 50
+#define TOP_P 0.95f
+#define REP_PENALTY 1.1f
+
+/* Sample the next byte from logits (length V <= 256), in the order of
+   test_generation() in the Python test script:
+   1. temperature,
+   2. repetition penalty, once per distinct byte already in the context
+      (CTRL / Hugging Face style: positive logits divided, negative multiplied),
+   3. top-k: keep the TOP_K most likely bytes,
+   4. top-p: of those, keep the smallest set whose probability reaches TOP_P,
+   5. draw from what is left, renormalised. */
+static int model_sample(const float *logits, int V, const int *ctx, int n_ctx,
+                        unsigned int *seed) {
+    float l[256];
+    int idx[256];
+    float prob[256];
+    unsigned char seen[256];
     if (V > 256) V = 256;
-    float sum = 0.0f;
+
+    __builtin_memset(seen, 0, sizeof(seen));
+    for (int i = 0; i < n_ctx; i++)
+        if (ctx[i] >= 0 && ctx[i] < V) seen[ctx[i]] = 1;
     for (int j = 0; j < V; j++) {
-        probs[j] = expf_((logits[j] / temperature) - max);
-        sum += probs[j];
+        float x = logits[j] / TEMPERATURE;
+        if (seen[j]) x = x > 0.0f ? x / REP_PENALTY : x * REP_PENALTY;
+        l[j] = x;
+        idx[j] = j;
     }
-    for (int j = 0; j < V; j++) probs[j] /= sum;
-    float r = (float)(*seed = *seed * 1103515245u + 12345u) / (float)0x100000000uLL;
+
+    /* Partial selection sort: idx[0..k-1] become the k largest, descending. */
+    int k = (TOP_K > 0 && TOP_K < V) ? TOP_K : V;
+    for (int i = 0; i < k; i++) {
+        int best = i;
+        for (int j = i + 1; j < V; j++)
+            if (l[idx[j]] > l[idx[best]]) best = j;
+        int t = idx[i]; idx[i] = idx[best]; idx[best] = t;
+    }
+
+    float max = l[idx[0]], sum = 0.0f;
+    for (int i = 0; i < k; i++) {
+        prob[i] = expf_(l[idx[i]] - max);
+        sum += prob[i];
+    }
+
+    /* Top-p over the top-k, most likely first: keep bytes up to and
+       including the one that takes the total past TOP_P. */
+    int keep = k;
+    float cum = 0.0f;
+    for (int i = 0; i < k; i++) {
+        cum += prob[i] / sum;
+        if (cum > TOP_P) { keep = i + 1; break; }
+    }
+    float kept = 0.0f;
+    for (int i = 0; i < keep; i++) kept += prob[i];
+
+    /* Top 24 bits of the LCG state; its low bits are poor. */
+    *seed = *seed * 1103515245u + 12345u;
+    float r = (float)(*seed >> 8) * (1.0f / 16777216.0f) * kept;
     float acc = 0.0f;
-    for (int j = 0; j < V; j++) {
-        acc += probs[j];
-        if (r <= acc) return j;
+    for (int i = 0; i < keep; i++) {
+        acc += prob[i];
+        if (r < acc) return idx[i];
     }
-    return V - 1;
+    return idx[keep - 1];
 }
 
 /* ---- public API ---- */
 
 #define MAX_NEW 120
 #define MAX_PROMPT 64
-#define TEMPERATURE 1.0f
 #define SEED 123u
 
 static void print_str(const char *s) {
@@ -813,9 +885,12 @@ void run_model_from_buf(const void *model_data, unsigned long model_len,
             break;
         }
         const float *last = f.logits->data + (size_t)(wlen - 1) * g.vocab_size;
-        int next = model_sample(last, g.vocab_size, TEMPERATURE, &seed);
+        int next = model_sample(last, g.vocab_size, window, wlen, &seed);
         generated[n++] = next;
         putchar((unsigned char)next);
+        /* Stop at a blank line (stop_at=b"\n\n"), once both are generated. */
+        if (n - (int)plen >= 2 && generated[n - 1] == '\n' && generated[n - 2] == '\n')
+            break;
     }
 
     putchar('\n');
