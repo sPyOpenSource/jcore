@@ -30,6 +30,9 @@ int read_line(int port, char *msg, int msg_size);
 void ser_enable_break(void);
 void ser_getdata(int port, char *ptr, u4_t size);
 void ser_putchar(int port, int ch);
+u4_t bootlog_start(void);
+u4_t bootlog_end(void);
+int bootlog_at(u4_t pos);
 #endif
 
 #endif				/* __SERIALDBG_H */

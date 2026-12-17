@@ -317,6 +317,41 @@ static void vga_putc(int ch)
 		vga_scroll();
 }
 
+/*
+ * Boot log: a copy of everything written to the console since boot, in a ring
+ * buffer.  The Java side reads it through DebugChannel.readLog and saves it in a
+ * file, which is the only record of the boot on a machine without a serial port.
+ * Positions count the bytes since boot; the buffer holds the last BOOTLOG_SIZE.
+ */
+#define BOOTLOG_SIZE (512 * 1024)
+static char bootlog[BOOTLOG_SIZE];
+static volatile u4_t bootlog_pos = 0;
+
+static void bootlog_putc(int ch)
+{
+	if (ch == '\r')
+		return;
+	bootlog[bootlog_pos % BOOTLOG_SIZE] = (char) ch;
+	bootlog_pos++;
+}
+
+u4_t bootlog_end(void)
+{
+	return bootlog_pos;
+}
+
+u4_t bootlog_start(void)
+{
+	u4_t end = bootlog_pos;
+	return end > BOOTLOG_SIZE ? end - BOOTLOG_SIZE : 0;
+}
+
+/* The byte at a position between bootlog_start() and bootlog_end() */
+int bootlog_at(u4_t pos)
+{
+	return bootlog[pos % BOOTLOG_SIZE] & 0xff;
+}
+
 void ser_putchar(int port, int ch)
 {
 #ifdef CHECK_SERIAL
@@ -335,9 +370,11 @@ void ser_putchar(int port, int ch)
 		transmit(port, ch);
 	}
 
-	/* mirror the very same stream on the VGA text screen */
-	if (port == debug_port)
+	/* mirror the very same stream on the VGA text screen and in the boot log */
+	if (port == debug_port) {
 		vga_putc(ch);
+		bootlog_putc(ch);
+	}
 
 	/* Wait for the transmit buffer to become available.  */
 
