@@ -3,8 +3,11 @@
 
 #define GMOD_MAGIC 0x444f4d47u  /* "GMOD" little-endian */
 
-/* Run inference on a GMOD binary model blob held in RAM.
-   model_data: pointer to the full GMOD binary (must remain valid for the call)
+/* Run inference on a model file held in RAM: a safetensors file (F32,
+   MLX/PyTorch layout) or a GMOD blob from tools/export_model.py.
+   model_data: the whole file; must stay valid for the call. A safetensors
+               buffer must be writable: its tensor data may be moved by up
+               to 3 bytes to make it 4-byte aligned.
    model_len:  size of the blob in bytes
    prompt:     UTF-8 prompt (NULL => default "hello")
    Generates tokens and prints them via UART/console. */

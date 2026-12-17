@@ -8,6 +8,7 @@ build/
 # Generated assembly wrappers for model weights
 model_bin.S
 model_kernel_bin.S
+model_safetensors.S
 
 # Downloaded model weights
 models/

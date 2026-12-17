@@ -29,9 +29,9 @@ extern void irq_enable(void);
 extern void llm_from_data(const char *model_data);
 extern const char _binary_model_bin_start[];
 
-/* RunModel (GMOD binary) linked into the kernel image. */
-extern const char _binary_model_kernel_bin_start[];
-extern const char _binary_model_kernel_bin_end[];
+/* RunModel weights (safetensors file) linked into the kernel image. */
+extern char _binary_model_safetensors_start[];
+extern char _binary_model_safetensors_end[];
 
 static void worker_thread(void *param)
 {
@@ -89,9 +89,9 @@ static void run_model_thread(void *param)
 {
     (void)param;
     unsigned long model_len = (unsigned long)(
-        _binary_model_kernel_bin_end - _binary_model_kernel_bin_start);
-    dprintf("run_model: model blob %d bytes\n", (int)model_len);
-    run_model_default_prompt(_binary_model_kernel_bin_start, model_len);
+        _binary_model_safetensors_end - _binary_model_safetensors_start);
+    dprintf("run_model: model.safetensors %d bytes\n", (int)model_len);
+    run_model_default_prompt(_binary_model_safetensors_start, model_len);
     thread_exit();
 }
 

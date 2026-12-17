@@ -47,9 +47,9 @@ JCORE_SRCS = \
 	src/fs/fat32_vfs.c \
 	src/run_model.c
 
-JCORE_OBJS = $(patsubst src/%,%.o,$(JCORE_SRCS)) model_bin.S.o
-BBAI_OBJS  = $(addprefix build/bbai/,$(JCORE_OBJS)) build/bbai/model_kernel_bin.S.o
-QEMU_OBJS  = $(addprefix build/qemu/,$(JCORE_OBJS)) build/qemu/model_kernel_bin.S.o
+JCORE_OBJS = $(patsubst src/%,%.o,$(JCORE_SRCS)) model_bin.S.o model_safetensors.S.o
+BBAI_OBJS  = $(addprefix build/bbai/,$(JCORE_OBJS))
+QEMU_OBJS  = $(addprefix build/qemu/,$(JCORE_OBJS))
 
 $(BBAI_OBJS) $(QEMU_OBJS): Makefile
 
@@ -73,23 +73,26 @@ build/bbai/model_bin.S.o build/qemu/model_bin.S.o: model_bin.S model.bin
 	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
-model_kernel.bin: $(MODEL_DIR)/model.json $(MODEL_DIR)/config.json tools/export_model.py
-	python3 tools/export_model.py $(MODEL_DIR)/model.json $@ $(MODEL_DIR)/config.json
+# run_model weights: a safetensors file (F32, MLX layout), linked as is.
+# Put your own at models/model.safetensors; without one, it is made
+# from models/model.json.
+MODEL_ST = $(MODEL_DIR)/model.safetensors
 
-model_kernel_bin.S: model_kernel.bin
+$(MODEL_DIR)/model.safetensors: | tools/json_to_safetensors.py
+	python3 tools/json_to_safetensors.py $(MODEL_DIR)/model.json $@ $(MODEL_DIR)/config.json
+
+# .data, not .rodata: the loader may slide the tensor data onto a
+# 4-byte boundary in place (MLX does not pad the header).
+model_safetensors.S: Makefile
 	@echo '	.section .data' > $@
 	@echo '	.balign 16' >> $@
-	@echo '	.global _binary_model_kernel_bin_start' >> $@
-	@echo '	.global _binary_model_kernel_bin_end' >> $@
-	@echo '_binary_model_kernel_bin_start:' >> $@
-	@echo '	.incbin "model_kernel.bin"' >> $@
-	@echo '_binary_model_kernel_bin_end:' >> $@
+	@echo '	.global _binary_model_safetensors_start' >> $@
+	@echo '	.global _binary_model_safetensors_end' >> $@
+	@echo '_binary_model_safetensors_start:' >> $@
+	@echo '	.incbin "$(MODEL_ST)"' >> $@
+	@echo '_binary_model_safetensors_end:' >> $@
 
-build/bbai/model_kernel_bin.S.o: model_kernel_bin.S model_kernel.bin
-	@mkdir -p $(@D)
-	$(CC) -c $(JCORE_AFLAGS) $< -o $@
-
-build/qemu/model_kernel_bin.S.o: model_kernel_bin.S model_kernel.bin
+build/bbai/model_safetensors.S.o build/qemu/model_safetensors.S.o: model_safetensors.S $(MODEL_ST)
 	@mkdir -p $(@D)
 	$(CC) -c $(JCORE_AFLAGS) $< -o $@
 
@@ -147,7 +150,7 @@ model-260K: $(MODEL_DIR)/stories260K.bin
 # === Clean ===
 
 clean:
-	rm -f *.o *.elf *.bin model_bin.S model_kernel.bin model_kernel_bin.S
+	rm -f *.o *.elf *.bin model_bin.S model_kernel.bin model_kernel_bin.S model_safetensors.S
 	rm -rf build/bbai build/qemu
 
 MODEL_260K_URL = https://huggingface.co/karpathy/tinyllamas/resolve/main/stories260K/stories260K.bin

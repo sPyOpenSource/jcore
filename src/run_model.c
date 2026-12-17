@@ -62,6 +62,7 @@ typedef struct {
     float *data;  /* row-major, rows*cols floats (read-only weights) */
     int rows;
     int cols;
+    int wt;       /* 1: stored (out,in) as MLX/PyTorch save it; y = x @ W^T */
 } Tensor;
 
 typedef struct {
@@ -123,6 +124,7 @@ static int gmod_parse(Gmod *g, const void *model_data, size_t model_len) {
         t->data = (float *)(p + off);
         t->rows = rows;
         t->cols = cols;
+        t->wt = 0;   /* export_model.py already transposed linears */
         off += data_bytes;
     }
     return 0;
@@ -162,10 +164,284 @@ static void wname(char *buf, int bufsz, int layer, const char *suffix) {
     buf[i] = '\0';
 }
 
+/* ---- safetensors (https://huggingface.co/docs/safetensors) ----
+ *
+ *   u64  N                 little-endian header length
+ *   u8   header[N]         JSON: { "__metadata__": {"k": "v", ...},
+ *                                  "name": {"dtype": "F32", "shape": [r, c],
+ *                                           "data_offsets": [begin, end]}, ... }
+ *   u8   data[]            offsets are relative to byte 8 + N
+ *
+ * Tensors keep the layout MLX/PyTorch save: linear weights are (out, in),
+ * the embedding is (vocab, n_embd). Only F32 is supported.  Config comes
+ * from __metadata__ (n_layer, n_head, n_embd, vocab_size, block_size) or,
+ * where missing, from the tensor shapes.
+ */
+
+typedef struct {
+    const char *p, *end;
+    int err;
+} Js;
+
+static void js_ws(Js *j) {
+    while (j->p < j->end && (*j->p == ' ' || *j->p == '\t' || *j->p == '\n' || *j->p == '\r'))
+        j->p++;
+}
+
+static int js_eat(Js *j, char c) {
+    js_ws(j);
+    if (j->p < j->end && *j->p == c) { j->p++; return 1; }
+    return 0;
+}
+
+static void js_need(Js *j, char c) {
+    if (!js_eat(j, c)) j->err = 1;
+}
+
+/* String: returns start and length of the raw bytes between the quotes
+   (escapes are skipped over, not decoded; tensor names have none). */
+static int js_str(Js *j, const char **s) {
+    js_ws(j);
+    if (j->p >= j->end || *j->p != '"') { j->err = 1; return 0; }
+    const char *b = ++j->p;
+    while (j->p < j->end && *j->p != '"') {
+        if (*j->p == '\\') j->p++;
+        j->p++;
+    }
+    if (j->p >= j->end) { j->err = 1; return 0; }
+    *s = b;
+    return (int)(j->p++ - b);
+}
+
+static long long js_int(Js *j) {
+    js_ws(j);
+    long long v = 0;
+    int neg = 0, any = 0;
+    if (j->p < j->end && *j->p == '-') { neg = 1; j->p++; }
+    while (j->p < j->end && *j->p >= '0' && *j->p <= '9') { v = v * 10 + (*j->p++ - '0'); any = 1; }
+    if (!any) j->err = 1;
+    return neg ? -v : v;
+}
+
+static void js_skip(Js *j) {
+    js_ws(j);
+    if (j->p >= j->end) { j->err = 1; return; }
+    char c = *j->p;
+    if (c == '"') { const char *s; js_str(j, &s); return; }
+    if (c == '{' || c == '[') {
+        char close = c == '{' ? '}' : ']';
+        j->p++;
+        if (js_eat(j, close)) return;
+        do {
+            if (c == '{') { const char *s; js_str(j, &s); js_need(j, ':'); }
+            js_skip(j);
+        } while (!j->err && js_eat(j, ','));
+        js_need(j, close);
+        return;
+    }
+    while (j->p < j->end && *j->p != ',' && *j->p != '}' && *j->p != ']') j->p++;
+}
+
+static int js_is(const char *s, int n, const char *lit) {
+    int i = 0;
+    for (; i < n; i++) if (lit[i] != s[i]) return 0;
+    return lit[i] == '\0';
+}
+
+/* __metadata__ values are strings by spec; accept bare numbers too. */
+static void st_metadata(Js *j, Gmod *g) {
+    js_need(j, '{');
+    if (js_eat(j, '}')) return;
+    do {
+        const char *k; int kn = js_str(j, &k);
+        js_need(j, ':');
+        int v = 0;
+        js_ws(j);
+        if (j->p < j->end && *j->p == '"') {
+            const char *s; int sn = js_str(j, &s);
+            Js num = { s, s + sn, 0 };
+            v = (int)js_int(&num);
+            if (num.err) v = 0;
+        } else if (j->p < j->end && (*j->p == '-' || (*j->p >= '0' && *j->p <= '9'))) {
+            v = (int)js_int(j);
+        } else {
+            js_skip(j);
+        }
+        if (js_is(k, kn, "n_layer")) g->n_layer = v;
+        else if (js_is(k, kn, "n_head")) g->n_head = v;
+        else if (js_is(k, kn, "n_embd")) g->n_embd = v;
+        else if (js_is(k, kn, "vocab_size")) g->vocab_size = v;
+        else if (js_is(k, kn, "block_size")) g->block_size = v;
+    } while (!j->err && js_eat(j, ','));
+    js_need(j, '}');
+}
+
+static int st_parse(Gmod *g, void *model_data, size_t model_len) {
+    unsigned char *p = (unsigned char *)model_data;
+    g->n_layer = 0; g->n_head = 0; g->n_embd = 0;
+    g->vocab_size = 0; g->block_size = 0; g->n_tensors = 0;
+
+    if (model_len < 10 || rd32(p + 4) != 0) return -1;
+    size_t hlen = (uint32_t)rd32(p);
+    if (hlen < 2 || 8 + hlen > model_len || p[8] != '{') return -1;
+    size_t data_off = 8 + hlen;
+    size_t data_len = model_len - data_off;
+
+    /* Byte offsets of each tensor are read first; pointers are set after
+       the data block has been made 4-byte aligned (MLX does not pad the
+       header, and VFP loads fault on unaligned floats). */
+    long long begin[GMOD_MAX_TENSORS];
+    Js j = { (const char *)p + 8, (const char *)p + data_off, 0 };
+    js_need(&j, '{');
+    if (!js_eat(&j, '}')) do {
+        const char *name; int nlen = js_str(&j, &name);
+        js_need(&j, ':');
+        if (j.err) break;
+        if (js_is(name, nlen, "__metadata__")) { st_metadata(&j, g); continue; }
+
+        if (g->n_tensors >= GMOD_MAX_TENSORS) {
+            dprintf("safetensors: more than %d tensors\n", GMOD_MAX_TENSORS);
+            return -1;
+        }
+        int ndim = 0, f32 = 0;
+        long long shape[2] = { 1, 1 }, off[2] = { -1, -1 };
+        js_need(&j, '{');
+        if (!js_eat(&j, '}')) do {
+            const char *k; int kn = js_str(&j, &k);
+            js_need(&j, ':');
+            if (js_is(k, kn, "dtype")) {
+                const char *d; int dn = js_str(&j, &d);
+                f32 = js_is(d, dn, "F32");
+                if (!f32) dprintf("safetensors: %.*s is %.*s, only F32 is supported\n",
+                                  nlen, name, dn, d);
+            } else if (js_is(k, kn, "shape")) {
+                js_need(&j, '[');
+                if (!js_eat(&j, ']')) {
+                    do {
+                        long long v = js_int(&j);
+                        if (ndim < 2) shape[ndim] = v;
+                        ndim++;
+                    } while (!j.err && js_eat(&j, ','));
+                    js_need(&j, ']');
+                }
+            } else if (js_is(k, kn, "data_offsets")) {
+                js_need(&j, '[');
+                off[0] = js_int(&j);
+                js_need(&j, ',');
+                off[1] = js_int(&j);
+                js_need(&j, ']');
+            } else {
+                js_skip(&j);
+            }
+        } while (!j.err && js_eat(&j, ','));
+        js_need(&j, '}');
+        if (j.err) break;
+        if (!f32) return -1;
+        if (ndim > 2) {
+            dprintf("safetensors: %.*s has %d dims\n", nlen, name, ndim);
+            return -1;
+        }
+        if (ndim == 1) { shape[1] = shape[0]; shape[0] = 1; }
+        if (shape[0] < 0 || shape[1] < 0 || off[0] < 0 || off[1] < off[0] ||
+            (size_t)off[1] > data_len || off[1] - off[0] != shape[0] * shape[1] * 4) {
+            dprintf("safetensors: bad shape/offsets for %.*s\n", nlen, name);
+            return -1;
+        }
+        Tensor *t = &g->tensors[g->n_tensors];
+        t->name = name;
+        t->name_len = nlen;
+        t->rows = (int)shape[0];
+        t->cols = (int)shape[1];
+        t->wt = !js_is(name, nlen, "wte.weight");
+        begin[g->n_tensors++] = off[0];
+    } while (!j.err && js_eat(&j, ','));
+    if (!j.err) js_need(&j, '}');
+    if (j.err) {
+        dprintf("safetensors: bad header near byte %d\n", (int)(j.p - (const char *)p));
+        return -1;
+    }
+
+    /* Slide the data down onto a 4-byte boundary. This only overwrites the
+       last 1-3 bytes of the header (its closing braces), already parsed. */
+    unsigned mis = (unsigned)((uintptr_t)(p + data_off) & 3u);
+    if (mis) {
+        __builtin_memmove(p + data_off - mis, p + data_off, data_len);
+        data_off -= mis;
+    }
+    for (int i = 0; i < g->n_tensors; i++)
+        g->tensors[i].data = (float *)(p + data_off + begin[i]);
+
+    /* Config not in __metadata__: take it from the shapes. */
+    Tensor *wte = gmod_find(g, "wte.weight", 10);
+    if (wte) {
+        if (!g->vocab_size) g->vocab_size = wte->rows;
+        if (!g->n_embd) g->n_embd = wte->cols;
+    }
+    if (!g->n_layer) {
+        for (int i = 0; i < g->n_tensors; i++) {
+            const char *n = g->tensors[i].name;
+            int nl = g->tensors[i].name_len, l = 0, k = 7;
+            if (nl <= 7 || !js_is(n, 7, "blocks.")) continue;
+            while (k < nl && n[k] >= '0' && n[k] <= '9') l = l * 10 + (n[k++] - '0');
+            if (l + 1 > g->n_layer) g->n_layer = l + 1;
+        }
+    }
+    if (!g->n_head) {
+        g->n_head = 4;
+        dprintf("safetensors: no n_head in __metadata__, using %d\n", g->n_head);
+    }
+    if (!g->block_size) g->block_size = 512;
+    return 0;
+}
+
+/* Logical (in, out) size of a linear weight, whatever its stored layout. */
+static int lin_in(const Tensor *t)  { return t->wt ? t->cols : t->rows; }
+static int lin_out(const Tensor *t) { return t->wt ? t->rows : t->cols; }
+
+static int need_lin(Gmod *g, const char *nm, int in, int out) {
+    Tensor *t = wget(g, nm);
+    if (!t) { dprintf("run_model: missing %s\n", nm); return -1; }
+    if (lin_in(t) != in || lin_out(t) != out) {
+        dprintf("run_model: %s is %dx%d, want in=%d out=%d\n", nm, t->rows, t->cols, in, out);
+        return -1;
+    }
+    return 0;
+}
+
+/* Check every weight the forward pass uses, so a bad file fails here
+   instead of faulting mid-inference. */
+static int model_check(Gmod *g) {
+    int C = g->n_embd, V = g->vocab_size;
+    if (g->n_layer <= 0 || C <= 0 || g->n_head <= 0 || C % g->n_head ||
+        V <= 0 || V > 256 || g->block_size <= 0) {
+        dprintf("run_model: bad config\n");
+        return -1;
+    }
+    Tensor *wte = wget(g, "wte.weight");
+    if (!wte || wte->rows != V || wte->cols != C) {
+        dprintf("run_model: wte.weight missing or not %dx%d\n", V, C);
+        return -1;
+    }
+    char nm[128];
+    for (int l = 0; l < g->n_layer; l++) {
+        wname(nm, sizeof(nm), l, ".attn.c_attn.weight");
+        if (need_lin(g, nm, C, 3 * C)) return -1;
+        wname(nm, sizeof(nm), l, ".attn.c_proj.weight");
+        if (need_lin(g, nm, C, C)) return -1;
+        wname(nm, sizeof(nm), l, ".mlp.c_fc.weight");
+        if (need_lin(g, nm, C, 4 * C)) return -1;
+        wname(nm, sizeof(nm), l, ".mlp.c_proj.weight");
+        if (need_lin(g, nm, 4 * C, C)) return -1;
+    }
+    return need_lin(g, "lm_head.weight", C, V);
+}
+
 /* ---- scratch memory (bump allocator, no malloc) ---- */
 
+/* One forward pass over T tokens needs about T * 19.7 KB + 8 * T^2 bytes:
+   2.6 MB at the longest window run_model makes (prompt + MAX_NEW). */
 #ifdef QEMU
-#define RM_SCRATCH_SIZE (2 * 1024 * 1024)
+#define RM_SCRATCH_SIZE (4 * 1024 * 1024)
 #else
 #define RM_SCRATCH_SIZE (6 * 1024 * 1024)
 #endif
@@ -211,6 +487,27 @@ static void rm_mat_mul(const Mat *A, const Mat *B, Mat *C) {
             float sum = 0.0f;
             for (int p = 0; p < k; p++) sum += A->data[i * k + p] * B->data[p * n + j];
             C->data[i * n + j] = sum;
+        }
+    }
+}
+
+/* C (m x out) = A (m x in) @ W, W given in either stored layout. */
+static void rm_linear(const Mat *A, const Tensor *W, Mat *C) {
+    if (!W->wt) {
+        Mat B;
+        B.data = W->data; B.rows = W->rows; B.cols = W->cols;
+        rm_mat_mul(A, &B, C);
+        return;
+    }
+    /* W is (out x in): every output is a dot product of two contiguous rows. */
+    int m = A->rows, k = W->cols, n = W->rows;
+    for (int i = 0; i < m; i++) {
+        const float *a = A->data + (size_t)i * k;
+        for (int j = 0; j < n; j++) {
+            const float *w = W->data + (size_t)j * k;
+            float sum = 0.0f;
+            for (int p = 0; p < k; p++) sum += a[p] * w[p];
+            C->data[(size_t)i * n + j] = sum;
         }
     }
 }
@@ -333,11 +630,7 @@ static void model_attn(Fwd *f, Gmod *g, int layer, int T, int C, int H, int D,
     Tensor *cProj = wget(g, nm);
     if (!cAttn || !cProj) return;
 
-    Mat cAttn_mat;
-    cAttn_mat.data = cAttn->data;
-    cAttn_mat.rows = cAttn->rows;
-    cAttn_mat.cols = cAttn->cols;
-    rm_mat_mul(inp, &cAttn_mat, f->qkv);
+    rm_linear(inp, cAttn, f->qkv);
 
     /* qR = rope(q), kR = rope(k); v read from qkv v-slice per head */
     for (int t = 0; t < T; t++) {
@@ -383,11 +676,7 @@ static void model_attn(Fwd *f, Gmod *g, int layer, int T, int C, int H, int D,
             __builtin_memcpy(output->data + t * C + h * D, f->outH->data + t * D, (size_t)D * 4u);
     }
 
-    Mat cProj_mat;
-    cProj_mat.data = cProj->data;
-    cProj_mat.rows = cProj->rows;
-    cProj_mat.cols = cProj->cols;
-    rm_mat_mul(output, &cProj_mat, f->x3);
+    rm_linear(output, cProj, f->x3);
     __builtin_memcpy(output->data, f->x3->data, (size_t)T * C * 4u);
 }
 
@@ -402,12 +691,8 @@ static void model_mlp(Fwd *f, Gmod *g, int layer, int T, int C,
     if (!cFc || !cProj) return;
     int fourC = C * 4;
 
-    Mat cFc_mat, cProj_mat;
-    cFc_mat.data = cFc->data; cFc_mat.rows = cFc->rows; cFc_mat.cols = cFc->cols;
-    cProj_mat.data = cProj->data; cProj_mat.rows = cProj->rows; cProj_mat.cols = cProj->cols;
-
     Mat h_mat; h_mat.data = f->h->data; h_mat.rows = T; h_mat.cols = fourC;
-    rm_mat_mul(inp, &cFc_mat, &h_mat);
+    rm_linear(inp, cFc, &h_mat);
 
     for (int i = 0; i < T * fourC; i++) {
         float val = f->h->data[i];
@@ -415,7 +700,7 @@ static void model_mlp(Fwd *f, Gmod *g, int layer, int T, int C,
         f->h->data[i] = val * val;
     }
 
-    rm_mat_mul(&h_mat, &cProj_mat, output);
+    rm_linear(&h_mat, cProj, output);
 }
 
 /* Transformer block: x -> x + attn(norm(x)) + mlp(norm(x)). Result in f->x. */
@@ -441,12 +726,7 @@ static int model_forward(Fwd *f, Gmod *g, const int *idx, int T) {
     rm_mat_rmsnorm(f->x, 1e-5f, f->rn);
     __builtin_memcpy(f->x->data, f->rn->data, (size_t)T * C * 4u);
 
-    Tensor *lmHead = wget(g, "lm_head.weight");  /* (C x vocab) after export transpose */
-    Mat lm_mat;
-    lm_mat.data = lmHead->data;
-    lm_mat.rows = lmHead->rows;
-    lm_mat.cols = lmHead->cols;
-    rm_mat_mul(f->x, &lm_mat, f->logits);
+    rm_linear(f->x, wget(g, "lm_head.weight"), f->logits);
 
     /* Logit cap: 15 * tanh(logits / 15), in place */
     for (int i = 0; i < T * vocab; i++)
@@ -479,6 +759,7 @@ static int model_sample(const float *logits, int V, float temperature, unsigned 
 /* ---- public API ---- */
 
 #define MAX_NEW 120
+#define MAX_PROMPT 64
 #define TEMPERATURE 1.0f
 #define SEED 123u
 
@@ -488,19 +769,29 @@ static void print_str(const char *s) {
 
 void run_model_from_buf(const void *model_data, unsigned long model_len,
                         const char *prompt) {
-    Gmod g;
-    if (gmod_parse(&g, model_data, model_len) != 0) {
-        print_str("run_model: parse FAIL\n");
+    static Gmod g;   /* ~1.5 KB: keep it off the thread stack */
+    const char *fmt;
+    int rc;
+    if (model_len >= 4 && rd32(model_data) == (int32_t)GMOD_MAGIC) {
+        fmt = "GMOD";
+        rc = gmod_parse(&g, model_data, model_len);
+    } else {
+        fmt = "safetensors";
+        rc = st_parse(&g, (void *)model_data, model_len);
+    }
+    if (rc == 0) rc = model_check(&g);
+    if (rc != 0) {
+        dprintf("run_model: %s parse FAIL\n", fmt);
         return;
     }
-    dprintf("run_model: n_layer=%d n_head=%d n_embd=%d vocab=%d block=%d n_tensors=%d\n",
-            g.n_layer, g.n_head, g.n_embd, g.vocab_size, g.block_size, g.n_tensors);
+    dprintf("run_model: %s n_layer=%d n_head=%d n_embd=%d vocab=%d block=%d n_tensors=%d\n",
+            fmt, g.n_layer, g.n_head, g.n_embd, g.vocab_size, g.block_size, g.n_tensors);
 
     const char *p = prompt && *prompt ? prompt : "hello";
     size_t plen = __builtin_strlen(p);
-    int cap = (int)plen + MAX_NEW + 1;
-    int *generated = rm_scratch_alloc((unsigned)cap * sizeof(int));
-    if (!generated) { print_str("run_model: alloc FAIL\n"); return; }
+    /* Not in scratch: every forward pass resets and clears scratch. */
+    static int generated[MAX_PROMPT + MAX_NEW];
+    if (plen > MAX_PROMPT) plen = MAX_PROMPT;
     int n = 0;
     for (size_t i = 0; i < plen; i++) generated[n++] = (unsigned char)p[i];
 
