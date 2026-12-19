@@ -112,6 +112,22 @@ void zip_init(char *zipstart, jint ziplen)
 	current = 0;
 }
 
+/* The number of files whose names end with suffix, such as ".jll" */
+int zip_count_suffix(const char *suffix)
+{
+	zipentry entry;
+	int n = 0;
+	int slen = strlen(suffix);
+	zip_reset();
+	while (zip_next_entry(&entry) != -1) {
+		int len = strlen(entry.filename);
+		if (len >= slen && strcmp(entry.filename + len - slen, suffix) == 0)
+			n++;
+	}
+	zip_reset();
+	return n;
+}
+
 int zip_next_entry(zipentry * entry)
 {
 	jint signature, filename_length, cextra_length, comment_length, local_header_offset, filestart;

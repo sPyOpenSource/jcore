@@ -30,6 +30,10 @@ int read_line(int port, char *msg, int msg_size);
 void ser_enable_break(void);
 void ser_getdata(int port, char *ptr, u4_t size);
 void ser_putchar(int port, int ch);
+/* a line drawn again in place, such as a progress bar (see serialdbg.c) */
+void progress_begin(void);
+void progress_end(void);
+void progress_close(void);
 u4_t bootlog_start(void);
 u4_t bootlog_end(void);
 int bootlog_at(u4_t pos);

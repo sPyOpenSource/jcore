@@ -35,7 +35,7 @@ ObjectDesc *vmclass_newInstance(ObjectDesc * self)
 	ClassDesc *cl = cla->classDesc;
 	ObjectDesc *obj = allocObjectInDomain(sourceDomain, cl);
 	executeSpecial(sourceDomain, cl->name, "<init>", "()V", obj, NULL, 0);
-	printf("newInstance %s -> %p\n", cl->name, obj);
+	bprintf("newInstance %s -> %p\n", cl->name, obj);
 	return obj;
 }
 
@@ -50,7 +50,7 @@ ObjectDesc *vmclass_getMethods(ObjectDesc * self)
 	for (i = 0; i < cl->numberOfMethods; i++) {
 		obj->data[i] = method2Obj(&(cl->methods[i]));
 	}
-	printf("getmethods %s -> %p\n", cl->name, obj);
+	bprintf("getmethods %s -> %p\n", cl->name, obj);
 	return obj;
 }
 

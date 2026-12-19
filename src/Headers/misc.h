@@ -21,6 +21,13 @@ int dprintf(const char *fmt, ...);
 #else
 #define dprintf printf
 #endif
+
+/* Details of the start and of the kernel's inner workings: printed only with -DVERBOSE_BOOT */
+#ifdef VERBOSE_BOOT
+#define bprintf printf
+#else
+#define bprintf(args...) do { } while (0)
+#endif
 static inline unsigned getEFlags()
 {
 	unsigned eflags;

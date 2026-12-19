@@ -173,7 +173,7 @@ void setTimer()
 
 #define HZ 1193182
 	int value = HZ / TIMER_HZ;
-	printf("SETTING TIMER\n\n");
+	bprintf("SETTING TIMER\n\n");
 	outb(0x43, 0x30 | 0x04);	/* set mode: 16bit and mode rategen */
 	outb(0x40, value & 0xff);	/* set first counter */
 	outb(0x40, (value >> 8) & 0xff);	/* set first counter */

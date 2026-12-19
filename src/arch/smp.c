@@ -47,7 +47,7 @@ int _smp_call_function(int dest, int (*func) (void *info), void *info, int wait,
 	struct call_data_struct data;
 	int cpus;
 
-	printf("CPU%d: smp_call_function called\n", get_processor_id());
+	bprintf("CPU%d: smp_call_function called\n", get_processor_id());
 
 	if (dest == APIC_DEST_ALLINC)
 		cpus = num_processors_online;
@@ -129,7 +129,7 @@ int smp_call_function(int dest, int (*func) (void *info), void *info, int wait, 
 	struct call_data_struct data;
 	int cpus;
 	static spinlock_t lock = SPIN_LOCK_UNLOCKED;
-	printf("CPU%d: smp_call_function called\n", get_processor_id());
+	bprintf("CPU%d: smp_call_function called\n", get_processor_id());
 
 	if (dest == APIC_DEST_ALLINC)
 		cpus = num_processors_online;

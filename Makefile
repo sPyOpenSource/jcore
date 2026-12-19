@@ -227,5 +227,9 @@ print:
 p2:
 		($(UNIFDEF) -UDEBUG -UPROFILE $$i > .print/$$i  ;
 
-.PHONY : clean
+# build the kernel if needed, then pack it and start it in qemu (see run.sh)
+run: jxcore
+	sh ./run.sh
+
+.PHONY : clean run
 # DO NOT DELETE

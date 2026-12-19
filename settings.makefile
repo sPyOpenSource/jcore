@@ -62,7 +62,7 @@ DEFINES += -DVISIBLE_PORTALS  # scheduler is informed about portal activities
 
 # gc settings ###########################################################
 #DEFINES += -DVERBOSE_GC
-DEFINES += -DNOTICE_GC
+#DEFINES += -DNOTICE_GC
 DEFINES += -DGC_USE_NEW
 DEFINES += -DGC_NEW_IMPL
 #DEFINES += -DGC_COMPACTING_IMPL

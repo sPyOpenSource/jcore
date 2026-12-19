@@ -170,7 +170,12 @@ void smp_init(void);
 #define SMP_DEBUG_STATE 1
 #define SMP_DEBUG_NO    0
 
+/* The MP table and IO-APIC details only with -DVERBOSE_BOOT; problems always */
+#ifdef VERBOSE_BOOT
 #define SMP_DEBUG_LEVEL 2
+#else
+#define SMP_DEBUG_LEVEL 1
+#endif
 
 #if(SMP_DEBUG_LEVEL == SMP_DEBUG_NO)
 #define smp_debug_printf(args...)

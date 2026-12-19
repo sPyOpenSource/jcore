@@ -12,8 +12,9 @@
 
 #define VERBOSE_UNCAUGHT_EXCEPTION 1
 //#define VERBOSE_EXCEPTION 1   /* verbose scanning of exception table */
-#define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
-#define VERBOSE_STACKTRACE 1  /* always print stack trace */
+//#define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
+//#define VERBOSE_STACKTRACE 1  /* always print stack trace */
+//#define VERBOSE_EXCEPTION_REGISTERS 1 /* print the registers of every exception */
 
 static void uncaught_exception(ObjectDesc * self) __attribute__ ((noreturn));
 
@@ -144,6 +145,7 @@ void exceptionHandlerMsg(jint * p, char *msg)
 {
 	u4_t *base;
 	ObjectDesc *self = NULL;
+#ifdef VERBOSE_EXCEPTION_REGISTERS
 	u4_t eax, ebx, ecx, edx, esi, edi, ebp, esp;
 
 	/* Capture CPU registers for post-mortem debugging of null pointer / general protection faults */
@@ -164,8 +166,7 @@ void exceptionHandlerMsg(jint * p, char *msg)
 	printf("\n[EXCEPTION DEBUG] msg=%s eax=%p ebx=%p ecx=%p edx=%p esi=%p edi=%p ebp=%p esp=%p\n",
 	       msg, (void *)eax, (void *)ebx, (void *)ecx, (void *)edx,
 	       (void *)esi, (void *)edi, (void *)ebp, (void *)esp);
-
-printf(msg);
+#endif
 #ifdef VERBOSE_STACKTRACE
 	printf("\n\nMESSAGE: %s\n\n", msg);
 #endif

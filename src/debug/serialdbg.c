@@ -352,8 +352,41 @@ int bootlog_at(u4_t pos)
 	return bootlog[pos % BOOTLOG_SIZE] & 0xff;
 }
 
+/*
+ * A progress line (the loading bar of load.c): drawn again in place with a carriage return,
+ * on the screen and the serial line but not in the boot log. Any other output first ends it
+ * with a newline, so that it does not run into the bar.
+ */
+static int progress_open = 0;
+static int progress_drawing = 0;
+
+void progress_begin(void)
+{
+	progress_drawing = 1;
+	ser_putchar(debug_port, '\r');
+}
+
+void progress_end(void)
+{
+	progress_drawing = 0;
+	progress_open = 1;
+}
+
+void progress_close(void)
+{
+	if (progress_open) {
+		progress_open = 0;
+		progress_drawing = 1;
+		ser_putchar(debug_port, '\n');
+		progress_drawing = 0;
+	}
+}
+
 void ser_putchar(int port, int ch)
 {
+	if (progress_open && !progress_drawing && port == debug_port)
+		progress_close();
+
 #ifdef CHECK_SERIAL
 	static int less_checks;
 	if ((less_checks++ % 20) == 0)
@@ -373,7 +406,8 @@ void ser_putchar(int port, int ch)
 	/* mirror the very same stream on the VGA text screen and in the boot log */
 	if (port == debug_port) {
 		vga_putc(ch);
-		bootlog_putc(ch);
+		if (!progress_drawing)
+			bootlog_putc(ch);
 	}
 
 	/* Wait for the transmit buffer to become available.  */

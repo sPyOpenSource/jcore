@@ -302,7 +302,7 @@ void thread_profile_irq(u4_t eip)
 
 void threads_profile_init()
 {
-	printf("init threads system - profiler part\n");
+	bprintf("init threads system - profiler part\n");
 
 #ifdef PROFILE_EVENT_THREADSWITCH
 	event_threadswitch = createNewEvent("THREADSWITCH");

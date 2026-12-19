@@ -730,7 +730,7 @@ void save_timer(struct irqcontext_timer *sc)
 
 void threads_init()
 {
-	printf("init threads system\n");
+	bprintf("init threads system\n");
 
 	threads_profile_init();
 
@@ -746,7 +746,7 @@ void threads_init()
 #ifndef KERNEL
 	threads_emulation_init();
 #endif
-	printf("init threads system completed\n");
+	bprintf("init threads system completed\n");
 }
 
 #ifdef SMP

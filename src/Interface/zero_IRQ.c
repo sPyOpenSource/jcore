@@ -143,7 +143,7 @@ void irq_installFirstLevelHandler(ObjectDesc * self, int irq, ObjectDesc * handl
 	ithreads[cpu_id][irq] = createThread(sourceDomain, start_irq_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
 	ithreads[cpu_id][irq]->isInterruptHandlerThread = 1;
 	setThreadName(ithreads[cpu_id][irq], irqThreadName[irq % 16], NULL);
-	printf("  Thread   %p   stack=%p, stackTop=%p\n", ithreads[cpu_id][irq], ithreads[cpu_id][irq]->stack,
+	bprintf("  Thread   %p   stack=%p, stackTop=%p\n", ithreads[cpu_id][irq], ithreads[cpu_id][irq]->stack,
 	       ithreads[cpu_id][irq]->stackTop);
 
       finish:

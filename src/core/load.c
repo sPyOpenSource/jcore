@@ -1399,6 +1399,54 @@ char *testCheckSumAndVersion(char *filename, char *codefile, int size)
 	return codefilepos;
 }
 
+/*
+ * The loading progress bar: one line on the screen, drawn again while the classes of a
+ * library are read, with the number of libraries loaded out of the jll files in the boot image.
+ * Each library loads the libraries it needs before its own classes, so the bars do not nest.
+ */
+#define LOADBAR_CELLS 20
+static int loadbar_total = -1;	/* jll files in the boot image */
+static int loadbar_loaded = 0;	/* libraries loaded */
+static int loadbar_cells = -1;	/* cells filled in the line on the screen */
+
+int zip_count_suffix(const char *suffix);
+
+static void loadbar_draw(const char *name, jint part, jint whole)
+{
+	int cells = whole > 0 ? part * LOADBAR_CELLS / whole : LOADBAR_CELLS;
+	int i;
+	if (cells == loadbar_cells)
+		return;		/* only when it changes: the serial line is slow */
+	loadbar_cells = cells;
+	progress_begin();
+	printf("Loading %-22s [", name);
+	for (i = 0; i < LOADBAR_CELLS; i++)
+		printf(i < cells ? "#" : "-");
+	printf("] %3d%%", cells * 100 / LOADBAR_CELLS);
+	if (loadbar_total > 0)
+		printf("  (%d/%d)", loadbar_loaded + (cells == LOADBAR_CELLS ? 1 : 0), loadbar_total);
+	printf("   ");
+	progress_end();
+}
+
+static void loadbar_start(const char *name)
+{
+#ifdef READFROMZIP
+	if (loadbar_total < 0)
+		loadbar_total = zip_count_suffix(".jll");
+#endif
+	loadbar_cells = -1;
+	loadbar_draw(name, 0, 1);
+}
+
+static void loadbar_finish(const char *name)
+{
+	loadbar_draw(name, 1, 1);
+	loadbar_loaded++;
+	if (loadbar_loaded == loadbar_total)
+		progress_close();	/* all of them: keep the last line */
+}
+
 SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory * tmp_mem)
 {
 	jint i, j, k, m;
@@ -1552,6 +1600,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	   load classes
 	 */
 	readInt(totalNumberOfClasses);
+	loadbar_start(filename);
 	lib->numberOfClasses = 0;
 	lib->allClasses = malloc_classdescs(domain, totalNumberOfClasses);
 	memset(lib->allClasses, 0, sizeof(ClassDesc) * totalNumberOfClasses);
@@ -2041,6 +2090,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 
 		}
 		lib->numberOfClasses++;
+		loadbar_draw(filename, lib->numberOfClasses, totalNumberOfClasses);
 	}
 
 	/* read code */
@@ -2077,6 +2127,8 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 
 	lib->next = sharedLibs;
 	sharedLibs = lib;
+
+	loadbar_finish(filename);
 
 	RESTORE_IRQ;
 

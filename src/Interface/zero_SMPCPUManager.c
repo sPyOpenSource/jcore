@@ -75,7 +75,7 @@ void SMPcpuManager_register_LLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, 
 		if (new_sched == CpuInfo[i]->LowLevel.SchedObj)
 			sys_panic("SMPCPUManager::register_LLScheduler: this Scheduler is already installed (on CPU %d)\n", i);
 
-	printf("SMPCPUManager:register_LLScheduler: in Domain %s\n", curdom()->domainName);
+	bprintf("SMPCPUManager:register_LLScheduler: in Domain %s\n", curdom()->domainName);
 	_SMPcpuManager_register_Scheduler(cpu_id, curdom(), new_sched, LLSched_register);
 #else
 	printf("SMPCPUManager::register_LLScheduler: JAVASCHEDULER not defined\n");
@@ -183,7 +183,7 @@ static void _SMPcpuManager_register_Scheduler(int cpu_id, DomainDesc * domain, O
 	}
 	Sched_register(domain, new_sched);
 
-	printf("Scheduler for CPU %d registered\n", cpu_id);
+	bprintf("Scheduler for CPU %d registered\n", cpu_id);
 	return;
 }
 

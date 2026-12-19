@@ -133,7 +133,7 @@ void registerPortal(DomainDesc * domain, ObjectDesc * portalObject, char *name)
 
 void naming_registerPortal(ObjectDesc * self, Proxy * proxy, ObjectDesc * nameStr)
 {
-	printf("registerPortal");
+	bprintf("registerPortal");
 	//console(10, "copy");
 	char name[128];
 	u4_t quota = 1000;
@@ -144,7 +144,7 @@ void naming_registerPortal(ObjectDesc * self, Proxy * proxy, ObjectDesc * nameSt
 	   ASSERTDEP(dep);
 	 */
 	stringToChar(nameStr, name, sizeof(name));
-	printf("registerPortal %s\n", name);
+	bprintf("registerPortal %s\n", name);
 #ifdef COPY_TO_DOMAINZERO
 	registerPortal(NULL, proxy, name);
 #else
