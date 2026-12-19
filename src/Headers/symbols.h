@@ -43,27 +43,27 @@ struct symbols_s {
 #define FKTSIZE_ackIRQ 0x00000034
 #define FKTADDR_ackIRQ 0x00241fc0
 #define FKTSIZE_acpi_checksum_ok 0x0000004b
-#define FKTADDR_acpi_checksum_ok 0x002461a0
+#define FKTADDR_acpi_checksum_ok 0x002461b0
 #define FKTSIZE_acpi_find_madt 0x0000012a
-#define FKTADDR_acpi_find_madt 0x00245f80
+#define FKTADDR_acpi_find_madt 0x00245f90
 #define FKTSIZE_acpi_find_madt_from_rsdp 0x00000031
-#define FKTADDR_acpi_find_madt_from_rsdp 0x002462b0
+#define FKTADDR_acpi_find_madt_from_rsdp 0x002462c0
 #define FKTSIZE_acpi_find_madt_from_xsdt 0x00000031
-#define FKTADDR_acpi_find_madt_from_xsdt 0x00246270
+#define FKTADDR_acpi_find_madt_from_xsdt 0x00246280
 #define FKTSIZE_acpi_find_rsdp 0x000000ec
-#define FKTADDR_acpi_find_rsdp 0x002460b0
+#define FKTADDR_acpi_find_rsdp 0x002460c0
 #define FKTSIZE_acpi_find_table_from_rsdp 0x0000022f
-#define FKTADDR_acpi_find_table_from_rsdp 0x00246400
+#define FKTADDR_acpi_find_table_from_rsdp 0x00246410
 #define FKTSIZE_acpi_find_table_from_xsdt 0x00000107
-#define FKTADDR_acpi_find_table_from_xsdt 0x002462f0
+#define FKTADDR_acpi_find_table_from_xsdt 0x00246300
 #define FKTSIZE_acpi_rsdp_valid 0x00000078
-#define FKTADDR_acpi_rsdp_valid 0x002461f0
+#define FKTADDR_acpi_rsdp_valid 0x00246200
 #define FKTSIZE_add_to_history 0x00000089
-#define FKTADDR_add_to_history 0x00247870
+#define FKTADDR_add_to_history 0x00247880
 #define FKTSIZE_addHashKey 0x00000066
 #define FKTADDR_addHashKey 0x00201e60
 #define FKTSIZE_addrCoreSymbol 0x00000096
-#define FKTADDR_addrCoreSymbol 0x002496e0
+#define FKTADDR_addrCoreSymbol 0x002496f0
 #define FKTSIZE_addToRefTable 0x00000092
 #define FKTADDR_addToRefTable 0x00211050
 #define FKTSIZE_addVesaMode 0x0000013a
@@ -143,7 +143,7 @@ struct symbols_s {
 #define FKTSIZE_atol 0x0000005c
 #define FKTADDR_atol 0x002404b0
 #define FKTSIZE_atomic_inc 0x00000011
-#define FKTADDR_atomic_inc 0x00247190
+#define FKTADDR_atomic_inc 0x002471a0
 #define FKTSIZE_atomicfn_init 0x0000008d
 #define FKTADDR_atomicfn_init 0x00217320
 #define FKTSIZE_atomicvariable_activateListMode 0x00000012
@@ -175,13 +175,13 @@ struct symbols_s {
 #define FKTSIZE_bootfs_lookup 0x00000038
 #define FKTADDR_bootfs_lookup 0x00229c60
 #define FKTSIZE_bootlog_at 0x0000002a
-#define FKTADDR_bootlog_at 0x00248380
+#define FKTADDR_bootlog_at 0x00248390
 #define FKTSIZE_bootlog_end 0x00000017
-#define FKTADDR_bootlog_end 0x00248320
+#define FKTADDR_bootlog_end 0x00248330
 #define FKTSIZE_bootlog_putc 0x0000004d
-#define FKTADDR_bootlog_putc 0x002486e0
+#define FKTADDR_bootlog_putc 0x002486f0
 #define FKTSIZE_bootlog_start 0x00000040
-#define FKTADDR_bootlog_start 0x00248340
+#define FKTADDR_bootlog_start 0x00248350
 #define FKTSIZE_breakpoint_ex 0x000000a2
 #define FKTADDR_breakpoint_ex 0x00242460
 #define FKTSIZE_breakpoint_exception 0x00000016
@@ -189,7 +189,7 @@ struct symbols_s {
 #define FKTSIZE_calibrate_APIC_clock 0x000001af
 #define FKTADDR_calibrate_APIC_clock 0x002438a0
 #define FKTSIZE_call_function_ipi_handler 0x000000c6
-#define FKTADDR_call_function_ipi_handler 0x002470c0
+#define FKTADDR_call_function_ipi_handler 0x002470d0
 #define FKTSIZE_call_java 0x00000027
 #define FKTADDR_call_java 0x00200728
 #define FKTSIZE_call_JAVA_method0 0x00000318
@@ -231,9 +231,9 @@ struct symbols_s {
 #define FKTSIZE_check_runq 0x00000086
 #define FKTADDR_check_runq 0x0021ab40
 #define FKTSIZE_check_serial 0x00000049
-#define FKTADDR_check_serial 0x00247df0
+#define FKTADDR_check_serial 0x00247e00
 #define FKTSIZE_check_serial_timer 0x0000006a
-#define FKTADDR_check_serial_timer 0x00247d80
+#define FKTADDR_check_serial_timer 0x00247d90
 #define FKTSIZE_check_servicequeue 0x00000187
 #define FKTADDR_check_servicequeue 0x0020f7c0
 #define FKTSIZE_check_thread_position 0x0000023a
@@ -293,7 +293,7 @@ struct symbols_s {
 #define FKTSIZE_console 0x000000a2
 #define FKTADDR_console 0x0023eb90
 #define FKTSIZE_construct_default_mpct 0x00000220
-#define FKTADDR_construct_default_mpct 0x002455b0
+#define FKTADDR_construct_default_mpct 0x002455c0
 #define FKTSIZE_continue_Thread_to_pos 0x00000241
 #define FKTADDR_continue_Thread_to_pos 0x00223740
 #define FKTSIZE_copy_array 0x00000204
@@ -337,7 +337,7 @@ struct symbols_s {
 #define FKTSIZE_CPUDesc2ObjectDesc 0x0000000e
 #define FKTADDR_CPUDesc2ObjectDesc 0x0021dfc0
 #define FKTSIZE_cpuid 0x00000109
-#define FKTADDR_cpuid 0x002472d0
+#define FKTADDR_cpuid 0x002472e0
 #define FKTSIZE_cpuManager_allowScheduling 0x00000008
 #define FKTADDR_cpuManager_allowScheduling 0x0022c080
 #define FKTSIZE_cpuManager_assertInterruptEnabled 0x0000005c
@@ -493,7 +493,7 @@ struct symbols_s {
 #define FKTSIZE_curthrP 0x00000037
 #define FKTADDR_curthrP 0x0020a340
 #define FKTSIZE_dbg_print 0x0000004d
-#define FKTADDR_dbg_print 0x00248200
+#define FKTADDR_dbg_print 0x00248210
 #define FKTSIZE_debug_ex 0x00000224
 #define FKTADDR_debug_ex 0x00242510
 #define FKTSIZE_debug_exception 0x00000016
@@ -553,7 +553,7 @@ struct symbols_s {
 #define FKTSIZE_disableIRQ 0x0000004c
 #define FKTADDR_disableIRQ 0x00242060
 #define FKTSIZE_do_boot_cpu 0x000003a5
-#define FKTADDR_do_boot_cpu 0x002469d0
+#define FKTADDR_do_boot_cpu 0x002469e0
 #define FKTSIZE_doAllocMultiArray 0x00000172
 #define FKTADDR_doAllocMultiArray 0x0021e270
 #define FKTSIZE_domain_clearTCBflag 0x00000008
@@ -623,9 +623,9 @@ struct symbols_s {
 #define FKTSIZE_dprintf 0x0000004e
 #define FKTADDR_dprintf 0x0020bbc0
 #define FKTSIZE_draw_cell 0x0000018b
-#define FKTADDR_draw_cell 0x00249400
+#define FKTADDR_draw_cell 0x00249410
 #define FKTSIZE_draw_changes 0x000000ab
-#define FKTADDR_draw_changes 0x00249040
+#define FKTADDR_draw_changes 0x00249050
 #define FKTSIZE_dtostr 0x00000090
 #define FKTADDR_dtostr 0x0020bb30
 #define FKTSIZE_dummy_entry_point 0x0000001f
@@ -675,7 +675,7 @@ struct symbols_s {
 #define FKTSIZE_dzmemory_split3 0x00000280
 #define FKTADDR_dzmemory_split3 0x00232be0
 #define FKTSIZE_eip_in_last_stackframe 0x0000009b
-#define FKTADDR_eip_in_last_stackframe 0x00249870
+#define FKTADDR_eip_in_last_stackframe 0x00249880
 #define FKTSIZE_enable_APIC_clock 0x0000004f
 #define FKTADDR_enable_APIC_clock 0x00243800
 #define FKTSIZE_enable_cache 0x00000015
@@ -715,13 +715,13 @@ struct symbols_s {
 #define FKTSIZE_exit 0x0000006d
 #define FKTADDR_exit 0x00240180
 #define FKTSIZE_fbcon_hide 0x0000001b
-#define FKTADDR_fbcon_hide 0x002490f0
+#define FKTADDR_fbcon_hide 0x00249100
 #define FKTSIZE_fbcon_init 0x000001e2
-#define FKTADDR_fbcon_init 0x00248d60
+#define FKTADDR_fbcon_init 0x00248d70
 #define FKTSIZE_fbcon_putc 0x00000124
-#define FKTADDR_fbcon_putc 0x00249110
+#define FKTADDR_fbcon_putc 0x00249120
 #define FKTSIZE_fbcon_show 0x000000e3
-#define FKTADDR_fbcon_show 0x00248f50
+#define FKTADDR_fbcon_show 0x00248f60
 #define FKTSIZE_fbemulation_checkEvent 0x0000000d
 #define FKTADDR_fbemulation_checkEvent 0x0022e8b0
 #define FKTSIZE_fbemulation_getBitsPerPixel 0x0000001a
@@ -779,7 +779,7 @@ struct symbols_s {
 #define FKTSIZE_findClassOrPrimitive 0x00000178
 #define FKTADDR_findClassOrPrimitive 0x00201590
 #define FKTSIZE_findCoreSymbol 0x000000a2
-#define FKTADDR_findCoreSymbol 0x00249590
+#define FKTADDR_findCoreSymbol 0x002495a0
 #define FKTSIZE_findDEPMethodIndex 0x00000185
 #define FKTADDR_findDEPMethodIndex 0x00208740
 #define FKTSIZE_findDomain 0x0000008f
@@ -1135,7 +1135,7 @@ struct symbols_s {
 #define FKTSIZE_gc_zero_panic 0x00000022
 #define FKTADDR_gc_zero_panic 0x0021b7d0
 #define FKTSIZE_get_8254_timer_count 0x0000005f
-#define FKTADDR_get_8254_timer_count 0x002471b0
+#define FKTADDR_get_8254_timer_count 0x002471c0
 #define FKTSIZE_get_dr6 0x00000012
 #define FKTADDR_get_dr6 0x00242740
 #define FKTSIZE_get_dr7 0x00000012
@@ -1145,7 +1145,7 @@ struct symbols_s {
 #define FKTSIZE_get_flagname 0x00000111
 #define FKTADDR_get_flagname 0x00222b20
 #define FKTSIZE_get_from_history 0x000000ab
-#define FKTADDR_get_from_history 0x00247900
+#define FKTADDR_get_from_history 0x00247910
 #define FKTSIZE_get_IDString 0x00000093
 #define FKTADDR_get_IDString 0x002393a0
 #define FKTSIZE_get_message 0x0000000d
@@ -1229,7 +1229,7 @@ struct symbols_s {
 #define FKTSIZE_IN_jxbytecpy 0x00000013
 #define FKTADDR_IN_jxbytecpy 0x00200424
 #define FKTSIZE_in_portalcall 0x00000053
-#define FKTADDR_in_portalcall 0x00249910
+#define FKTADDR_in_portalcall 0x00249920
 #define FKTSIZE_inb 0x00000019
 #define FKTADDR_inb 0x00240130
 #define FKTSIZE_init_atomicvariable_portal 0x00000065
@@ -1297,7 +1297,7 @@ struct symbols_s {
 #define FKTSIZE_init_scheduler_portal 0x0000004f
 #define FKTADDR_init_scheduler_portal 0x00236700
 #define FKTSIZE_init_serial 0x00000259
-#define FKTADDR_init_serial 0x002479d0
+#define FKTADDR_init_serial 0x002479e0
 #define FKTSIZE_init_smpcpumanager_portal 0x0000004f
 #define FKTADDR_init_smpcpumanager_portal 0x002370b0
 #define FKTSIZE_init_vmclass_portal 0x00000065
@@ -1409,7 +1409,7 @@ struct symbols_s {
 #define FKTSIZE_is_kernel_text 0x00000047
 #define FKTADDR_is_kernel_text 0x002147e0
 #define FKTSIZE_is_serial_event 0x00000048
-#define FKTADDR_is_serial_event 0x00247d30
+#define FKTADDR_is_serial_event 0x00247d40
 #define FKTSIZE_is_subclass_of 0x00000151
 #define FKTADDR_is_subclass_of 0x0020e2f0
 #define FKTSIZE_is_subinterface_of 0x00000174
@@ -1789,7 +1789,7 @@ struct symbols_s {
 #define FKTSIZE_monitor_print_threadinfo 0x0000004d
 #define FKTADDR_monitor_print_threadinfo 0x0023e3b0
 #define FKTSIZE_mpb_checksum 0x00000044
-#define FKTADDR_mpb_checksum 0x00245560
+#define FKTADDR_mpb_checksum 0x00245570
 #define FKTSIZE_multiboot_get_framebuffer 0x0000006e
 #define FKTADDR_multiboot_get_framebuffer 0x0023ef00
 #define FKTSIZE_multiboot_get_module 0x00000063
@@ -1923,15 +1923,15 @@ struct symbols_s {
 #define FKTSIZE_pcb_init 0x00000094
 #define FKTADDR_pcb_init 0x00209170
 #define FKTSIZE_pci_fixup_irq_lines 0x0000024d
-#define FKTADDR_pci_fixup_irq_lines 0x00247400
+#define FKTADDR_pci_fixup_irq_lines 0x00247410
 #define FKTSIZE_pci_inl 0x00000018
-#define FKTADDR_pci_inl 0x00247850
+#define FKTADDR_pci_inl 0x00247860
 #define FKTSIZE_pci_outl 0x00000014
-#define FKTADDR_pci_outl 0x00247830
+#define FKTADDR_pci_outl 0x00247840
 #define FKTSIZE_pci_read32 0x0000006d
-#define FKTADDR_pci_read32 0x002476f0
+#define FKTADDR_pci_read32 0x00247700
 #define FKTSIZE_pci_write8 0x000000cf
-#define FKTADDR_pci_write8 0x00247760
+#define FKTADDR_pci_write8 0x00247770
 #define FKTSIZE_percpu_gdt_load 0x000000fb
 #define FKTADDR_percpu_gdt_load 0x002415a0
 #define FKTSIZE_pic_disable_all 0x00000047
@@ -1941,7 +1941,7 @@ struct symbols_s {
 #define FKTSIZE_pic_init_rmode 0x00000107
 #define FKTADDR_pic_init_rmode 0x00242c40
 #define FKTSIZE_piix_present 0x0000009a
-#define FKTADDR_piix_present 0x00247650
+#define FKTADDR_piix_present 0x00247660
 #define FKTSIZE_pin_2_irq 0x000000d3
 #define FKTADDR_pin_2_irq 0x00244da0
 #define FKTSIZE_pinb 0x00000019
@@ -2017,7 +2017,7 @@ struct symbols_s {
 #define FKTSIZE_print_threadinfo 0x0000005f
 #define FKTADDR_print_threadinfo 0x002394e0
 #define FKTSIZE_printCoreSymbolInformation 0x000000e8
-#define FKTADDR_printCoreSymbolInformation 0x00249780
+#define FKTADDR_printCoreSymbolInformation 0x00249790
 #define FKTSIZE_printf 0x0000004e
 #define FKTADDR_printf 0x0023f3e0
 #define FKTSIZE_printfHex 0x0000006b
@@ -2047,7 +2047,7 @@ struct symbols_s {
 #define FKTSIZE_printTraceFromStoredCtx 0x00000085
 #define FKTADDR_printTraceFromStoredCtx 0x0023a7f0
 #define FKTSIZE_probe_serial 0x000000b9
-#define FKTADDR_probe_serial 0x00247c30
+#define FKTADDR_probe_serial 0x00247c40
 #define FKTSIZE_profiler_end_calibration 0x00000013
 #define FKTADDR_profiler_end_calibration 0x00236550
 #define FKTSIZE_profiler_getAverageCyclesOfMethod 0x00000010
@@ -2065,21 +2065,21 @@ struct symbols_s {
 #define FKTSIZE_profiler_stopSampling 0x00000008
 #define FKTADDR_profiler_stopSampling 0x002365d0
 #define FKTSIZE_progress_begin 0x00000039
-#define FKTADDR_progress_begin 0x002483b0
+#define FKTADDR_progress_begin 0x002483c0
 #define FKTSIZE_progress_close 0x0000005f
-#define FKTADDR_progress_close 0x00248420
+#define FKTADDR_progress_close 0x00248430
 #define FKTSIZE_progress_end 0x00000025
-#define FKTADDR_progress_end 0x002483f0
+#define FKTADDR_progress_end 0x00248400
 #define FKTSIZE_promote_returned_service 0x000002fc
 #define FKTADDR_promote_returned_service 0x00210c70
 #define FKTSIZE_ptr2ObjectDesc 0x00000011
 #define FKTADDR_ptr2ObjectDesc 0x0021ba50
 #define FKTSIZE_put_cell 0x000000b4
-#define FKTADDR_put_cell 0x00249240
+#define FKTADDR_put_cell 0x00249250
 #define FKTSIZE_putchar 0x00000031
-#define FKTADDR_putchar 0x002480b0
+#define FKTADDR_putchar 0x002480c0
 #define FKTSIZE_puts 0x00000031
-#define FKTADDR_puts 0x002481c0
+#define FKTADDR_puts 0x002481d0
 #define FKTSIZE_read 0x0000000a
 #define FKTADDR_read 0x0023efd0
 #define FKTSIZE_read_APIC_clock 0x00000056
@@ -2089,7 +2089,7 @@ struct symbols_s {
 #define FKTSIZE_read_codefile 0x00000078
 #define FKTADDR_read_codefile 0x00202e50
 #define FKTSIZE_read_line 0x0000025b
-#define FKTADDR_read_line 0x00248930
+#define FKTADDR_read_line 0x00248940
 #define FKTSIZE_readline 0x0000003b
 #define FKTADDR_readline 0x0023b810
 #define FKTSIZE_receive_dep 0x0000002d
@@ -2203,7 +2203,7 @@ struct symbols_s {
 #define FKTSIZE_scheduler_thread 0x0000001f
 #define FKTADDR_scheduler_thread 0x0021abf0
 #define FKTSIZE_scroll 0x000000f4
-#define FKTADDR_scroll 0x00249300
+#define FKTADDR_scroll 0x00249310
 #define FKTSIZE_send_binary 0x0000004d
 #define FKTADDR_send_binary 0x0023eb40
 #define FKTSIZE_send_IPI 0x00000078
@@ -2211,25 +2211,25 @@ struct symbols_s {
 #define FKTSIZE_send_name 0x0000007b
 #define FKTADDR_send_name 0x0023e740
 #define FKTSIZE_ser_breakpoint_ex 0x00000112
-#define FKTADDR_ser_breakpoint_ex 0x00247f90
+#define FKTADDR_ser_breakpoint_ex 0x00247fa0
 #define FKTSIZE_ser_dump 0x00000065
-#define FKTADDR_ser_dump 0x00248860
+#define FKTADDR_ser_dump 0x00248870
 #define FKTSIZE_ser_enable_break 0x00000141
-#define FKTADDR_ser_enable_break 0x00247e40
+#define FKTADDR_ser_enable_break 0x00247e50
 #define FKTSIZE_ser_getchar 0x000000d3
-#define FKTADDR_ser_getchar 0x00248b90
+#define FKTADDR_ser_getchar 0x00248ba0
 #define FKTSIZE_ser_getdata 0x00000054
-#define FKTADDR_ser_getdata 0x002488d0
+#define FKTADDR_ser_getdata 0x002488e0
 #define FKTSIZE_ser_putc 0x00000035
-#define FKTADDR_ser_putc 0x00248c70
+#define FKTADDR_ser_putc 0x00248c80
 #define FKTSIZE_ser_putchar 0x000000ce
-#define FKTADDR_ser_putchar 0x002480f0
+#define FKTADDR_ser_putchar 0x00248100
 #define FKTSIZE_ser_trygetchar 0x00000084
-#define FKTADDR_ser_trygetchar 0x002487d0
+#define FKTADDR_ser_trygetchar 0x002487e0
 #define FKTSIZE_ser_waitforchar 0x00000095
-#define FKTADDR_ser_waitforchar 0x00248730
+#define FKTADDR_ser_waitforchar 0x00248740
 #define FKTSIZE_serial_present 0x00000017
-#define FKTADDR_serial_present 0x002479b0
+#define FKTADDR_serial_present 0x002479c0
 #define FKTSIZE_service_decRefcount 0x00000069
 #define FKTADDR_service_decRefcount 0x002126d0
 #define FKTSIZE_service_incRefcount 0x00000056
@@ -2285,7 +2285,7 @@ struct symbols_s {
 #define FKTSIZE_setup_ioapic_IDs_from_mpt 0x0000016f
 #define FKTADDR_setup_ioapic_IDs_from_mpt 0x002445f0
 #define FKTSIZE_setup_smp_startup_entry 0x00000045
-#define FKTADDR_setup_smp_startup_entry 0x00246da0
+#define FKTADDR_setup_smp_startup_entry 0x00246db0
 #define FKTSIZE_sharedLib2Lib 0x0000009f
 #define FKTADDR_sharedLib2Lib 0x00202000
 #define FKTSIZE_shl 0x0000007c
@@ -2293,31 +2293,31 @@ struct symbols_s {
 #define FKTSIZE_should_not_be_called 0x0000001f
 #define FKTADDR_should_not_be_called 0x00206940
 #define FKTSIZE_sizeCoreSymbol 0x00000096
-#define FKTADDR_sizeCoreSymbol 0x00249640
+#define FKTADDR_sizeCoreSymbol 0x00249650
 #define FKTSIZE_smp_boot_cpus 0x00000172
-#define FKTADDR_smp_boot_cpus 0x00246680
+#define FKTADDR_smp_boot_cpus 0x00246690
 #define FKTSIZE_smp_call_function 0x00000127
-#define FKTADDR_smp_call_function 0x00246f60
+#define FKTADDR_smp_call_function 0x00246f70
 #define FKTSIZE_smp_callin 0x00000103
-#define FKTADDR_smp_callin 0x00246880
+#define FKTADDR_smp_callin 0x00246890
 #define FKTSIZE_smp_delay 0x00000041
-#define FKTADDR_smp_delay 0x00246e50
+#define FKTADDR_smp_delay 0x00246e60
 #define FKTSIZE_smp_detect 0x00000117
 #define FKTADDR_smp_detect 0x00245090
-#define FKTSIZE_smp_detect_acpi 0x0000018c
+#define FKTSIZE_smp_detect_acpi 0x000001a0
 #define FKTADDR_smp_detect_acpi 0x002453d0
 #define FKTSIZE_smp_get_base_memory_kb 0x00000081
 #define FKTADDR_smp_get_base_memory_kb 0x002451b0
 #define FKTSIZE_smp_idle_threads_init 0x000000d9
 #define FKTADDR_smp_idle_threads_init 0x0020a1b0
 #define FKTSIZE_smp_init 0x0000004c
-#define FKTADDR_smp_init 0x00246630
+#define FKTADDR_smp_init 0x00246640
 #define FKTSIZE_smp_read_madt_processors 0x0000002c
 #define FKTADDR_smp_read_madt_processors 0x002453a0
 #define FKTSIZE_smp_read_madt_processors_from_madt 0x000001ba
-#define FKTADDR_smp_read_madt_processors_from_madt 0x00245dc0
+#define FKTADDR_smp_read_madt_processors_from_madt 0x00245dd0
 #define FKTSIZE_smp_read_mpct 0x000005ef
-#define FKTADDR_smp_read_mpct 0x002457d0
+#define FKTADDR_smp_read_mpct 0x002457e0
 #define FKTSIZE_smp_scheduler_init 0x000000ad
 #define FKTADDR_smp_scheduler_init 0x002179c0
 #define FKTSIZE_smp_search_config 0x0000015d
@@ -2393,7 +2393,7 @@ struct symbols_s {
 #define FKTSIZE_start_notify_thread 0x0000011c
 #define FKTADDR_start_notify_thread 0x002125b0
 #define FKTSIZE_start_secondary 0x00000079
-#define FKTADDR_start_secondary 0x00246800
+#define FKTADDR_start_secondary 0x00246810
 #define FKTSIZE_start_thread_using_code1 0x0000012f
 #define FKTADDR_start_thread_using_code1 0x00217460
 #define FKTSIZE_start_thread_using_entry 0x00000083
@@ -2401,7 +2401,7 @@ struct symbols_s {
 #define FKTSIZE_sti 0x00000006
 #define FKTADDR_sti 0x0020ce30
 #define FKTSIZE_stop_this_cpu 0x000000a5
-#define FKTADDR_stop_this_cpu 0x00246ea0
+#define FKTADDR_stop_this_cpu 0x00246eb0
 #define FKTSIZE_strcat 0x00000051
 #define FKTADDR_strcat 0x0023f370
 #define FKTSIZE_strchr 0x00000044
@@ -2511,7 +2511,7 @@ struct symbols_s {
 #define FKTSIZE_traceme 0x0000001e
 #define FKTADDR_traceme 0x00200960
 #define FKTSIZE_transmit 0x000000a4
-#define FKTADDR_transmit 0x00248480
+#define FKTADDR_transmit 0x00248490
 #define FKTSIZE_tryAllocChunk 0x00000089
 #define FKTADDR_tryAllocChunk 0x00228230
 #define FKTSIZE_unblock_thread_using_code1 0x00000094
@@ -2527,15 +2527,15 @@ struct symbols_s {
 #define FKTSIZE_validate_code_ptr 0x000000a7
 #define FKTADDR_validate_code_ptr 0x002148e0
 #define FKTSIZE_vga_console_disable 0x00000026
-#define FKTADDR_vga_console_disable 0x002482d0
+#define FKTADDR_vga_console_disable 0x002482e0
 #define FKTSIZE_vga_console_init 0x0000007f
-#define FKTADDR_vga_console_init 0x00248250
+#define FKTADDR_vga_console_init 0x00248260
 #define FKTSIZE_vga_console_restore 0x0000001c
-#define FKTADDR_vga_console_restore 0x00248300
+#define FKTADDR_vga_console_restore 0x00248310
 #define FKTSIZE_vga_putc 0x000001a9
-#define FKTADDR_vga_putc 0x00248530
+#define FKTADDR_vga_putc 0x00248540
 #define FKTSIZE_vga_scroll 0x00000082
-#define FKTADDR_vga_scroll 0x00248cb0
+#define FKTADDR_vga_scroll 0x00248cc0
 #define FKTSIZE_vm_arraycopy 0x000003c6
 #define FKTADDR_vm_arraycopy 0x0020d550
 #define FKTSIZE_vm_arraycopy_left 0x00000043
@@ -2611,7 +2611,7 @@ struct symbols_s {
 #define FKTSIZE_vsprintf 0x00000028
 #define FKTADDR_vsprintf 0x00240380
 #define FKTSIZE_wait_8254_wraparound 0x0000007a
-#define FKTADDR_wait_8254_wraparound 0x00247250
+#define FKTADDR_wait_8254_wraparound 0x00247260
 #define FKTSIZE_wait_while_in_monitor 0x00000037
 #define FKTADDR_wait_while_in_monitor 0x0023e210
 #define FKTSIZE_walkClass 0x000000ae
@@ -2677,17 +2677,17 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 242, 0x00244f10, 0x0000001f },
 { 258, 0x002420b0, 0x0000007a },
 { 269, 0x00241fc0, 0x00000034 },
-{ 276, 0x002461a0, 0x0000004b },
-{ 293, 0x00245f80, 0x0000012a },
-{ 308, 0x002462b0, 0x00000031 },
-{ 333, 0x00246270, 0x00000031 },
-{ 358, 0x002460b0, 0x000000ec },
-{ 373, 0x00246400, 0x0000022f },
-{ 399, 0x002462f0, 0x00000107 },
-{ 425, 0x002461f0, 0x00000078 },
-{ 441, 0x00247870, 0x00000089 },
+{ 276, 0x002461b0, 0x0000004b },
+{ 293, 0x00245f90, 0x0000012a },
+{ 308, 0x002462c0, 0x00000031 },
+{ 333, 0x00246280, 0x00000031 },
+{ 358, 0x002460c0, 0x000000ec },
+{ 373, 0x00246410, 0x0000022f },
+{ 399, 0x00246300, 0x00000107 },
+{ 425, 0x00246200, 0x00000078 },
+{ 441, 0x00247880, 0x00000089 },
 { 456, 0x00201e60, 0x00000066 },
-{ 467, 0x002496e0, 0x00000096 },
+{ 467, 0x002496f0, 0x00000096 },
 { 482, 0x00211050, 0x00000092 },
 { 496, 0x0022ebd0, 0x0000013a },
 { 508, 0x0020c5f0, 0x0000009c },
@@ -2727,7 +2727,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 1133, 0x00244e80, 0x00000088 },
 { 1151, 0x0023ef70, 0x0000000d },
 { 1158, 0x002404b0, 0x0000005c },
-{ 1163, 0x00247190, 0x00000011 },
+{ 1163, 0x002471a0, 0x00000011 },
 { 1174, 0x00217320, 0x0000008d },
 { 1188, 0x00229ba0, 0x00000012 },
 { 1220, 0x002297b0, 0x000001de },
@@ -2743,14 +2743,14 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 1414, 0x00229ca0, 0x00000148 },
 { 1429, 0x00229df0, 0x000000b7 },
 { 1453, 0x00229c60, 0x00000038 },
-{ 1467, 0x00248380, 0x0000002a },
-{ 1478, 0x00248320, 0x00000017 },
-{ 1490, 0x002486e0, 0x0000004d },
-{ 1503, 0x00248340, 0x00000040 },
+{ 1467, 0x00248390, 0x0000002a },
+{ 1478, 0x00248330, 0x00000017 },
+{ 1490, 0x002486f0, 0x0000004d },
+{ 1503, 0x00248350, 0x00000040 },
 { 1517, 0x00242460, 0x000000a2 },
 { 1531, 0x0020025e, 0x00000016 },
 { 1552, 0x002438a0, 0x000001af },
-{ 1573, 0x002470c0, 0x000000c6 },
+{ 1573, 0x002470d0, 0x000000c6 },
 { 1599, 0x00200728, 0x00000027 },
 { 1609, 0x00214990, 0x00000318 },
 { 1627, 0x00214d00, 0x00000339 },
@@ -2771,8 +2771,8 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 1886, 0x002090f0, 0x0000007e },
 { 1900, 0x0020f950, 0x00000065 },
 { 1925, 0x0021ab40, 0x00000086 },
-{ 1936, 0x00247df0, 0x00000049 },
-{ 1949, 0x00247d80, 0x0000006a },
+{ 1936, 0x00247e00, 0x00000049 },
+{ 1949, 0x00247d90, 0x0000006a },
 { 1968, 0x0020f7c0, 0x00000187 },
 { 1987, 0x00223500, 0x0000023a },
 { 2009, 0x0020b7c0, 0x000000a6 },
@@ -2802,7 +2802,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 2416, 0x0022a530, 0x0000000e },
 { 2445, 0x0022a540, 0x0000008e },
 { 2479, 0x0023eb90, 0x000000a2 },
-{ 2487, 0x002455b0, 0x00000220 },
+{ 2487, 0x002455c0, 0x00000220 },
 { 2510, 0x00223740, 0x00000241 },
 { 2533, 0x002121e0, 0x00000204 },
 { 2544, 0x002120a0, 0x0000013d },
@@ -2824,7 +2824,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 2780, 0x0022a6f0, 0x000000a2 },
 { 2793, 0x0020d070, 0x0000000e },
 { 2805, 0x0021dfc0, 0x0000000e },
-{ 2824, 0x002472d0, 0x00000109 },
+{ 2824, 0x002472e0, 0x00000109 },
 { 2830, 0x0022c080, 0x00000008 },
 { 2857, 0x0022b9b0, 0x0000005c },
 { 2891, 0x0022b5d0, 0x00000031 },
@@ -2902,7 +2902,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 4500, 0x0020a2c0, 0x00000079 },
 { 4507, 0x0020a290, 0x0000002b },
 { 4522, 0x0020a340, 0x00000037 },
-{ 4530, 0x00248200, 0x0000004d },
+{ 4530, 0x00248210, 0x0000004d },
 { 4540, 0x00242510, 0x00000224 },
 { 4549, 0x00200244, 0x00000016 },
 { 4565, 0x0022c7a0, 0x0000001f },
@@ -2932,7 +2932,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 5054, 0x00244fe0, 0x000000b0 },
 { 5074, 0x00242210, 0x000000a4 },
 { 5089, 0x00242060, 0x0000004c },
-{ 5100, 0x002469d0, 0x000003a5 },
+{ 5100, 0x002469e0, 0x000003a5 },
 { 5112, 0x0021e270, 0x00000172 },
 { 5130, 0x0022cb90, 0x00000008 },
 { 5150, 0x0022cc80, 0x0000000e },
@@ -2967,8 +2967,8 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 5735, 0x0021aca0, 0x00000099 },
 { 5753, 0x0021ac10, 0x00000089 },
 { 5769, 0x0020bbc0, 0x0000004e },
-{ 5777, 0x00249400, 0x0000018b },
-{ 5787, 0x00249040, 0x000000ab },
+{ 5777, 0x00249410, 0x0000018b },
+{ 5787, 0x00249050, 0x000000ab },
 { 5800, 0x0020bb30, 0x00000090 },
 { 5807, 0x00200b70, 0x0000001f },
 { 5825, 0x00239540, 0x000003b5 },
@@ -2993,7 +2993,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 6108, 0x00233660, 0x000002d1 },
 { 6122, 0x002329d0, 0x0000020d },
 { 6138, 0x00232be0, 0x00000280 },
-{ 6154, 0x00249870, 0x0000009b },
+{ 6154, 0x00249880, 0x0000009b },
 { 6177, 0x00243800, 0x0000004f },
 { 6195, 0x002004f8, 0x00000015 },
 { 6208, 0x00244f30, 0x000000ae },
@@ -3013,10 +3013,10 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 6445, 0x00208a80, 0x000000d8 },
 { 6459, 0x00208d90, 0x00000138 },
 { 6474, 0x00240180, 0x0000006d },
-{ 6479, 0x002490f0, 0x0000001b },
-{ 6490, 0x00248d60, 0x000001e2 },
-{ 6501, 0x00249110, 0x00000124 },
-{ 6512, 0x00248f50, 0x000000e3 },
+{ 6479, 0x00249100, 0x0000001b },
+{ 6490, 0x00248d70, 0x000001e2 },
+{ 6501, 0x00249120, 0x00000124 },
+{ 6512, 0x00248f60, 0x000000e3 },
 { 6523, 0x0022e8b0, 0x0000000d },
 { 6546, 0x0022e870, 0x0000001a },
 { 6574, 0x0022e850, 0x0000001a },
@@ -3045,7 +3045,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 7068, 0x0020abd0, 0x00000149 },
 { 7087, 0x00201a90, 0x0000010a },
 { 7102, 0x00201590, 0x00000178 },
-{ 7123, 0x00249590, 0x000000a2 },
+{ 7123, 0x002495a0, 0x000000a2 },
 { 7138, 0x00208740, 0x00000185 },
 { 7157, 0x0020b3c0, 0x0000008f },
 { 7168, 0x0020b450, 0x000000ad },
@@ -3223,12 +3223,12 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 10724, 0x002230f0, 0x0000037b },
 { 10750, 0x0021b720, 0x000000aa },
 { 10763, 0x0021b7d0, 0x00000022 },
-{ 10777, 0x002471b0, 0x0000005f },
+{ 10777, 0x002471c0, 0x0000005f },
 { 10798, 0x00242740, 0x00000012 },
 { 10806, 0x00241b70, 0x00000012 },
 { 10814, 0x0020e2e0, 0x0000000e },
 { 10832, 0x00222b20, 0x00000111 },
-{ 10845, 0x00247900, 0x000000ab },
+{ 10845, 0x00247910, 0x000000ab },
 { 10862, 0x002393a0, 0x00000093 },
 { 10875, 0x00208ee0, 0x0000000d },
 { 10887, 0x002004c7, 0x0000001e },
@@ -3270,7 +3270,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 11526, 0x00241c60, 0x00000136 },
 { 11535, 0x0020e5d0, 0x0000017e },
 { 11556, 0x00200424, 0x00000013 },
-{ 11569, 0x00249910, 0x00000053 },
+{ 11569, 0x00249920, 0x00000053 },
 { 11583, 0x00240130, 0x00000019 },
 { 11587, 0x00229bc0, 0x00000065 },
 { 11614, 0x00229eb0, 0x0000004f },
@@ -3304,7 +3304,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 12229, 0x002365f0, 0x0000004f },
 { 12250, 0x0022e8c0, 0x00000307 },
 { 12264, 0x00236700, 0x0000004f },
-{ 12286, 0x002479d0, 0x00000259 },
+{ 12286, 0x002479e0, 0x00000259 },
 { 12298, 0x002370b0, 0x0000004f },
 { 12324, 0x002376a0, 0x00000065 },
 { 12344, 0x002379d0, 0x00000065 },
@@ -3360,7 +3360,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 13329, 0x00214770, 0x0000006c },
 { 13348, 0x0020e750, 0x00000067 },
 { 13361, 0x002147e0, 0x00000047 },
-{ 13376, 0x00247d30, 0x00000048 },
+{ 13376, 0x00247d40, 0x00000048 },
 { 13392, 0x0020e2f0, 0x00000151 },
 { 13407, 0x0020e450, 0x00000174 },
 { 13426, 0x0020d920, 0x0000006c },
@@ -3550,7 +3550,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 16695, 0x0023e6d0, 0x00000063 },
 { 16707, 0x0023b850, 0x00002994 },
 { 16715, 0x0023e3b0, 0x0000004d },
-{ 16740, 0x00245560, 0x00000044 },
+{ 16740, 0x00245570, 0x00000044 },
 { 16753, 0x0023ef00, 0x0000006e },
 { 16779, 0x0023ec90, 0x00000063 },
 { 16800, 0x00241a80, 0x00000069 },
@@ -3617,16 +3617,16 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 17826, 0x002400a0, 0x0000001a },
 { 17835, 0x002400c0, 0x0000006d },
 { 17845, 0x00209170, 0x00000094 },
-{ 17854, 0x00247400, 0x0000024d },
-{ 17874, 0x00247850, 0x00000018 },
-{ 17882, 0x00247830, 0x00000014 },
-{ 17891, 0x002476f0, 0x0000006d },
-{ 17902, 0x00247760, 0x000000cf },
+{ 17854, 0x00247410, 0x0000024d },
+{ 17874, 0x00247860, 0x00000018 },
+{ 17882, 0x00247840, 0x00000014 },
+{ 17891, 0x00247700, 0x0000006d },
+{ 17902, 0x00247770, 0x000000cf },
 { 17913, 0x002415a0, 0x000000fb },
 { 17929, 0x00241360, 0x00000047 },
 { 17945, 0x002422c0, 0x00000194 },
 { 17960, 0x00242c40, 0x00000107 },
-{ 17975, 0x00247650, 0x0000009a },
+{ 17975, 0x00247660, 0x0000009a },
 { 17988, 0x00244da0, 0x000000d3 },
 { 17998, 0x002361b0, 0x00000019 },
 { 18003, 0x0023a2a0, 0x00000005 },
@@ -3664,7 +3664,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 18478, 0x00227ec0, 0x000000cf },
 { 18491, 0x0023a070, 0x00000225 },
 { 18511, 0x002394e0, 0x0000005f },
-{ 18528, 0x00249780, 0x000000e8 },
+{ 18528, 0x00249790, 0x000000e8 },
 { 18555, 0x0023f3e0, 0x0000004e },
 { 18562, 0x00239bc0, 0x0000006b },
 { 18572, 0x00239c30, 0x0000004e },
@@ -3679,7 +3679,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 18698, 0x002402e0, 0x00000095 },
 { 18707, 0x0023a760, 0x00000085 },
 { 18725, 0x0023a7f0, 0x00000085 },
-{ 18749, 0x00247c30, 0x000000b9 },
+{ 18749, 0x00247c40, 0x000000b9 },
 { 18762, 0x00236550, 0x00000013 },
 { 18787, 0x00236570, 0x00000010 },
 { 18821, 0x002365e0, 0x0000000a },
@@ -3688,19 +3688,19 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 18873, 0x00236540, 0x00000008 },
 { 18900, 0x002365c0, 0x00000008 },
 { 18923, 0x002365d0, 0x00000008 },
-{ 18945, 0x002483b0, 0x00000039 },
-{ 18960, 0x00248420, 0x0000005f },
-{ 18975, 0x002483f0, 0x00000025 },
+{ 18945, 0x002483c0, 0x00000039 },
+{ 18960, 0x00248430, 0x0000005f },
+{ 18975, 0x00248400, 0x00000025 },
 { 18988, 0x00210c70, 0x000002fc },
 { 19013, 0x0021ba50, 0x00000011 },
-{ 19028, 0x00249240, 0x000000b4 },
-{ 19037, 0x002480b0, 0x00000031 },
-{ 19045, 0x002481c0, 0x00000031 },
+{ 19028, 0x00249250, 0x000000b4 },
+{ 19037, 0x002480c0, 0x00000031 },
+{ 19045, 0x002481d0, 0x00000031 },
 { 19050, 0x0023efd0, 0x0000000a },
 { 19055, 0x00243be0, 0x00000056 },
 { 19071, 0x00243bb0, 0x00000023 },
 { 19087, 0x00202e50, 0x00000078 },
-{ 19101, 0x00248930, 0x0000025b },
+{ 19101, 0x00248940, 0x0000025b },
 { 19111, 0x0023b810, 0x0000003b },
 { 19120, 0x0020be40, 0x0000002d },
 { 19132, 0x0020fe30, 0x00000e32 },
@@ -3757,20 +3757,20 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 20217, 0x00236660, 0x00000022 },
 { 20250, 0x00236690, 0x00000020 },
 { 20282, 0x0021abf0, 0x0000001f },
-{ 20299, 0x00249300, 0x000000f4 },
+{ 20299, 0x00249310, 0x000000f4 },
 { 20306, 0x0023eb40, 0x0000004d },
 { 20318, 0x00243760, 0x00000078 },
 { 20327, 0x0023e740, 0x0000007b },
-{ 20337, 0x00247f90, 0x00000112 },
-{ 20355, 0x00248860, 0x00000065 },
-{ 20364, 0x00247e40, 0x00000141 },
-{ 20381, 0x00248b90, 0x000000d3 },
-{ 20393, 0x002488d0, 0x00000054 },
-{ 20405, 0x00248c70, 0x00000035 },
-{ 20414, 0x002480f0, 0x000000ce },
-{ 20426, 0x002487d0, 0x00000084 },
-{ 20441, 0x00248730, 0x00000095 },
-{ 20457, 0x002479b0, 0x00000017 },
+{ 20337, 0x00247fa0, 0x00000112 },
+{ 20355, 0x00248870, 0x00000065 },
+{ 20364, 0x00247e50, 0x00000141 },
+{ 20381, 0x00248ba0, 0x000000d3 },
+{ 20393, 0x002488e0, 0x00000054 },
+{ 20405, 0x00248c80, 0x00000035 },
+{ 20414, 0x00248100, 0x000000ce },
+{ 20426, 0x002487e0, 0x00000084 },
+{ 20441, 0x00248740, 0x00000095 },
+{ 20457, 0x002479c0, 0x00000017 },
 { 20472, 0x002126d0, 0x00000069 },
 { 20492, 0x00212520, 0x00000056 },
 { 20512, 0x00243b00, 0x00000050 },
@@ -3798,23 +3798,23 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 20787, 0x00244410, 0x00000131 },
 { 20801, 0x00244760, 0x00000209 },
 { 20820, 0x002445f0, 0x0000016f },
-{ 20846, 0x00246da0, 0x00000045 },
+{ 20846, 0x00246db0, 0x00000045 },
 { 20870, 0x00202000, 0x0000009f },
 { 20884, 0x00240e10, 0x0000007c },
 { 20888, 0x00206940, 0x0000001f },
-{ 20909, 0x00249640, 0x00000096 },
-{ 20924, 0x00246680, 0x00000172 },
-{ 20938, 0x00246f60, 0x00000127 },
-{ 20956, 0x00246880, 0x00000103 },
-{ 20967, 0x00246e50, 0x00000041 },
+{ 20909, 0x00249650, 0x00000096 },
+{ 20924, 0x00246690, 0x00000172 },
+{ 20938, 0x00246f70, 0x00000127 },
+{ 20956, 0x00246890, 0x00000103 },
+{ 20967, 0x00246e60, 0x00000041 },
 { 20977, 0x00245090, 0x00000117 },
-{ 20988, 0x002453d0, 0x0000018c },
+{ 20988, 0x002453d0, 0x000001a0 },
 { 21004, 0x002451b0, 0x00000081 },
 { 21027, 0x0020a1b0, 0x000000d9 },
-{ 21049, 0x00246630, 0x0000004c },
+{ 21049, 0x00246640, 0x0000004c },
 { 21058, 0x002453a0, 0x0000002c },
-{ 21083, 0x00245dc0, 0x000001ba },
-{ 21118, 0x002457d0, 0x000005ef },
+{ 21083, 0x00245dd0, 0x000001ba },
+{ 21118, 0x002457e0, 0x000005ef },
 { 21132, 0x002179c0, 0x000000ad },
 { 21151, 0x00245240, 0x0000015d },
 { 21169, 0x00236a80, 0x000000be },
@@ -3852,11 +3852,11 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 21822, 0x0022cd20, 0x000005ec },
 { 21843, 0x0022f8b0, 0x0000001f },
 { 21860, 0x002125b0, 0x0000011c },
-{ 21880, 0x00246800, 0x00000079 },
+{ 21880, 0x00246810, 0x00000079 },
 { 21896, 0x00217460, 0x0000012f },
 { 21921, 0x0022b150, 0x00000083 },
 { 21946, 0x0020ce30, 0x00000006 },
-{ 21950, 0x00246ea0, 0x000000a5 },
+{ 21950, 0x00246eb0, 0x000000a5 },
 { 21964, 0x0023f370, 0x00000051 },
 { 21971, 0x0023ffd0, 0x00000044 },
 { 21978, 0x0023ff60, 0x0000006d },
@@ -3911,7 +3911,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 22761, 0x002006f0, 0x00000034 },
 { 22776, 0x00225700, 0x00000071 },
 { 22794, 0x00200960, 0x0000001e },
-{ 22802, 0x00248480, 0x000000a4 },
+{ 22802, 0x00248490, 0x000000a4 },
 { 22811, 0x00228230, 0x00000089 },
 { 22825, 0x002176d0, 0x00000094 },
 { 22852, 0x002165f0, 0x000001b1 },
@@ -3919,11 +3919,11 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 22884, 0x00200980, 0x0000001e },
 { 22894, 0x0022ed70, 0x00000178 },
 { 22913, 0x002148e0, 0x000000a7 },
-{ 22931, 0x002482d0, 0x00000026 },
-{ 22951, 0x00248250, 0x0000007f },
-{ 22968, 0x00248300, 0x0000001c },
-{ 22988, 0x00248530, 0x000001a9 },
-{ 22997, 0x00248cb0, 0x00000082 },
+{ 22931, 0x002482e0, 0x00000026 },
+{ 22951, 0x00248260, 0x0000007f },
+{ 22968, 0x00248310, 0x0000001c },
+{ 22988, 0x00248540, 0x000001a9 },
+{ 22997, 0x00248cc0, 0x00000082 },
 { 23008, 0x0020d550, 0x000003c6 },
 { 23021, 0x0020dbf0, 0x00000043 },
 { 23039, 0x0020d990, 0x00000259 },
@@ -3961,7 +3961,7 @@ static struct symbols_s symbols[] __attribute__ ((unused)) = {{ 0, 0x00240e90, 0
 { 23624, 0x0021e1f0, 0x0000007a },
 { 23649, 0x0023f430, 0x00000aff },
 { 23657, 0x00240380, 0x00000028 },
-{ 23666, 0x00247250, 0x0000007a },
+{ 23666, 0x00247260, 0x0000007a },
 { 23687, 0x0023e210, 0x00000037 },
 { 23709, 0x00226b10, 0x000000ae },
 { 23719, 0x00227ae0, 0x000000e4 },
