@@ -674,6 +674,7 @@ static int smp_detect_acpi(unsigned long rsdp_addr)
 			if (madt != NULL) {
 				smp_read_madt_processors_from_madt(madt);
 				apic_found = 1;
+				smp_found = 1;		// get_processor_id() gates on this
 				smp_debug_printf(SMP_DEBUG_STATE,
 					"SMP detected via ACPI XSDT at 0x%lx\n",
 					(unsigned long) xsdp_addr);
@@ -693,6 +694,7 @@ static int smp_detect_acpi(unsigned long rsdp_addr)
 		if (madt != NULL) {
 			smp_read_madt_processors_from_madt(madt);
 			apic_found = 1;
+			smp_found = 1;		// get_processor_id() gates on this
 			smp_debug_printf(SMP_DEBUG_STATE,
 				"SMP detected via ACPI RSDP at 0x%lx\n", rsdp_addr);
 			return 1;
