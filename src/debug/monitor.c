@@ -1338,6 +1338,14 @@ void monitor(struct sigcontext *ctx)
 			}
 		} else if (strcmp("events", line) == 0) {
 #ifdef KERNEL
+			/* Forward declarations for functions defined later in this file. */
+			void send_name(char *name);
+			void wrint(u1_t ** data, u4_t * len, u4_t value);
+			void wrlong(u1_t ** data, u4_t * len, u8_t value);
+			void wrstring(u1_t ** data, u4_t * len, char *str);
+			void write_data(char *data, u4_t len);
+			void last_data();
+
 			u4_t i;
 			u8_t prev;
 			char *data = jxmalloc(DATABLOCK + 1024 MEMTYPE_OTHER);

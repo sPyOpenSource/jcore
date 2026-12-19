@@ -161,7 +161,7 @@ extern struct mpt_config_int mp_irqs[MAX_IRQ_SOURCES];	// MP IRQ source entries
 // functions
 
 // Scan for Intel's MP floating pointer stucture
-int smp_detect(void);		// returns 1 if MP else 0
+int smp_detect(unsigned long rsdp_addr);	// returns 1 if MP else 0; rsdp_addr from GRUB ACPI tag, or 0 for legacy-only
 //void smp_debug_printf(int dbg_level, const char *fmt, ...);
 //void print_screen(const char * str);
 void smp_init(void);

@@ -171,7 +171,7 @@ static void ack_APIC_clock(unsigned int irq)
 static void enable_APIC_clock(unsigned int irq)
 {
 	unsigned int lvtt_value;
-	printf("enable_APIC_clock called\n");
+	//printf("enable_APIC_clock called\n");
 	lvtt_value = apic_read(APIC_LVTT);
 	lvtt_value &= ~APIC_LVT_MASKED;
 	apic_write(APIC_LVTT, lvtt_value);
@@ -197,11 +197,8 @@ static void setup_APIC_LVTT(unsigned int clocks)
 
 	lvtt_value = apic_read(APIC_LVTT);
 	lvtt_value &= ~0xFF;	/* clear vector */
-#ifdef JAVASCHEDULER
-	lvtt_value |= LAPIC_TIMER_VECTOR;
-#else
+	lvtt_value &= ~APIC_LVT_MASKED;	/* unmask the timer LVT */
 	lvtt_value |= APIC_LVT_TIMER_PERIODIC | LAPIC_TIMER_VECTOR;
-#endif
 	apic_write(APIC_LVTT, lvtt_value);
 
 	/* Divide PICLK by 16 */
@@ -249,10 +246,25 @@ void calibrate_APIC_clock(void)
 	calibration_result = ((tt1 - tt2)	/* clocks for LOOPS */
 			      /LOOPS);	/* clocks per LOOP */
 
+	if (calibration_result == 0 || calibration_result < 1000) {
+		dprintf("APIC timer calibration FAILED (%ld MHz); using CPU_MHZ-based default!\n",
+			(long)((calibration_result * APIC_DIVISOR) / (1000000 / HZ)));
+		/* Fallback: derive clocks-per-10ms from CPU_MHZ and APIC divisor.
+		   bus_clock_hz = CPU_MHZ * 1e6 / APIC_DIVISOR;  clocks per 10ms = bus/100 */
+#ifdef CPU_MHZ
+		calibration_result = (CPU_MHZ * 1000000 / APIC_DIVISOR) / 100;
+#else
+		calibration_result = 100000;	/* safe default */
+#endif
+		if (calibration_result == 0)
+			calibration_result = 1;	/* avoid divide-by-zero / TMICT=0 */
+	}
+
 	disable_APIC_clock(0 /*dummy */ );	/* disable timer IRQ after measurement */
 
 	/* init timer to std timeslice (10ms units) */
 	set_APIC_clock(10);
+	enable_APIC_clock(0);	/* unmask the timer LVT so the timer IRQ fires */
 #ifdef SMP
 	wait_8254_wraparound();	//ttt
 	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT_remote, (void *) (10 * calibration_result), 1, NULL);
@@ -277,6 +289,7 @@ void set_APIC_clock(unsigned int time)
 	if (calibration_result == 0)
 		return;
 	set_APIC_ticks(time * calibration_result);
+	enable_APIC_clock(0);	/* ensure the timer LVT is unmasked so IRQs fire */
 }
 
 unsigned int read_APIC_clock(void)

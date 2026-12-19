@@ -132,24 +132,36 @@ static jboolean useGrubFramebuffer()
 {
 	struct multiboot_framebuffer *fb = multiboot_get_framebuffer();
 
-	if (fb == NULL)
+	if (fb == NULL) {
+		printf("No GRUB framebuffer tag found (multiboot tag type 8)\n");
 		return JNI_FALSE;
+	}
 
-	/* Only direct-color RGB is usable by the WM bitmaps. */
-	if (fb->framebuffer_type != 1)
+	/* Accept both Direct RGB (type 1) and Indexed (type 0) framebuffers.
+	   Both are linear framebuffers usable for direct pixel writes.
+	   Under UEFI, GOP may report either type depending on firmware. */
+	if (fb->framebuffer_type != 1 && fb->framebuffer_type != 0) {
+		printf("GRUB framebuffer type %d not supported (need 0=Indexed or 1=Direct RGB)\n",
+		       fb->framebuffer_type);
 		return JNI_FALSE;
+	}
 	/* The kernel runs without paging, so the buffer must be below 4 GiB. */
-	if (((u8_t)fb->framebuffer_addr >> 32) != 0)
+	if (((u8_t)fb->framebuffer_addr >> 32) != 0) {
+		printf("GRUB framebuffer address 0x%llx above 4 GiB; cannot use without paging\n",
+		       (unsigned long long)fb->framebuffer_addr);
 		return JNI_FALSE;
+	}
 
 	grubFramebuffer = (u1_t *)(u4_t)fb->framebuffer_addr;
 	grubWidth = fb->framebuffer_width;
 	grubHeight = fb->framebuffer_height;
 	grubBytesPerLine = fb->framebuffer_pitch;
 	grubBitsPerPixel = fb->framebuffer_bpp;
-	printf("GRUB framebuffer: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel\n",
+	printf("GRUB framebuffer: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel, type=%d addr=0x%llx\n",
 	       (long)grubWidth, (long)grubHeight,
-	       (long)grubBytesPerLine, (long)grubBitsPerPixel);
+	       (long)grubBytesPerLine, (long)grubBitsPerPixel,
+	       (long)fb->framebuffer_type,
+	       (unsigned long long)fb->framebuffer_addr);
 	return JNI_TRUE;
 }
 
@@ -168,6 +180,12 @@ jboolean fbemulation_open(ObjectDesc * self, int mode)
 
 	/* Under UEFI there is no VESA BIOS; use the framebuffer GRUB already
 	   set up through GOP instead of switching modes ourselves. */
+	if (grubFramebuffer == NULL) {
+		/* Fallback: try to pick up the GRUB framebuffer in case
+		   init_realmode() didn't set it (e.g. useGrubFramebuffer()
+		   previously rejected it). */
+		useGrubFramebuffer();
+	}
 	if (grubFramebuffer != NULL) {
 		vga_console_disable();	/* the caller draws on it from now on */
 		framebuffer = grubFramebuffer;

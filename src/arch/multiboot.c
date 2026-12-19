@@ -590,3 +590,38 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 
 	exit(main(argc, argv, NULL));
 }
+
+unsigned long multiboot_get_rsdp(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_OLD) {
+			/* the tag holds a copy of the RSDP itself, not its address */
+			return (u4_t) tag + 8;
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
+}
+
+unsigned long multiboot_get_xsdt(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_NEW) {
+			/* the tag holds a copy of the ACPI 2.0 RSDP; the XSDT address is
+			 * at offset 24 in it (64 bits, the high half is 0 here) */
+			return *(u4_t *) ((u4_t) tag + 8 + 24);
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
+}

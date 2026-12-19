@@ -314,7 +314,7 @@ void gc_countInstances(DomainDesc * domain, InstanceCounts_t * counts)
 */
 	GC_FUNC_NAME(walkHeap) (domain, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB,
 				gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB,
-				gc_countInstancesCB);
+				gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB);
 
 }
 #endif				/* GC_USE_ONLY_ONE */

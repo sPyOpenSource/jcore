@@ -1043,8 +1043,27 @@ void gc_org_scan_heap2(DomainDesc * domain)
 		}
 	}
 }				/*
-				   * Scan statics of one class
-				 */
+
+ * walkHeap for gc_org -- iterate all objects on the current heap
+ */
+void gc_org_walkHeap(DomainDesc * domain, HandleObject_t handleObject,
+		     HandleObject_t handleArray, HandleObject_t handlePortal,
+		     HandleObject_t handleMemory, HandleObject_t handleService,
+		     HandleObject_t handleCAS, HandleObject_t handleAtomVar,
+		     HandleObject_t handleDomainProxy, HandleObject_t handleCPUStateProxy,
+		     HandleObject_t handleServicePool, HandleObject_t handleStack)
+{
+	jint *data = GCM_ORG(domain).heap;
+	gc_walkContinuesBlock(domain, data, (u4_t **) & (GCM_ORG(domain).heapTop),
+			      handleObject, handleArray, handlePortal, handleMemory,
+			      handleService, handleCAS, handleAtomVar,
+			      handleDomainProxy, handleCPUStateProxy, handleServicePool,
+			      handleStack);
+}
+
+/*
+ * Scan statics of one class
+ */
 //static DomainDesc *gc_domain;
 static void scan_class_org(DomainDesc * domain, Class * cl)
 {

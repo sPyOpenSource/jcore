@@ -271,8 +271,9 @@ void start_domain_zero()
 
 #ifdef APIC
 #ifdef SMP
-	if (smp_detect()) {
+	if (smp_detect(multiboot_get_rsdp())) {
 		smp_init();
+		printf("SMP init done (%d CPUs)\n", num_processors_online);
 	} else {
 		/* no MP table: run as single CPU, but still init local APIC */
 		detect_lAPIC();
@@ -294,6 +295,7 @@ void start_domain_zero()
 #endif
 #endif
 
+	printf("zero.c: setTimer()\n");
 	setTimer();
 
 #ifdef KERNEL
@@ -318,6 +320,7 @@ void start_domain_zero()
 	if (lib == NULL)
 		sys_panic("Cannot load lib %s\n", "zero.jll");
 	ASSERTLIB(lib);
+	printf("zero.c: zero.jll loaded\n");
 
 	/*
 	 * Create virtual method tables for interaction between
@@ -336,6 +339,7 @@ void start_domain_zero()
 		sys_panic("Cannot load lib %s\n", "jdk0.jll");
 	ASSERTLIB(lib);
 	callClassConstructors(domainZero, lib);
+	printf("zero.c: jdk0.jll loaded\n");
 
 	DISABLE_IRQ;
 
@@ -389,6 +393,7 @@ void start_domain_zero()
 
 	/* install data for each CPU */
 	create_CPUObjs();
+	printf("zero.c: CPU objects created (%d online)\n", num_processors_online);
 #ifdef SMP
 	for (cpu = 0, cpu_ID = online_cpu_ID[cpu]; cpu < num_processors_online; cpu++, cpu_ID = online_cpu_ID[cpu])
 #else
@@ -419,8 +424,8 @@ void start_domain_zero()
 			Scheduler = allocObjectInDomain(domainZero, SchedClass->classDesc);
 			executeSpecial(domainZero, HLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
 			if (domainZero->Scheduler[cpu_ID] == NULL) {
-				register_HLScheduler(domainZero->cpu[cpu_ID], domainZero, domainInit, Scheduler);
-				dprintf("CPU%d: HighLevel-Scheduler created for Domain Init.\n", cpu_ID);
+				register_HLScheduler(domainZero->cpu[cpu_ID], domainZero, domainZero, Scheduler);
+				dprintf("CPU%d: HighLevel-Scheduler created for Domain Zero.\n", cpu_ID);
 			} else {
 				printf("CPU%d: HighLevel-Scheduler already registered for Domain Zero\n", cpu_ID);
 			}
@@ -439,6 +444,7 @@ void start_domain_zero()
 #endif
 
 
+	printf("zero.c: scheduler setup done\n");
 	printf("Terminate DomainZero initial thread.\n\n");
 
 	RESTORE_IRQ;

@@ -270,6 +270,26 @@ static void uncaught_exception(ObjectDesc * self)
 			printf(" MESSAGE: %s\n", value);
 		}
 	}
+#ifdef VERBOSE_UNCAUGHT_STACKSCAN
+	/* STACK SCAN: look for Java code-cache addresses on the full thread stack,
+	   to find the throwing method address. Code cache range: 0x0a000000-0x12000000 */
+	{
+		ThreadDesc *__t = curthr();
+		u4_t *__scan;
+		if (__t && __t->stack && __t->stackTop) {
+			__scan = __t->stack;
+			while (__scan < __t->stackTop) {
+				u4_t __val = *__scan;
+				if (__val >= 0x0a000000 && __val < 0x12000000) {
+					printf("  stack[+%td] = 0x%08x: ", __scan - __t->stack, __val);
+					print_eip_info((char *) __val);
+					printf("\n");
+				}
+				__scan++;
+			}
+		}
+	}
+#endif
 	printf("TERMINATE THREAD %d.%d\n", TID(curthr()));
 	printStackTraceNew("TERMINATING thread");
 #endif

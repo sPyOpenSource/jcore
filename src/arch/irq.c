@@ -622,23 +622,23 @@ int pic_init_pmode()
 
 
 /* called by exception handler */
-void breakpoint_ex(struct irqcontext_timer sc)
+void breakpoint_ex(struct irqcontext_timer *sc)
 {
 	ThreadDesc *thread = curthr();
-	printf("  BREAKPOINT eip=%p ", sc.eip);
-	print_eip_info((char *) sc.eip);
+	printf("  BREAKPOINT eip=%p ", sc->eip);
+	print_eip_info((char *) sc->eip);
 	printf("\n");
 	/* EBP may point to a Java stack (not the kernel stack) when a breakpoint
 	 * fires during compiled Java execution. Guard stack walks against it. */
-	if ((u4_t *) sc.ebp > (u4_t *) thread->stack
-	    && (u4_t *) sc.ebp < (u4_t *) thread->stackTop)
-		printStackTrace("BREAK", thread, (u4_t *) (sc.ebp));
+	if ((u4_t *) sc->ebp > (u4_t *) thread->stack
+	    && (u4_t *) sc->ebp < (u4_t *) thread->stackTop)
+		printStackTrace("BREAK", thread, (u4_t *) (sc->ebp));
 	/* Don't enter monitor for breakpoints during normal execution -
 	 * just log and return so iret can continue execution. */
 }
 
 /* called by exception handler */
-void debug_ex(struct irqcontext_timer sc)
+void debug_ex(struct irqcontext_timer *sc)
 {
 	unsigned dr6 = get_dr6();
 #ifdef DEBUG
@@ -656,34 +656,50 @@ void debug_ex(struct irqcontext_timer sc)
 	else if ((dr6 & DR6_B3) != 0)
 		printf("BREAKPOINT3 ");
 	if ((dr6 & (DR6_B0 | DR6_B1)) != 0) {
-#if 0
-		printf("NULL POINTER EXCEPTION  eip=%p\n", sc.eip);
-		printf(" eip=%p ", sc.eip);
-		print_eip_info((char *) sc.eip);
+#ifdef VERBOSE_NULLPOINTER
+		/* Log the real faulting instruction BEFORE this trap is converted
+		 * into a Java NullPointerException by the asm jump below. Without
+		 * this, the only clue left is the unresolvable "unknown" NPE. */
+		printf("NULL POINTER EXCEPTION  eip=%p\n", sc->eip);
+		printf(" eip=%p ", sc->eip);
+		print_eip_info((char *) sc->eip);
 		printf("\n");
-		printf("eax: %p, ebx: %p, ecx: %p, edx: %p, esi: %p, edi: %p\n", sc.eax, sc.ebx, sc.ecx, sc.edx, sc.esi, sc.edi);
-		printf("esp: %p, ebp: %p, eip: %p, eflags: %p\n", sc.esp, sc.ebp, sc.eip, sc.eflags);
-		printStackTrace("STACK", curthr(), (u4_t *) (sc.ebp));
-
-		monitor(&sc);
+		printf("eax: %p, ebx: %p, ecx: %p, edx: %p, esi: %p, edi: %p\n", sc->eax, sc->ebx, sc->ecx, sc->edx, sc->esi, sc->edi);
+		printf("esp: %p, ebp: %p, eip: %p, eflags: %p\n", sc->esp, sc->ebp, sc->eip, sc->eflags);
+		printStackTrace("NULLPTR", curthr(), (u4_t *) (sc->ebp));
+		/* EBP is often 0 here, so printStackTrace finds nothing. Dump the
+		 * faulting ESP directly: if the CPU arrived via `call *reg`,
+		 * [esp] is the return address of the indirect call. */
+		{
+			u4_t *rawsp = (u4_t *) sc->esp;
+			int ri;
+			printf("FAULT ESP words:\n");
+			for (ri = 0; ri < 24; ri++) {
+				printf("  esp+%02x: %p ", ri * 4, rawsp[ri]);
+				print_eip_info((char *) rawsp[ri]);
+				printf("\n");
+			}
+		}
 #endif
-		asm("movl %ebp, %esp;" "popl %ebp;" "addl $16,%esp;  /* popl return_addr,gs,fs,es */" "addl $32,%esp;  /* popa */"
+		/* no monitor(&sc) here: this must stay non-interactive for serial boots */
+
+		asm("movl %ebp, %esp;" "popl %ebp;" "addl $20,%esp;  /* popl return_addr,sc pointer,gs,fs,es */" "addl $32,%esp;  /* popa */"
 		    "popl %ecx;    /* eip */" "popl %eax;    /* cs */" "popl %eax;    /* eflags*/" "pushl $-2; "
 		    "pushl %ecx;    /* eip (new return_addr)*/" "jmp exceptionHandler;");
 		sys_panic("never reached");
 	} else {
 		printf("  DEBUG");
-		printf(" eip=%p ", sc.eip);
-		print_eip_info((char *) sc.eip);
+		printf(" eip=%p ", sc->eip);
+		print_eip_info((char *) sc->eip);
 		printf("\n");
-		printf("eax: %p, ebx: %p, ecx: %p, edx: %p, esi: %p, edi: %p\n", sc.eax, sc.ebx, sc.ecx, sc.edx, sc.esi, sc.edi);
-		printf("esp: %p, ebp: %p, eip: %p, eflags: %p\n", sc.esp, sc.ebp, sc.eip, sc.eflags);
+		printf("eax: %p, ebx: %p, ecx: %p, edx: %p, esi: %p, edi: %p\n", sc->eax, sc->ebx, sc->ecx, sc->edx, sc->esi, sc->edi);
+		printf("esp: %p, ebp: %p, eip: %p, eflags: %p\n", sc->esp, sc->ebp, sc->eip, sc->eflags);
 		/* Guard stack walk against Java-stack EBP. */
-		if ((u4_t *) sc.ebp > (u4_t *) curthr()->stack
-		    && (u4_t *) sc.ebp < (u4_t *) curthr()->stackTop)
-			printStackTrace("STACK", curthr(), (u4_t *) (sc.ebp));
+		if ((u4_t *) sc->ebp > (u4_t *) curthr()->stack
+		    && (u4_t *) sc->ebp < (u4_t *) curthr()->stackTop)
+			printStackTrace("STACK", curthr(), (u4_t *) (sc->ebp));
 
-		sc.eflags &= 0xfffffeff;	/* unset single step flag */
+		sc->eflags &= 0xfffffeff;	/* unset single step flag */
 		/* Don't enter monitor for breakpoints during normal execution -
 		 * just log and return so iret can continue execution. */
 	}
