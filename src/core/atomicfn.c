@@ -16,7 +16,7 @@
 
 void atomicfn_init()
 {
-	printf("atomicfn init\n");
+	bprintf("atomicfn init\n");
 #undef ATOMICFN
 #undef ATOMICFN0
 #ifdef FKTSIZE_EMPTY
@@ -34,5 +34,5 @@ void atomicfn_init()
 #endif				/* NOPREEMPT */
 #endif				/*FKTSIZE_EMPTY */
 #include "core/atomicfn.h"
-	printf("atomicfn init completed\n");
+	bprintf("atomicfn init completed\n");
 }

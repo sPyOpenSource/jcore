@@ -68,7 +68,7 @@ u4_t start_thread_using_code1(ObjectDesc * obj, ThreadDesc * thread, code_t c, u
 	ASSERTCLI;
 #ifdef JAVASCHEDULER
 #ifdef DEBUG
-	printf("oneshot starts Thread %d.%d\n", TID(thread));
+	bprintf("oneshot starts Thread %d.%d\n", TID(thread));
 #endif
 	return switch_to(curthrP(), thread);	/* HACK */
 //  return Sched_switchToGCThread(thread);

@@ -193,7 +193,7 @@ jboolean fbemulation_open(ObjectDesc * self, int mode)
 		height = grubHeight;
 		bytesPerLine = grubBytesPerLine;
 		bitsPerPixel = grubBitsPerPixel;
-		printf("return from fbemulation_open (GRUB framebuffer)\n");
+		bprintf("return from fbemulation_open (GRUB framebuffer)\n");
 		return JNI_TRUE;
 	}
 
@@ -269,7 +269,7 @@ jboolean fbemulation_open(ObjectDesc * self, int mode)
 
 	ASSERTSTI;
 
-	printf("return from fbemulation_open\n");
+	bprintf("return from fbemulation_open\n");
 
 	return status;
 }

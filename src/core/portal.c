@@ -2032,7 +2032,7 @@ char *restartCopy()
 	asm volatile ("movl %%ebp, %%eax; movl (%%eax), %0":"=r" (sp));
 	restartCopy0(sp);
 */
-#ifdef DEBUG
+#ifdef VERBOSE_RESTART
 	printf("RESTART COPY\n");
 	printStackTraceNew("RESTART");
 #endif

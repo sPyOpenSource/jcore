@@ -84,7 +84,7 @@ ObjectDesc *object_toString(ObjectDesc * self)
 	ObjectDesc *s;
 	ClassDesc *oclass;
 
-	printf("TOSTRING %p\n", self);
+	bprintf("TOSTRING %p\n", self);
 	if (self == NULL)
 		return NULL;
 	oclass = obj2ClassDesc(self);

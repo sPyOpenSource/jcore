@@ -226,7 +226,7 @@ void calibrate_APIC_clock(void)
 
 	const int LOOPS = HZ / 10;
 
-	dprintf("calibrating APIC timer ...\n");
+	bprintf("calibrating APIC timer ...\n");
 
 	setup_APIC_LVTT(0xffffffff);	/* start timer counting down */
 

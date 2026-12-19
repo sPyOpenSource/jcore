@@ -101,7 +101,7 @@ static void find_heap_region(struct multiboot_tag *mmap, u4_t modsEnd, u4_t * he
 		u8_t end = base + *(u8_t *) (p + 8);
 		u4_t type = *(u4_t *) (p + 16);
 
-		printf("Memory map: %08x%08x-%08x%08x type %d\n", (u4_t) (base >> 32), (u4_t) base,
+		bprintf("Memory map: %08x%08x-%08x%08x type %d\n", (u4_t) (base >> 32), (u4_t) base,
 		       (u4_t) (end >> 32), (u4_t) end, type);
 		if (type != MB_ARD_MEMORY)
 			continue;
@@ -333,12 +333,12 @@ void jxmalloc_stat()
 {
 	printf("Memory start=%p end=%p size=%lu\n", jxmem_start, jxmem_end, (u4_t) (jxmem_end - jxmem_start));
 	printf("Block size: %ld\n", BLOCKSIZE);
-	printf("Bitmap size (bytes): %ld\n", bitmap_size);
-	printf("Bitmap size (blocks): %ld\n", bitmap_size_blocks);
-	printf("Number of blocks: %ld\n", n_blocks);
-	printf("Free blocks: %ld (%d%%)\n", n_free, (n_free * 100) / n_blocks);
-	printf("Current block: %ld\n", current_block);
-	printf("Allocated memory: %ld\n", (n_blocks - n_free) * BLOCKSIZE);
+	bprintf("Bitmap size (bytes): %ld\n", bitmap_size);
+	bprintf("Bitmap size (blocks): %ld\n", bitmap_size_blocks);
+	bprintf("Number of blocks: %ld\n", n_blocks);
+	bprintf("Free blocks: %ld (%d%%)\n", n_free, (n_free * 100) / n_blocks);
+	bprintf("Current block: %ld\n", current_block);
+	bprintf("Allocated memory: %ld\n", (n_blocks - n_free) * BLOCKSIZE);
 #ifdef MALLOC_STAT
 	printf("Peak allocated memory: %ld\n", peak_alloced);
 #endif

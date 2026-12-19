@@ -114,7 +114,7 @@ int main(int argc, char *argv[])
 	if (module == NULL)
 		sys_panic("Could not find boot module");
 
-	printf("Module: mod_start=0x%x mod_end=0x%x size=%d\n",
+	bprintf("Module: mod_start=0x%x mod_end=0x%x size=%d\n",
 	       module->mod_start, module->mod_end,
 	       module->mod_end - module->mod_start);
 
@@ -149,7 +149,7 @@ int main(int argc, char *argv[])
 	 */
 	ser_enable_break(); //check_dirbuf("after ser_enable_break");
 
-	printf("finished system init\n"); //check_dirbuf("after fin_sys_init");
+	bprintf("finished system init\n"); //check_dirbuf("after fin_sys_init");
 
 #ifdef LOG_PRINTF
 	init_log_space();

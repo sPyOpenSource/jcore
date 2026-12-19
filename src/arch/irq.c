@@ -575,7 +575,7 @@ struct irqfunctions legacyPIC = {
 int pic_init_pmode()
 {
 	int i, cpu;
-	printf("init system\n");
+	bprintf("init system\n");
 	/*
 	 * IRQ
 	 */
@@ -603,12 +603,12 @@ int pic_init_pmode()
 #endif
 
 	for (i = 0; i < NUM_IRQs; i++) {
-		printf("IRQ %d ", i);
+		bprintf("IRQ %d ", i);
 		if (iInfos[i].enabled == 1) {
 			enableIRQ(i);
-			printf("enabled\n");
+			bprintf("enabled\n");
 		} else {
-			printf("disabled\n");
+			bprintf("disabled\n");
 		}
 	}
 
@@ -616,7 +616,7 @@ int pic_init_pmode()
 	for (cpu = 0; cpu < MAX_NR_CPUS; cpu++)
 		irq_stack_top[cpu] = &irq_stack[cpu][IRQ_STACK_SIZE];
 
-	dprintf("finished irq init\n");
+	bprintf("finished irq init\n");
 	return 0;
 }
 

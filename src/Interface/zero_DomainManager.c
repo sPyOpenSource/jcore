@@ -52,7 +52,7 @@ static void installHLSfromClassName(DomainDesc * domain)
 				executeSpecial(domain, HLSchedulerClassName, "<init>", "()V", Scheduler, NULL, 0);
 				/* register HLScheduler objects */
 				register_HLScheduler(domain->cpu[cpu_ID], domain, domain, Scheduler);
-				dprintf("CPU%d: HighLevel-Scheduler created for Domain %s.\n", cpu_ID, domain->domainName);
+				bprintf("CPU%d: HighLevel-Scheduler created for Domain %s.\n", cpu_ID, domain->domainName);
 				i++;
 			}
 		domain->HLSNames = NULL;	/* no longer needed */
@@ -366,7 +366,7 @@ ObjectDesc *domainManager_getCurrentDomain(ObjectDesc * self)
 {
 	DomainDesc *sourceDomain = CALLERDOMAIN;
 	DomainProxy *domainProxy;
-	printf("getCurrentDomain (%d)\n", sourceDomain->id);
+	bprintf("getCurrentDomain (%d)\n", sourceDomain->id);
 	DISABLE_IRQ;
 	domainProxy = allocDomainProxyInDomain(curdom(), sourceDomain, sourceDomain->id);
 	RESTORE_IRQ;

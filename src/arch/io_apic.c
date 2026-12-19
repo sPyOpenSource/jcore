@@ -534,7 +534,7 @@ void setup_IO_APIC(void)
 		outb(0x01, 0x23);	// disable PIC Mode
 	}
 
-	smp_debug_printf(SMP_DEBUG_STATE, "ENABLING IO-APIC IRQs\n");
+	smp_debug_printf(SMP_DEBUG_ALL, "ENABLING IO-APIC IRQs\n");
 
 	setup_ioapic_IDs_from_mpt();	// setup IDs
 	// Set up the IO-APIC IRQ routing table by parsing the MP-BIOS mptable:

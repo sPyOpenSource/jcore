@@ -478,7 +478,7 @@ ObjectDesc *cpuManager_getClass(ObjectDesc * self, ObjectDesc * nameObj)
 		u4_t flags;
 		flags = getObjFlags(vmclassObj) & FLAGS_MASK;
 		ASSERT(flags == OBJFLAGS_EXTERNAL_CLASS);
-		printf("getClass %s -> %p\n", name, vmclassObj);
+		bprintf("getClass %s -> %p\n", name, vmclassObj);
 	}
 #endif
 	return vmclassObj;
