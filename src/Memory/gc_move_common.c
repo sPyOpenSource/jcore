@@ -26,7 +26,6 @@ static u4_t *gc_common_move_object(DomainDesc * domain, ObjectDesc ** refPtr)
 
 	ASSERTOBJECT(obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE OBJECT %p \n", obj));
-	ENSURE_INHEAP(obj);
 #ifdef DEBUG
 	if (!domain->gc.ensureInHeap(domain, obj))
 		sys_panic("not in heap");
@@ -42,9 +41,6 @@ static u4_t *gc_common_move_service(DomainDesc * domain, ObjectDesc ** refPtr)
 
 	ASSERTOBJECT((ObjectDesc *) obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE SERVICE %p \n", obj));
-
-	ASSERT(obj->refcount > 1);
-	/*if (obj->refcount <= 1) sys_panic(""); */
 
 	ENSURE_INHEAP(obj);
 
@@ -66,6 +62,8 @@ static u4_t *gc_common_move_servicepool(DomainDesc * domain, ObjectDesc ** refPt
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_SERVICEPOOL);
 	return (u4_t *) gc_impl_shallowCopyServicePool(dst, obj);
+#else
+	sys_panic("GC: service pool object without NEW_PORTALCALL");
 #endif
 }
 
@@ -76,8 +74,6 @@ static u4_t *gc_common_move_array(DomainDesc * domain, ArrayDesc ** refPtr)
 
 	ASSERTOBJECT((ObjectDesc *) obj);
 	IF_DBG_GC(printf("   GC_CHUNKED MOVE ARRAY %p \n", obj));
-
-	ENSURE_INHEAP(obj);
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, gc_objSize(obj));
 	return (u4_t *) gc_impl_shallowCopyArray(dst, obj);
@@ -110,8 +106,6 @@ static u4_t *gc_common_move_memory(DomainDesc * domain, ObjectDesc ** refPtr)
 	dzmemory_alive(obj);
 #endif
 
-	ENSURE_INHEAP(obj);
-
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_MEMORY);
 	return (u4_t *) gc_impl_shallowCopyMemory(dst, obj);
 }
@@ -143,6 +137,8 @@ static u4_t *gc_common_move_stack(DomainDesc * domain, ObjectDesc ** refPtr)
 
 	dst = GCM_MOVE_COMMON(domain).allocHeap2(domain, OBJSIZE_STACK(obj->size));
 	return (u4_t *) gc_impl_shallowCopyStack(dst, obj);
+#else
+	sys_panic("GC: stack object without STACK_ON_HEAP");
 #endif				/* STACK_ON_HEAP */
 }
 
@@ -201,7 +197,7 @@ u4_t *gc_common_move_reference(DomainDesc * domain, ObjectDesc ** refPtr)
 	// FIXME
 	if ((u4_t) ref <= 0xfff) {
 		printf("MOVE STRANGE REF   %p  (%p)\n", ref, getCaller(1));
-		print_eip_info(getCaller(1));
+		print_eip_info((char *) getCaller(1));
 		printf("\n");
 		return NULL;
 	}
@@ -317,7 +313,7 @@ static void gc_common_move_scan_heap2_Service(DomainDesc * domain, ObjectDesc * 
 
 static void gc_common_move_scan_heap2_ServicePool(DomainDesc * domain, ObjectDesc * obj, u4_t objSize, u4_t flags)
 {
-	gc_impl_walkContentServicePool(domain, (DEPDesc *) obj, gc_common_move_reference);
+	gc_impl_walkContentServicePool(domain, (ServiceThreadPool *) obj, gc_common_move_reference);
 }
 
 static void gc_common_move_scan_heap2_AtomVar(DomainDesc * domain, ObjectDesc * obj, u4_t objSize, u4_t flags)

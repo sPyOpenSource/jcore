@@ -2,7 +2,7 @@
 
 #define MAXBUF (sizeof(long int) * 8)	/* enough for binary */
 
-code_t extern_panic = (code_t) sys_panic;
+panic_fn_t extern_panic = sys_panic;
 code_t extern_printf = (code_t) printf;
 code_t getCaller(u4_t nup);
 int_code_t extern_getCaller = (int_code_t) getCaller;
@@ -35,10 +35,11 @@ int dprintf(const char *fmt, ...)
 	DISABLE_IRQ;
 
 	va_start(args, fmt);
-	vprintf(fmt, args);
+	err = vprintf(fmt, args);
 	va_end(args);
 
 	RESTORE_IRQ;
+	return err;
 }
 
 #else
@@ -62,7 +63,10 @@ void sys_panic(char *msg, ...)
 		exit(1);
 	}
 	in_panic = 1;
-	print_panic_context("PANIC", curthr(), NULL);
+#ifdef KERNEL
+	vga_console_restore();
+#endif
+	print_panic_context("PANIC", curthr_or_null(), NULL);
 	printf("%s\n", msg);
 	va_start(args, msg);
 	vprintf(msg, args);
@@ -132,7 +136,7 @@ void sprintnum(char *s, u4_t u, int base)
 code_t getCaller(u4_t nup)
 {
 	u4_t i;
-	u4_t *eip, *ebp, *sp;
+	u4_t *eip = NULL, *ebp, *sp;
 	sp = &nup - 2;
 	for (i = 0; i < nup + 1; i++) {
 		if (sp == NULL)

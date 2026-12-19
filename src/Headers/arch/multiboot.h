@@ -105,6 +105,21 @@ struct multiboot_tag {
 	u4_t size;
 };
 
+#define MULTIBOOT_TAG_TYPE_ACPI_OLD 14
+#define MULTIBOOT_TAG_TYPE_ACPI_NEW 15
+
+struct multiboot_tag_acpi_old {
+	u4_t type;
+	u4_t size;
+	u8_t rsdp_addr; /* RSDP physical address */
+};
+
+struct multiboot_tag_acpi_new {
+	u4_t type;
+	u4_t size;
+	u8_t xsdt_addr; /* XSDT physical address */
+};
+
 /* The boot loader passes this data structure to the kernel in
    register EBX on entry.  */
 struct multiboot_info {
@@ -161,5 +176,8 @@ struct multiboot_info {
 
 
 extern unsigned int boot_info;
+
+extern unsigned long multiboot_get_rsdp(void);
+extern unsigned long multiboot_get_xsdt(void);
 
 #endif				/* MULTIBOOT_H */

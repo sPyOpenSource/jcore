@@ -108,7 +108,10 @@ jint netemulation_receive(ObjectDesc * self, struct MemoryProxy_s * mem)
 	char *buffer;
 	int i;
 
-	CHECK_NULL_PTR(mem);
+	if (mem == NULL) {
+		printf("netemulation_receive: called with NULL mem proxy - dropping\n");
+		return 0;
+	}
 	ASSERTMEMORY(mem);
 
 	if (sock == -1)
@@ -137,7 +140,10 @@ jint netemulation_send(ObjectDesc * self, struct MemoryProxy_s * mem, jint offse
 	int fromlen, ret, i;
 	struct sockaddr_ll from;
 
-	CHECK_NULL_PTR(mem);
+	if (mem == NULL) {
+		printf("netemulation_send: called with NULL mem proxy - dropping\n");
+		return -1;
+	}
 	ASSERTMEMORY(mem);
 
 	from.sll_family = AF_PACKET;

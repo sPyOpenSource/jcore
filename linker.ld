@@ -6,9 +6,11 @@ SECTIONS
 
 	.text :
 	{
+		__text_start = .;
 		KEEP(*(.multiboot_header))
 		*(.text)
 		*(.text.*)
+		__text_end = .;
 	}
 
 	.rodata : 

@@ -32,6 +32,7 @@ extern struct irqInfos iInfos[NUM_IRQs];	// in zero.c
 /*Prototypes */
 
 int pic_init_pmode();
+void pci_fixup_irq_lines(void);	/* arch/pci_irq.c */
 
 /* loads the Interrupt Description Table */
 /*   the first call of this function builds the table 
@@ -55,5 +56,19 @@ void disableIRQ(unsigned int irq);
 
 #define SPURIOUS_APIC_VECTOR 0xfe
 #define ERROR_APIC_VECTOR    0xfd
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void ackIRQ(unsigned int irq);
+void dump_irqhandlers(void);
+void enableIRQ(unsigned int irq);
+void idt_load(void);
+void pic_init_rmode(void);
+void print_IO_APIC(void);
+void set_irq_destination(unsigned int irq, char new_dest);
+void activate_irq(struct ThreadDesc_s *thread);	/* hwint.S */
+void returnfromirq(void);	/* hwint.S */
+#endif
 
 #endif

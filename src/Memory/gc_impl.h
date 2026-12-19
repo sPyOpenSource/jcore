@@ -13,6 +13,8 @@
 void freezeThreads(DomainDesc * domain);
 
 void walkStacks(DomainDesc * domain, HandleReference_t handler);
+void walkUsedPortals(DomainDesc * domain, HandleReference_t handler);
+int sweepPortals(DomainDesc * domain, HandleReference_t handler);
 void walkStatics(DomainDesc * domain, HandleReference_t handler);
 void walkPortals(DomainDesc * domain, HandleReference_t handler);
 void walkRegistered(DomainDesc * domain, HandleReference_t handler);
@@ -87,6 +89,16 @@ void walkRootSet(DomainDesc * domain,
 
 #endif				/* ENABLE_GC */
 
-#define MOVETCB(x) if (x) {tpr = thread2CPUState(x); handler(domain, (ObjectDesc **) & (tpr)); x = cpuState2thread(tpr);}
+/* Correct a pointer to a TCB. The pointer may also point to a thread of another domain
+ * or may have been corrected already: both are outside the heap that is collected and
+ * must not be touched. */
+#define MOVETCB(x) if ((x) && domain->gc.isInHeap(domain, (ObjectDesc *) thread2CPUState(x))) {tpr = (ThreadDescProxy *) thread2CPUState(x); handler(domain, (ObjectDesc **) & (tpr)); (x) = cpuState2thread((ObjectDesc *) tpr);}
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ObjectDesc *gc_impl_shallowCopyCpuState(u4_t * dst, ThreadDescProxy * srcObj);
+DomainProxy *gc_impl_shallowCopyDomain(u4_t * dst, DomainProxy * srcObj);
+#endif
 
 #endif				/* GC_IMP_H */

@@ -229,8 +229,12 @@ void irq_first_level_handler(unsigned int cpuID, ContextDesc ctx, u4_t irq)
 
 	curt = curthr();
 #ifdef DEBUG
-	/* check whether stack of interrupted thread is consistent */
-	checkStackTrace(curt, (u4_t *) (curt->context[PCB_EBP]));
+	/* check whether stack of interrupted thread is consistent.
+	 * EBP may point to a Java stack when IRQ fires during Java execution;
+	 * skip the walk in that case. */
+	if ((u4_t *) curt->context[PCB_EBP] > (u4_t *) curt->stack
+	    && (u4_t *) curt->context[PCB_EBP] < (u4_t *) curt->stackTop)
+		checkStackTrace(curt, (u4_t *) (curt->context[PCB_EBP]));
 #endif
 	if (c == NULL)
 		sys_panic("No code for firstlevel-handler.");

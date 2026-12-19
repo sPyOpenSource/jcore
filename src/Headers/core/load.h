@@ -41,6 +41,8 @@ code_t findAddrOfMethodBytecode(char *className, char *method,
 int findMethodAtAddr(u1_t * addr, MethodDesc ** method,
 		     ClassDesc ** classInfo, jint * bytecodePos,
 		     jint * lineNumber);
+int findMethodNearAddr(u4_t addr, MethodDesc ** method,
+		       ClassDesc ** classInfo);
 
 MethodDesc *cloneMethodInDomain(DomainDesc * domain, MethodDesc * method);
 
@@ -94,6 +96,21 @@ extern code_t *array_vtable;
 
 #define obj2ClassDescFAST(obj) ( *(ClassDesc**)(((ObjectDesc*)(obj))->vtable-1) )
 
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+MethodDesc *findMethod(DomainDesc * domain, char *classname, char *methodname, char *signature);
+ObjectDesc *newStringFromClassname(DomainDesc * domain, char *value);
+LibDesc *sharedLib2Lib(DomainDesc * domain, SharedLibDesc * slib);
+ObjectDesc *string_replace_char(ObjectDesc * str, jint c1, jint c2);
+
 #endif				/* ASSEMBLER */
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void callClassConstructor(Class * cl);
+u4_t executeVirtual(DomainDesc * domain, char *className, char *methodname, char *signature, ObjectDesc * obj, jint * params, int params_size);
+u4_t findFieldOffset(ClassDesc * c, char *fieldname);
+#endif
 
 #endif				/* LOAD_H */

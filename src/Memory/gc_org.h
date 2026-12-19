@@ -15,6 +15,12 @@ void gc_org_done(DomainDesc * domain);
 void gc_org_finalizeMemory(DomainDesc * domain);
 void gc_org_gc(DomainDesc * domain);
 int gc_org_isInHeap(DomainDesc * domain, ObjectDesc * obj);
+void gc_org_walkHeap(DomainDesc * domain, HandleObject_t handleObject,
+		     HandleObject_t handleArray, HandleObject_t handlePortal,
+		     HandleObject_t handleMemory, HandleObject_t handleService,
+		     HandleObject_t handleCAS, HandleObject_t handleAtomVar,
+		     HandleObject_t handleDomainProxy, HandleObject_t handleCPUStateProxy,
+		     HandleObject_t handleServicePool, HandleObject_t handleStack);
 
 // special cases for org
 void gc_org_findOnHeap(DomainDesc * domain, char *classname);

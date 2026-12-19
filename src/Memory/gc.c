@@ -182,7 +182,7 @@ static void print_class_statistics(Class *c) {
 */
 
 /*
-extern code_t extern_panic;
+extern panic_fn_t extern_panic;
 extern code_t extern_printf;
 extern int_code_t extern_getCaller;
 */
@@ -218,7 +218,7 @@ void profile_sample_heapusage_alloc(DomainDesc * domain, u4_t objsize)
 /*
  * callback for counting instances
  */
-static void gc_countInstancesCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, jint flags)
+static void gc_countInstancesCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, u4_t flags)
 {
 	ClassDesc *c;
 	InstanceCounts_t *counts = (InstanceCounts_t *) domain->gc.data;
@@ -314,7 +314,7 @@ void gc_countInstances(DomainDesc * domain, InstanceCounts_t * counts)
 */
 	GC_FUNC_NAME(walkHeap) (domain, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB,
 				gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB,
-				gc_countInstancesCB);
+				gc_countInstancesCB, gc_countInstancesCB, gc_countInstancesCB);
 
 }
 #endif				/* GC_USE_ONLY_ONE */
@@ -457,7 +457,8 @@ void gc_zero_init(DomainDesc * domain)
 	domain->gc.isInHeap = (jboolean(*)(DomainDesc *, ObjectDesc *)) gc_zero_panic;
 	domain->gc.walkHeap = (void (*)
 			       (DomainDesc *, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t,
-				HandleObject_t, HandleObject_t)) gc_zero_panic;
+				HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t, HandleObject_t,
+				HandleObject_t)) gc_zero_panic;
 #endif				/* GC_USE_ONLY_ONE */
 }
 

@@ -229,7 +229,7 @@ void print_eip_info(char *addr);
 #ifdef SMP
 void smp_idle_threads_init();
 #endif
-void thread_exit();
+void thread_exit() __attribute__ ((noreturn));
 void terminateThread(ThreadDesc * t);
 
 ThreadDesc *findThreadDesc(ThreadDescForeignProxy *proxy);
@@ -262,6 +262,8 @@ ThreadDesc **curthrP();
 void set_current(ThreadDesc * t);
 DomainDesc *curdom();
 #endif
+
+ThreadDesc *curthr_or_null(void);
 
 extern int check_current;
 
@@ -343,5 +345,24 @@ static inline void stack_push(u4_t ** sp, u4_t data)
 
 #endif				/* ASSEMBLER */
 
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+ThreadDesc *findThreadByID(DomainDesc * domain, u4_t id);
+#endif
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void save_timer(struct irqcontext_timer *sc);
+void setThreadName(ThreadDesc * thread, char *n1, char *n2);
+void thread_inc_current_stack(u4_t inc);
+void thread_prepare_to_copy(void);
+void checkThreadsOfDomain(DomainDesc * domain);
+void print_full_threadinfo(ThreadDesc * t);
+void print_threadinfo(ThreadDesc * t);
+void threads_profile_init(void);
+#endif
 
 #endif

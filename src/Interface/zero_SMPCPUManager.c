@@ -41,16 +41,19 @@ void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj);
 
 /* remote functions */
 /* register_Scheduler */
-static void remote_SMPcpuManager_register_Scheduler(struct func_parameter4
-						    *data)
+static int remote_SMPcpuManager_register_Scheduler(void *arg)
 {
+	struct func_parameter4 *data = arg;
 	_SMPcpuManager_register_Scheduler(data->cpu_id, data->domain, data->new_sched, data->Sched_register);
+	return 0;
 }
 
 /* dump */
-static void remote_SMPcpuManager_dump(struct func_parameter2 *data)
+static int remote_SMPcpuManager_dump(void *arg)
 {
+	struct func_parameter2 *data = arg;
 	SMPcpuManager_dump(data->self, data->cpuObj);
+	return 0;
 }
 #endif
 
@@ -99,7 +102,7 @@ void register_HLScheduler(CPUDesc * cpu, DomainDesc * InstallDomain, DomainDesc 
 	new_HLSchedDesc = createHLSchedDesc(ObjDomain, new_sched);
 	_SMPcpuManager_register_Scheduler(cpu_id, InstallDomain,
 					  /* FIXME HACK */
-					  (ObjectDesc *) new_HLSchedDesc, HLSched_register);
+					  (ObjectDesc *) new_HLSchedDesc, (Sched_register_fkt) HLSched_register);
 #else
 	printf("register_HLScheduler: JAVASCHEDULER not defined!!!\n");
 #endif
@@ -124,7 +127,7 @@ static void SMPcpuManager_register_HLScheduler(ObjectDesc * self, ObjectDesc * c
 static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * sched,
 						 ObjectDesc * domainObj)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpu);
+	CPUDesc *cpu = obj2cpuDesc(cpuObj);
 	DomainDesc *domain = obj2domainDesc(domainObj);
 	int cpu_id = cpu->cpu_id;
 #ifdef JAVASCHEDULER
@@ -150,7 +153,7 @@ static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc *
 static void SMPcpuManager_swap_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * domainObj, ObjectDesc * oldSched,
 					   ObjectDesc * newSched)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpu);
+	CPUDesc *cpu = obj2cpuDesc(cpuObj);
 	DomainDesc *domain = obj2domainDesc(domainObj);
 	DISABLE_IRQ;
 	SMPcpuManager_unregister_HLScheduler(self, cpuObj, oldSched, domainObj);
@@ -230,7 +233,7 @@ static jboolean SMPcpuManager_start(ObjectDesc * self, ObjectDesc * cpuState, Ob
 	sys_panic("SMPCPUManager::start: to be implemented\n");
 	//     thread->curCpuId = cpu->cpu_id;
 #endif
-	return cpuManager_start(self, cpuState);
+	return cpuManager_start(self, (CPUStateProxy *) cpuState);
 }
 static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, ObjectDesc * cpuObj)
 {
@@ -247,7 +250,7 @@ static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, 
 #ifdef SMP
 	thread->curCpuId = cpu->cpu_id;
 #endif
-	return cpuManager_unblock(self, cpuState);
+	return cpuManager_unblock(self, (CPUStateProxy *) cpuState);
 }
 
 void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj)

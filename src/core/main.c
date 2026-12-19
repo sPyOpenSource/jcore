@@ -143,6 +143,7 @@ int main(int argc, char *argv[])
 	//check_dirbuf("before pic_init_pmode");
 	pic_init_pmode(); //check_dirbuf("after pic_init_pmode");
 	init_irq_data(); //check_dirbuf("after init_irq_data");
+	pci_fixup_irq_lines();	/* before any driver reads an interrupt line */
 	/*
 	 * Serial line
 	 */

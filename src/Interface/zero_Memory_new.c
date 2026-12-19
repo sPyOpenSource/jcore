@@ -124,7 +124,21 @@ MemoryProxyHandle allocMemoryProxyInDomain(DomainDesc * domain, ClassDesc * c, j
 
 MemoryProxyHandle allocReadOnlyMemory(MemoryProxy * self, jint start, jint size)
 {
-	return allocMemoryProxyInDomain(curdom(), readonlyMemoryClass, start, size);
+	MemoryProxyHandle mem;
+	char *copy;
+
+	/* Copy the backing data so the ReadOnlyMemory proxy owns its buffer.
+	 * Wrapping a raw pointer without copying leaves the proxy vulnerable to
+	 * stale reads if the source buffer is invalidated or relocated by GC. */
+	copy = (char *) jxmalloc(size MEMTYPE_MEMOBJ);
+	if (copy == NULL) {
+		exceptionHandler(THROW_OutOfMemoryError);
+		return NULL;
+	}
+	memcpy(copy, (char *) start, size);
+
+	mem = allocMemoryProxyInDomain(curdom(), readonlyMemoryClass, (jint) copy, size);
+	return mem;
 }
 
 MemoryProxyHandle createMemoryInstance(DomainDesc * domain, jint size, jint bytes)

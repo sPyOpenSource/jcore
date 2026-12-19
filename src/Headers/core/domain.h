@@ -62,7 +62,7 @@ typedef void (*HandleObject_t) (struct DomainDesc_s * domain,
 				ObjectDesc * obj, u4_t objSize,
 				u4_t flags);
 
-typedef u4_t *(*HandleReference_t) (struct DomainDesc_s *, struct ObjectDesc_s **);
+typedef u4_t *(*HandleReference_t) (struct DomainDesc_s *, ObjectDesc **);
 
 
 typedef struct GCDesc_s {
@@ -236,6 +236,7 @@ typedef struct DomainDesc_s {
 	char *scratchMem;	/* memory to store temporary data; use only when no other domain activity (example use: portal parameter copy) */
 	u4_t scratchMemSize;	/* size of scratch memory */
 	u4_t inhibitGCFlag;	/* 1==no GC allowed; 0==GC allowed */
+	u4_t memProxies;	/* number of memory proxies allocated on the heap since the last GC */
 #ifdef PORTAL_STATISTICS
 	u4_t portal_statistics_copyout_rcv;
 	u4_t portal_statistics_copyin_rcv;
@@ -280,4 +281,18 @@ char **malloc_tmp_stringtable(DomainDesc * domain, TempMemory * mem,
 int findMethodAtAddrInDomain(DomainDesc * domain, u1_t * addr,
 			     MethodDesc ** method, ClassDesc ** classInfo,
 			     jint * bytecodePos, jint * lineNumber);
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+DomainDesc *findDomain(u4_t id);
+#endif
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void clean_domainsys(void);
+int findProxyCode(char *addr, char **method, char **sig, ClassDesc ** classInfo);
+void terminateDomain(DomainDesc * domain);
+#endif
+
 #endif				/* DOMAIN_H */

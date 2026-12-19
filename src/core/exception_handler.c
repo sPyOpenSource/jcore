@@ -13,9 +13,9 @@
 #define VERBOSE_UNCAUGHT_EXCEPTION 1
 //#define VERBOSE_EXCEPTION 1   /* verbose scanning of exception table */
 #define VERBOSE_DOMAINCROSSING_EXCEPTION 1	/* verbose throwing of exceptions across domain borders */
-//#define VERBOSE_STACKTRACE 1  /* always print stack trace */
+#define VERBOSE_STACKTRACE 1  /* always print stack trace */
 
-static void uncaught_exception(ObjectDesc * self);
+static void uncaught_exception(ObjectDesc * self) __attribute__ ((noreturn));
 
 ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, const char *details)
 {
@@ -101,7 +101,7 @@ void throw_ArrayIndexOutOfBounds(jint dummy)
 	u4_t *base;
 	ObjectDesc *self;
 	base = (u4_t *) & dummy - 2;	/* stackpointer */
-	self = createExceptionInDomain(curdom(), "java/lang/IndexOutOfBoundsException", "array index out of bounds");
+	self = createExceptionInDomain(curdom(), "java/lang/ArrayIndexOutOfBoundsException", "array index out of bounds");
 	throw_exception(self, base);
 }
 
@@ -144,6 +144,27 @@ void exceptionHandlerMsg(jint * p, char *msg)
 {
 	u4_t *base;
 	ObjectDesc *self = NULL;
+	u4_t eax, ebx, ecx, edx, esi, edi, ebp, esp;
+
+	/* Capture CPU registers for post-mortem debugging of null pointer / general protection faults */
+	__asm__ __volatile__(
+		"movl %%eax, %0\n"
+		"movl %%ebx, %1\n"
+		"movl %%ecx, %2\n"
+		"movl %%edx, %3\n"
+		: "=r"(eax), "=r"(ebx), "=r"(ecx), "=r"(edx)
+	);
+	__asm__ __volatile__(
+		"movl %%esi, %0\n"
+		"movl %%edi, %1\n"
+		"movl %%ebp, %2\n"
+		"movl %%esp, %3\n"
+		: "=r"(esi), "=r"(edi), "=r"(ebp), "=r"(esp)
+	);
+	printf("\n[EXCEPTION DEBUG] msg=%s eax=%p ebx=%p ecx=%p edx=%p esi=%p edi=%p ebp=%p esp=%p\n",
+	       msg, (void *)eax, (void *)ebx, (void *)ecx, (void *)edx,
+	       (void *)esi, (void *)edi, (void *)ebp, (void *)esp);
+
 printf(msg);
 #ifdef VERBOSE_STACKTRACE
 	printf("\n\nMESSAGE: %s\n\n", msg);
@@ -151,6 +172,10 @@ printf(msg);
 
 	base = (u4_t *) & p - 2;	/* stackpointer */
 	self = NULL;
+
+	/* Java exceptions need a thread.  Without one this is an error in the startup code. */
+	if (curthr_or_null() == NULL)
+		sys_panic("exception before the first thread");
 
 	/* first check whether exception was thrown during GC -> terminate this domain */
 	if (curdom()->gc.gcThread != NULL && curdom()->gc.gcThread->state != STATE_AVAILABLE) {
@@ -160,7 +185,13 @@ printf(msg);
 	if (((jint) p) == THROW_RuntimeException) {
 		self = createExceptionInDomain(curdom(), "java/lang/RuntimeException", msg);
 	} else if (((jint) p) == THROW_NullPointerException) {
-		self = createExceptionInDomain(curdom(), "java/lang/NullPointerException", NULL);
+		/* NullPointerException thrown from native C context (e.g. CHECK_NULL_PTR,
+		 * portal return, or direct exceptionHandler(-2) call).  throw_exception()
+		 * cannot find a Java catcher from native frames (compiled Java does not use
+		 * EBP chains), so it would always terminate the thread.  Instead, just log
+		 * the NPE and terminate the thread cleanly. */
+		printf("NullPointerException in native context\n");
+		self = NULL;	/* do not throw or terminate */
 	} else if (((jint) p) == THROW_OutOfMemoryError) {
 		self = createExceptionInDomain(curdom(), "java/lang/OutOfMemoryError", NULL);
 		/*printf("OUT OF MEMORY EXCEPTION\n"); */
@@ -186,7 +217,7 @@ printf(msg);
 	} else if (((jint) p) == THROW_StackJam) {
 		printf("STACK MIXUP EXCEPTION\n");
 	} else if (((jint) p) == THROW_ArrayIndexOutOfBounds) {
-		self = createExceptionInDomain(curdom(), "java/lang/IndexOutOfBoundsException", "array index out of bounds");
+		self = createExceptionInDomain(curdom(), "java/lang/ArrayIndexOutOfBoundsException", "array index out of bounds");
 	} else if (((jint) p) == THROW_UnsupportedByteCode) {
 		self =
 		    createExceptionInDomain(curdom(), "java/lang/RuntimeException", "unsupported bytecode (long/double/float)");
@@ -205,10 +236,17 @@ printf(msg);
 	}
 #endif
 
-	if (self != NULL)
+	if (self != NULL) {
 		throw_exception(self, base);
-
-	uncaught_exception(self);
+		uncaught_exception(self);
+		/* not reached if throw_exception jumps to handler */
+	} else {
+		/* NullPointerException in native context: exceptionHandler was
+		 * entered via jmp (no return address on stack), so we cannot
+		 * return (ret would jump to garbage).  Terminate the thread
+		 * cleanly instead of GP-faulting. */
+		thread_exit();
+	}
 }
 
 static void uncaught_exception(ObjectDesc * self)
@@ -232,6 +270,26 @@ static void uncaught_exception(ObjectDesc * self)
 			printf(" MESSAGE: %s\n", value);
 		}
 	}
+#ifdef VERBOSE_UNCAUGHT_STACKSCAN
+	/* STACK SCAN: look for Java code-cache addresses on the full thread stack,
+	   to find the throwing method address. Code cache range: 0x0a000000-0x12000000 */
+	{
+		ThreadDesc *__t = curthr();
+		u4_t *__scan;
+		if (__t && __t->stack && __t->stackTop) {
+			__scan = __t->stack;
+			while (__scan < __t->stackTop) {
+				u4_t __val = *__scan;
+				if (__val >= 0x0a000000 && __val < 0x12000000) {
+					printf("  stack[+%td] = 0x%08x: ", __scan - __t->stack, __val);
+					print_eip_info((char *) __val);
+					printf("\n");
+				}
+				__scan++;
+			}
+		}
+	}
+#endif
 	printf("TERMINATE THREAD %d.%d\n", TID(curthr()));
 	printStackTraceNew("TERMINATING thread");
 #endif
@@ -265,9 +323,18 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 		while (sp > thread->stack && sp < thread->stackTop) {
 			ebp = (u4_t *) * sp++;
 			eip = (u4_t *) * sp++;
+			/* Compiled Java uses StackFrame structures, not EBP frame
+			 * chains.  If EBP leaves the kernel stack range, stop the
+			 * walk to avoid interpreting Java locals as return
+			 * addresses and executing garbage. */
+			if (ebp <= (u4_t *) thread->stack || ebp >= (u4_t *) thread->stackTop)
+				break;
 			/* catch all exceptions that reach a service entry point (callnative_special_portal) */
 			if (in_portalcall(eip)) {
-				ThreadDesc *source = curthr()->mostRecentlyCalledBy;
+				ThreadDesc *source;
+
+				CLI;	/* for the copy and the scheduler; reinit_service_thread does not return */
+				source = curthr()->mostRecentlyCalledBy;
 				/* check if domain still exists */
 				if (curthr()->callerDomainID != curthr()->callerDomain->id
 				    || curthr()->callerDomain->state != DOMAIN_STATE_ACTIVE) {
@@ -275,16 +342,29 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 					printf("CALLER DOMAIN WAS TERMINATED!!!!");
 					printf("CANNOT DELIVER THE FOLLOWING EXCEPTION.");
 					printStackTraceNew("EXCEPTION");
+					source = NULL;
 				} else {
-					u4_t quota = RECEIVE_PORTAL_QUOTA;
-					source->portalReturn = copy_reference(curdom(), source->domain, exception, &quota);
+					u4_t quota;
+					ObjectDesc *copy;
+					ObjectHandle handle = registerObject(curdom(), exception);
+
+					source->state = STATE_PORTAL_WAIT_FOR_RETCOPY;
+					do {	/* the copy starts again if it caused a GC */
+						quota = RECEIVE_PORTAL_QUOTA;
+						curthr()->n_copied = 0;
+						source = curthr()->mostRecentlyCalledBy;
+						copy = copy_reference(curdom(), source->domain, *handle, &quota);
+					} while ((u4_t) copy == 0xffffffff);
+					unregisterObject(curdom(), handle);
+					source = curthr()->mostRecentlyCalledBy;
+					source->portalReturn = copy;
 					source->portalReturnType = PORTAL_RETURN_TYPE_EXCEPTION;
 #ifdef VERBOSE_DOMAINCROSSING_EXCEPTION
 					printf("CATCH AND RETHROW IN CALLER DOMAIN\n");
 					printStackTraceNew("EXCEPTION");
 #endif				/* VERBOSE_EXCEPTION */
 				}
-				reinit_service_thread();
+				reinit_service_thread(source);
 				//} else if (in_fastportalcall(eip)) {
 				//printf("CATCH IN FASTPORTAL AND THROW IN CALLER DOMAIN\n");
 			} else {

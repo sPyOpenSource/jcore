@@ -139,6 +139,10 @@ void checkStackTrace(ThreadDesc * thread, u4_t * base)
 		ebp = (u4_t *) * sp++;
 		eip = (u4_t *) * sp++;
 
+		/* EBP may point to a Java stack when C code is called from compiled Java. */
+		if (ebp <= (u4_t *)thread->stack || ebp >= (u4_t *)thread->stackTop)
+			return;
+
 		sp = ebp;
 	}
 }

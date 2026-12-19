@@ -28,15 +28,15 @@ jboolean cas_casObject(CASProxy * self, ObjectDesc * obj, ObjectDesc * compare, 
 }
 
 MethodInfoDesc casMethods[] = {
-	{"casObject", "", cas_casObject}
+	{"casObject", "", (code_t) cas_casObject}
 	,
-	{"casInt", "", cas_casObject}
+	{"casInt", "", (code_t) cas_casObject}
 	,
-	{"casBoolean", "", cas_casObject}
+	{"casBoolean", "", (code_t) cas_casObject}
 	,
-	{"casShort", "", cas_casObject}
+	{"casShort", "", (code_t) cas_casObject}
 	,
-	{"casByte", "", cas_casObject}
+	{"casByte", "", (code_t) cas_casObject}
 	,
 };
 

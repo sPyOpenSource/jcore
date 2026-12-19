@@ -59,11 +59,34 @@ extern int printf2mem;
 
 // Prototypes
 struct multiboot_module *multiboot_get_module();
+int multiboot_has_option(const char *option);
 struct multiboot_framebuffer;
 struct multiboot_framebuffer *multiboot_get_framebuffer();
 int strncmp(const char *s1, const char *s2, size_t n);
 int vprintf(const char *fmt, va_list args);
 char *strncpy(char *to, const char *from, size_t count);
+
+/* The rest of the C library in arch/minic.c */
+long strtol(const char *nptr, char **endptr, int base);
+unsigned long strtoul(const char *p, char **out_p, int base);
+long atol(const char *str);
+double strtod(const char *s, char **p);
+size_t strlen(const char *string);
+char *strcpy(char *to, const char *from);
+char *strcat(char *s, const char *add);
+int strcmp(const char *s1, const char *s2);
+char *strchr(const char *s, int c);
+char *strtok(char *s, const char *delim);
+char *getenv(const char *name);
+void *memset(void *tov, int c, size_t len);
+void *memset16(void *tov, int c, size_t len);
+void *memcpy(void *tov, const void *fromv, size_t length);
+int sprintf(char *str, char const *fmt, ...);
+int snprintf(char *str, int n, const char *fmt, ...);
+int vsprintf(char *buf, const char *fmt, va_list args);
+int isdigit(int d);
+int isspace(int c);
+int getchar(void);
 
 #ifdef NO_PRINTF
 static inline int printf(const char *fmt, ...)
@@ -71,6 +94,13 @@ static inline int printf(const char *fmt, ...)
 }
 #else
 int printf(const char *fmt, ...);
+#endif
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void pc_reset(void);
+void printstr(char *str, u4_t u, int base);
 #endif
 
 #endif

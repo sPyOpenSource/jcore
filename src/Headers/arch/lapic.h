@@ -83,7 +83,7 @@ extern int apic_found;		/* Have we found an APIC */
 #define			APIC_INPUT_POLARITY		(1<<13)
 #define			APIC_SEND_PENDING		(1<<12)
 
-#define APIC_BASE 0x20//lapic_addr	/* if modified see lowlevel.S */
+#define APIC_BASE lapic_addr	/* if modified see lowlevel.S */
 
 
 static inline void apic_write(unsigned long reg, unsigned long v)
@@ -126,4 +126,10 @@ void send_IPI(int dest, int vector);
 #else				/* no APIC */
 #define get_processor_id()  0
 #endif				/* APIC */
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void detect_lAPIC(void);
+#endif
+
 #endif

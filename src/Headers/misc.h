@@ -10,7 +10,9 @@
 #define ASSERT(x)
 #endif
 
-void sys_panic(char *msg, ...);
+void sys_panic(char *msg, ...) __attribute__ ((noreturn));
+void exit(int code) __attribute__ ((noreturn));
+void halt_forever() __attribute__ ((noreturn));
 
 #define MAX(a,b) (((a)<(b))?(b):(a))
 
@@ -144,5 +146,11 @@ void setTimer();
 #define CYCL2MILLIS(c)  ((u4_t)((c)/(u8_t)CPU_MHZ)/(u8_t)1000)
 
 #endif				/* ASSEMBLER */
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+code_t getCaller(u4_t nup);
+#endif
 
 #endif				/* MISC_H */

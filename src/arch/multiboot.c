@@ -4,10 +4,18 @@
 #include "core/lock.h"
 #include "debug/debug_reg.h"
 #include "debug/serialdbg.h"
+#include "arch/minic.h"
+#include "arch/irq.h"
+#include "core/malloc.h"
 
 #define assert(x)
 
 unsigned int boot_info;
+
+/* GRUB puts its boot information anywhere in free memory, where the heap or the
+   real-mode code could overwrite it.  The kernel uses this copy instead. */
+#define BOOT_INFO_MAX (64 * 1024)
+static char boot_info_copy[BOOT_INFO_MAX] __attribute__ ((aligned(8)));
 
 extern addr_t return_address;
 
@@ -120,6 +128,11 @@ struct x86_tss {
 /* linux segments ?? */
 // moved to ..
 #include "arch/segments.h"
+#include "arch/smp.h"
+
+/* The current thread of each CPU (ThreadDesc *__current[] in core/threadimpl.h).
+   Compiled code reads it through the PERCPU_DS segment, see percpu_gdt_load.  */
+extern void *__current[MAX_NR_CPUS];
 
 /*
  *	i386 flags register
@@ -399,7 +412,36 @@ void base_gdt_init(void)
 	/* Descriptors that direct-map all linear space.  */
 	fill_descriptor(&base_gdt[LINEAR_CS / 8], 0x00000000, 0xffffffff, ACC_PL_K | ACC_CODE_R, SZ_32);
 	fill_descriptor(&base_gdt[LINEAR_DS / 8], 0x00000000, 0xffffffff, ACC_PL_K | ACC_DATA_W, SZ_32);
+
+	/* The boot CPU's per-CPU segment.  */
+	fill_descriptor(&base_gdt[PERCPU_DS / 8], (unsigned) &__current[0], sizeof(__current[0]) - 1,
+			ACC_PL_K | ACC_DATA_W, SZ_32);
 }
+
+#ifdef SMP
+/* GDTs of the other CPUs: copies of base_gdt that differ only in PERCPU_DS.  */
+static struct x86_desc cpu_gdt[MAX_NR_CPUS][GDTSZ];
+
+/* Load a GDT on this (non-boot) CPU whose PERCPU_DS segment holds __current[cpu],
+   and point %fs at it.  */
+void percpu_gdt_load(int cpu)
+{
+	struct pseudo_descriptor pdesc;
+	int i;
+
+	if (cpu < 0 || cpu >= MAX_NR_CPUS)
+		sys_panic("percpu_gdt_load: CPU id %d out of range", cpu);
+	for (i = 0; i < GDTSZ; i++)
+		cpu_gdt[cpu][i] = base_gdt[i];
+	fill_descriptor(&cpu_gdt[cpu][PERCPU_DS / 8], (unsigned) &__current[cpu], sizeof(__current[cpu]) - 1,
+			ACC_PL_K | ACC_DATA_W, SZ_32);
+
+	pdesc.limit = sizeof(cpu_gdt[cpu]) - 1;
+	pdesc.linear_base = (unsigned long) &cpu_gdt[cpu];
+	asm volatile ("lgdt %0"::"m" ((&pdesc)->limit));
+	asm volatile ("movw %w0,%%fs"::"r" (PERCPU_DS));
+}
+#endif
 
 void base_tss_init(void)
 {
@@ -448,6 +490,7 @@ void base_gdt_load(void)
 	asm volatile ("movw %w0,%%ds"::"r" (KERNEL_DS));
 	asm volatile ("movw %w0,%%es"::"r" (KERNEL_DS));
 	asm volatile ("movw %w0,%%ss"::"r" (KERNEL_DS));
+	asm volatile ("movw %w0,%%fs"::"r" (PERCPU_DS));
 }
 
 void base_tss_load(void)
@@ -492,7 +535,12 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 
 	/* Copy the multiboot_info structure into our pre-reserved area.
 	   This avoids one loose fragment of memory that has to be avoided. */
-	boot_info = boot_info_pa;
+	if (magic == 0x36D76289 && *(u4_t *) boot_info_pa <= BOOT_INFO_MAX) {
+		memcpy(boot_info_copy, (void *) boot_info_pa, *(u4_t *) boot_info_pa);
+		boot_info = (unsigned int) boot_info_copy;
+	} else {
+		boot_info = boot_info_pa;
+	}
 
 	/* Wipe the text screen (including whatever GRUB left behind) and
 	   start mirroring all further debug output onto it. */
@@ -541,4 +589,39 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 	/* Invoke the main program. */
 
 	exit(main(argc, argv, NULL));
+}
+
+unsigned long multiboot_get_rsdp(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_OLD) {
+			/* the tag holds a copy of the RSDP itself, not its address */
+			return (u4_t) tag + 8;
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
+}
+
+unsigned long multiboot_get_xsdt(void)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+
+	while (tag->type != 0) {
+		if (tag->size < 8)
+			break;
+		if (tag->type == MULTIBOOT_TAG_TYPE_ACPI_NEW) {
+			/* the tag holds a copy of the ACPI 2.0 RSDP; the XSDT address is
+			 * at offset 24 in it (64 bits, the high half is 0 here) */
+			return *(u4_t *) ((u4_t) tag + 8 + 24);
+		}
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	}
+
+	return 0;
 }

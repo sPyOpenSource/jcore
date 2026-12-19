@@ -84,7 +84,12 @@ u4_t createService(DomainDesc * domain, ObjectDesc * depObj, ClassDesc * interfa
 	if (index == MAX_SERVICES)
 		sys_panic("domain can not create more services");
 
-	dep = allocServiceDescInDomain(domain);
+	{
+		/* the allocation may start a GC that moves the service object */
+		ObjectHandle handle = registerObject(domain, depObj);
+		dep = allocServiceDescInDomain(domain);
+		depObj = unregisterObject(domain, handle);
+	}
 	dep->domain = domain;
 	dep->obj = depObj;
 	ASSERTCLASSDESC(interface);
@@ -211,7 +216,7 @@ Proxy *createPortalInDomain(DomainDesc * domain, ClassDesc * depClass, DomainDes
 				/*printf("CODE %s %d %p\n", depClass->name, j, code); */
 				vtable[j] = code;
 #else				/* DIRECT_SEND_PORTAL */
-				vtable[j] = direct_send_portal;
+				vtable[j] = (code_t) direct_send_portal;
 #endif				/* DIRECT_SEND_PORTAL */
 			}
 		}
@@ -254,7 +259,7 @@ void installVtables(DomainDesc * domain, ClassDesc * c, MethodInfoDesc * methods
 		for (k = 0; k < numMethods; k++) {
 			if (strcmp(methods[k].name, c->vtableSym[j * 3 + 1]) == 0) {
 				c->vtable[j] = methods[k].code;
-				if (cl != NULL) {
+				if (cl != NULL && cl->methodVtable[j] != NULL) {
 					c->methodVtable[j] = malloc_methoddesc(domain);
 					memset(c->methodVtable[j], 0, sizeof(MethodDesc));
 					c->methodVtable[j]->name = cl->methodVtable[j]->name;
@@ -273,8 +278,8 @@ void installVtables(DomainDesc * domain, ClassDesc * c, MethodInfoDesc * methods
 			}
 		}
 		if (c->vtable[j] == abstract_method_error) {
-			printf(" NOT FOUND: class %s contains no %s %s\n", c->name, cl->methodVtable[j]->name,
-			       cl->methodVtable[j]->signature);
+			printf(" NOT FOUND: class %s contains no %s %s\n", c->name, c->vtableSym[j * 3 + 1],
+			       c->vtableSym[j * 3 + 2]);
 			failure = 1;
 		}
 	}
@@ -451,7 +456,7 @@ void portal_abort_current_call(DEPDesc * dep, ThreadDesc * sender)
 void Sched_block(u4_t state)
 {
 	ASSERTCLI;
-	/* inform profiler */
+	// inform profiler
 	PROFILE_STOP_BLOCK(curthr());
 
 #ifdef VERBOSE_BLOCK
@@ -465,7 +470,7 @@ void Sched_block(u4_t state)
 #endif
 #ifdef NEW_SERVICE_THREADS
 		createServiceThread(curdom(), curthr()->processingDEP->pool->index, "additional");
-#endif				/* NEW_SERVICE_THREADS */
+#endif				// NEW_SERVICE_THREADS
 	}
 #endif
 	curthr()->state = state;
@@ -473,7 +478,7 @@ void Sched_block(u4_t state)
 	Sched_switch_to_nextThread();
 	curthr()->state = STATE_RUNNABLE;
 
-	/* inform profiler */
+	// inform profiler
 	PROFILE_CONT_BLOCK(curthr());
 }
 
@@ -512,6 +517,48 @@ copy_returnvalue_t copy_returnvalue_ptr;
 #define REFRESH	GETSVC;
 #endif
 
+extern ClassDesc *portalInterface;
+/* A service object that a portal method returns reaches the caller as a proxy.
+ * The proxy has the type of the portal interface, so it can stand in for the
+ * object wherever the method is declared to return that interface (or one of its
+ * super interfaces), even if the caller's domain has loaded the service class
+ * itself.  Return the proxy in that case.  Otherwise return the object
+ * unchanged; copy_object then checks whether it may be replaced. */
+static ObjectDesc *promote_returned_service(DomainDesc * domain, ObjectDesc * obj, char *signature)
+{
+	char name[128];
+	Class *declared;
+	Proxy *proxy;
+	char *s;
+	int n;
+
+	if (obj == NULL || (getObjFlags(obj) & FLAGS_MASK) != OBJFLAGS_OBJECT)
+		return obj;
+	if (!implements_interface(obj2ClassDesc(obj), portalInterface))
+		return obj;
+
+	/* the declared return type: (...)Lname; */
+	s = strchr(signature, ')');
+	if (s == NULL || s[1] != 'L')
+		return obj;
+	s += 2;
+	for (n = 0; s[n] != ';' && s[n] != '\0'; n++) {
+		if (n == sizeof(name) - 1)
+			return obj;
+		name[n] = s[n];
+	}
+	name[n] = '\0';
+
+	declared = findClass(domain, name);
+	if (declared == NULL || !is_interface(declared->classDesc))
+		return obj;
+
+	proxy = portal_auto_promo(domain, obj);
+	if (!check_assign(declared->classDesc, obj2ClassDesc(proxy)))
+		return obj;
+	return (ObjectDesc *) proxy;
+}
+
 #ifdef NEW_PORTALCALL
 //void receive_portalcall(ServiceThreadPool * pool)
 void receive_portalcall(u4_t poolIndex)
@@ -549,8 +596,10 @@ void receive_portalcall(u4_t serviceIndex)
 
 	thread_prepare_to_copy();
 
-	myparams = jxmalloc(MYPARAMS_SIZE MEMTYPE_OTHER);	/* FIXME: how do we choose a good size? no malloc! USE DIRECT POINTER TO NEXT STACKFRAME!!! */
-	curthr()->myparams = myparams;
+	/* a service thread that starts again after an exception already has the memory */
+	if (curthr()->myparams == NULL)
+		curthr()->myparams = jxmalloc(MYPARAMS_SIZE MEMTYPE_OTHER);	/* FIXME: how do we choose a good size? no malloc! USE DIRECT POINTER TO NEXT STACKFRAME!!! */
+	myparams = curthr()->myparams;
 
 #ifdef DEBUG
 	//  check_domain_not_in_runq(curdom());
@@ -841,6 +890,10 @@ void receive_portalcall(u4_t serviceIndex)
 			ASSERTOBJECT(ret);
 			if (code != memoryManager_alloc && code != memoryManager_allocAligned && code != bootfs_getFile) {	/* memory proxy has already been allocated in client heap */
 				//printf("code %p\n", code);
+				ret = (jint) promote_returned_service(curdom(), (ObjectDesc *) ret, method->signature);
+				// may allocate in our heap, so refresh after a possible GC
+				source = curthr()->mostRecentlyCalledBy;
+				REFRESH;
 			      restart1:
 #ifdef NEVER
 				if (ret != NULL) {
@@ -907,9 +960,9 @@ void receive_portalcall(u4_t serviceIndex)
 
 		/* currently we always handoff to sender */
 #ifdef NEW_PORTALCALL
-		if (!domain->gc.isInHeap(curdom(), svc))
+		if (!GC_FUNC_NAME(isInHeap)(curdom(), svc))
 			sys_panic("svc not in heap");
-		if (!domain->gc.isInHeap(curdom(), svc->pool))
+		if (!GC_FUNC_NAME(isInHeap)(curdom(), svc->pool))
 			sys_panic("svc->pool  not in heap");
 		Sched_portal_handoff_to_sender(source, svc->pool->firstWaitingSender ? 1 : 0);
 #else
@@ -1322,7 +1375,7 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 		curthr()->portalReturnType = 0;
 		return (jint) curthr()->portalReturn;	//ret;
 	}
-
+	return 0;		/* not reached: exceptionHandler throws */
 }
 
 
@@ -1535,7 +1588,7 @@ static ObjectDesc *copy_reference_internal(DomainDesc * src, DomainDesc * dst, O
 			pprintf3("   MEMSLOT %p %s\n", ref, refcl->name);
 #endif
 			ret = copy_memory(src, dst, (struct MemoryProxy_s *) ref, quota);
-			ASSERT(gc_isValidHeapRef(dst, ret));
+			ASSERT(ret == (ObjectDesc *) 0xffffffff || gc_isValidHeapRef(dst, ret));
 			return ret;
 		case OBJFLAGS_DOMAIN:
 #ifdef VERBOSE_PORTAL_PARAM_COPY
@@ -1930,6 +1983,7 @@ Proxy *portal_auto_promo(DomainDesc * domain, ObjectDesc * obj)
 		thread = createThread(domain, receive_dep, (void *) depIndex, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
 		setThreadName(thread, "SVC-", ifclass->name);
 		portal_set_recv(domain->services[depIndex], thread);
+		proxy = domain->services[depIndex]->proxy;	/* createThread may have started a GC that moved it */
 #endif
 		RESTORE_IRQ;
 
@@ -2566,23 +2620,36 @@ char *copy_content_array(DomainDesc * src, DomainDesc * dst, ObjectDesc * obj, u
 }
 #endif
 
-void receive_portal_init(DEPDesc * svc)
-{
-	receive_portalcall(svc->serviceIndex);
-}
-
-void reinit_service_thread()
+/* Ends the current call of a service thread after an exception: the sender (if not NULL)
+ * becomes runnable and this thread starts again in receive_portalcall with an empty stack.
+ * Must be called with IRQs disabled.  Does not return. */
+void reinit_service_thread(ThreadDesc * sender)
 {
 	jint *sp;
-	DEPDesc *svc = curthr()->processingDEP;
 	ThreadDesc *thread = curthr();
+#ifdef NEW_PORTALCALL
+	u4_t index = thread->processingDEP->pool->index;
+#else
+	u4_t index = thread->processingDEP->serviceIndex;
+#endif
 
+	ASSERTCLI;
+
+	/* the call is over, its parameters are garbage */
+	thread->processingDEP = NULL;
+	thread->mostRecentlyCalledBy = NULL;
+
+	/* This thread must run again to wait for the next sender.  Without this every later
+	 * call of the service waits forever. */
+	threadunblock(thread);
+
+	/* the index and not the DEPDesc, because a GC can move the DEPDesc */
 	sp = thread->stackTop;
-	stack_push(&sp, svc);
+	stack_push(&sp, index);
 	stack_push(&sp, thread_exit);
 	thread->context[PCB_ESP] = sp;
 	thread->context[PCB_EBP] = NULL;
-	thread->context[PCB_EIP] = receive_portal_init;
+	thread->context[PCB_EIP] = receive_portalcall;
 #ifdef KERNEL
 	thread->context[PCB_EFLAGS] &= ~0x00000200;
 #else
@@ -2590,7 +2657,7 @@ void reinit_service_thread()
 #endif
 
 	/* finally activate ourself from the TCB and notify sender */
-	Sched_portal_destroy_handoff_to_sender(curthr()->mostRecentlyCalledBy);
+	Sched_portal_destroy_handoff_to_sender(sender);
 }
 
 void service_incRefcount(DEPDesc * p)
@@ -2641,7 +2708,8 @@ void service_decRefcount(DomainDesc * domain, u4_t index)
 	do {
 		refcount = p->refcount;
 	} while (!cas(&p->refcount, refcount, refcount - 1));
-	// FIXME: TODO: GC SERVICE!
+	/* An unused service is deleted by the next GC of its domain (sweepPortals). It can not be deleted here:
+	 * this is called during the GC of another domain, and Java objects may still refer to its proxy. */
 #else
 	DEPDesc *p = domain->services[index];
 	DISABLE_IRQ;

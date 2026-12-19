@@ -67,7 +67,7 @@ void check_eflags1(ThreadDesc * t, u4_t flags)
 void pcb_init(ThreadDesc * thread)
 {
 	thread->context[PCB_GS] = KERNEL_DS;
-	thread->context[PCB_FS] = KERNEL_DS;
+	thread->context[PCB_FS] = PERCPU_DS;	/* compiled code reads the current thread at %fs:0 */
 	thread->context[PCB_ES] = KERNEL_DS;	/* used by C */
 	thread->context[PCB_DS] = KERNEL_DS;	/* data segment, dont touch */
 	thread->context[PCB_EDI] = 0;
@@ -370,8 +370,15 @@ static void destroyCurrentThread()
 	Sched_destroyed_current(domain);
 #endif
 
-	RESTORE_IRQ;		/* dummy */
-	sys_panic("switched back to DEAD thread");
+	/* No runnable thread left to switch to (e.g. the only domain init
+	 * thread died because a native method was not found). Halt this CPU
+	 * gracefully instead of panicking the whole system. */
+	RESTORE_IRQ;
+	printf("destroyCurrentThread: no runnable thread, halting CPU\n");
+	CLI
+	for (;;) {
+		asm("hlt");
+	}
 }
 
 /* thread must not be in any queue !! caller of terminateThread must ensure this! */
@@ -501,35 +508,6 @@ inline void threadblock()
 
 
 	RESTORE_IRQ;
-}
-
-void Sched_block(u4_t state)
-{
-	ASSERTCLI;
-	/* inform profiler */
-	PROFILE_STOP_BLOCK(curthr());
-
-#ifdef VERBOSE_BLOCK
-	printf("BLOCKED: %d.%d\n", TID(curthr()));
-#endif
-#ifdef NEW_PORTALCALL
-	if (curthr()->processingDEP) {
-#ifdef VERBOSE_BLOCK
-		printf("   BLOCKED SERVICE %s in domain %d\n", obj2ClassDesc(curthr()->processingDEP->obj)->name, curdom()->id);
-		printf("   STARTING NEW THREAD FOR THIS SERVICE\n");
-#endif
-#ifdef NEW_SERVICE_THREADS
-		createServiceThread(curdom(), curthr()->processingDEP->pool->index, "additional");
-#endif				/* NEW_SERVICE_THREADS */
-	}
-#endif
-	curthr()->state = state;
-	Sched_blocked(curthr());
-	Sched_switch_to_nextThread();
-	curthr()->state = STATE_RUNNABLE;
-
-	/* inform profiler */
-	PROFILE_CONT_BLOCK(curthr());
 }
 
 /*
@@ -795,6 +773,13 @@ void smp_idle_threads_init()
 
 #ifdef DEBUG
 //int check_current = 1;
+
+/* The current thread for error handling: NULL until the first thread runs.
+ * curthr() would fail an assertion then, which ends in error handling again. */
+ThreadDesc *curthr_or_null(void)
+{
+	return __current[get_processor_id()];
+}
 
 #ifdef DEBUG
 char *emergency_stack[1024];

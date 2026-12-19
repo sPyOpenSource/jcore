@@ -30,9 +30,9 @@ jint credentialvariable_getSignerDomainID(CredentialProxy * self)
 MethodInfoDesc credentialvariableMethods[] = {
 	{"set", "", credentialvariable_set}
 	,
-	{"get", "", credentialvariable_get}
+	{"get", "", (code_t) credentialvariable_get}
 	,
-	{"getSignerDomainID", "", credentialvariable_getSignerDomainID}
+	{"getSignerDomainID", "", (code_t) credentialvariable_getSignerDomainID}
 	,
 };
 

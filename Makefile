@@ -20,9 +20,9 @@ ZEROSOURCES += Interface/zero_Credential.c Interface/zero_DebugChannel.c
 ZEROSOURCES += Interface/zero_DebugSupport.c Interface/zero_DiskEmulation.c
 ZEROSOURCES += Interface/zero_Domain.c Interface/zero_DomainManager.c
 ZEROSOURCES += Interface/zero_FBEmulation.c Interface/zero_IRQ.c
-#ZEROSOURCES += Interface/zero_HLSchedulerSupport.c
-#ZEROSOURCES += Interface/zero_JAVASchedulerSupport.c
-#ZEROSOURCES += Interface/zero_LLSchedulerSupport.c
+ZEROSOURCES += Interface/zero_HLSchedulerSupport.c
+ZEROSOURCES += Interface/zero_JAVASchedulerSupport.c
+ZEROSOURCES += Interface/zero_LLSchedulerSupport.c
 ZEROSOURCES += Interface/zero_Memory.c Interface/zero_MemoryManager.c
 ZEROSOURCES += Interface/zero_Mutex.c  Interface/zero_Naming.c
 ZEROSOURCES += Interface/zero_NetEmulation.c Interface/zero_Ports.c
@@ -40,8 +40,8 @@ INCLUDES = Headers/config.h Headers/core/thread.h Headers/core/load.h Interface/
            Memory/gc_stack.h Memory/gc_impl.h Memory/gc_compacting.h \
            Headers/core/ekhz.h Headers/core/code.h Headers/core/libcache.h
 
-ESSENTIALCORESOURCES =  arch/minic.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c
-CORESOURCES = $(SOURCES) $(ESSENTIALCORESOURCES) debug/serialdbg.c debug/symfind.c
+ESSENTIALCORESOURCES =  arch/minic.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c arch/pci_irq.c
+CORESOURCES = $(SOURCES) $(ESSENTIALCORESOURCES) debug/serialdbg.c debug/fbcon.c debug/symfind.c
 
 LINUXSOURCES = $(SOURCES) symfind.c
 ASMSOURCES   = Assembly/lowlevel.S Assembly/call.S Assembly/switch.S Assembly/schedSWITCH.S \
@@ -61,7 +61,8 @@ else
  CORECCFLAGS = -g -nostdinc -m32 -target i386-pc-linux-gnu -std=gnu89 -fno-builtin -fno-stack-protector -Wno-error=return-type -mno-sse -mno-sse2 -mno-mmx -msoft-float
 endif
 
-ifeq ($(shell uname -s),Darwin)
+# clang settings: on macOS, or elsewhere with CC=clang (as in CI)
+ifneq ($(filter Darwin,$(shell uname -s))$(findstring clang,$(CC)),)
 AS = $(CC)
 LD = ld.lld
 CORECCFLAGS += -Qunused-arguments -Wno-unused-command-line-argument
@@ -115,10 +116,30 @@ COREBUILD = $(LD) $(CORELDOPTS) -T linker.ld -o jxcore $(COREOBJ7)
 
 jxcore: .kernel src/Headers/realmode.h $(COREOBJ)
 	$(COREBUILD)
-	#perl mksymtab.perl jxcore symbols.h
+	# Regenerate the symbol table from this link, so that kernel messages name the right functions
+	perl mksymtab.perl jxcore src/Headers/symbols.h
 	rm -f .kernel/symfind.o .kernel/atomicfn.o ; $(MAKE) .kernel/debug/symfind.o .kernel/core/atomicfn.o
 	$(COREBUILD)
 #	strip jxcore
+
+# Static analysis with the clang analyzer (needs CC=clang); prints the
+# findings and builds nothing
+analyze:
+	@for f in $(CORESRC); do \
+		$(CC) --analyze --analyzer-output text $(CORECCFLAGS) $(COREDEFINES) $(COREINCLUDE) -o /dev/null src/$$f || exit 1; \
+	done
+
+# Type checks that the clang settings above switch off; reported as
+# warnings (not errors) so that every file is checked.  Builds nothing.
+TYPECHECKS = incompatible-pointer-types int-conversion incompatible-function-pointer-types \
+	pointer-sign return-type compare-distinct-pointer-types pointer-integer-compare \
+	implicit-function-declaration
+TYPECHECKFLAGS = $(foreach w,$(TYPECHECKS),-W$(w) -Wno-error=$(w))
+
+typecheck:
+	@for f in $(CORESRC); do \
+		$(CC) -fsyntax-only $(CORECCFLAGS) $(TYPECHECKFLAGS) $(COREDEFINES) $(COREINCLUDE) src/$$f || exit 1; \
+	done
 
 .kernel/valid-symbols: src/Headers/symbols.h
 	$(COREBUILD)
@@ -157,10 +178,11 @@ realmode: src/Assembly/asm.S
 .kernel/%.o: src/%.asm
 	$(AS) $(COREASFLAGS) $(COREINCLUDE) -c -nostdinc -o .kernel/$(@F) $<
 
-src/Interface/zero_FastMemory.asm: src/Interface/zero_FastMemory.S
+# These files depend on the DEFINES: without SMP every CPU takes itself for CPU 0
+src/Interface/zero_FastMemory.asm: src/Interface/zero_FastMemory.S settings.makefile
 	$(CC) -E $< $(CORECCFLAGS) -DASSEMBLER $(COREDEFINES) $(COREINCLUDE) > src/Interface/$(@F)
 
-src/%.asm: src/%.S
+src/%.asm: src/%.S settings.makefile
 	$(CC) -E $< $(CORECCFLAGS) -DASSEMBLER $(COREDEFINES) $(COREINCLUDE) > src/Assembly/$(@F)
 
 #.kernel/%.asm: src/%.c
@@ -194,7 +216,7 @@ wc:
 	wc -l $(ESSENTIALSOURCES) $(ZEROSOURCES) $(ESSENTIALCORESOURCES) | sort -n
 
 clean:
-	rm -rf .kernel *.o *.d thread lock *~ jxcore src/Assembly/*.s src/zero/*.s
+	rm -rf .kernel *.o *.d thread lock *~ jxcore src/Assembly/*.s src/zero/*.s src/Assembly/*.asm src/Interface/*.asm
 
 print:
 	rm -rf .print ; mkdir .print

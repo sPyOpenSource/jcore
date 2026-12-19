@@ -127,6 +127,8 @@ jint profiler_getAverageCyclesOfMethod(ObjectDesc * self, ObjectDesc * methodNam
 	free_entry_lst(p_lst);
 
 	return result;
+#else
+	return -1;		/* no profiling data */
 #endif
 }
 
@@ -171,6 +173,8 @@ jboolean profiler_isSampling(ObjectDesc * self)
 {
 #ifdef PROFILE_SAMPLE
 	return do_sampling;
+#else
+	return JNI_FALSE;
 #endif
 }
 
@@ -181,15 +185,15 @@ MethodInfoDesc profilerMethods[] = {
 	,
 	{"startCalibration", "", profiler_start_calibration}
 	,
-	{"endCalibration", "", profiler_end_calibration}
+	{"endCalibration", "", (code_t) profiler_end_calibration}
 	,
-	{"getAverageCyclesOfMethod", "", profiler_getAverageCyclesOfMethod}
+	{"getAverageCyclesOfMethod", "", (code_t) profiler_getAverageCyclesOfMethod}
 	,
 	{"startSampling", "", profiler_startSampling}
 	,
 	{"stopSampling", "", profiler_stopSampling}
 	,
-	{"isSampling", "", profiler_isSampling}
+	{"isSampling", "", (code_t) profiler_isSampling}
 	,
 };
 

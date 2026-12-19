@@ -202,7 +202,6 @@
 //#ifndef STACK_ON_HEAP
 // 10 =  1024 byte stack size (tiny)
 // 11 =  2048 byte stack size (small)
-// 12 =  4096 byte stack size (normal)
 // 13 =  8192 byte stack size (large)
 // 14 = 16384 byte stack size (huge)
 #define STACK_CHUNK      14

@@ -80,4 +80,11 @@ static inline int fetchAndStore(int *var, int new)
 
 #endif				/* ASSEMBLER */
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void jxwordcpy(void *source, void *target, jint nwords);	/* lowlevel.S */
+void jxmemset(void *s, jbyte value, jint nbytes);	/* lowlevel.S */
+#endif
+
 #endif				/* LOWLEVEL_H */

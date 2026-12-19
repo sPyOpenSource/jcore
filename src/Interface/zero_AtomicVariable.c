@@ -22,9 +22,13 @@ void atomicvariable_atomicUpdateUnblock(AtomicVariableProxy * self, ObjectDesc *
 	self->value = value;
 
 	if (self->listMode == 1) {
-		ThreadDesc *t;
-		for (t = self->blockedThread; t != NULL; t = t->next)
+		ThreadDesc *t, *next;
+		for (t = self->blockedThread; t != NULL; t = next) {
+			/* a thread that is not in the list must not keep the next one alive */
+			next = t->next;
+			t->next = NULL;
 			threadunblock(t);
+		}
 		self->blockedThread = NULL;
 	} else {
 		if (cpuStateProxy != NULL && self->blockedThread != NULL) {
@@ -98,7 +102,7 @@ void atomicvariable_activateListMode(AtomicVariableProxy * self)
 MethodInfoDesc atomicvariableMethods[] = {
 	{"set", "", atomicvariable_set}
 	,
-	{"get", "", atomicvariable_get}
+	{"get", "", (code_t) atomicvariable_get}
 	,
 	{"atomicUpdateUnblock", "", atomicvariable_atomicUpdateUnblock}
 	,

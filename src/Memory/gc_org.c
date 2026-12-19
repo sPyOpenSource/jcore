@@ -666,7 +666,7 @@ void gc_org_scan_stack(DomainDesc * domain, ThreadDesc * thread, jboolean testOn
 	int i, k;		//j,ret;
 	u4_t *ebp, *eip, *sp, *s, *prevSP;
 	ClassDesc *classInfo;
-	MethodDesc *method, *prevMethod;
+	MethodDesc *method = NULL, *prevMethod;
 	char *sig;
 	jint bytecodePos, lineNumber;
 	//char *proxyMethod, *proxySig;
@@ -896,7 +896,7 @@ void gc_org_scan_stack(DomainDesc * domain, ThreadDesc * thread, jboolean testOn
 
 #endif				/* DBG_STACKMAP */
 					if (!testOnly) {
-						if (stackmap[k]) {	/* found reference */
+						if (k < numSlots && stackmap[k]) {	/* found reference (slots past the stack map are not) */
 							gc_org_move_reference(domain, (ObjectDesc **) s);
 #ifdef DBG_STACKMAP
 							printf("  moved to %p", (void *) *s);
@@ -1043,8 +1043,27 @@ void gc_org_scan_heap2(DomainDesc * domain)
 		}
 	}
 }				/*
-				   * Scan statics of one class
-				 */
+
+ * walkHeap for gc_org -- iterate all objects on the current heap
+ */
+void gc_org_walkHeap(DomainDesc * domain, HandleObject_t handleObject,
+		     HandleObject_t handleArray, HandleObject_t handlePortal,
+		     HandleObject_t handleMemory, HandleObject_t handleService,
+		     HandleObject_t handleCAS, HandleObject_t handleAtomVar,
+		     HandleObject_t handleDomainProxy, HandleObject_t handleCPUStateProxy,
+		     HandleObject_t handleServicePool, HandleObject_t handleStack)
+{
+	jint *data = GCM_ORG(domain).heap;
+	gc_walkContinuesBlock(domain, data, (u4_t **) & (GCM_ORG(domain).heapTop),
+			      handleObject, handleArray, handlePortal, handleMemory,
+			      handleService, handleCAS, handleAtomVar,
+			      handleDomainProxy, handleCPUStateProxy, handleServicePool,
+			      handleStack);
+}
+
+/*
+ * Scan statics of one class
+ */
 //static DomainDesc *gc_domain;
 static void scan_class_org(DomainDesc * domain, Class * cl)
 {
@@ -1441,7 +1460,9 @@ void gc_org_gc(DomainDesc * domain)
 	{
 		u4_t i, j;
 #ifdef SMP
-		sys_panic("GC only tested for single CPU systems");
+		/* Another CPU could use a handler object while it is moved. */
+		if (num_processors_online > 1)
+			sys_panic("GC only tested for single CPU systems");
 #endif
 		for (i = 0; i < MAX_NR_CPUS; i++) {	/* FIXME: must synchronize with these CPUs!! */
 			for (j = 0; j < NUM_IRQs; j++) {

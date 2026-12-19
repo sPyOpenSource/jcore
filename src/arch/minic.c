@@ -36,6 +36,30 @@ struct multiboot_module *multiboot_get_module()
 	return NULL;
 }
 
+/* Is this word on the kernel command line (tag type 1)? Example: "multiboot2 /jxcore nosmp" in grub.cfg */
+int multiboot_has_option(const char *option)
+{
+	struct multiboot_tag *tag = (struct multiboot_tag *) (boot_info + 8);
+	u4_t len = strlen(option);
+	char *s;
+
+	while (tag->type != 0 && tag->type != 1)
+		tag = (struct multiboot_tag *) ((u4_t) tag + ((tag->size + 7) & ~7));
+	if (tag->type == 0)
+		return 0;
+
+	s = (char *) (tag + 1);
+	while (*s != '\0') {
+		while (*s == ' ')
+			s++;
+		if (strncmp(s, option, len) == 0 && (s[len] == ' ' || s[len] == '\0'))
+			return 1;
+		while (*s != ' ' && *s != '\0')
+			s++;
+	}
+	return 0;
+}
+
 /* Locate the framebuffer tag (type 8) GRUB provides from VBE or UEFI GOP. */
 struct multiboot_framebuffer *multiboot_get_framebuffer()
 {
@@ -56,14 +80,16 @@ struct multiboot_framebuffer *multiboot_get_framebuffer()
 /*
  *
  */
+/* Not implemented in the kernel: these report failure.  */
 int atexit(void (*__function) (void))
 {
+	return -1;
 }
 
 
 int write(int fd, char *buf, int len)
 {
-
+	return -1;
 }
 
 
@@ -79,18 +105,22 @@ int gettimeofday(struct timeval *tp, void *x)
 
 int open(const char *path, int oflag)
 {
+	return -1;
 }
 
 int fstat()
 {
+	return -1;
 }
 
 int read()
 {
+	return -1;
 }
 
 int close()
 {
+	return -1;
 }
 
 
@@ -331,8 +361,21 @@ void pc_reset0()
 }
 
 
+void halt_forever()
+{
+	asm volatile ("cli");
+	for (;;)
+		asm volatile ("hlt");
+}
+
 void exit(int code)
 {
+	if (!serial_present()) {
+		/* The screen is the only record, so do not wipe it by rebooting. */
+		vga_console_restore();
+		printf("Exited with return code %d.\nSystem halted.\n", code);
+		halt_forever();
+	}
 	printf("Exited with return code %d.\nRebooting.\n", code);
 
 	pc_reset();
@@ -426,11 +469,13 @@ void printstr(char *str, u4_t u, int base)
 #ifndef INCLUDE_VPRINTF
 int vprintf(const char *fmt, va_list args)
 {
+	return 0;
 }
 
 #else				/* INCLUDE_VPRINTF */
 int vsprintf(char *buf, const char *fmt, va_list args)
 {
+	sys_panic("vsprintf not implemented.");
 }
 
 int vprintf(const char *fmt, va_list args)
@@ -776,13 +821,13 @@ int vprintf(const char *fmt, va_list args)
 		case 'r':
 			truncate = _doprnt_truncates;
 		case 'R':
-			base = radix;
+			base = radix ? radix : 16;
 			goto print_signed;
 
 		case 'n':
 			truncate = _doprnt_truncates;
 		case 'N':
-			base = radix;
+			base = radix ? radix : 16;
 			goto print_unsigned;
 
 		      print_signed:
@@ -881,6 +926,7 @@ int vprintf(const char *fmt, va_list args)
 #ifdef SMP
 	active = 0;
 #endif
+	return 0;
 }
 #endif				/* PRODUCTION */
 

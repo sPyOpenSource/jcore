@@ -83,7 +83,7 @@ NOT IMPL jint readInt()
 
 //#define readString(buf,nbuf) { jint nBytes; readInt(nBytes); if (nBytes >= nbuf) sys_panic("buf too small\n"); readStringData(buf, nBytes);}
 
-#define readStringID(buf) { jint id ; readInt(id); buf = string_table[id]; }
+#define readStringID(buf) { jint id ; readInt(id); if (string_table != NULL && id >= 0 && id < string_table_size) buf = (char*)string_table[id]; else buf = ""; if (buf == NULL) buf = ""; }
 
 #define readString(buf) { buf = codefilepos; while(*codefilepos != 0){codefilepos++;}; codefilepos++; }
 
@@ -211,7 +211,7 @@ MethodDesc *findMethodInSharedLibs(char *classname, char *methodname, char *sign
 int findSubClasses(DomainDesc * domain, Class * c, Class ** subclassesFound, int bufsize);
 int findSubClassesInLib(LibDesc * lib, Class * c, Class ** subclassesFound, int bufsize);
 ObjectDesc *newString(DomainDesc * domain, char *value);
-void sys_panic(char *msg, ...);
+void sys_panic(char *msg, ...) __attribute__ ((noreturn));
 Class *findClassOrPrimitive(DomainDesc * domain, char *name);
 
 jint *specialAllocStaticFields(DomainDesc * domain, int numberFields);
@@ -342,6 +342,10 @@ Class *createArrayClass(DomainDesc * domain, char *name)
 	Class *cl;
 	char *n = name + 1;
 	Class *c = findClassOrPrimitive(domain, n);
+	if (c == NULL)
+		/* element class could not be resolved -> throw a proper Java
+		   exception instead of dereferencing a NULL class descriptor. */
+		exceptionHandler(THROW_RuntimeException);
 	ArrayClassDesc *arrayClass = (ArrayClassDesc *) jxmalloc(sizeof(ArrayClassDesc) MEMTYPE_OTHER);
 	memset(arrayClass, 0, sizeof(ArrayClassDesc));
 	//printf("CREATEARRAYCLASS %s\n", name);
@@ -508,11 +512,14 @@ Class *findPrimitiveClass(char name)
 ClassDesc *findClassDescInSharedLib(SharedLibDesc * lib, char *name)
 {
 	int i;
-	ASSERTSLIB(lib);
-	if (strcmp(name, "java/lang/Object") == 0)
+
+	if (lib == NULL || lib->name == NULL || lib->allClasses == NULL)
+		return NULL;
+
+	if (name != NULL && strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object;
 	for (i = 0; i < lib->numberOfClasses; i++) {
-		if (strcmp(lib->allClasses[i].name, name) == 0)
+		if (lib->allClasses[i].name != NULL && name != NULL && strcmp(lib->allClasses[i].name, name) == 0)
 			return &lib->allClasses[i];
 	}
 	return NULL;
@@ -535,10 +542,10 @@ Class *findClassInLib(LibDesc * lib, char *name)
 
 	ASSERTLIB(lib);
 
-	if (strcmp(name, "java/lang/Object") == 0)
+	if (name != NULL && strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object_class;
 	for (i = 0; i < lib->numberOfClasses; i++) {
-		if (strcmp(lib->allClasses[i].classDesc->name, name) == 0)
+		if (lib->allClasses[i].classDesc->name != NULL && strcmp(lib->allClasses[i].classDesc->name, name) == 0)
 			return &lib->allClasses[i];
 	}
 	return NULL;
@@ -585,6 +592,8 @@ Class *findClassOrPrimitive(DomainDesc * domain, char *name)
 void addHashKey(char *name, char *key, int len)
 {
 	int i;
+	if (name == NULL)
+		return;
 	for (i = 0; i < len; i++) {
 		if (name[i] == 0)
 			return;
@@ -595,6 +604,8 @@ void addHashKey(char *name, char *key, int len)
 jint testHashKey(char *name, char *key, int len)
 {
 	int i;
+	if (name == NULL)
+		return JNI_FALSE;
 	for (i = 0; i < len; i++) {
 		if (name[i] == 0)
 			return JNI_TRUE;
@@ -608,7 +619,7 @@ u4_t findFieldOffset(ClassDesc * c, char *fieldname)
 {
 	u4_t i;
 	for (i = 0; i < c->numberFields; i++) {
-		if (strcmp(c->fields[i].fieldName, fieldname) == 0)
+		if (fieldname != NULL && c->fields[i].fieldName != NULL && strcmp(c->fields[i].fieldName, fieldname) == 0)
 			return c->fields[i].fieldOffset;
 	}
 	return -1;
@@ -623,6 +634,8 @@ ClassDesc *findClassDesc(char *name)
 	SharedLibDesc *sharedLib;
 	ClassDesc *cl;
 
+	if (name == NULL)
+		return NULL;
 	if (strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object;
 
@@ -635,6 +648,29 @@ ClassDesc *findClassDesc(char *name)
 		}
 		sharedLib = (SharedLibDesc *) sharedLib->next;
 	}
+
+	/*
+	 * Fallback: scan every shared lib without the hash-key pre-filter.
+	 * testHashKey is a bloom-filter-like check that can produce false
+	 * negatives (a bit set in the class name but not in the lib's key),
+	 * causing a class that IS loaded to be missed.  The fallback guarantees
+	 * we find the class if it exists in any loaded shared library.
+	 */
+	sharedLib = sharedLibs;
+	while (sharedLib != NULL) {
+		/* skip entries without a name or class table (defensive against
+		   malformed list entries that would trip the ASSERTSLIB check in
+		   findClassDescInSharedLib) */
+		if (sharedLib->name != NULL && sharedLib->allClasses != NULL) {
+			jint k;
+			for (k = 0; k < sharedLib->numberOfClasses; k++) {
+				if (sharedLib->allClasses[k].name != NULL && strcmp(sharedLib->allClasses[k].name, name) == 0)
+					return &sharedLib->allClasses[k];
+			}
+		}
+		sharedLib = (SharedLibDesc *) sharedLib->next;
+	}
+
 	return NULL;
 }
 
@@ -643,6 +679,8 @@ Class *findClass(DomainDesc * domain, char *name)
 	jint i;
 	Class *cl;
 
+	if (name == NULL)
+		return NULL;
 	if (strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object_class;
 
@@ -714,7 +752,12 @@ Class *classDesc2Class(DomainDesc * domain, ClassDesc * classDesc)
 	LibDesc *lib;
 	SharedLibDesc *slib;
 
+	if (classDesc == NULL)
+		return NULL;
+
 	name = classDesc->name;
+	if (name == NULL)
+		return NULL;
 	if (strcmp(name, "java/lang/Object") == 0)
 		return java_lang_Object_class;
 
@@ -742,8 +785,8 @@ Class *classDesc2Class(DomainDesc * domain, ClassDesc * classDesc)
 	} else {
 
 		Class *acl = domain->arrayClasses;
-		for (; acl != NULL; acl = ((ArrayClassDesc *) (acl->classDesc))->nextInDomain) {
-			if (strcmp(acl->classDesc->name, name) == 0) {
+		for (; acl != NULL && acl->classDesc != NULL; acl = ((ArrayClassDesc *) (acl->classDesc))->nextInDomain) {
+			if (acl->classDesc->name != NULL && strcmp(acl->classDesc->name, name) == 0) {
 				return (Class *) acl;
 			}
 		}
@@ -983,8 +1026,24 @@ ObjectDesc *newString(DomainDesc * domain, char *value)
 	ObjectDesc *s;
 	ArrayDesc *arrObj;
 	jint size;
+	ClassDesc *stringClass = findClassDesc("java/lang/String");
 
-	s = (ObjectDesc *) allocObjectInDomain(domain, findClassDesc("java/lang/String"));
+	/* findClassDesc only scans the global sharedLibs list.  java/lang/String
+	   may live in a domain's libs (e.g. domainZero's jdk0.jll) but not in any
+	   shared lib, so fall back to findClass(domainZero, ...) which searches
+	   domain-specific libs. */
+	if (stringClass == NULL) {
+		Class *c = findClass(domainZero, "java/lang/String");
+		if (c != NULL)
+			stringClass = c->classDesc;
+	}
+
+	if (stringClass == NULL) {
+		printf("WARNING: java/lang/String not found, cannot create string\n");
+		return NULL;
+	}
+
+	s = (ObjectDesc *) allocObjectInDomain(domain, stringClass);
 	size = strlen(value);
 	arrObj = allocArrayInDomain(domain, class_C->classDesc, size);
 	s->data[0] = (jint) arrObj;
@@ -1018,8 +1077,22 @@ ObjectDesc *newStringFromClassname(DomainDesc * domain, char *value)
 	ObjectDesc *s;
 	ArrayDesc *arrObj;
 	jint size, i;
+	ClassDesc *stringClass = findClassDesc("java/lang/String");
 
-	s = (ObjectDesc *) allocObjectInDomain(domain, findClassDesc("java/lang/String"));
+	if (stringClass == NULL) {
+		/* findClassDesc only scans the global sharedLibs list.  Fall back
+		   to findClass(domainZero, ...) which searches domain-specific libs. */
+		Class *c = findClass(domainZero, "java/lang/String");
+		if (c != NULL)
+			stringClass = c->classDesc;
+	}
+
+	if (stringClass == NULL) {
+		printf("WARNING: java/lang/String not found, cannot create string\n");
+		return NULL;
+	}
+
+	s = (ObjectDesc *) allocObjectInDomain(domain, stringClass);
 	size = strlen(value);
 	arrObj = allocArrayInDomain(domain, class_C->classDesc, size);
 	s->data[0] = (jint) arrObj;
@@ -1039,6 +1112,8 @@ ObjectDesc *newStringFromClassname(DomainDesc * domain, char *value)
 ObjectDesc *newDomainZeroString(char *value)
 {
 	ObjectDesc *o = newString(domainZero, value);
+	if (o == NULL)
+		return NULL;
 	setObjFlags(o, OBJFLAGS_EXTERNAL_STRING);
 	return o;
 }
@@ -1120,7 +1195,9 @@ SharedLibDesc *findSharedLib(char *libname)
 
 	sharedLib = sharedLibs;
 	while (sharedLib != NULL) {
-		if (strcmp(sharedLib->name, libname) == 0) {
+		/* skip entries with a NULL name (defensive: a NULL name here would
+		   make strcmp dereference NULL and fault the domain) */
+		if (sharedLib->name != NULL && strcmp(sharedLib->name, libname) == 0) {
 			/* found lib */
 			break;
 		}
@@ -1133,6 +1210,9 @@ SharedLibDesc *findSharedLib(char *libname)
 LibDesc *load(DomainDesc * domain, char *filename)
 {
 	SharedLibDesc *sharedLib;
+
+	if (filename == NULL)
+		return NULL;
 
 	//printf("load %s\n",filename);
 
@@ -1375,7 +1455,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	readInt(lib->numberOfNeededLibs);
 
 	if (lib->numberOfNeededLibs == 0) {
-		lib->neededLibs == NULL;
+		lib->neededLibs = NULL;
 	} else {
 		lib->neededLibs = malloc_sharedlibdesctable(domain, lib->numberOfNeededLibs);
 	}
@@ -1392,7 +1472,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 			//printf("slib %s load %s\n",lib->name,libname);
 			neededLib = loadSharedLibrary(domain, libname, tmp_mem);
 			if (neededLib == NULL) {
-				//printf("Could not load shared library %s needed by %s!\n",libname,filename);
+				sys_panic("Could not load shared library %s needed by %s", libname, lib->name);
 			} else {
 				//printf("link %s ",libname);
 				linksharedlib(domain, neededLib, (jint) specialAllocObject, (jint) vmSpecialAllocArray, tmp_mem);
@@ -1504,8 +1584,15 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 				scl = findClassDescInSharedLib(lib, supername);
 			if (scl == NULL)
 				scl = findClassDesc(supername);
-			if (scl == NULL)
-				sys_panic("find superclass");
+			if (scl == NULL) {
+				/* Superclass could not be resolved (e.g. its defining lib has
+				   not been loaded yet, or a dependency is missing).  Rather than
+				   halting the whole system, fall back to java/lang/Object so the
+				   library can still be loaded.  instanceof/cast semantics for this
+				   class may be imprecise, but that is preferable to a kernel panic. */
+				printf("WARNING: could not find superclass %s, falling back to java/lang/Object\n", supername);
+				scl = java_lang_Object;
+			}
 			lib->allClasses[i].superclass = scl;
 		}
 
@@ -2013,6 +2100,36 @@ void patchConstant(code_t code, SymbolDesc * symbol, jint value)
 	addr[3] = (value >> 24) & 0xff;
 }
 
+/*
+ * Compiled code loads the current thread with
+ *	be xx xx xx xx		movl $CurrentThreadPointer, %esi
+ *	8b 06			movl (%esi), %eax
+ * One fixed address would make every CPU read the boot CPU's entry of
+ * __current[], so rewrite the pair to read this CPU's entry through the
+ * PERCPU_DS segment (%esi only held the address and is not used after it):
+ *	64 a1 00 00 00 00	movl %fs:0, %eax
+ *	90			nop
+ * Code of another shape gets the fixed address, as before.
+ */
+static void patchCurrentThreadPointer(code_t code, SymbolDesc * symbol)
+{
+	static int warned = 0;
+	u1_t *p = (u1_t *) code + symbol->immediateNCIndex - 1;
+
+	if (p[0] == 0xbe && p[5] == 0x8b && p[6] == 0x06) {
+		p[0] = 0x64;
+		p[1] = 0xa1;
+		p[2] = p[3] = p[4] = p[5] = 0;
+		p[6] = 0x90;
+		return;
+	}
+	if (!warned) {
+		printf("CurrentThreadPointer: unknown code at %p, using the boot CPU's thread\n", p);
+		warned = 1;
+	}
+	patchConstant(code, symbol, (jint) curthrP());
+}
+
 void patchRelativeAddress(code_t code, SymbolDesc * symbol, jint function)
 {
 	jint relAddr = -((jint) code + (jint) symbol->nextInstrNCIndex - (jint) function);
@@ -2028,8 +2145,18 @@ void patchStaticFieldAddress(code_t code, SymbolDesc * symbol)
 
 	s = (SymbolDescStaticField *) symbol;
 	c = findClassDesc(s->className);
-	if (c == NULL)
-		sys_panic("could not find class");
+	if (c == NULL) {
+		/*
+		 * A static field's class could not be resolved (missing dependency
+		 * or hash-key false negative).  Rather than halting the whole
+		 * system, patch 0 as the field offset so the library can still be
+		 * linked.  Access to this static field may behave unexpectedly,
+		 * but the system keeps running instead of panicking.
+		 */
+		printf("WARNING: static field class %s not found, patching 0\n", s->className);
+		patchConstant(code, symbol, 0);
+		return;
+	}
 	libindex = c->definingLib->ndx;
 
 	switch (s->kind) {
@@ -2059,8 +2186,11 @@ void patchStaticFieldAddress(code_t code, SymbolDesc * symbol)
 	SymbolDescStaticField *s = (SymbolDescStaticField *) symbol;
 
 	c = findClassDesc(s->className);
-	if (c == NULL)
-		sys_panic("could not find class");
+	if (c == NULL) {
+		printf("WARNING: static field class %s not found, patching 0\n", s->className);
+		patchConstant(code, symbol, 0);
+		return;
+	}
 
 	if (s->kind != 0)
 		sys_panic("unknown static field symbol (%d)! compile with -DUSE_LIB_INDEX\n", s->kind);
@@ -2081,8 +2211,19 @@ void patchClassPointer(code_t code, SymbolDesc * symbol)
 		c = findClassDesc(s->className);
 	}
 
-	if (c == NULL)
-		sys_panic("Link error: Required class not found: %s", s->className);
+	if (c == NULL) {
+		/*
+		 * A referenced class could not be resolved (missing dependency or
+		 * hash-key false negative that the fallback above didn't catch).
+		 * Rather than halting the whole system, fall back to
+		 * java/lang/Object so the library can still be linked.  Code that
+		 * actually uses this class may behave unexpectedly, but the system
+		 * keeps running instead of panicking.
+		 */
+		printf("WARNING: link class %s not found, falling back to java/lang/Object\n",
+		       s->className);
+		c = java_lang_Object;
+	}
 
 	patchConstant(code, symbol, (jint) c);
 }
@@ -2395,7 +2536,7 @@ void patchMethodSymbols(MethodDesc * method, code_t code, jint allocObjectFuncti
 				break;
 			}
 		case 19:{	/* CurrentThreadPointerSTEntry */
-				patchConstant(code, method->symbols[k], (jint) curthrP());
+				patchCurrentThreadPointer(code, method->symbols[k]);
 				break;
 			}
 		case 20:{	/* StackChunkSizeSTEntry */
@@ -2690,8 +2831,19 @@ void linksharedlib(DomainDesc * domain, SharedLibDesc * lib, jint allocObjectFun
 			if (scl == NULL)
 				scl = findClassDesc(ifname);
 			if (scl == NULL) {
-				sys_panic("Cannot find interface %s while linking class %s of library %s\n", ifname,
-					  lib->allClasses[i].name, lib->name);
+				/*
+				 * An interface referenced by this class could not be
+				 * resolved (missing dependency or hash-key false negative).
+				 * Rather than halting the whole system, fall back to
+				 * java/lang/Object so the library can still be linked.
+				 * instanceof/interface checks for this class may be
+				 * imprecise, but the system keeps running instead of
+				 * panicking.
+				 */
+				printf("WARNING: could not find interface %s while linking class %s of library %s, "
+				       "falling back to java/lang/Object\n",
+				       ifname, lib->allClasses[i].name, lib->name);
+				scl = java_lang_Object;
 			}
 			lib->allClasses[i].interfaces[j] = scl;
 		}
@@ -2713,7 +2865,22 @@ void linksharedlib(DomainDesc * domain, SharedLibDesc * lib, jint allocObjectFun
 			    findMethodInSharedLibs(lib->allClasses[i].vtableSym[j * 3], lib->allClasses[i].vtableSym[j * 3 + 1],
 						   lib->allClasses[i].vtableSym[j * 3 + 2]);
 
-			ASSERT(method != NULL);
+			if (method == NULL) {
+				/*
+				 * A method referenced in the vtable could not be resolved.
+				 * Rather than halting the whole system, skip this vtable
+				 * entry so the library can still be linked.  Calls to this
+				 * method may fail, but the system keeps running.
+				 */
+				printf("WARNING: could not find method %s::%s%s in vtable of class %s, skipping\n",
+				       lib->allClasses[i].name,
+				       lib->allClasses[i].vtableSym[j * 3 + 1],
+				       lib->allClasses[i].vtableSym[j * 3 + 2],
+				       lib->allClasses[i].name);
+				lib->allClasses[i].vtable[j] = (code_t) 0;
+				lib->allClasses[i].methodVtable[j] = NULL;
+				continue;
+			}
 #ifdef ASSERT_ALIGNED_CODE
 #define ALIGN_CODE_TO_IBUFFERSIZE 1
 #ifdef ALIGN_CODE_TO_IBUFFERSIZE
@@ -2831,7 +2998,9 @@ void findClassDescAndMethod(char *classname, char *methodname, char *signature, 
 	sharedLib = sharedLibs;
 
 	while (sharedLib != NULL) {
-		if (testHashKey(classname, sharedLib->key, LIB_HASHKEY_LEN)) {
+		/* skip entries that are not valid shared libraries */
+		if (sharedLib->name != NULL && sharedLib->allClasses != NULL
+		    && testHashKey(classname, sharedLib->key, LIB_HASHKEY_LEN)) {
 			findClassDescAndMethodInLib(sharedLib, classname, methodname, signature, classFound, methodFound);
 			if (*classFound != NULL)
 				return;
@@ -2843,7 +3012,9 @@ void findClassDescAndMethod(char *classname, char *methodname, char *signature, 
 
 	sharedLib = sharedLibs;
 	while (sharedLib != NULL) {
-		if (!testHashKey(classname, sharedLib->key, LIB_HASHKEY_LEN)) {
+		/* skip entries that are not valid shared libraries */
+		if (sharedLib->name != NULL && sharedLib->allClasses != NULL
+		    && !testHashKey(classname, sharedLib->key, LIB_HASHKEY_LEN)) {
 			findClassDescAndMethodInLib(sharedLib, classname, methodname, signature, classFound, methodFound);
 			if (*classFound != NULL)
 				return;

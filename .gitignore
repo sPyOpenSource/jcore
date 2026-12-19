@@ -1,7 +1,8 @@
 /.kernel
 /.linux
 /isodir
-/disk.img
+/*.img
 *.asm
 .DS_Store
 *.ll
+/build/

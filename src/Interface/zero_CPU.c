@@ -4,7 +4,7 @@
  * CPU DEP
  */
 
-static ClassDesc *cpuClass;
+extern ClassDesc *cpuClass;	/* in gc_alloc.c; specialAllocCPUDesc needs it for the vtable */
 
 static void cpu_load(ObjectDesc * self, ObjectDesc * oldState, ObjectDesc * newState)
 {

@@ -1,0 +1,45 @@
+name: Boot test
+
+# Boots the kernel in QEMU with the Java code of the Compiler submodule's
+# commit and checks how far it gets (see ci/boot-test.sh).  Runs in Debian
+# trixie for QEMU 10: the QEMU 8.2 of Ubuntu 24.04 aborts on the UEFI boot.
+
+on:
+  push:
+    branches: [ main, multi ]
+  pull_request:
+    branches: [ main, multi ]
+
+jobs:
+  boot:
+
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [ uefi, bios ]
+
+    steps:
+    - name: Install the tools
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+          clang lld make perl curl ca-certificates git \
+          grub-common grub-pc-bin grub-efi-amd64-bin xorriso mtools dosfstools fdisk qemu-system-x86
+    - uses: actions/checkout@v4
+    - name: Build the kernel
+      run: |
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        make CC=clang jxcore > build.log 2>&1 || { tail -50 build.log; exit 1; }
+    - name: Boot in QEMU (${{ matrix.firmware }})
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: sh ci/boot-test.sh ${{ matrix.firmware }} 900
+    - name: Keep the serial output
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: serial-${{ matrix.firmware }}
+        path: build/boot-test/serial-*.log

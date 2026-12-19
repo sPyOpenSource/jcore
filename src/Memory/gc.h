@@ -355,4 +355,17 @@ jboolean isRef(jbyte * map, int total, int num);
 
 #endif				/* ENABLE_GC */
 
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void gc_impl_walkContentCPUState(DomainDesc * domain, ThreadDescProxy * obj, HandleReference_t handleReference);
+void gc_impl_walkContentForeignCPUState(DomainDesc * domain, ThreadDescForeignProxy * obj, HandleReference_t handleReference);
+void gc_impl_walkContentServicePool(DomainDesc * domain, ServiceThreadPool * obj, HandleReference_t handleReference);
+void gc_chunked_init(DomainDesc * domain, jint initialHeap, jint chunkSize, jint startGCatTotalSize, char *principalDomainName, jint limit);
+void gc_common_move_scan_heap2(DomainDesc * domain);
+int gc_correct_irqHandlers(ThreadDesc * t, DomainDesc * domain, HandleReference_t handleReference);	/* arch/irq.c */
+u4_t gc_mem(void);
+void print_memref(jint domainID);
+#endif
+
 #endif

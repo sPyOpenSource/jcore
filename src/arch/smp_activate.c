@@ -168,11 +168,16 @@ static int do_boot_cpu(int id)
 static void smp_boot_cpus(void)
 {
 	int i;
+	int nosmp = multiboot_has_option("nosmp");
 
 	enable_local_APIC();
+	if (nosmp)
+		printf("nosmp: using only the boot CPU\n");
 
 	//      Now scan the CPU present map and fire up the other CPUs.
 	for (i = 0; i < num_processors_present; i++) {
+		if (nosmp && present_cpu_ID[i] != BSP_id)
+			continue;
 		// Don't start the boot CPU!
 		if (present_cpu_ID[i] == BSP_id ||	// BSP
 		    do_boot_cpu(present_cpu_ID[i]))	// or AP is online
@@ -267,6 +272,7 @@ static void smp_callin(void)
 
 	enable_local_APIC();
 
+	percpu_gdt_load(cpuid);	/* %fs:0 is this CPU's current thread */
 	idt_load();
 	sti();
 

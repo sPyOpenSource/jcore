@@ -41,7 +41,7 @@ jint clock_getTicks_high(ObjectDesc * self)
 	return (jint) (ret >> 32);
 }
 
-jint clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
+void clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
 {
 	unsigned long low, high;
 	asm volatile ("rdtsc":"=d" (high), "=a"(low));
@@ -50,7 +50,7 @@ jint clock_getCycles(ObjectDesc * self, ObjectDesc * cycleTime)
 	cycleTime->data[1] = high;
 }
 
-jint clock_subtract(ObjectDesc * self, ObjectDesc * res, ObjectDesc * a, ObjectDesc * b)
+void clock_subtract(ObjectDesc * self, ObjectDesc * res, ObjectDesc * a, ObjectDesc * b)
 {
 	CHECK_NULL_POINTER(a == NULL || b == NULL || res == NULL);
 	{
@@ -104,23 +104,23 @@ jint clock_toMilliSec(ObjectDesc * self, ObjectDesc * a)
 }
 
 MethodInfoDesc clockMethods[] = {
-	{"getTimeInMillis", "", clock_getTimeInMillis}
+	{"getTimeInMillis", "", (code_t) clock_getTimeInMillis}
 	,
-	{"getTicks", "", clock_getTicks}
+	{"getTicks", "", (code_t) clock_getTicks}
 	,
-	{"getTicks_low", "", clock_getTicks_low}
+	{"getTicks_low", "", (code_t) clock_getTicks_low}
 	,
-	{"getTicks_high", "", clock_getTicks_high}
+	{"getTicks_high", "", (code_t) clock_getTicks_high}
 	,
 	{"getCycles", "", clock_getCycles}
 	,
 	{"subtract", "", clock_subtract}
 	,
-	{"toMicroSec", "", clock_toMicroSec}
+	{"toMicroSec", "", (code_t) clock_toMicroSec}
 	,
-	{"toNanoSec", "", clock_toNanoSec}
+	{"toNanoSec", "", (code_t) clock_toNanoSec}
 	,
-	{"toMilliSec", "", clock_toMilliSec}
+	{"toMilliSec", "", (code_t) clock_toMilliSec}
 	,
 };
 

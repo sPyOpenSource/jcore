@@ -413,7 +413,16 @@ ArrayDesc *doAllocMultiArray(ClassDesc * arrayClass, jint dim, jint * oprs)
 	DomainDesc *domain = curdom();
 
 	CHECK_STACK_SIZE(elemClass, 16);
-	elemClass = findClassOrPrimitive(domain, arrayClass->name + 1)->classDesc;
+	{
+		Class *cl = findClassOrPrimitive(domain, arrayClass->name + 1);
+		if (cl == NULL)
+			/* element class could not be resolved (e.g. its defining
+			   library is not loaded in this domain) -> throw a proper
+			   Java exception instead of dereferencing a NULL class
+			   descriptor and tripping the magic assertion below. */
+			exceptionHandler(THROW_RuntimeException);
+		elemClass = cl->classDesc;
+	}
 
 	if (dim == 1) {
 		return (ArrayDesc *) specialAllocArray(elemClass, oprs[0]);

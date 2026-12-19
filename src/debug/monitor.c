@@ -224,8 +224,17 @@ void dumpstack(u4_t * sp, int anz)
 void printStackTraceNew(char *prefix)
 {
 	register unsigned int _temp__;
+	u4_t *ebp;
+	ThreadDesc *thread = curthr();
+	asm volatile ("movl %%ebp, %0":"=r" (ebp));
+	/* EBP may point to a Java stack (not the kernel stack) when C code
+	 * is called from compiled Java.  Guard against walking the wrong stack. */
+	if (ebp <= (u4_t *)thread->stack || ebp >= (u4_t *)thread->stackTop) {
+		printf("%s\n", prefix);
+		return;
+	}
 	asm volatile ("movl %%ebp, %%eax; movl (%%eax), %0":"=r" (_temp__));
-	printStackTrace(prefix, curthr(), _temp__);
+	printStackTrace(prefix, thread, _temp__);
 }
 
 void printStackTrace(char *prefix, ThreadDesc * thread, u4_t * base)
@@ -248,6 +257,11 @@ void printStackTrace(char *prefix, ThreadDesc * thread, u4_t * base)
 		ebp = (u4_t *) * sp++;
 		eip = (u4_t *) * sp++;
 		/*if (eip >= (u4_t*)callnative_static && eip <= (u4_t*)callnative_static+100 ) break; */
+
+		/* EBP may point to a Java stack (not the kernel stack) when C code
+		 * is called from compiled Java. Stop the walk if it does. */
+		if (ebp <= (u4_t *)thread->stack || ebp >= (u4_t *)thread->stackTop)
+			break;
 
 #ifndef STACK_ON_HEAP
 		frame = ((int) ebp & (0xffffffff >> (32 - STACK_CHUNK)));
@@ -481,6 +495,19 @@ void dumpObject(ObjectDesc * o)
 	}
 }
 
+static void print_code_chunks(DomainDesc *domain)
+{
+	int i;
+	printf("Domain %d (%s):\n", domain->id, domain->domainName);
+	for (i = 0; i <= domain->cur_code && i < CODE_FRAGMENTS; i++) {
+		if (domain->code[i] != NULL) {
+			printf("  chunk %d: 0x%08x .. 0x%08x (size=0x%x)\n",
+			       i, (u4_t)domain->code[i], (u4_t)domain->codeBorder[i],
+			       (u4_t)(domain->codeBorder[i] - domain->code[i]));
+		}
+	}
+}
+
 void dump_data(ObjectDesc * o)
 {
 	cpuManager_dump(NULL, NULL, o);
@@ -700,6 +727,7 @@ static int wait_while_in_monitor(void *nix)
 	/*printf("\nCPU%d halted\n",get_processor_id()); */
 	sti();
 	spin_unlock_wait(in_monitor);
+	return 0;
 }
 #endif
 
@@ -833,6 +861,7 @@ void monitor(struct sigcontext *ctx)
 #ifndef KERNEL
 	DISABLE_IRQ;
 #else
+	vga_console_restore();
 #  ifdef SMP
 	printf("\nCPU%d will halt all cpus\n", get_processor_id());
 	spin_lock(&in_monitor);
@@ -1088,6 +1117,25 @@ void monitor(struct sigcontext *ctx)
 		} else if (strcmp("domains", line) == 0) {
 			printf(" Domains:\n");
 			foreachDomain(print_domaininfo);
+		} else if (strcmp("codechunks", line) == 0) {
+			foreachDomain(print_code_chunks);
+		} else if (strncmp("findmethod ", line, 11) == 0) {
+			u4_t addr = (u4_t) strtol(line + 11, NULL, 16);
+			MethodDesc *method;
+			ClassDesc *classInfo;
+
+			if (findMethodAtAddr((u1_t *)addr, &method, &classInfo, NULL, NULL) == 0) {
+				printf("Found: %s.%s%s at 0x%08x (size=0x%x)\n",
+				       classInfo->name, method->name, method->signature,
+				       (u4_t)method->code, method->numberOfCodeBytes);
+			} else if (findMethodNearAddr(addr, &method, &classInfo) == 0) {
+				printf("Not in range. Nearest below: %s.%s%s at 0x%08x (size=0x%x, dist=0x%x)\n",
+				       classInfo->name, method->name, method->signature,
+				       (u4_t)method->code, method->numberOfCodeBytes,
+				       addr - (u4_t)method->code);
+			} else {
+				printf("0x%08x: no method found below this address\n", addr);
+			}
 		} else if (strncmp("domain ", line, 7) == 0) {
 			u4_t id = (u4_t) strtol(line + 7, NULL, 10);
 			DomainDesc *d = findDomain(id);
@@ -1141,7 +1189,7 @@ void monitor(struct sigcontext *ctx)
 			printf("   Runqueue:\n");
 #ifdef SMP
 			for (cpu = 0; cpu < num_processors_online; cpu++)
-				SMPcpuManager_dump(NULL, domainZero->cpu[online_cpu_ID[cpu]]);
+				SMPcpuManager_dump(NULL, (ObjectDesc *) domainZero->cpu[online_cpu_ID[cpu]]);
 #else
 #ifndef NEW_SCHED
 #else
@@ -1290,6 +1338,14 @@ void monitor(struct sigcontext *ctx)
 			}
 		} else if (strcmp("events", line) == 0) {
 #ifdef KERNEL
+			/* Forward declarations for functions defined later in this file. */
+			void send_name(char *name);
+			void wrint(u1_t ** data, u4_t * len, u4_t value);
+			void wrlong(u1_t ** data, u4_t * len, u8_t value);
+			void wrstring(u1_t ** data, u4_t * len, char *str);
+			void write_data(char *data, u4_t len);
+			void last_data();
+
 			u4_t i;
 			u8_t prev;
 			char *data = jxmalloc(DATABLOCK + 1024 MEMTYPE_OTHER);
@@ -2073,6 +2129,7 @@ void dumpDomainInfo(DomainDesc * domain)
 #ifdef KERNEL
 void monitor(struct irqcontext_timer *ctx)
 {
+	vga_console_restore();
 	exit(2);
 }
 #else
@@ -2134,6 +2191,7 @@ void wrstring(u1_t ** data, u4_t * len, char *str)
 		*data += 1;
 	}
 	if (strlen(str) & 1) {	/* pad to 2-byte border */
+		*(u1_t *) (*data) = 0;
 		*len += 1;
 		*data += 1;
 	}
@@ -2211,7 +2269,7 @@ void write_data(char *data, u4_t len)
 			ser_dump(debug_port, &checksum, 2);
 		}
 		console(0, "WAIT");
-		ser_getdata(debug_port, &seq, 4);
+		ser_getdata(debug_port, (char *) &seq, 4);
 		printstr(str, seq, 10);
 		console(1, str);
 		printstr(str, sequence, 10);

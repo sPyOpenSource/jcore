@@ -60,11 +60,11 @@ ObjectDesc *bootfs_getReadWriteFile(ObjectDesc * self, ObjectDesc * filename)
 }
 
 MethodInfoDesc bootfsMethods[] = {
-	{"lookup", "", bootfs_lookup}
+	{"lookup", "", (code_t) bootfs_lookup}
 	,
-	{"getFile", "", bootfs_getFile}
+	{"getFile", "", (code_t) bootfs_getFile}
 	,
-	{"getReadWriteFile", "", bootfs_getReadWriteFile}
+	{"getReadWriteFile", "", (code_t) bootfs_getReadWriteFile}
 	,
 };
 

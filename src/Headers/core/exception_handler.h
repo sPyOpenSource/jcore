@@ -37,14 +37,20 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain,
 				    const char *exception,
 				    const char *details);
 
-void throw_exception(ObjectDesc * exception, u4_t * sp);
+void throw_exception(ObjectDesc * exception, u4_t * sp) __attribute__ ((noreturn));
 void throw_ArithmeticException(jint dummy);
 void throw_StackOverflowError();
 void throw_ArrayIndexOutOfBounds(jint dummy);
 void throw_NullPointerException(jint dummy);
 
-void exceptionHandlerMsg(jint * p, char *msg);
-void exceptionHandler(jint * p);
+void exceptionHandlerMsg(jint * p, char *msg) __attribute__ ((noreturn));
+void exceptionHandler(jint * p) __attribute__ ((noreturn));
+#endif
+
+#ifndef ASSEMBLER
+/* Defined in the .c files of this module; declared here so that callers
+   do not get an implicit int declaration. */
+void exceptionHandlerInternal(char *msg);
 #endif
 
 #endif

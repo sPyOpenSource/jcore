@@ -37,20 +37,61 @@ void freezeThreads(DomainDesc * domain)
 }
 
 #ifdef JAVASCHEDULER
+struct schedwalk_s {
+	DomainDesc *domain;	/* the domain that is collected */
+	HandleReference_t handler;
+};
+
 /*
- * visit all scheduler objects for thsi domain
+ * visit the schedulers of scheduledDomain if their objects are in the domain that is collected
  */
-static void walkSchedulerObjects(DomainDesc * domain, HandleReference_t handler)
+static void walkSchedulerObjects(DomainDesc * scheduledDomain, void *arg)
 {
+	struct schedwalk_s *walk = arg;
+	DomainDesc *domain = walk->domain;
+	HandleReference_t handler = walk->handler;
+	ThreadDescProxy *tpr;
+	HLSchedDesc *HLS;
 	u4_t i;
 
-	for (i = 0; i < MAX_NR_CPUS; i++)
-		if (domain->Scheduler[i] != NULL)
-			if (domain->Scheduler[i]->SchedObj != NULL)
-				if (domain == domain->Scheduler[i]->SchedThread->domain) {
-					gc_dprintf("move HLScheduler %d\n", i);
-					handler(domain, &(domain->Scheduler[i]->SchedObj));
-				}
+	for (i = 0; i < MAX_NR_CPUS; i++) {
+		HLS = scheduledDomain->Scheduler[i];
+		/* the scheduler of DomainZero has no threads and no object */
+		if (HLS == NULL || HLS->SchedThread == NULL || HLS->SchedThread->domain != domain)
+			continue;
+		gc_dprintf("move HLScheduler %d\n", i);
+		handler(domain, &(HLS->SchedObj));
+		/* the kernel calls the scheduler in these threads */
+		MOVETCB(HLS->SchedThread);
+		MOVETCB(HLS->SchedActivateThread);
+	}
+}
+#endif
+
+#ifdef SMP
+/*
+ * The collector moves the objects of the domain and does not stop the other CPUs.
+ * This is safe as long as the domain runs only on this CPU.
+ */
+static void checkSingleCPUDomain(DomainDesc * domain)
+{
+	extern ThreadDesc *__current[MAX_NR_CPUS];
+	u4_t i, j;
+
+	for (i = 0; i < MAX_NR_CPUS; i++) {
+		if (i == get_processor_id())
+			continue;
+		if (__current[i] != NULL && __current[i]->domain == domain)
+			sys_panic("GC: domain %d is running on CPU%d", domain->id, i);
+#ifdef JAVASCHEDULER
+		if (domain->Scheduler[i] != NULL && domain != domainZero)
+			sys_panic("GC: domain %d is also scheduled on CPU%d", domain->id, i);
+#endif
+		for (j = 0; j < NUM_IRQs; j++) {
+			if (ifirstlevel_object[i][j] != NULL && idomains[i][j] == domain)
+				sys_panic("GC: domain %d handles IRQ %d on CPU%d", domain->id, j, i);
+		}
+	}
 }
 #endif
 
@@ -165,6 +206,79 @@ void walkPortals(DomainDesc * domain, HandleReference_t handler)
 }
 
 /*
+ * A service is unused when its own proxy holds the only reference (no other domain has a portal)
+ * and its thread waits for a call. It is still needed if a Java object of the domain refers to
+ * the proxy, see sweepPortals.
+ */
+static int isUnusedService(DEPDesc * d)
+{
+#ifdef NEW_PORTALCALL
+	return 0;
+#else
+	return d->refcount == 1 && d->proxy != NULL && d->firstWaitingSender == NULL
+	    && d->receiver != NULL && d->receiver->state == STATE_PORTAL_WAIT_FOR_SND;
+#endif
+}
+
+/*
+ * visit the services of this domain that are in use; sweepPortals must be called after the heap was scanned
+ */
+void walkUsedPortals(DomainDesc * domain, HandleReference_t handler)
+{
+	u4_t i;
+	DEPDesc *d;
+
+	LOCK_SERVICETABLE;
+	for (i = 0; i < MAX_SERVICES; i++) {
+		d = domain->services[i];
+		if (d == SERVICE_ENTRY_FREE || d == SERVICE_ENTRY_CHANGING || isUnusedService(d))
+			continue;
+		handler(domain, (ObjectDesc **) & (domain->services[i]));
+	}
+	UNLOCK_SERVICETABLE;
+}
+
+/*
+ * The heap was scanned: delete the unused services whose proxy was not reached.
+ * Returns 1 if services were moved instead, because their proxy was reached. The caller
+ * must then scan the new objects and call this function again.
+ */
+int sweepPortals(DomainDesc * domain, HandleReference_t handler)
+{
+	u4_t i;
+	int moved = 0;
+	DEPDesc *d;
+	ThreadDesc *t;
+	ThreadDescProxy *tpr;
+
+#define FOREACH_UNMOVED_SERVICE \
+	for (i = 0; i < MAX_SERVICES; i++) \
+		if ((d = domain->services[i]) != SERVICE_ENTRY_FREE && d != SERVICE_ENTRY_CHANGING \
+		    && domain->gc.isInHeap(domain, (ObjectDesc *) d))
+
+	LOCK_SERVICETABLE;
+	FOREACH_UNMOVED_SERVICE {
+		if ((getObjFlags((ObjectDesc *) d) & FORWARD_MASK) == GC_FORWARD
+		    || (getObjFlags((ObjectDesc *) d->proxy) & FORWARD_MASK) == GC_FORWARD) {
+			handler(domain, (ObjectDesc **) & (domain->services[i]));
+			moved = 1;
+		}
+	}
+	if (!moved) {
+		FOREACH_UNMOVED_SERVICE {
+			/* the service object stays on the heap as long as Java objects refer to it */
+			t = d->receiver;
+			MOVETCB(t);
+			d->refcount = 0;
+			domain->services[i] = SERVICE_ENTRY_FREE;
+			terminateThread(t);	/* idle, not in any queue */
+		}
+	}
+	UNLOCK_SERVICETABLE;
+	return moved;
+}
+
+/*
  * visit all registered objects (= in use by C core) for this domain 
  */
 void walkRegistereds(DomainDesc * domain, HandleReference_t handler)
@@ -217,19 +331,29 @@ void walkSpecials(DomainDesc * domain, HandleReference_t handler)
 #ifdef JAVASCHEDULER
 	{
 		int i;
+		ThreadDescProxy *tpr;
 		/* move references to HLscheduler objects */
 		/* FIXME: 1) domain-control-blocks of other domains are touched
 		   2) very expensive (all domains are visited) */
 
-		foreachDomain1((domain1_f) walkSchedulerObjects, (void *) handler);
+		struct schedwalk_s walk;
+		walk.domain = domain;
+		walk.handler = handler;
+		foreachDomain1(walkSchedulerObjects, &walk);
 
 		/* move references to LLscheduler objects */
 		for (i = 0; i < MAX_NR_CPUS; i++)
-			if (domain == CpuInfo[i]->LowLevel.SchedThread->domain)
+			if (CpuInfo[i] != NULL && CpuInfo[i]->LowLevel.SchedThread != NULL
+			    && domain == CpuInfo[i]->LowLevel.SchedThread->domain) {
 				if (CpuInfo[i]->LowLevel.SchedObj != NULL) {
 					gc_dprintf("move LLScheduler %d\n", i);
 					handler(domain, &(CpuInfo[i]->LowLevel.SchedObj));
 				}
+				MOVETCB(CpuInfo[i]->LowLevel.SchedThread);
+			}
+
+		/* threads of this domain that are scheduled by DomainZero */
+		DomZero_gc_runq(domain, handler);
 	}
 #endif
 
@@ -306,9 +430,6 @@ void walkInterrupHandlers(DomainDesc * domain, HandleReference_t handler)
 
 	/* Interrupt handler objects */
 	PGCB(INTR);
-#ifdef SMP
-	sys_panic("GC only tested for single CPU systems");
-#endif
 	for (i = 0; i < MAX_NR_CPUS; i++) {	/* FIXME: must synchronize with these CPUs!! */
 		for (j = 0; j < NUM_IRQs; j++) {
 			if (ifirstlevel_object[i][j] != NULL && idomains[i][j] == domain) {
@@ -327,6 +448,9 @@ void walkRootSet(DomainDesc * domain, HandleReference_t stackHandler, HandleRefe
 		 HandleReference_t portalHandler, HandleReference_t registeredHandler, HandleReference_t specialHandler,
 		 HandleReference_t interruptHandlerHandler)
 {
+#ifdef SMP
+	checkSingleCPUDomain(domain);
+#endif
 	if (stackHandler)
 		walkStacks(domain, stackHandler);
 	if (staticHandler)
@@ -343,7 +467,7 @@ void walkRootSet(DomainDesc * domain, HandleReference_t stackHandler, HandleRefe
 
 #endif				/* ENABLE_GC */
 
-static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, jint flags)
+static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, u4_t flags)
 {
 	ClassDesc *cl = *(ClassDesc **) (((ObjectDesc *) (obj))->vtable - 1);
 	//printf("%s\n",cl->name);
@@ -357,7 +481,7 @@ static void gc_memrefObjCB(DomainDesc * domain, ObjectDesc * obj, u4_t objsize, 
 		  ;});
 	//printf("OK\n");
 }
-static void gc_memrefArrCB(DomainDesc * domain, ObjectDesc * object, u4_t objsize, jint flags)
+static void gc_memrefArrCB(DomainDesc * domain, ObjectDesc * object, u4_t objsize, u4_t flags)
 {
 	ArrayDesc *obj = (ArrayDesc *) object;
 	int index;
@@ -390,7 +514,9 @@ u4_t *gc_memrefRootCB(DomainDesc * domain, ObjectDesc ** refPtr)
 void print_memref(jint domainID)
 {
 	DomainDesc *domain = findDomain(domainID);
+#ifndef GC_USE_ONLY_ONE
 	domain->gc.walkHeap(domain, gc_memrefObjCB, gc_memrefArrCB, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+#endif
 
 	walkRootSet(domain, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB, gc_memrefRootCB);
 }

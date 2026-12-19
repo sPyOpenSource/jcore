@@ -8,6 +8,10 @@
 #endif
 
 #ifdef SMP
+#ifndef ASSEMBLER
+void percpu_gdt_load(int cpu);	/* arch/multiboot.c */
+#endif
+
 #define MAX_IO_APICS       4
 #define MAX_IRQ_SOURCES  128
 #define MAX_MP_BUSSES     32
@@ -18,7 +22,7 @@ extern unsigned char online_cpu_ID[MAX_NR_CPUS];	// the local APIC ID (only) of 
 extern int smp_found;		/* Have we found an SMP System */
 
 // search for MP Config Table
-int smp_detect(void);
+int smp_detect(unsigned long rsdp_addr);
 // init all Processors
 void smp_init(void);
 

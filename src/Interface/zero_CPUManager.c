@@ -16,9 +16,10 @@
 jint cpuManager_receive(ObjectDesc * self, ObjectDesc * obj)
 {
 	exceptionHandler(THROW_RuntimeException);
+	return 0;		/* not reached: exceptionHandler throws */
 }
 
-jint cpuManager_yield(ObjectDesc * self)
+void cpuManager_yield(ObjectDesc * self)
 {
 	/* printf("YIELD!!\n"); */
 	threadyield();
@@ -56,7 +57,7 @@ void dumpVTable(ObjectDesc * o, u4_t n)
 	}
 }
 
-jint cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
+void cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
 {
 	char c[128];
 	int i = 0;
@@ -97,7 +98,6 @@ jint cpuManager_dump(ObjectDesc * self, ObjectDesc * msg, ObjectDesc * ref)
 	} else {
 		printf("     unknown object type. flags=(%p)\n", getObjFlags(ref));
 	}
-	return 0;
 }
 
 jint cpuManager_switchTo(ObjectDesc * self, ObjectDesc * cpuState)
@@ -137,7 +137,7 @@ void cpuManager_clearUnblockFlag(ObjectDesc * self)
 	curthr()->unblockedWithoutBeingBlocked = 0;
 }
 
-jint cpuManager_waitUntilBlocked(ObjectDesc * self, CPUStateProxy * cpuStateProxy)
+void cpuManager_waitUntilBlocked(ObjectDesc * self, CPUStateProxy * cpuStateProxy)
 {
 	/*  ThreadDesc *cpuState = cpuStateProxy->cpuState; */
 	ThreadDesc *cpuState = cpuState2thread(cpuStateProxy);
@@ -178,7 +178,7 @@ static inline jboolean remote_unblock(ThreadDesc * cpuState)
 	int result;
 	sched_dprintf(DEBUG_2, "CPU%d: unblocking Thread:%p on remote CPU %d\n", get_processor_id(), cpuState,
 		      cpuState->curCpuId);
-	smp_call_function(cpuState->curCpuId, _cpuManager_unblock, cpuState, 1, &result);
+	smp_call_function(cpuState->curCpuId, (int (*)(void *)) _cpuManager_unblock, cpuState, 1, &result);
 	return (jboolean) result;
 }
 #endif
@@ -568,7 +568,7 @@ ObjectDesc *cpuManager_getStackFrameClassName(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -589,7 +589,7 @@ ObjectDesc *cpuManager_getStackFrameMethodName(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -615,7 +615,7 @@ jint cpuManager_getStackFrameLine(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -636,7 +636,7 @@ jint cpuManager_getStackFrameBytecode(ObjectDesc * self, jint depth)
 {
 	ThreadDesc *thread = curthr();
 	u4_t n = 0;
-	u4_t *eip, *ebp;
+	u4_t *eip = NULL, *ebp;
 	u4_t *sp = (u4_t *) & self - 2;	/* stackpointer */
 	u4_t bytecodePos, i;
 	MethodDesc *method;
@@ -653,11 +653,11 @@ jint cpuManager_getStackFrameBytecode(ObjectDesc * self, jint depth)
 		return -1;
 }
 
-jint cpuManager_inhibitScheduling(ObjectDesc * self)
+void cpuManager_inhibitScheduling(ObjectDesc * self)
 {
 }
 
-jint cpuManager_allowScheduling(ObjectDesc * self)
+void cpuManager_allowScheduling(ObjectDesc * self)
 {
 }
 

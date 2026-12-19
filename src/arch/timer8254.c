@@ -18,6 +18,7 @@ void wait_8254_wraparound(void)
 {
 	unsigned int curr_count, prev_count = ~0;
 	int delta;
+	int timeout = 0;
 
 	curr_count = get_8254_timer_count();
 
@@ -32,5 +33,11 @@ void wait_8254_wraparound(void)
 		 * chipset timer can cause.
 		 */
 
+		/* Bail out if the 8254 is not counting down (e.g. not yet
+		   programmed by setTimer()) instead of spinning forever. */
+		if (++timeout > 10000000) {
+			dprintf("8254 PIT not counting down; wait_8254_wraparound timed out\n");
+			return;
+		}
 	} while (delta < 300);
 }
