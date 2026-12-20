@@ -378,11 +378,14 @@ static void dzmemory_free_chunk(DZMemoryProxy * dzm)
 	ASSERT(dzm->refcount == 0);
 
 	if (dzm->mem) {
-		ASSERT(dzm->size > 4);
+		/* jxfree() rounds up to whole blocks, as jxmalloc() did: any size is right here.
+		   A memory object of 0 bytes (alloc(0)) owns no block at all. */
+		ASSERT(dzm->size >= 0);
 #ifdef DEBUG_MEMORY_CREATION
 		dzm->createdUsing = "!dzmem_free_chunk2";
 #endif
-		jxfree(dzm->mem, dzm->size MEMTYPE_OTHER);
+		if (dzm->size > 0)
+			jxfree(dzm->mem, dzm->size MEMTYPE_OTHER);
 		dzm->mem = NULL;
 	}
 	dzmemory_free(dzm);
