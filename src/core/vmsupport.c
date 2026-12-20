@@ -73,12 +73,58 @@ void vm_checkcast(ObjectDesc * obj, ClassDesc * c)
 	return;
 }
 
+/*
+ * Copies count elements of the array src, from index soff on, to the array
+ * dst at index doff. The arrays may be the same and the ranges may overlap.
+ * Elements are one word, or two for long and double arrays.
+ */
+static void copy_array_elements(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, unsigned int doff, unsigned int count)
+{
+	ArrayDesc *from = (ArrayDesc *) src;
+	ArrayDesc *to = (ArrayDesc *) dst;
+	unsigned int words = ARRAY_ELEMENT_WORDS(from->arrayClass);
+	unsigned int from_length = from->size;
+	unsigned int to_length = to->size;
+	u4_t *source, *target;
+	jint nwords;
+
+	/* unsigned, so this also catches negative offsets and counts */
+	if (soff > from_length || count > from_length - soff || doff > to_length || count > to_length - doff) {
+		exceptionHandler(THROW_ArrayIndexOutOfBounds);
+	}
+
+	source = (u4_t *) from->data + soff * words;
+	target = (u4_t *) to->data + doff * words;
+	nwords = count * words;
+
+	/*
+	 * HACK-WARNING: This is not SMP-save and long arraycopies may lock the system.
+	 * DISABLE_IRQ opens a block that RESTORE_IRQ closes.
+	 */
+#ifdef KERNEL
+	DISABLE_IRQ;
+#endif
+
+	if (source == target || nwords == 0) {
+		/* nothing to do */
+	} else if (target > source && target < source + nwords) {
+		/* the target overlaps the end of the source: copy from the end backwards */
+		jint i;
+		for (i = nwords - 1; i >= 0; i--) {
+			target[i] = source[i];
+		}
+	} else {
+		jxwordcpy(source, target, nwords);
+	}
+
+#ifdef KERNEL
+	RESTORE_IRQ;
+#endif
+}
+
 void vm_arraycopy(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, unsigned int doff, unsigned int count)
 {
-	//ObjectDesc **sh,**dh;
 	ClassDesc *sclass, *dclass;
-	u4_t *sdata, *ddata;
-	jint ssize, dsize;
 
 	CHECK_NULL_PTR(src);
 	CHECK_NULL_PTR(dst);
@@ -109,53 +155,18 @@ void vm_arraycopy(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, unsigne
 #endif
 #endif
 
-	/* HACK-WARNING: This is not SMP-save and long arraycopies may lock the system */
-#ifdef KERNEL
-	DISABLE_IRQ;
-#endif
-
-	ssize = ((ArrayDesc *) src)->size;
-	sdata = ((ArrayDesc *) src)->data;
-	dsize = ((ArrayDesc *) dst)->size;
-	ddata = ((ArrayDesc *) dst)->data;
-
-	if ((doff + count > dsize) || (soff + count > ssize)) {
-#ifdef KERNEL
-#define PLAIN_RESTORE_IRQ  setEFlags(oldflags);
-		PLAIN_RESTORE_IRQ;
-#endif
-		exceptionHandler(THROW_ArrayIndexOutOfBounds);
-	}
-
-	if ((sdata == ddata) && (doff > soff)) {
-		int i;
-		for (i = 0; i < count; ++i) {
-			ddata[--doff] = sdata[--soff];
-		}
-	} else {
-		jxwordcpy(sdata + soff, ddata + doff, count);
-	}
-
-#ifdef KERNEL
-	RESTORE_IRQ;
-#endif
+	copy_array_elements(src, soff, dst, doff, count);
 }
 
 void vm_arraycopy_right(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, unsigned int doff, unsigned int count)
 {
-	ClassDesc *sclass, *dclass;
-	u4_t *sdata, *ddata;
-	jint ssize, dsize;
-
 	CHECK_NULL_PTR(src);
 	CHECK_NULL_PTR(dst);
 
 	ASSERTOBJECT(src);
 	ASSERTOBJECT(dst);
 
-	sclass = obj2ClassDesc(src);
-	dclass = obj2ClassDesc(dst);
-	if (!check_assign(dclass, sclass))
+	if (!check_assign(obj2ClassDesc(dst), obj2ClassDesc(src)))
 		exceptionHandler(THROW_RuntimeException);
 
 #ifndef ALL_ARRAYS_32BIT
@@ -165,29 +176,7 @@ void vm_arraycopy_right(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, u
 #endif
 #endif
 
-	/* HACK-WARNING: This is not SMP-save and long arraycopies may lock the system */
-#ifdef KERNEL
-	DISABLE_IRQ;
-#endif
-
-	ssize = ((ArrayDesc *) src)->size;
-	sdata = ((ArrayDesc *) src)->data;
-	dsize = ((ArrayDesc *) dst)->size;
-	ddata = ((ArrayDesc *) dst)->data;
-
-	if ((doff + count > dsize) || (soff + count > ssize)) {
-#ifdef KERNEL
-#define PLAIN_RESTORE_IRQ  setEFlags(oldflags);
-		PLAIN_RESTORE_IRQ;
-#endif
-		exceptionHandler(THROW_ArrayIndexOutOfBounds);
-	}
-
-	jxwordcpy(sdata + soff, ddata + doff, count);
-
-#ifdef KERNEL
-	RESTORE_IRQ;
-#endif
+	copy_array_elements(src, soff, dst, doff, count);
 }
 
 void vm_arraycopy_left(ObjectDesc * src, unsigned int soff, ObjectDesc * dst, unsigned int doff, unsigned int count)

@@ -11,6 +11,9 @@
 #include "core/scheduler_inlined.h"
 
 #include "core/threadimpl.h"
+#include "arch/fpu.h"
+#include "arch/cpuid.h"
+#include "misc.h"
 
 void thread_profile_irq(u4_t eip);
 
@@ -201,6 +204,7 @@ ThreadDesc *createThreadInMem(DomainDesc * domain, thread_start_t thread_start, 
 	thread->contextPtr = &(thread->context);
 	thread->schedInfo = 0;
 	thread->domain = domain;
+	thread->fpuState = NULL;
 #ifdef NEW_PORTALCALL
 	thread->nextInReceiveQueue = NULL;
 #endif
@@ -290,6 +294,19 @@ void freeThreadMem(ThreadDesc * t)
 	domain = t->domain;
 	if (t->myparams)
 		jxfree(t->myparams, MYPARAMS_SIZE MEMTYPE_OTHER);
+	if (t->fpuState) {
+		int cpu;
+		/*
+		 * The registers may still be live on a CPU, because a thread
+		 * can free itself before it stops running.
+		 */
+		for (cpu = 0; cpu < FPU_CPUS; cpu++) {
+			if (fpu_live[cpu] == t->fpuState)
+				fpu_live[cpu] = NULL;
+		}
+		jxfree(t->fpuState, FPU_AREA_SIZE MEMTYPE_OTHER);
+		t->fpuState = NULL;
+	}
 	//if (t->copied) jxfree(t->copied, sizeof(struct copied_s)*t->max_copied);
 
 	mem = t->stack;
@@ -906,3 +923,89 @@ void profile_cputime()
 	lasttime = t;
 }
 #endif				/* CPU_USAGE_STATISTICS */
+
+
+/*
+ * SSE/x87 registers of threads: lazy switching, see arch/fpu.h
+ */
+
+void *fpu_live[FPU_CPUS];
+
+/* MXCSR after reset: all SSE exceptions masked, round to nearest */
+#define MXCSR_DEFAULT 0x1f80
+
+/* puts the x87 and SSE units into their initial state */
+static void fpu_reset(void)
+{
+	unsigned int mxcsr = MXCSR_DEFAULT;
+
+	asm volatile ("fninit");
+	asm volatile ("ldmxcsr %0"::"m" (mxcsr));
+}
+
+static void fpu_save(void *area)
+{
+	asm volatile ("fxsave (%0)"::"r" (area):"memory");
+}
+
+static void fpu_restore(void *area)
+{
+	asm volatile ("fxrstor (%0)"::"r" (area):"memory");
+}
+
+/* with CR0.TS set, the next x87 or SSE instruction traps (#NM) */
+static void fpu_set_trap(void)
+{
+	unsigned long cr0;
+
+	asm volatile ("movl %%cr0,%0":"=r" (cr0));
+	asm volatile ("movl %0,%%cr0"::"r" (cr0 | CR0_TS));
+}
+
+/* Runs once on every CPU: turns SSE on and arms the trap for the first use. */
+void fpu_cpu_init(void)
+{
+	struct cpu_info info;
+
+	cpuid(&info);
+	if (!(info.feature_flags & CPUF_SSE))
+		return;
+
+	set_cr4(get_cr4() | CR4_OSFXSR | CR4_OSXMMEXCPT);
+	asm volatile ("clts");
+	fpu_reset();
+	fpu_live[get_processor_id()] = NULL;
+	fpu_set_trap();
+}
+
+/*
+ * The #NM handler (exception.S): the current thread used x87 or SSE for the
+ * first time in its time slice. Interrupts are off and CR0.TS is already
+ * cleared. Loads the thread's own registers, or fresh ones on its first use.
+ */
+void fpu_trap(void)
+{
+	int cpu = get_processor_id();
+	ThreadDesc *thread = __current[cpu];
+
+	if (fpu_live[cpu] != NULL) {
+		/* Not expected: something cleared CR0.TS. Keep those registers. */
+		fpu_save(fpu_live[cpu]);
+		fpu_live[cpu] = NULL;
+	}
+
+	if (thread == NULL) {
+		/* early boot: there is no thread to keep registers for */
+		fpu_reset();
+		return;
+	}
+
+	if (thread->fpuState == NULL) {
+		/* FXSAVE needs 16 byte alignment; jxmalloc gives whole BLOCKSIZE blocks */
+		thread->fpuState = jxmalloc(FPU_AREA_SIZE MEMTYPE_OTHER);
+		fpu_reset();
+	} else {
+		fpu_restore(thread->fpuState);
+	}
+	fpu_live[cpu] = thread->fpuState;
+}

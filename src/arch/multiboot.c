@@ -128,6 +128,7 @@ struct x86_tss {
 /* linux segments ?? */
 // moved to ..
 #include "arch/segments.h"
+#include "arch/fpu.h"
 #include "arch/smp.h"
 
 /* The current thread of each CPU (ThreadDesc *__current[] in core/threadimpl.h).
@@ -573,13 +574,7 @@ void multiboot_main(unsigned int magic, unsigned int boot_info_pa)
 	 * values. The kernel itself is built with -mno-sse, so nothing had
 	 * enabled XMM state; SSE instructions then fault with #UD. Enable
 	 * SSE state and unmasked exceptions here, before any Java runs. */
-	struct cpu_info cpu_info;
-	cpuid(&cpu_info);
-	if (cpu_info.feature_flags & CPUF_SSE) {
-	    set_cr4(get_cr4() | CR4_OSFXSR | CR4_OSXMMEXCPT);
-	    unsigned int mxcsr = 0x1f80;
-	    asm volatile("ldmxcsr %0" : : "m" (mxcsr));
-	}
+	fpu_cpu_init();	/* SSE on; the registers of each thread are switched lazily */
 	
 	//printf("CPU OK\n\n");
 

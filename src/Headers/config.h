@@ -269,6 +269,16 @@ printStackTrace("SLOWOPT ", curthr(), &domain-2); }
 #undef MPROTECT_HEAP
 #endif
 
+/*
+ * Arrays of long and double ("[J", "[D") take two words per element,
+ * all other arrays one word (or less without ALL_ARRAYS_32BIT).
+ */
+#define ARRAY_64BIT(_class_) ((_class_)->name[1]=='J' || (_class_)->name[1]=='D')
+#define ARRAY_ELEMENT_WORDS(_class_) (ARRAY_64BIT(_class_) ? 2 : 1)
+
+/* number of words holding the elements of an array of word sized elements */
+#define ARRAY_DATA_WORDS(_class_, _length_) ((_length_) * ARRAY_ELEMENT_WORDS(_class_))
+
 #ifdef ALL_ARRAYS_32BIT
 #define ARRAY_8BIT(_class_) (0) 
 #define ARRAY_16BIT(_class_) (0)

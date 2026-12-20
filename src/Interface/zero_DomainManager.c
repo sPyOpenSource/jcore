@@ -468,8 +468,17 @@ void installInterceptor(ObjectDesc * self, DomainDesc * domain, ObjectDesc * int
 #endif				/*  PORTAL_INTERCEPTOR || PORTAL_TRANSFER_INTERCEPTOR */
 }
 
+#if defined(JAVASCHEDULER) || defined(SMP)
+/* terminateDomain() cannot stop a domain in this kernel: it would halt the machine */
+#define TERMINATION_UNSUPPORTED 1
+#endif
+
 void domainManager_terminate(ObjectDesc * self, DomainProxy * domainObj)
 {
+#ifdef TERMINATION_UNSUPPORTED
+	exceptionHandlerMsg(THROW_RuntimeException, "termination of domains is not supported by this kernel");
+	return;
+#endif
 	DomainDesc *domain;
 	DISABLE_IRQ;
 	if (domainObj->domain->id == domainObj->domainID) {
@@ -481,6 +490,10 @@ void domainManager_terminate(ObjectDesc * self, DomainProxy * domainObj)
 void domainManager_terminateCaller(ObjectDesc * self)
 {
 	DomainDesc *domain = CALLERDOMAIN;
+#ifdef TERMINATION_UNSUPPORTED
+	exceptionHandlerMsg(THROW_RuntimeException, "termination of domains is not supported by this kernel");
+	return;
+#endif
 	DISABLE_IRQ;
 	terminateDomain(domain);
 	RESTORE_IRQ;

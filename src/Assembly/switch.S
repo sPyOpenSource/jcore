@@ -1,6 +1,7 @@
 #include "arch/context.h"
 #include "core/thread.h"
 #include "arch/intr.h"
+#include "arch/fpu.h"
 
 
 #ifdef KERNEL
@@ -58,6 +59,7 @@ internal_switch_to:
 	 * Set curthreads pointer.
 	 */
 	movl    4(%esp),%edx		
+	FPU_SWITCH_OUT_SLOT(%edx)
 	movl    %ecx,(%edx)
 
 	/*
@@ -114,6 +116,7 @@ destroy_switch_to:
 	 * Set curthreads pointer.
 	 */
 	movl    4(%esp),%edx		
+	FPU_SWITCH_OUT_SLOT(%edx)
 	movl    %ecx,(%edx)
 
 	/*
@@ -222,6 +225,7 @@ skip_save:
 	movl    4(%esp),%edx		
 	test	%edx, %edx
 	je	skip_save1
+	FPU_SWITCH_OUT_SLOT(%edx)
 	movl    %ecx,(%edx)
 skip_save1:	
 	/*
@@ -299,6 +303,7 @@ destroy_switch_to:
 	 * Set curthreads pointer.
 	 */
 	movl    4(%esp),%edx		
+	FPU_SWITCH_OUT_SLOT(%edx)
 	movl    %ecx,(%edx)
 
 	/*

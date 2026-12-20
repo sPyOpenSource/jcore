@@ -13,6 +13,7 @@
 #include "arch/lowlevel.h"
 #include "arch/irq.h"
 #include "arch/lapic.h"
+#include "arch/fpu.h"
 
 /********************/
 static void smp_delay(int time)
@@ -288,6 +289,7 @@ static void smp_callin(void)
 	enable_local_APIC();
 
 	percpu_gdt_load(cpuid);	/* %fs:0 is this CPU's current thread */
+	fpu_cpu_init();		/* SSE, as on the boot CPU */
 	idt_load();
 	sti();
 

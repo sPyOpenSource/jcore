@@ -1,5 +1,6 @@
 #include "core/thread.h"
 #include "arch/segments.h"
+#include "arch/fpu.h"
 	
 /* functions used to execute a JAVA method in a worker Thread */
 #ifdef JAVASCHEDULER
@@ -128,6 +129,10 @@ tiny_destroy_switch_to:
 	 * Set curthreads pointer.
 	 */
 	call    get_processor_id
+	pushl	%edx
+	leal	0(,%eax,4),%edx
+	FPU_SWITCH_OUT_OFF(%edx, %eax)
+	popl	%edx
 	movl	4(%esp),%ecx			/* New thread */
 	movl	%ecx,__current(,%eax,4)
 
@@ -202,6 +207,10 @@ call_java:
 	popl	%ecx
 #endif	
 	call    get_processor_id
+	pushl	%edx
+	leal	0(,%eax,4),%edx
+	FPU_SWITCH_OUT_OFF(%edx, %eax)
+	popl	%edx
 	movl	8(%esp),%ecx			/* New thread */
 	movl	%ecx,__current(,%eax,4)
 
@@ -241,6 +250,10 @@ destroy_call_java:
 
 	/* change current pointer */
 	call    get_processor_id
+	pushl	%edx
+	leal	0(,%eax,4),%edx
+	FPU_SWITCH_OUT_OFF(%edx, %eax)
+	popl	%edx
 	movl	4(%esp),%ebx			/* New thread */
 	movl	%ebx, __current(,%eax,4)
 
@@ -298,6 +311,10 @@ return_from_java:
 
 	/* Set current thread pointer. */
 	call    get_processor_id
+	pushl	%edx
+	leal	0(,%eax,4),%edx
+	FPU_SWITCH_OUT_OFF(%edx, %eax)
+	popl	%edx
 	movl	4(%esp),%ecx			/* New thread */
 	movl	%ecx,__current(,%eax,4)
 

@@ -216,14 +216,14 @@ u4_t *gc_org_move_array(DomainDesc * domain, ArrayDesc ** refPtr, jboolean onlyC
 			//printf("%s\n",obj->arrayClass->name);
 			PGCB(MOVE);
 #ifdef ALL_ARRAYS_32BIT
-			gc_memcpy(targetObj->data, obj->data, obj->size * 4);
+			gc_memcpy(targetObj->data, obj->data, ARRAY_DATA_WORDS(c, obj->size) * sizeof(u4_t));
 #else
 			if (ARRAY_8BIT(c)) {
 				gc_memcpy(targetObj->data, obj->data, obj->size);
 			} else if (ARRAY_16BIT(c)) {
 				gc_memcpy(targetObj->data, obj->data, obj->size * 2);
 			} else {
-				gc_memcpy(targetObj->data, obj->data, obj->size * 4);
+				gc_memcpy(targetObj->data, obj->data, ARRAY_DATA_WORDS(c, obj->size) * sizeof(u4_t));
 			}
 #endif
 			PGCE(MOVE);

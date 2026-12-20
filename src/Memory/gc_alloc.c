@@ -479,9 +479,15 @@ ArrayDesc *allocByteArray(DomainDesc * domain, ClassDesc * elemClass, jint size)
 	}
 
 #ifdef ALL_ARRAYS_32BIT
-	objSize = OBJSIZE_ARRAY_32BIT(size);
+	if (ARRAY_64BIT(arrayClass)) {
+		objSize = OBJSIZE_ARRAY_64BIT(size);
+	} else {
+		objSize = OBJSIZE_ARRAY_32BIT(size);
+	}
 #else
-	if (ARRAY_8BIT(arrayClass)) {
+	if (ARRAY_64BIT(arrayClass)) {
+		objSize = OBJSIZE_ARRAY_64BIT(size);
+	} else if (ARRAY_8BIT(arrayClass)) {
 		objSize = OBJSIZE_ARRAY_8BIT(size);
 	} else if (ARRAY_16BIT(arrayClass)) {
 		objSize = OBJSIZE_ARRAY_16BIT(size);

@@ -284,14 +284,14 @@ ArrayDesc *gc_impl_shallowCopyArray(u4_t * dst, ArrayDesc * srcObj)
 	dstObj->size = srcObj->size;
 	PGCB(MOVE);
 #ifdef ALL_ARRAYS_32BIT
-	gc_memcpy4(dstObj->data, srcObj->data, srcObj->size);
+	gc_memcpy4(dstObj->data, srcObj->data, ARRAY_DATA_WORDS(c, srcObj->size));
 #else
 	if (ARRAY_8BIT(c)) {
 		gc_memcpy(dstObj->data, srcObj->data, srcObj->size);
 	} else if (ARRAY_16BIT(c)) {
 		gc_memcpy(dstObj->data, srcObj->data, srcObj->size * 2);
 	} else {
-		gc_memcpy4(dstObj->data, srcObj->data, srcObj->size);
+		gc_memcpy4(dstObj->data, srcObj->data, ARRAY_DATA_WORDS(c, srcObj->size));
 	}
 #endif
 	PGCE(MOVE);

@@ -2549,7 +2549,7 @@ ObjectDesc *copy_array(DomainDesc * src, DomainDesc * dst, ObjectDesc * obj, u4_
 #endif
 	} else {
 		pprintf1("copy 32bit array\n");
-		memcpy(ar->data, o->data, o->size * 4);
+		memcpy(ar->data, o->data, ARRAY_DATA_WORDS(c, o->size) * sizeof(u4_t));
 	}
 	pprintf3(" CP%p -> %p\n", o, ar);
 	return (ObjectDesc *) ar;
@@ -2585,7 +2585,7 @@ ObjectDesc *copy_shallow_array(DomainDesc * src, DomainDesc * dst, ObjectDesc * 
 #endif				/* COPY_STATISTICS */
 
 #ifdef ALL_ARRAYS_32BIT
-	memcpy(ar->data, o->data, o->size * 4);
+	memcpy(ar->data, o->data, ARRAY_DATA_WORDS(c, o->size) * sizeof(u4_t));
 #else
 	sys_panic("shallow copy <32bit array not implemented");
 #endif

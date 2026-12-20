@@ -109,9 +109,19 @@ inval_opcode:
         pushl    INVAL_OP_VECTOR
         jmp     exception
 
+	/* #NM: the current thread uses SSE/x87 registers for the first time since it
+	   runs on this CPU: load its own (see arch/fpu.h) */
 copr_not_available:
-        pushl    COPROC_NOT_VECTOR
-        jmp     exception
+	cli
+	pushl	%eax
+	pushl	%ecx
+	pushl	%edx
+	clts
+	call	fpu_trap
+	popl	%edx
+	popl	%ecx
+	popl	%eax
+	iret
 
 
 copr_seg_overrun:
