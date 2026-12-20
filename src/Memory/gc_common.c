@@ -70,9 +70,12 @@ u4_t gc_objSize2(ObjectDesc * obj, jint flags)
 	switch (flags & FLAGS_MASK) {
 	case OBJFLAGS_ARRAY:{
 			ArrayDesc *a = ((ArrayDesc *) obj);
-#ifndef ALL_ARRAYS_32BIT
 			c = a->arrayClass;
 			ASSERTCLASSDESC(c);
+			if (ARRAY_64BIT(c)) {
+				return OBJSIZE_ARRAY_64BIT(a->size);
+			}
+#ifndef ALL_ARRAYS_32BIT
 			if (ARRAY_8BIT(c)) {
 				return OBJSIZE_ARRAY_8BIT(a->size);
 			} else if (ARRAY_16BIT(c)) {

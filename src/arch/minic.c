@@ -1452,8 +1452,9 @@ quad_t __moddi3(quad_t a, quad_t b)
 		ua = -(u_quad_t) a, neg = 1;
 	else
 		ua = a, neg = 0;
+	/* the remainder has the sign of the dividend only (C99, Java) */
 	if (b < 0)
-		ub = -(u_quad_t) b, neg ^= 1;
+		ub = -(u_quad_t) b;
 	else
 		ub = b;
 	(void) __qdivrem(ua, ub, &ur);

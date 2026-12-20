@@ -148,6 +148,9 @@ typedef struct ThreadDesc_s {
 	u4_t numberPreempted;
 	u8_t cputime;
 #endif				/* CPU_USAGE_STATISTICS */
+	/* The SSE/x87 registers (FXSAVE area, 512 bytes, 16-byte aligned) while the thread
+	   is not running; NULL until the thread first uses them. See arch/fpu.h. */
+	void *fpuState;
 } ThreadDesc;
 
 #ifdef USE_QMAGIC

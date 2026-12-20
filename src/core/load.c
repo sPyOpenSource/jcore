@@ -2330,37 +2330,48 @@ void patchStringAddress(code_t code, SymbolDesc * symbol)
 	patchConstant(code, symbol, (jint) obj);
 }
 
-jlong longDiv(jlong a, jlong b)
+/*
+ * Long arithmetic for compiled code (LongArithmeticSTEntry).
+ *
+ * The compiler pushes the left operand first, so the right operand comes
+ * first in the C parameter list: longDiv(b, a) computes a / b. Shift counts
+ * are an int, pushed last.
+ */
+jlong longDiv(jlong b, jlong a)
 {
-	printf("ldiv %x.%x %x.%x %x.%x\n", a, b, a / b);
+	if (b == 0)
+		exceptionHandler(THROW_ArithmeticException);
+	if (b == -1)
+		return (jlong) (0 - (unsigned long long) a);	/* MIN_VALUE / -1 overflows to MIN_VALUE */
 	return a / b;
 }
 
-jlong longRem(jlong a, jlong b)
+jlong longRem(jlong b, jlong a)
 {
-	printf("lrem %x.%x %x.%x %x.%x\n", a, b, a % b);
+	if (b == 0)
+		exceptionHandler(THROW_ArithmeticException);
+	if (b == -1)
+		return 0;
 	return a % b;
 }
 
-jlong longShr(jlong a, jint b)
+jlong longShr(jint b, jlong a)
 {
 	return a >> (b & 63);
 }
 
-jlong longShl(jlong a, jint b)
+jlong longShl(jint b, jlong a)
 {
-	return a << (b & 63);
+	return (jlong) ((unsigned long long) a << (b & 63));
 }
 
-jlong longUShr(jlong a, jint b)
+jlong longUShr(jint b, jlong a)
 {
-	b &= 63;
-	return a >= 0 ? a >> b : (a >> b) + (2 << ~b);
+	return (jlong) ((unsigned long long) a >> (b & 63));
 }
 
-jint longCmp(jlong a, jlong b)
+jint longCmp(jlong b, jlong a)
 {
-	//printf("lcmp %x.%x %x.%x %d %d\n",a,b,b);
 	if (a > b)
 		return 1;
 	if (a < b)
@@ -2368,9 +2379,9 @@ jint longCmp(jlong a, jlong b)
 	return 0;
 }
 
-jlong longMul(jlong a, jlong b)
+jlong longMul(jlong b, jlong a)
 {
-	return a * b;
+	return (jlong) ((unsigned long long) a * (unsigned long long) b);
 }
 
 code_t longops[] = {
