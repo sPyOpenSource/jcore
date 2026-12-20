@@ -78,7 +78,7 @@ if [ "$mode" = uefi ]; then
     firmware="-bios OVMF.bin"
 fi
 rm -f $log
-qemu-system-x86_64 $firmware -cdrom $work/jxcore.iso -boot order=dc -machine pc -m 2G -smp 2 \
+qemu-system-x86_64 $firmware -cdrom $work/jxcore.iso -boot order=dc -machine pc -m 2G -smp ${SMP:-2} \
     -usb -device usb-tablet,bus=usb-bus.0 \
     -device ich9-usb-ehci1,id=usb-controller-0 \
     -device ich9-usb-uhci1,masterbus=usb-controller-0.0,firstport=0,multifunction=on \

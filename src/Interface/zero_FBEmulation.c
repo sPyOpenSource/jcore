@@ -147,8 +147,9 @@ static jboolean useGrubFramebuffer()
 	}
 	/* The kernel runs without paging, so the buffer must be below 4 GiB. */
 	if (((u8_t)fb->framebuffer_addr >> 32) != 0) {
-		printf("GRUB framebuffer address 0x%llx above 4 GiB; cannot use without paging\n",
-		       (unsigned long long)fb->framebuffer_addr);
+		printf("GRUB framebuffer address 0x%lx%08lx above 4 GiB; cannot use without paging\n",
+		       (unsigned long)((u8_t)fb->framebuffer_addr >> 32),
+		       (unsigned long)fb->framebuffer_addr);
 		return JNI_FALSE;
 	}
 
@@ -157,11 +158,11 @@ static jboolean useGrubFramebuffer()
 	grubHeight = fb->framebuffer_height;
 	grubBytesPerLine = fb->framebuffer_pitch;
 	grubBitsPerPixel = fb->framebuffer_bpp;
-	printf("GRUB framebuffer: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel, type=%d addr=0x%llx\n",
+	printf("GRUB framebuffer: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel, type=%d addr=0x%lx\n",
 	       (long)grubWidth, (long)grubHeight,
 	       (long)grubBytesPerLine, (long)grubBitsPerPixel,
 	       (long)fb->framebuffer_type,
-	       (unsigned long long)fb->framebuffer_addr);
+	       (unsigned long)fb->framebuffer_addr);
 	return JNI_TRUE;
 }
 
