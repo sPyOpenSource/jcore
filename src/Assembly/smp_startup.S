@@ -2,7 +2,10 @@
 
 #include "arch/segments.h"
 	
-/* the memory below 1Meg is free, so let's use anything */	
+/* Initial stack of the AP being started.  do_boot_cpu() (smp_activate.c)
+   points stack_start at a separate stack for each AP before its STARTUP
+   IPI: all APs share this code, and a shared stack is corrupted as soon as
+   two of them run (or take an interrupt) at the same time. */
 #define SMP_START_STACK 8000
 	
 .data
@@ -64,6 +67,7 @@ setup_stack:
 
 	
 .p2align 4,0x90			/* fill with NOP */
+.global stack_start
 stack_start:		
 	.long SMP_START_STACK
 	.long KERNEL_DS

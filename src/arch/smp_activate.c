@@ -34,6 +34,15 @@ static volatile unsigned long cpu_callout[MAX_NR_CPUS];	// set by BSP to activat
 static volatile unsigned long cpu_callin[MAX_NR_CPUS];	// is set by active APs so the BSP knows it's running
 
 
+/* Boot stacks of the APs, used from the STARTUP IPI until the AP switches
+   to its idle thread.  smp_startup.S loads %ss:%esp from stack_start. */
+#define AP_BOOT_STACK_SIZE 8192
+static unsigned char ap_boot_stack[MAX_NR_CPUS][AP_BOOT_STACK_SIZE] __attribute__ ((aligned(16)));
+extern struct {
+	unsigned long esp;
+	unsigned long ss;
+} stack_start;
+
 /*********************************************************************/
 // copy entry point for the APs in lower mem
 extern unsigned char smp_startup_begin[];
@@ -58,7 +67,13 @@ static int do_boot_cpu(int id)
 	int timeout, j;		// in STARTUP loop
 	unsigned long start_eip;
 
+	if (id < 0 || id >= MAX_NR_CPUS) {
+		smp_debug_printf(SMP_DEBUG_STATE, "CPU #%d: APIC ID too large (max %d)\n", id, MAX_NR_CPUS - 1);
+		return 0;
+	}
 	start_eip = setup_smp_startup_entry();
+	/* own stack for this AP; the previous AP may still be using its own */
+	stack_start.esp = (unsigned long) &ap_boot_stack[id][AP_BOOT_STACK_SIZE];
 	smp_debug_printf(SMP_DEBUG_STATE, "Booting processor #%d at EIP 0x%lx\n", id, start_eip);
 
 	// run the startup process for the targeted processor.
