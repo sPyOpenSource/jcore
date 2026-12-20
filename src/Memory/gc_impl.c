@@ -54,6 +54,10 @@ static void walkSchedulerObjects(DomainDesc * scheduledDomain, void *arg)
 	HLSchedDesc *HLS;
 	u4_t i;
 
+	/* only real domains: a slot with an unknown state is not one */
+	if (scheduledDomain->state < DOMAIN_STATE_CREATING || scheduledDomain->state > DOMAIN_STATE_ZOMBIE)
+		return;
+
 	for (i = 0; i < MAX_NR_CPUS; i++) {
 		HLS = scheduledDomain->Scheduler[i];
 		/* the scheduler of DomainZero has no threads and no object */

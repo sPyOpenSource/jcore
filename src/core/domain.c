@@ -31,17 +31,21 @@ void terminateDomain(DomainDesc * domain);
 void init_domainsys()
 {
 	DomainDesc *d;
-	u4_t *domainMemStart;
+	char *domainMemStart;
 	domainMem = jxmalloc(DOMAINMEM_TOTALBYTES MEMTYPE_DCB);
+	/* Real machines do not clear their memory: without this every slot holds old data, and
+	 * foreachDomain() would visit garbage "domains" (the GC then crashed in walkSchedulerObjects). */
+	memset(domainMem, 0, DOMAINMEM_TOTALBYTES);
 	// set state to defined value
 	domainMemStart = domainMem;
 	numberOfDomains = 0;
 	domainMemCurrent = domainMem;
 	domainMemBorder = domainMem + DOMAINMEM_TOTALBYTES;
 
+	/* domainMemStart counts bytes: as a u4_t pointer it used to step 4 slots at a time and left
+	 * three of every four slots undefined. */
 	while (domainMemStart < domainMemBorder) {
-		u4_t *mem = domainMemStart;
-		d = (DomainDesc *) (((char *) mem) + DOMAINDESC_OFFSETBYTES);
+		d = (DomainDesc *) (domainMemStart + DOMAINDESC_OFFSETBYTES);
 		/*printf("INIT d=%p\n", d); */
 		d->state = DOMAIN_STATE_FREE;
 		domainMemStart += DOMAINMEM_SIZEBYTES;
@@ -64,7 +68,7 @@ DomainDesc *specialAllocDomainDesc()
 {
 	DomainDesc *d;
 	ObjectDesc *obj;
-	u4_t *domainMemStart;
+	char *domainMemStart;
 
 	LOCK_DOMAINS;
 	if (numberOfDomains == MAX_NUMBER_DOMAINS)
@@ -72,8 +76,8 @@ DomainDesc *specialAllocDomainDesc()
 
 	domainMemStart = domainMemCurrent;
 	do {
-		u4_t *mem = domainMemCurrent;
-		d = (DomainDesc *) (((char *) mem) + DOMAINDESC_OFFSETBYTES);
+		char *mem = domainMemCurrent;
+		d = (DomainDesc *) (mem + DOMAINDESC_OFFSETBYTES);
 		//printf("d=%p state=%d\n", d, d->state);
 		domainMemCurrent += DOMAINMEM_SIZEBYTES;
 		if (domainMemCurrent >= domainMemBorder)
