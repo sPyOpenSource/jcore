@@ -1,4 +1,4 @@
-# Demo Code of booting ARM64 (AARCH64) with EFI  
+# Demo Code of booting ARM64 (AARCH64) with UEFI  
   
 *NOTE 1* : This has ONLY been tested in QEMU. Not on real hardware. Yet !  
   
@@ -43,8 +43,4 @@ https://www.youtube.com/watch?v=6ogUwvZ-4n4
 *NOTE 6* : QEMU has emulation built in for ARM64, however VirtualBox does NOT. So it will not emulate ARM64 Architecture.  
   
 *NOTE 7* : ARM PDF Documentation has been put into the HOLD folder. Grab it while you can. Github complains about it's size.  
-  
-![Current Progress](progress1.png)  
-  
-![Current Progress](progress2.png)  
   
