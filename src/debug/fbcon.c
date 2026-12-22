@@ -143,6 +143,33 @@ void fbcon_show(void)
 	draw_changes();
 }
 
+/* A graphics driver has set another mode. It owns the screen, so nothing is drawn now. */
+void fbcon_set_mode(u4_t base, int width, int height, int pitch, int bitsPerPixel)
+{
+	int pixelBytes = (bitsPerPixel + 7) / 8;
+
+	visible = 0;
+	if (pixelBytes < 2 || pixelBytes > 4 || width < FONT_WIDTH || height < 4 * FONT_HEIGHT) {
+		fb_base = NULL;
+		return;
+	}
+	fb_pixelBytes = pixelBytes;
+	fb_pitch = pitch;
+	fb_height = height;
+	/* cells never used before are 0, which draw_cell() takes for a space */
+	cols = width / FONT_WIDTH;
+	rows = height / FONT_HEIGHT;
+	if (cols > FBCON_MAX_COLS)
+		cols = FBCON_MAX_COLS;
+	if (rows > FBCON_MAX_ROWS)
+		rows = FBCON_MAX_ROWS;
+	if (cur_col >= cols)
+		cur_col = 0;
+	if (cur_row >= rows)
+		cur_row = rows - 1;
+	fb_base = (u1_t *) base;
+}
+
 /* Leave the screen to its new owner, but keep recording. */
 void fbcon_hide(void)
 {

@@ -41,6 +41,16 @@ static u4_t pci_read32(int bus, int dev, int fn, int reg)
 	return pci_inl(PCI_CONFIG_DATA);
 }
 
+/* For the kernel only: the Java drivers use the same ports without a lock. */
+u4_t pci_config_read32(int bus, int dev, int fn, int reg)
+{
+	/* jx.devices.pci.PCIGod only finds the bus if the address port is as it was at the start */
+	u4_t old = pci_inl(PCI_CONFIG_ADDRESS);
+	u4_t value = pci_read32(bus, dev, fn, reg);
+	pci_outl(PCI_CONFIG_ADDRESS, old);
+	return value;
+}
+
 static void pci_write8(int bus, int dev, int fn, int reg, u1_t val)
 {
 	u4_t old;

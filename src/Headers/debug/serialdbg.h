@@ -6,6 +6,7 @@ void ser_putc(int x, char c);
 void dbg_print(int port, char *s);
 void vga_console_init(void);
 void vga_console_disable(void);
+void vga_console_framebuffer(u4_t base, int width, int height, int pitch, int bitsPerPixel);
 void vga_console_restore(void);
 int serial_present(void);
 void check_serial();

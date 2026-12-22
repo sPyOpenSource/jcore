@@ -32,8 +32,14 @@ menuentry "JavaOS" {
    module2 /code.zip
 }
 
+# The screen stays as the BIOS has set it up
+menuentry "JavaOS (without the graphics driver)" {
+   multiboot2 /jxcore nogpu
+   module2 /code.zip
+}
+
 menuentry "JavaOS (safe: one CPU, 800x600)" {
-   multiboot2 /jxcore nosmp
+   multiboot2 /jxcore nosmp nogpu
    # must follow multiboot2, which sets the mode that the kernel asks for
    set gfxpayload=800x600x32,640x480x32,auto
    module2 /code.zip

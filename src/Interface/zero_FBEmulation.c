@@ -65,33 +65,33 @@ struct vesa_mode_info {
 } __attribute__ ((packed));
 
 static u4_t vesaModes[30];
-static u4_t vesaModesWidth[30];
-static u1_t vesaModesBPP[30];
+static u4_t vesaModesRank[30];
 static int numberModes = 0;
 
-static void addVesaMode(u2_t mode, u4_t width, u1_t bpp)
+/* The best mode first: 1024x768, which crt0.S asks GRUB for, then the largest smaller one, then
+   the larger ones; each with 32 bits per pixel if possible. */
+static void addVesaMode(u2_t mode, u4_t width, u4_t height, u1_t bpp)
 {
 	int pos;
+	u4_t rank;
 
-	if (numberModes >= 30)
-		return;
+	if (width <= 1024 && height <= 768)
+		rank = (1024 - width) + (768 - height);
+	else
+		rank = 10000 + width + height;
+	rank = rank * 64 + (32 - bpp);
 
-	/* Prefer 16-bpp modes, then wider modes. */
-	for (pos = numberModes; pos > 0; pos--) {
-		int rank = (bpp == 16) ? 0 : 1;
-		int prevRank = (vesaModesBPP[pos - 1] == 16) ? 0 : 1;
-
-		if (rank < prevRank || (rank == prevRank && width > vesaModesWidth[pos - 1])) {
-			vesaModes[pos] = vesaModes[pos - 1];
-			vesaModesWidth[pos] = vesaModesWidth[pos - 1];
-			vesaModesBPP[pos] = vesaModesBPP[pos - 1];
-		} else {
-			break;
-		}
+	if (numberModes >= 30) {
+		if (rank >= vesaModesRank[29])
+			return;
+		numberModes--;
+	}
+	for (pos = numberModes; pos > 0 && rank < vesaModesRank[pos - 1]; pos--) {
+		vesaModes[pos] = vesaModes[pos - 1];
+		vesaModesRank[pos] = vesaModesRank[pos - 1];
 	}
 	vesaModes[pos] = mode;
-	vesaModesWidth[pos] = width;
-	vesaModesBPP[pos] = bpp;
+	vesaModesRank[pos] = rank;
 	numberModes++;
 }
 
@@ -126,7 +126,6 @@ static jint width, height, bytesPerLine, bitsPerPixel;
 /* Framebuffer handed to us by GRUB (VBE on BIOS, GOP on UEFI). */
 static u1_t *grubFramebuffer = NULL;
 static jint grubWidth, grubHeight, grubBytesPerLine, grubBitsPerPixel;
-static jboolean vesaAvailable = JNI_FALSE;
 
 static jboolean useGrubFramebuffer()
 {
@@ -166,113 +165,51 @@ static jboolean useGrubFramebuffer()
 	return JNI_TRUE;
 }
 
+/* A graphics driver has set another mode: from now on fbemulation_open() gives that one. */
+void fbemulation_modeChanged(u4_t address, jint newWidth, jint newHeight, jint newBytesPerLine, jint newBitsPerPixel)
+{
+	grubFramebuffer = (u1_t *) address;
+	grubWidth = newWidth;
+	grubHeight = newHeight;
+	grubBytesPerLine = newBytesPerLine;
+	grubBitsPerPixel = newBitsPerPixel;
+}
+
 struct pseudo_descriptor {
 	short pad;
 	u2_t limit;
 	unsigned long linear_base;
 };
-#define INITPIC 1
+
+/* A graphics mode is set during the boot only, by GRUB or by setVesaMode(). The BIOS must not be
+   called here: the other processors, the APICs and the drivers are running by now. */
 jboolean fbemulation_open(ObjectDesc * self, int mode)
 {
-	jboolean status = JNI_FALSE;
-	int i;
-	int fallbackIndex = 0;
-	char modeStr[80];
-
-	/* Under UEFI there is no VESA BIOS; use the framebuffer GRUB already
-	   set up through GOP instead of switching modes ourselves. */
 	if (grubFramebuffer == NULL) {
-		/* Fallback: try to pick up the GRUB framebuffer in case
-		   init_realmode() didn't set it (e.g. useGrubFramebuffer()
-		   previously rejected it). */
-		useGrubFramebuffer();
-	}
-	if (grubFramebuffer != NULL) {
-		vga_console_disable();	/* the caller draws on it from now on */
-		framebuffer = grubFramebuffer;
-		width = grubWidth;
-		height = grubHeight;
-		bytesPerLine = grubBytesPerLine;
-		bitsPerPixel = grubBitsPerPixel;
-		bprintf("return from fbemulation_open (GRUB framebuffer)\n");
-		return JNI_TRUE;
-	}
-
-	if (vesaAvailable == JNI_FALSE) {
 		printf("No framebuffer available; leaving graphics device closed\n");
 		return JNI_FALSE;
 	}
-
-	DISABLE_IRQ;
-
-	printstr(modeStr, mode, 10);
-
-	console(1, "SET VESA MODE:");
-	console(2, modeStr);
-
-#ifdef DBG_VESA
-	printf("Init VESA mode %x\n", mode);
-#endif
-
-#ifdef INITPIC
-	pic_init_rmode();
-#endif
-	/* Load the real-mode IDT.  */
-	{
-		struct pseudo_descriptor pdesc;
-
-		pdesc.limit = 0xffff;
-		pdesc.linear_base = 0;
-		set_idt(&pdesc);
-	}
-      retry:
-	if (extern_vesa2_set_mode(mode | 0x4000) != 0) {
-		printf("FAILED TO SET VESA MODE %x\n", mode | 0x4000);
-		console(0, "FAILED TO SET VESA MODE");
-		/* Try every mode the VESA BIOS reported as linear-framebuffer capable. */
-		if (fallbackIndex < numberModes) {
-			mode = vesaModes[fallbackIndex++];
-			goto retry;
-		}
-		goto finished;
-	}
-
-	if (extern_vesa2_get_mode_info((mode | 0x4000), modeinfo) != 0) {
-		console(0, "FAILED TO GET VESA MODE INFO");
-		goto finished;
-	}
-
-	/* 0xb8000 is no longer a text buffer once a graphics mode is active,
-	   so stop mirroring the serial stream onto it. */
-	vga_console_disable();
-
-	framebuffer = (u1_t *) modeinfo->linear_frame_buffer_address;
-	width = modeinfo->width_in_pixels;
-	height = modeinfo->height_in_pixels;
-	bytesPerLine = modeinfo->bytes_per_scan_line;
-	bitsPerPixel = modeinfo->bits_per_pixel;
-	status = JNI_TRUE;
-
-	printf("VESA: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel\n", width, height, bytesPerLine, bitsPerPixel);
-#ifdef TEST_FRAMEBUFFER
-	for (i = 0; i < 0xff; i += 10) {
-		jxmemset(framebuffer, i, bytesPerLine * height);
-	}
-#endif
-
-      finished:
-	idt_load();
-#ifdef INITPIC
-	pic_init_pmode();	/* config interrupt controller */
-#endif
-
-	RESTORE_IRQ;
-
-	ASSERTSTI;
-
+	vga_console_disable();	/* the caller draws on it from now on */
+	framebuffer = grubFramebuffer;
+	width = grubWidth;
+	height = grubHeight;
+	bytesPerLine = grubBytesPerLine;
+	bitsPerPixel = grubBitsPerPixel;
 	bprintf("return from fbemulation_open\n");
+	return JNI_TRUE;
+}
 
-	return status;
+/* GRUB has set no graphics mode: do it with the VESA BIOS. Only from init_realmode(), with the
+   real-mode interrupt table loaded. */
+static jboolean setVesaMode(u4_t mode)
+{
+	if (extern_vesa2_get_mode_info(mode | 0x4000, modeinfo) != 0 || modeinfo->linear_frame_buffer_address == 0)
+		return JNI_FALSE;
+	if (extern_vesa2_set_mode(mode | 0x4000) != 0)
+		return JNI_FALSE;
+	fbemulation_modeChanged(modeinfo->linear_frame_buffer_address, modeinfo->width_in_pixels,
+				modeinfo->height_in_pixels, modeinfo->bytes_per_scan_line, modeinfo->bits_per_pixel);
+	return JNI_TRUE;
 }
 
 u4_t fbemulation_getVideoMemory(ObjectDesc * self)
@@ -364,7 +301,6 @@ void init_realmode()
 			printf("VESA NOT SUPPORTED; continuing without a graphics device\n");
 			goto restoreInterrupts;
 		}
-		vesaAvailable = JNI_TRUE;
 #ifdef DBG_VESA
 		printf("HAVE VESA: ret=%d %c %c %c %c\n", ret, info->signature[0], info->signature[1], info->signature[2],
 		       info->signature[3]);
@@ -374,7 +310,7 @@ void init_realmode()
 #endif
 		list = (u2_t *) SEG2LIN(info->modePtr);
 
-		for (i = 0; list[i] != 0xffff; i++) {
+		for (i = 0; i < 100 && list[i] != 0xffff; i++) {
 #ifdef DBG_VESA
 			printf("   Mode[%d] %p\n", i, list[i]);
 #endif
@@ -401,7 +337,8 @@ void init_realmode()
 #endif
 				if (modeinfo->bits_per_pixel == 16 || modeinfo->bits_per_pixel == 24 ||
 				    modeinfo->bits_per_pixel == 32) {
-					addVesaMode(modes[i], modeinfo->width_in_pixels, modeinfo->bits_per_pixel);
+					addVesaMode(modes[i], modeinfo->width_in_pixels, modeinfo->height_in_pixels,
+						    modeinfo->bits_per_pixel);
 				}
 			} else {
 #ifdef DBG_VESA
@@ -410,6 +347,9 @@ void init_realmode()
 			}
 		}
 
+		for (i = 0; i < numberModes; i++)
+			if (setVesaMode(vesaModes[i]) == JNI_TRUE)
+				break;
 	}
 
       restoreInterrupts:
@@ -418,10 +358,13 @@ void init_realmode()
 
 	RESTORE_IRQ;
 
-	if (vesaAvailable == JNI_FALSE)
+	if (grubFramebuffer == NULL) {
+		printf("VESA: no graphics mode could be set\n");
 		return;
-
-	printf("OK\n");
+	}
+	vga_console_framebuffer((u4_t) grubFramebuffer, grubWidth, grubHeight, grubBytesPerLine, grubBitsPerPixel);
+	printf("VESA: %ldx%ld, %ld bytesPerLine, %ld bitsPerPixel, addr=0x%lx\n", (long) grubWidth, (long) grubHeight,
+	       (long) grubBytesPerLine, (long) grubBitsPerPixel, (unsigned long) grubFramebuffer);
 }
 
 
