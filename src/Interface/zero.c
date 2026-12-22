@@ -488,6 +488,7 @@ void init_zero_from_lib(DomainDesc * domain, SharedLibDesc * zeroLib)
 	init_domain_portal();
 	init_domainmanager_portal();
 	init_hardwarerandom_portal();
+	init_displaycontrol_portal();
 	init_debugsupport_portal();
 	init_irq_portal();
 #ifdef JAVASCHEDULER

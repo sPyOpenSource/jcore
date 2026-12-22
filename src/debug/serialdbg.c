@@ -251,6 +251,15 @@ void vga_console_init(void)
 	vga_active = 1;
 }
 
+/* A graphics mode has been set during the boot: go on there. */
+void vga_console_framebuffer(u4_t base, int width, int height, int pitch, int bitsPerPixel)
+{
+	vga_active = 0;
+	on_framebuffer = 1;
+	fbcon_set_mode(base, width, height, pitch, bitsPerPixel);
+	fbcon_show();
+}
+
 void vga_console_disable(void)
 {
 	vga_active = 0;
