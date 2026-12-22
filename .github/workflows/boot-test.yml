@@ -6,9 +6,9 @@ name: Boot test
 
 on:
   push:
-    branches: [ main, multi ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, multi ]
+    branches: [ main ]
 
 jobs:
   boot:
