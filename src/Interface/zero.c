@@ -2,6 +2,7 @@
 
 #include "core/spinlock.h"
 #include "arch/lapic.h"
+#include "arch/acpi.h"
 
 static spinlock_t memory_revoke_lock = SPIN_LOCK_UNLOCKED;
 
@@ -212,7 +213,7 @@ static char *start_domain = INIT_LIB;
 
 static inline void sti(void)
 {
-	asm volatile ("sti");
+	KLOCK_STI;
 }
 
 static void create_CPUObjs(void)
@@ -268,6 +269,10 @@ void start_domain_zero()
   /*********************************
    * Low level initialization
    *********************************/
+
+#ifdef KERNEL
+	acpi_init();
+#endif
 
 #ifdef APIC
 #ifdef SMP
@@ -482,6 +487,7 @@ void init_zero_from_lib(DomainDesc * domain, SharedLibDesc * zeroLib)
 	init_debugsupport_portal();
 	init_domain_portal();
 	init_domainmanager_portal();
+	init_hardwarerandom_portal();
 	init_debugsupport_portal();
 	init_irq_portal();
 #ifdef JAVASCHEDULER

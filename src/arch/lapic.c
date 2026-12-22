@@ -1,6 +1,7 @@
 #include "config.h"
 #ifdef APIC
 #include "arch/lapic.h"
+#include "arch/klock.h"
 #include "arch/minic.h"
 #include "misc.h"
 #include "arch/irq.h"
@@ -163,6 +164,12 @@ static unsigned int calibration_result;	/* amount of ticks for a msec */
 #define APIC_DIVISOR 16		/* change also  APIC_TDR_DIV_16 in setup_APIC_LVTT */
 #define HZ 100			/* timer is already setup to 100 Hz (see pic_init_default (irq.c)) */
 
+/* Is the timer of this CPU stopped (count 0)? The scheduler stops it at every
+ * switch, and each access to the APIC is slow, above all in a virtual machine. */
+static volatile unsigned char timer_stopped[MAX_NR_CPUS];
+/* the time that the timer is running with, in 10 ms, or 0 if it has another number of ticks */
+static volatile unsigned int timer_clock[MAX_NR_CPUS];
+
 static void ack_APIC_clock(unsigned int irq)
 {
 	ack_APIC_irq();
@@ -182,6 +189,7 @@ static void disable_APIC_clock(unsigned int irq)
 	lvtt_value = apic_read(APIC_LVTT);
 	lvtt_value |= APIC_LVT_MASKED;
 	apic_write(APIC_LVTT, lvtt_value);
+	timer_clock[get_processor_id()] = 0;
 }
 
 struct irqfunctions local_timer_IRQ = {
@@ -190,6 +198,7 @@ struct irqfunctions local_timer_IRQ = {
 	enable_APIC_clock,	//enable
 	disable_APIC_clock,	//disable
 };
+
 
 static void setup_APIC_LVTT(unsigned int clocks)
 {
@@ -206,15 +215,21 @@ static void setup_APIC_LVTT(unsigned int clocks)
 	apic_write(APIC_TDCR, (tmp_value & ~APIC_TDR_DIV_1)	/* clear all */
 		   |APIC_TDR_DIV_16);	/* set "16" */
 
+	timer_stopped[get_processor_id()] = (clocks == 0);
+	timer_clock[get_processor_id()] = 0;
 	apic_write(APIC_TMICT, clocks);
 }
 
 #ifdef SMP
-/* setup_APIC_LVTT for smp_call_function: the clocks come in the info pointer. */
-static int setup_APIC_LVTT_remote(void *clocks)
+/* Called by each other CPU when it has a current thread: the interrupt handler saves the
+ * registers there. */
+void start_APIC_clock(void)
 {
-	setup_APIC_LVTT((unsigned int) clocks);
-	return 0;
+#ifdef TIMESLICING_TIMER_IRQ
+	setup_APIC_LVTT(10 * calibration_result);
+#else
+	setup_APIC_LVTT(0);	/* see set_APIC_clock */
+#endif
 }
 #endif
 
@@ -265,16 +280,17 @@ void calibrate_APIC_clock(void)
 	/* init timer to std timeslice (10ms units) */
 	set_APIC_clock(10);
 	enable_APIC_clock(0);	/* unmask the timer LVT so the timer IRQ fires */
-#ifdef SMP
-	wait_8254_wraparound();	//ttt
-	smp_call_function(APIC_DEST_ALLBUT, setup_APIC_LVTT_remote, (void *) (10 * calibration_result), 1, NULL);
-#endif
 	dprintf("..... host bus clock speed is %ld.%04ld MHz.\n", (calibration_result * APIC_DIVISOR) / (1000000 / HZ),
 		(calibration_result * APIC_DIVISOR) % (1000000 / HZ));
 }
 
 inline void set_APIC_ticks(unsigned int ticks)
 {
+	int cpu = get_processor_id();
+	if (ticks == 0 && timer_stopped[cpu])
+		return;
+	timer_stopped[cpu] = (ticks == 0);
+	timer_clock[cpu] = 0;
 	apic_write(APIC_TMICT, ticks);
 }
 
@@ -288,8 +304,25 @@ void set_APIC_clock(unsigned int time)
 	/* calibration failed -> don't program the timer (avoid TMICT=0 storm) */
 	if (calibration_result == 0)
 		return;
+	if (time == 0 && timer_stopped[get_processor_id()])
+		return;
+#ifndef TIMESLICING_TIMER_IRQ
+	/* The scheduler sets the same time at every switch. Without time slices it does not
+	 * matter when the periodic timer started, so let it run. */
+	if (time != 0 && timer_clock[get_processor_id()] == time)
+		return;
+#ifdef SMP
+	/* Nobody handles the timer of the other CPUs, and cpu_wake wakes them. In QEMU each
+	 * interrupt has to wait for a lock that a CPU holds that polls a device. */
+	if (klock_active && get_processor_id() != klock_boot_cpu()) {
+		timer_clock[get_processor_id()] = time;
+		return;
+	}
+#endif
+#endif
 	set_APIC_ticks(time * calibration_result);
 	enable_APIC_clock(0);	/* ensure the timer LVT is unmasked so IRQs fire */
+	timer_clock[get_processor_id()] = time;
 }
 
 unsigned int read_APIC_clock(void)
@@ -297,6 +330,10 @@ unsigned int read_APIC_clock(void)
 	/* calibration failed -> avoid divide by zero; return raw ticks */
 	if (calibration_result == 0)
 		return read_APIC_ticks();
+#ifndef TIMESLICING_TIMER_IRQ
+	if (timer_clock[get_processor_id()] != 0)
+		return timer_clock[get_processor_id()];	/* without time slices none is ever used up */
+#endif
 	/* always round up */
 	return ((read_APIC_ticks() + (calibration_result - 1))
 		/ calibration_result);
@@ -304,6 +341,7 @@ unsigned int read_APIC_clock(void)
 
 
 void call_function_ipi(void);	// in ipiint.S
+void wake_ipi(void);		// in ipiint.S
 void hwint00apic(void);		// in timer.S
 void breakpoint_ex(void);	// in timer.S
 void local_timer_int(void);	// in hwint.S
@@ -359,6 +397,7 @@ void install_apicIRQs(void)
 
 /* install the IPI-Handlers*/
 	int_gate(CALL_FUNCTION_VECTOR, &call_function_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(WAKE_VECTOR, &wake_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
 #endif
 
 	iInfos[LAPIC_TIMER_IRQNR].used = 1;

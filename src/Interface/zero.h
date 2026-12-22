@@ -283,6 +283,7 @@ void init_atomicvariable_portal(void);
 void init_bootfs_portal(void);
 void init_cas_portal(void);
 void init_clock_portal(void);
+void init_hardwarerandom_portal(void);
 void init_componentmanager_portal(void);
 void init_cpu_portal(void);
 void init_cpustate_portal(void);

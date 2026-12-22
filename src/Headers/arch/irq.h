@@ -50,6 +50,7 @@ void disableIRQ(unsigned int irq);
 // APIC vector available to drivers: (vectors 0x31-0xfe)
 #define CALL_FUNCTION_VECTOR 0xfa
 #define CALL_FUNCTION_IRQNR  255
+#define WAKE_VECTOR          0xfb	/* see cpu_wake */
 
 #define LAPIC_TIMER_VECTOR   0xe1
 #define LAPIC_TIMER_IRQNR    200

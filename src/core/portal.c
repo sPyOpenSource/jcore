@@ -639,6 +639,18 @@ void receive_portalcall(u4_t serviceIndex)
 			PROFILE_CONT(curthr());
 		}
 #endif
+#ifdef SMP
+		if (domain == domainZero && thread_home_cpu(source) != get_processor_id()) {
+			/* DomainZero works on the CPU of its caller: go there */
+			curthr()->processingDEP = svc;
+			curthr()->mostRecentlyCalledBy = source;
+			source->blockedInServiceThread = curthr();
+			Sched_yielded(curthr());
+			Sched_switch_to_nextThread();
+			source = curthr()->mostRecentlyCalledBy;	/* a GC may have moved it */
+			GETSVC;
+		}
+#endif
 		//printf("Sender Thread: %d.%d (%p)\n", TID(source), source);
 
 #ifdef DEBUG
@@ -826,7 +838,14 @@ void receive_portalcall(u4_t serviceIndex)
 
 		PORTALEVENT_RECEIVE_START_EXEC;
 
-		ret = callnative_special_portal(&(curthr()->myparams[1]), (ObjectDesc *) curthr()->myparams[0], code, numberArgs);	/* irqs are enabled in this function */
+		ret = callnative_special_portal(&(curthr()->myparams[1]), (ObjectDesc *) curthr()->myparams[0], code, numberArgs,
+#ifdef SMP
+						/* the services of DomainZero were written for one CPU: one at a time */
+						!(klock_active && domain == domainZero)
+#else
+						1
+#endif
+		    );	/* irqs are enabled in this function */
 #ifndef KERNEL
 		irq_store_disable();	/* FIXME */
 #endif
@@ -933,10 +952,6 @@ void receive_portalcall(u4_t serviceIndex)
 		(curthr()->linkedDEPThr)->linkedDEPThr = source;
 #endif
 
-
-#ifdef SMP
-		ASSERT(source->curCpuId == get_processor_id());
-#endif
 
 #ifdef MULTI_PORTAL_HACK
 		if (svc->receiver != curthr()) {
@@ -1364,6 +1379,11 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 	curthr()->blockedInServiceIndex = 0;
 	curthr()->blockedInServiceThread = NULL;
 	curthr()->depParams = NULL;
+
+#if defined(SMP) && defined(ENABLE_GC)
+	/* threads on other CPUs allocate in this heap, too (results, portals), but cannot start its GC */
+	gc_keep_remote_reserve(curdom());
+#endif
 
 	PORTALEVENT_SEND_RETURN;
 	UNLOCK_PORTALS;

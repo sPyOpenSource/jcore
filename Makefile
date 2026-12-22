@@ -17,6 +17,7 @@ ZEROSOURCES += Interface/zero_CAS.c Interface/zero_Clock.c
 ZEROSOURCES += Interface/zero_ComponentManager.c Interface/zero_CPU.c
 ZEROSOURCES += Interface/zero_CPUManager.c Interface/zero_CPUState.c
 ZEROSOURCES += Interface/zero_Credential.c Interface/zero_DebugChannel.c
+ZEROSOURCES += Interface/zero_HardwareRandom.c
 ZEROSOURCES += Interface/zero_DebugSupport.c Interface/zero_DiskEmulation.c
 ZEROSOURCES += Interface/zero_Domain.c Interface/zero_DomainManager.c
 ZEROSOURCES += Interface/zero_FBEmulation.c Interface/zero_IRQ.c
@@ -40,7 +41,7 @@ INCLUDES = Headers/config.h Headers/core/thread.h Headers/core/load.h Interface/
            Memory/gc_stack.h Memory/gc_impl.h Memory/gc_compacting.h \
            Headers/core/ekhz.h Headers/core/code.h Headers/core/libcache.h
 
-ESSENTIALCORESOURCES =  arch/minic.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c arch/pci_irq.c
+ESSENTIALCORESOURCES =  arch/minic.c arch/acpi.c arch/multiboot.c arch/irq.c arch/lapic.c arch/io_apic.c arch/smp_detect.c arch/smp_activate.c arch/smp.c arch/timer8254.c arch/cpuid.c arch/pci_irq.c
 CORESOURCES = $(SOURCES) $(ESSENTIALCORESOURCES) debug/serialdbg.c debug/fbcon.c debug/symfind.c
 
 LINUXSOURCES = $(SOURCES) symfind.c

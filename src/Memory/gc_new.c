@@ -121,7 +121,18 @@ ObjectHandle gc_new_allocDataInDomain(DomainDesc * domain, int objSize, u4_t fla
 
       try_alloc:
 	nextObj = GCM_NEW(domain).heapTop + objSize;
+#ifdef SMP
+	if (klock_active && domain != domainZero && domain->homeCpu != get_processor_id()) {
+		/* its GC can only run on its own CPU; see gc_remote_reserve */
+		if (nextObj > GCM_NEW(domain).heapBorder)
+			sys_panic("heap of domain %d (%s) is full, CPU%d cannot start its GC", domain->id, domain->domainName,
+				  get_processor_id());
+		goto do_alloc;
+	}
+	if ((nextObj > GCM_NEW(domain).heapBorder - (tried ? HEAP_RESERVE : gc_remote_reserve(domain)))
+#else
 	if ((nextObj > GCM_NEW(domain).heapBorder - HEAP_RESERVE)
+#endif
 	    || tooManyMemProxies(domain, flags)
 #ifdef PROFILE_AGING
 	    || (domain->gc.memTime > memTimeNext)

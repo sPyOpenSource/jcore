@@ -3,6 +3,7 @@
 #include "core/portal.h"
 #include "arch/segments.h"
 #include "arch/intr.h"
+#include "arch/klock.h"
 	
 	.text
 	
@@ -34,6 +35,7 @@
 	.globl hwint
 hwint:
 	SAVE
+	KLOCK_ACQUIRE
 	call 	get_processor_id
 	movl	__current(,%eax,4),%ecx	 /* ecx = current[cpu] */
 	movl	THREAD_PPCB(%ecx),%ecx	 /* ecx = current[cpu].context */
@@ -107,7 +109,7 @@ returnfromirq:
 	movl	PCB_EBX(%ecx), %ebx 
 	movl	PCB_ECX(%ecx), %ecx /* must be last line ! */
 	
-	iret
+	KLOCK_IRET
 .Lreturnfromirq_end:		
 	.size returnfromirq, .Lreturnfromirq_end-returnfromirq
 	
@@ -141,11 +143,12 @@ hwint06:
         .align 4
 hwint07:
         SAVE  
+	KLOCK_ACQUIRE
 	pushl $7   /* IRQ Nr. */
 	call ackIRQ
 	popl %eax
         RESTORE
-	iret
+	KLOCK_IRET
         .align 4
 hwint08:
         HWINT_SLAVE(8)

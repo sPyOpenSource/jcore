@@ -8,6 +8,7 @@
 #include "arch/irq.h"
 #include "arch/lapic.h"
 #include "arch/io_apic.h"
+#include "core/lock.h"
 
 // The registers of the IO APIC:
 struct IO_APIC_ID_reg {
@@ -366,14 +367,17 @@ void print_IO_APIC(void)
 	return;
 }
 
+static struct irqfunctions advancedPIC;
+
 #ifdef SMP
 /** sets the destination CPU of an IRQ (-1 = all CPUs) */
 void set_irq_destination(unsigned int irq, char new_dest)
 {
 	struct IO_APIC_route_entry entry;
-	if (irq >= NUM_IRQs)
-		return;
+	if (irq >= NUM_IRQs || iInfos[irq].functions != &advancedPIC)
+		return;		/* the legacy PIC delivers to the boot CPU only */
 
+	DISABLE_IRQ;		/* register number and value are two accesses */
 	io_apic_read_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, &entry);
 
 	entry.delivery_mode = DELIVERY_MODE_FIXED;
@@ -381,6 +385,7 @@ void set_irq_destination(unsigned int irq, char new_dest)
 	entry.dest.physical.physical_dest = new_dest;
 
 	io_apic_write_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, entry);
+	RESTORE_IRQ;
 }
 #endif
 
@@ -390,9 +395,11 @@ static void enable_IO_APIC_irq(unsigned int irq)
 	/*printf("enable_IO_APIC_irq %d\n", irq); */
 	if (irq >= NUM_IRQs)
 		return;
+	DISABLE_IRQ;		/* register number and value are two accesses */
 	io_apic_read_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, &entry);
 	entry.mask = 0;		// unmask it
 	io_apic_write_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, entry);
+	RESTORE_IRQ;
 }
 
 static void disable_IO_APIC_irq(unsigned int irq)
@@ -401,9 +408,11 @@ static void disable_IO_APIC_irq(unsigned int irq)
 	/*printf("disable_IO_APIC_irq %d\n", irq); */
 	if (irq >= NUM_IRQs)
 		return;
+	DISABLE_IRQ;		/* register number and value are two accesses */
 	io_apic_read_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, &entry);
 	entry.mask = 1;		// unmask it
 	io_apic_write_route_entry(iInfos[irq].apic, iInfos[irq].pinNr, entry);
+	RESTORE_IRQ;
 }
 
 static void ack_IO_APIC_irq(unsigned int irq)
@@ -419,6 +428,11 @@ static struct irqfunctions advancedPIC = {
 	disable_IO_APIC_irq
 };
 
+
+int io_apic_routes_irqs(void)
+{
+	return iInfos[1].functions == &advancedPIC && iInfos[12].functions == &advancedPIC;
+}
 
 void hwint00(void);
 void hwint01(void);

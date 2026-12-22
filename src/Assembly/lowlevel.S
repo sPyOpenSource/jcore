@@ -157,7 +157,12 @@ ENTRY(jxwmemset)
 	ret
 		
 	
-	/* int get_processor_id(void) ;	only EAX is used!! */
+	/* int get_processor_id(void) ;	only EAX is used!!
+	   This runs for every curthr(). Reading the ID register of the local APIC is
+	   uncached, and in a virtual machine even a trap to the simulator. So the ID is
+	   the limit of a segment in the GDT of each CPU, which lsl reads quickly. The
+	   APIC is only asked until that segment exists. */
+#define CPUID_DS 0x60	/* as in arch/segments.h */
 ENTRY(get_processor_id)
 #ifdef SMP
 	cmpl $0,smp_found
@@ -166,6 +171,11 @@ ENTRY(get_processor_id)
 	ret
 	.p2align 4,,7
 .read_id:
+	movl $CPUID_DS,%eax
+	lsl %eax,%eax
+	jnz .read_apic_id
+	ret
+.read_apic_id:
 	movl lapic_addr,%eax
 	movl 0x20(%eax),%eax
 	shrl $24,%eax

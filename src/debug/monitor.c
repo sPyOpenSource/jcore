@@ -865,7 +865,8 @@ void monitor(struct sigcontext *ctx)
 #  ifdef SMP
 	printf("\nCPU%d will halt all cpus\n", get_processor_id());
 	spin_lock(&in_monitor);
-	smp_call_function(APIC_DEST_ALLBUT, wait_while_in_monitor, NULL, 0, NULL);
+	if (!klock_active)	/* else the other CPUs stop at the kernel lock */
+		smp_call_function(APIC_DEST_ALLBUT, wait_while_in_monitor, NULL, 0, NULL);
 #  endif
 #endif
 #ifdef DEBUG

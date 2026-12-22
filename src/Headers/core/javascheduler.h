@@ -91,10 +91,10 @@ void DomZero_activated(int cpu_id);
 void DomZero_preempted(int cpu_id, ObjectDesc * thread);
 void DomZero_interrupted(int cpu_id, ObjectDesc * thread);
 
-void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched);
+void LLSched_register(int cpu_id, DomainDesc * domain, ObjectDesc * new_sched);
 HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain,
 			       ObjectDesc * SchedObj);
-void HLSched_register(DomainDesc * domain, HLSchedDesc * new_HLSched);
+void HLSched_register(int cpu_id, DomainDesc * domain, HLSchedDesc * new_HLSched);
 
 /* disable IRQs before calling!! */
 void destroy_activate_nextDomain(void);

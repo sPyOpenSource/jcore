@@ -19,6 +19,10 @@ static void HLschedulerSupport_activateThread(ObjectDesc * self, ObjectDesc * cp
 #ifdef SMP
 	thread->curCpuId = get_processor_id();
 #endif
+#ifdef SMP
+	if (klock_active && thread_home_cpu(thread) != get_processor_id())
+		sys_panic("thread %d.%d of CPU%d activated on CPU%d", TID(thread), thread_home_cpu(thread), get_processor_id());
+#endif
 	curthr()->state = STATE_AVAILABLE;
 	destroy_switch_to(curthrP(), thread);
 #else

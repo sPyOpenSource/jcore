@@ -51,7 +51,7 @@ void sys_panic(char *msg, ...)
 {
 	jint *base;
 	va_list args;
-	CLI;
+	klock_force();
 #ifdef DEBUG
 	check_current = 0;
 #endif

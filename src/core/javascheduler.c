@@ -67,8 +67,11 @@ void sched_init(void)
 #ifdef SMP
 void smp_scheduler_init(void)
 {
-	int i;
-	for (i = 1; i < num_processors_online; i++) {
+	int n, i;
+	for (n = 0; n < num_processors_online; n++) {
+		i = online_cpu_ID[n];
+		if (CpuInfo[i] != NULL)
+			continue;	/* the boot CPU, see runq_init */
 		CpuInfo[i] = jxmalloc(sizeof(CpuDesc) MEMTYPE_OTHER);
 		memset(CpuInfo[i], 0, sizeof(CpuDesc));
 
@@ -104,10 +107,30 @@ void dump_runqOfDomain(DomainDesc * domain)
 	LLschedulerSupport_dumpHLSched(NULL, domainDesc2Obj(domain));
 }
 
+/*
+ * The only CPU that may run this thread. A domain has one CPU, so its threads never run at
+ * the same time, and its GC finds none of them running. The threads of DomainZero work for
+ * the thread that called them, on its CPU: they allocate in its heap and may start its GC.
+ * A thread of DomainZero without a caller can run anywhere. Needs the kernel lock.
+ */
+int thread_home_cpu(ThreadDesc * thread)
+{
+#ifdef SMP
+	while (thread->domain == domainZero) {
+		thread = thread->mostRecentlyCalledBy;
+		if (thread == NULL)
+			return get_processor_id();
+	}
+	return thread->domain->homeCpu;
+#else
+	return 0;
+#endif
+}
+
 static void MaybeRunnable(ThreadDesc * t)
 {
 	HLSchedDesc *HLS;
-	int cpu_id = get_processor_id();
+	int cpu_id = thread_home_cpu(t);
 
 	HLS = t->schedulingDomain->Scheduler[cpu_id];
 	if (!HLS->maybeRunnable) {
@@ -119,6 +142,7 @@ static void MaybeRunnable(ThreadDesc * t)
 		}
 #endif
 	}
+	cpu_wake(cpu_id);
 }
 
 
@@ -136,7 +160,7 @@ void Sched_##NAME (ThreadDesc *thread) {                           \
                                                                    \
      sched_dprintf(2,"CPU%d: "#NAME" Thread of Domain: %s scheduled by Domain: %s\n",\
 		   get_processor_id(), thread->domain->domainName, domain->domainName);\
-     HLS = domain->Scheduler[get_processor_id()];                  \
+     HLS = domain->Scheduler[thread_home_cpu(thread)];             \
      if (HLS == NULL)                                              \
 	     sys_panic("no scheduler\n");                                \
      else {                                                        \
@@ -150,7 +174,7 @@ void Sched_##NAME (ThreadDesc *thread) {                           \
 /* must be called with IRQs disabled!! */
 
 
-GENERATE_WARPER(yielded,);	/* void Sched_yielded  (ThreadDesc *thread) */
+GENERATE_WARPER(yielded, if (thread_home_cpu(thread) != get_processor_id()) MaybeRunnable(thread););	/* void Sched_yielded  (ThreadDesc *thread) */
 GENERATE_WARPER(unblocked, MaybeRunnable(thread););	/* void Sched_unblocked(ThreadDesc *thread) */
 GENERATE_WARPER(blocked,);	/* void Sched_blocked  (ThreadDesc *thread) */
 GENERATE_WARPER(destroyed,);	/* void Sched_destroyed (ThreadDesc *thread) */
@@ -175,12 +199,12 @@ void Sched_created(ThreadDesc *thread, int param)
      ASSERTTHREAD(thread);
      ASSERTCLI;
      if (domain == NULL) sys_panic("no scheduling Domain\n");
-     HLS = domain->Scheduler[get_processor_id()];
+     HLS = domain->Scheduler[thread_home_cpu(thread)];
      if (HLS == NULL) {
          /* before HLScheduler registration, keep DomainZero threads in local runq */
          if (domain == domainZero) {
              MaybeRunnable(thread);
-             DomZero_addThread(get_processor_id(), thread2CPUState(thread));
+             DomZero_addThread(thread_home_cpu(thread), thread2CPUState(thread));
              return;
          }
          sys_panic("no scheduler\n");
@@ -259,7 +283,10 @@ void Sched_portal_handoff_to_receiver(ThreadDesc * receiver)
 #ifdef VISIBLE_PORTALS
 	/* check if we should ask the (callers)Scheduler to hand off */
 	HLS = curthr()->schedulingDomain->Scheduler[get_processor_id()];
-	if (HLS != NULL && HLS->resume == JNI_TRUE) {	/* the Scheduler Thread is busy */
+	if (thread_home_cpu(receiver) != get_processor_id()) {	/* it runs on another CPU */
+		Sched_blockedInPortalCall(curthr());
+		handoff = JNI_FALSE;
+	} else if (HLS != NULL && HLS->resume == JNI_TRUE) {	/* the Scheduler Thread is busy */
 		Sched_blockedInPortalCall(curthr());
 		handoff = JNI_FALSE;
 	} else			/* ask the Schduler if he wants to handoff the timeslot to the Portal */
@@ -268,6 +295,9 @@ void Sched_portal_handoff_to_receiver(ThreadDesc * receiver)
 
 	if (handoff == JNI_FALSE) {	/* no hand-off Scheduling */
 //  target->depSwitchBack = JNI_FALSE;
+		/* The receiver runs later, perhaps on another CPU. Until it has taken this thread out of
+		 * the queue of the service, a GC must correct the queue: only this state tells it so. */
+		curthr()->state = STATE_PORTAL_WAIT_FOR_RCV;
 		threadunblock(receiver);	/* sheduler was informed by Sched_blockedInPortalCall */
 		Sched_switch_to_nextThread();
 	} else {		/* hand-off Scheduling */
@@ -439,7 +469,7 @@ void Sched_destroy_switchTo(ThreadDesc * thread)
 				    ("Domain (%s) wants to be resumed but HLSThread (%p) is needed to activate the specified Thread (=Portal)!!\n",
 				     domain->domainName, HLS->SchedActivateThread);
 			destroy_call_JAVA_method1(HLS->SchedObj, HLS->SchedActivateThread, HLS->switchedTo_code, (long)
-						  thread2CPUState(thread), CALL_WITH_ENABLED_IRQS);
+						  thread2CPUState(thread), CALL_WITH_DISABLED_IRQS);
 		}
 
 	}
@@ -582,11 +612,12 @@ static void scheduler_thread()
 	sys_panic("scheduler_thread: SHOULD NOT BE CALLED");
 }
 
-void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched)
+/* The next two can be used for any CPU: they run under the kernel lock. */
+void LLSched_register(int cpu_id, DomainDesc * domain, ObjectDesc * new_sched)
 {
 	int index;
 	int timer_irq_nr = 0;
-	LLSchedDesc *LLS = &CpuInfo[get_processor_id()]->LowLevel;
+	LLSchedDesc *LLS = &CpuInfo[cpu_id]->LowLevel;
 #ifdef APIC
 	if (apic_found)
 		timer_irq_nr = LAPIC_TIMER_IRQNR;
@@ -594,11 +625,11 @@ void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched)
 
 	sched_dprintf(3, "LLSched_register called\n");
 
-	if (!cas((u4_t *) (&LLS->SchedObj), (u4_t) NULL, (u4_t) new_sched)) {
-		sys_panic("a LLscheduler is already installed (on CPU%d)\n", get_processor_id());
-	}
+	DISABLE_IRQ;		/* the idle loop of that CPU looks at SchedObj */
 
-	DISABLE_IRQ;
+	if (!cas((u4_t *) (&LLS->SchedObj), (u4_t) NULL, (u4_t) new_sched)) {
+		sys_panic("a LLscheduler is already installed (on CPU%d)\n", cpu_id);
+	}
 
 //    LLS->SchedObj = new_sched;  // done by CAS
 	LLS->SchedThread = createThread(domain, scheduler_thread, NULL, STATE_AVAILABLE, SCHED_CREATETHREAD_NORUNQ);
@@ -636,6 +667,7 @@ void LLSched_register(DomainDesc * domain, ObjectDesc * new_sched)
 	/*  call_JAVA_method2(LLS->SchedObj, LLS->SchedThread,
 	   LLS->setTimeSlice_code, (long)domainDesc2Obj(domainZero), 15); */
 
+	cpu_wake(cpu_id);
 	RESTORE_IRQ;
 }
 
@@ -746,18 +778,17 @@ HLSchedDesc *createHLSchedDesc(DomainDesc * ObjDomain, ObjectDesc * SchedObj)
 	return new_HLSched;
 }
 
-void HLSched_register(DomainDesc * domain, HLSchedDesc * new_HLSched)
+void HLSched_register(int cpu_id, DomainDesc * domain, HLSchedDesc * new_HLSched)
 {
-	int cpu_id = get_processor_id();
 	sched_dprintf(1, "HLSched_register called for Domain %s \n", domain->domainName);
 	bprintf("HLSched_register: cas \n");
 
+	DISABLE_IRQ;
 	//     domain->Scheduler[cpu_id]=new_HLSched;
 	if (!cas((u4_t *) (&(domain->Scheduler[cpu_id])), (u4_t) NULL, (u4_t) new_HLSched)) {
-		sys_panic("a HLscheduler is already installed (on CPU%d)\n", get_processor_id());
+		sys_panic("a HLscheduler is already installed (on CPU%d)\n", cpu_id);
 	}
 
-	DISABLE_IRQ;
 	bprintf("HLSched_register: call registerDomain_code \n");
 	/* tell the LowLevelScheduler that there is a new Scheduler registered */
 	call_JAVA_method1(CpuInfo[cpu_id]->LowLevel.SchedObj, CpuInfo[cpu_id]->LowLevel.SchedThread,
@@ -771,6 +802,7 @@ void HLSched_register(DomainDesc * domain, HLSchedDesc * new_HLSched)
 	domain->Scheduler[cpu_id]->SchedThread->schedulingDomain = domain;
 	domain->Scheduler[cpu_id]->SchedActivateThread->schedulingDomain = domain;
 
+	cpu_wake(cpu_id);
 	RESTORE_IRQ;
 
 }
@@ -832,6 +864,41 @@ static void DomZero_HLSched_register(int cpu_id)
 	}
 }
 
+
+/* Is there no thread that this CPU could run? Needs disabled interrupts: a thread
+ * becomes runnable on this CPU only by an interrupt or by what this CPU does itself. */
+static jboolean nothing_runnable;
+static void check_domain_runnable(DomainDesc * domain)
+{
+	HLSchedDesc *HLS = domain->Scheduler[get_processor_id()];
+	if (HLS != NULL && (HLS->maybeRunnable || HLS->resume))
+		nothing_runnable = JNI_FALSE;
+}
+
+static jboolean cpu_is_idle(void)
+{
+	static spinlock_t lock = SPIN_LOCK_UNLOCKED;
+	jboolean result;
+	ASSERTCLI;
+	spin_lock(&lock);	/* for nothing_runnable */
+	nothing_runnable = JNI_TRUE;
+	foreachDomain(check_domain_runnable);
+	result = nothing_runnable;
+	spin_unlock(&lock);
+	return result;
+}
+
+/* Called by the idle thread: sleep until the next interrupt if there is nothing to do.
+ * Without this the CPUs would search their empty queues at full speed for ever. */
+void sched_idle_wait(void)
+{
+	DISABLE_IRQ;
+#ifdef KERNEL
+	if (cpu_is_idle())
+		cpu_sleep();
+#endif
+	RESTORE_IRQ;
+}
 
 static void check_runq(int cpu_id);
 static void DomZero_addThread(int cpu_id, ObjectDesc * cpuState);
@@ -908,12 +975,23 @@ restart:
 				destroy_switch_to(curthrP(), idle_thread);
 			}
 			/* already idle: wait for interrupt then recheck runqueue */
-			asm volatile("sti; hlt; cli");
+			cpu_sleep();
 			goto restart;
 		}
 		ASSERT(CpuInfo[get_processor_id()]->LowLevel.SchedObj != NULL);
 		domainZero->Scheduler[get_processor_id()]->maybeRunnable = JNI_FALSE;
+		if (curthr() == idle_thread) {
+			/* A CPU gets its LLScheduler while its idle thread waits in the loop above:
+			 * go on as in idle(), because this thread cannot be switched to from here. */
+			curthr()->state = STATE_RUNNABLE;
+			for (;;) {
+				sched_idle_wait();
+				switch_to_nextDomain();
+			}
+		}
 		curthr()->state = STATE_AVAILABLE;
+		if (cpu_is_idle())
+			destroy_switch_to(curthrP(), idle_thread);	/* sleeps, see sched_idle_wait */
 		destroy_activate_nextDomain();
 		sys_panic("should not return");
 	}

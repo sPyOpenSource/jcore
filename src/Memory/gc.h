@@ -126,6 +126,11 @@ static inline u4_t gc_totalWords(DomainDesc * domain)
 #endif
 }
 
+#if defined(SMP) && defined(ENABLE_GC)
+u4_t gc_remote_reserve(DomainDesc * domain);	/* words */
+void gc_keep_remote_reserve(DomainDesc * domain);
+#endif
+
 void gc_printInfo(DomainDesc * domain);
 
 #ifdef DEBUG

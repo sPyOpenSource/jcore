@@ -5,6 +5,7 @@
 #include "arch/smp_detect.h"
 #include "arch/minic.h"
 #include "arch/multiboot.h"
+#include "arch/acpi.h"
 #include "misc.h"
 #include "arch/lapic.h"
 
@@ -576,6 +577,20 @@ static unsigned char *acpi_find_table_from_xsdt(unsigned char *xsdt,
 			return table;
 	}
 	return NULL;
+}
+
+// Find an ACPI table by its signature: through GRUB's copies of the RSDP, or
+// through the RSDP in BIOS memory.  Returns the table pointer or NULL.
+unsigned char *acpi_find_table(const char *sig)
+{
+	unsigned char *table = acpi_find_table_from_xsdt((unsigned char *) multiboot_get_xsdt(), sig);
+	unsigned char *rsdp = (unsigned char *) multiboot_get_rsdp();
+
+	if (table == NULL && rsdp != NULL)
+		table = acpi_find_table_from_rsdp(rsdp, sig);
+	if (table == NULL && rsdp == NULL && (rsdp = acpi_find_rsdp()) != NULL)
+		table = acpi_find_table_from_rsdp(rsdp, sig);
+	return table;
 }
 
 static unsigned char *acpi_find_madt_from_xsdt(unsigned char *xsdt)

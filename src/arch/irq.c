@@ -906,8 +906,8 @@ int gc_correct_irqHandlers(ThreadDesc * t, DomainDesc * domain, HandleReference_
 /*	printf("Seek %d.%d\n", TID(t));*/
 	FORALLCPU(cpu) {
 		for (i = 0; i < NUM_IRQs; i++) {
-			if (iInfos[i].used == 0)
-				continue;	// irq-vector not used
+			/* Do not look at iInfos[i].used: the I/O APIC setup clears it when the BIOS
+			 * has no MP table, but the handlers are installed all the same. */
 			if (ifirstlevel_object[cpu][i] != NULL) {
 				/*printf("IRQ handler %d.%d\n", ithreads[cpu][i]->domain->id, ithreads[cpu][i]->id); */
 				if (ithreads[cpu][i]->id == t->id && ithreads[cpu][i]->domain->id == t->domain->id) {

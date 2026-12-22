@@ -9,7 +9,7 @@
  *
  */
 
-typedef void (*Sched_register_fkt) (DomainDesc * domain, ObjectDesc * sched);
+typedef void (*Sched_register_fkt) (int cpu_id, DomainDesc * domain, ObjectDesc * sched);
 static void _SMPcpuManager_register_Scheduler(int cpu_id, DomainDesc * domain, ObjectDesc * new_sched,
 					      Sched_register_fkt Sched_register);
 
@@ -28,33 +28,10 @@ struct func_parameter3 {
 	ThreadDesc *cpuState;
 };
 
-struct func_parameter4 {
-	//     CPUDesc    *cpuObj;
-	int cpu_id;
-	DomainDesc *domain;
-	ObjectDesc *new_sched;
-	Sched_register_fkt Sched_register;
-};
-
 /*Prototypes*/
 void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj);
 
 /* remote functions */
-/* register_Scheduler */
-static int remote_SMPcpuManager_register_Scheduler(void *arg)
-{
-	struct func_parameter4 *data = arg;
-	_SMPcpuManager_register_Scheduler(data->cpu_id, data->domain, data->new_sched, data->Sched_register);
-	return 0;
-}
-
-/* dump */
-static int remote_SMPcpuManager_dump(void *arg)
-{
-	struct func_parameter2 *data = arg;
-	SMPcpuManager_dump(data->self, data->cpuObj);
-	return 0;
-}
 #endif
 
 void SMPcpuManager_register_LLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * new_sched)
@@ -70,9 +47,9 @@ void SMPcpuManager_register_LLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, 
 		sys_panic("SMPCPUManager::register_LLScheduler: can't install NULL Schedulern\n");
 	/* check if this Scheduler is already registered */
 #ifdef SMP
-	for (i = 0; i < num_processors_online; i++)
+	for (i = 0; i < MAX_NR_CPUS; i++)
 #endif
-		if (new_sched == CpuInfo[i]->LowLevel.SchedObj)
+		if (CpuInfo[i] != NULL && new_sched == CpuInfo[i]->LowLevel.SchedObj)
 			sys_panic("SMPCPUManager::register_LLScheduler: this Scheduler is already installed (on CPU %d)\n", i);
 
 	bprintf("SMPCPUManager:register_LLScheduler: in Domain %s\n", curdom()->domainName);
@@ -166,22 +143,12 @@ static void _SMPcpuManager_register_Scheduler(int cpu_id, DomainDesc * domain, O
 					      Sched_register_fkt Sched_register)
 {
 	ASSERTDOMAIN(domain);
-	if (cpu_id != get_processor_id()) {
-#ifdef SMP
-		struct func_parameter4 data;
-		printf("registering scheduler on remote CPU %d\n", cpu_id);
-		data.cpu_id = cpu_id;
-		data.domain = domain;
-		data.new_sched = new_sched;
-		data.Sched_register = Sched_register;
-		smp_call_function(cpu_id, remote_SMPcpuManager_register_Scheduler, &data, 1, NULL);
-		return;
-#else
+#ifndef SMP
+	if (cpu_id != get_processor_id())
 		sys_panic("_SMPCPUManager::register_Scheduler called with cpu_id=%d\n but this Kernel does not support SMP\n",
 			  cpu_id);
 #endif
-	}
-	Sched_register(domain, new_sched);
+	Sched_register(cpu_id, domain, new_sched);
 
 	bprintf("Scheduler for CPU %d registered\n", cpu_id);
 	return;
@@ -260,18 +227,10 @@ void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj)
 	if (cpu == NULL)
 		sys_panic("SMPCPUManager::dump: CPU Object not valid\n");
 
-	if (cpu_id != get_processor_id()) {
-#ifdef SMP
-		struct func_parameter2 data;
-		data.self = self;
-		data.cpuObj = cpu;
-		printf("dumping RunQ on remote CPU %d\n", cpu_id);
-		smp_call_function(cpu_id, remote_SMPcpuManager_dump, &data, 1, NULL);
-#else
+#ifndef SMP
+	if (cpu_id != get_processor_id())
 		sys_panic("SMPCPUManager::dump called with cpu_id=%d\n but this Kernel does not support SMP\n", cpu_id);
 #endif
-		return;
-	}
 #ifndef NEW_SCHED
 #else
 	Sched_dump();

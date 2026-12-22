@@ -8,7 +8,7 @@
 jint callnative_special(jint * params, ObjectDesc * obj, code_t f,
 			jint params_size);
 jint callnative_special_portal(jint * params, ObjectDesc * obj, code_t f,
-			       jint params_size);
+			       jint params_size, jint enable_irqs);
 jint callnative_static(jint * params, code_t f, jint params_size);
 void callnative_handler(u4_t * ebp, u4_t * sp, char *addr);
 

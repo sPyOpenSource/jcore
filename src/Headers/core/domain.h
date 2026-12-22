@@ -237,6 +237,7 @@ typedef struct DomainDesc_s {
 	u4_t scratchMemSize;	/* size of scratch memory */
 	u4_t inhibitGCFlag;	/* 1==no GC allowed; 0==GC allowed */
 	u4_t memProxies;	/* number of memory proxies allocated on the heap since the last GC */
+	int homeCpu;		/* ID of the only CPU that runs threads of this domain (DomainZero: see thread_home_cpu) */
 #ifdef PORTAL_STATISTICS
 	u4_t portal_statistics_copyout_rcv;
 	u4_t portal_statistics_copyin_rcv;
@@ -291,6 +292,7 @@ DomainDesc *findDomain(u4_t id);
 /* Defined in the .c files of this module; declared here so that callers
    do not get an implicit int declaration. */
 void clean_domainsys(void);
+int thread_home_cpu(struct ThreadDesc_s *thread);	/* javascheduler.c */
 int findProxyCode(char *addr, char **method, char **sig, ClassDesc ** classInfo);
 void terminateDomain(DomainDesc * domain);
 #endif

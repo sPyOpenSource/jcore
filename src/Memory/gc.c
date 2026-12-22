@@ -375,6 +375,34 @@ void gc_findOnHeap(DomainDesc * domain, char *classname)
 #endif				/* FIND_OBJECTS_BY_CLASS */
 
 
+#ifdef SMP
+/*
+ * Threads on other CPUs allocate in the heap of a domain, too: results of portal calls,
+ * portals. They cannot start its GC, because its threads may be running. So the threads of the
+ * domain leave some space for them and start the GC earlier.
+ */
+u4_t gc_remote_reserve(DomainDesc * domain)
+{
+	u4_t words;
+
+	if (!klock_active || domain == domainZero)
+		return HEAP_RESERVE;
+	words = gc_totalWords(domain) / 16;
+	return words < HEAP_RESERVE ? HEAP_RESERVE : words;
+}
+
+/* called by a thread of the domain; interrupts are disabled; may start the GC */
+void gc_keep_remote_reserve(DomainDesc * domain)
+{
+	if (!klock_active || domain == domainZero || domain->gc.gcThread == NULL)
+		return;
+	if (curthr()->isInterruptHandlerThread || curthr() == domain->gc.gcThread || domain->inhibitGCFlag)
+		return;
+	if (gc_freeWords(domain) < gc_remote_reserve(domain) / 2)
+		start_thread_using_code1(domain->gc.gcObject, domain->gc.gcThread, domain->gc.gcCode, (u4_t) domain);
+}
+#endif				/* SMP */
+
 void gc_in(ObjectDesc * o, DomainDesc * domain)
 {
 

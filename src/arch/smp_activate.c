@@ -14,6 +14,7 @@
 #include "arch/irq.h"
 #include "arch/lapic.h"
 #include "arch/fpu.h"
+#include "arch/klock.h"
 
 /********************/
 static void smp_delay(int time)
@@ -221,10 +222,13 @@ void smp_init(void)
 {
 	/* Get other processors into their bootup holding patterns. */
 	smp_boot_cpus();
+	/* Only now: the other CPUs start with the GDT of the boot CPU. */
+	cpuid_gdt_set(get_processor_id());
 	setup_IO_APIC();
 	install_apicIRQs();
 	calibrate_APIC_clock();	/* APICs and IRQs must already be setup */
 	smp_idle_threads_init();
+	klock_start();
 	smp_commenced = 1;
 }
 
@@ -254,7 +258,7 @@ static void smp_callin(void)
 	unsigned long timeout = 0;
 
 	// who am I?
-	cpuid = get_processor_id();
+	cpuid = (apic_read(APIC_ID) >> 24) & 0x0F;	/* this CPU has no GDT of its own yet */
 
 	smp_debug_printf(SMP_DEBUG_STATE, "CPU #%d is waiting for CALLOUT\n", cpuid);
 
@@ -305,7 +309,10 @@ int start_secondary(void *unused)
 	smp_callin();
 
 	/* wait for BSP to setup the idle Threads */
-	while (!smp_commenced);
+	while (!smp_commenced)
+		asm volatile ("pause");
+	KLOCK_CLI;		/* until the idle thread runs */
+	start_APIC_clock();
 //        set_current(createThread(domainZero, dummy_entry_point, NULL));
 //        thread_exit();
 #ifdef DEBUG

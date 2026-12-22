@@ -22,6 +22,12 @@ static int event_createdomain_start, event_createdomain_end, event_initialthread
 
 extern ClassDesc *domainClass;
 
+#ifdef SMP
+#define HOME_CPU(domain) ((domain)->homeCpu)
+#else
+#define HOME_CPU(domain) 0
+#endif
+
 #ifdef JAVASCHEDULER
 static void installHLSfromClassName(DomainDesc * domain)
 {
@@ -37,7 +43,7 @@ static void installHLSfromClassName(DomainDesc * domain)
 		/* consistency check */
 		n_names = getArraySize(domain->HLSNames);
 		for (cpu_ID = 0, i = 0; cpu_ID < MAX_NR_CPUS; cpu_ID++)
-			if (domain->cpu[cpu_ID] != NULL) {
+			if (domain->cpu[cpu_ID] != NULL && (!klock_active || cpu_ID == HOME_CPU(domain))) {
 				if (i >= n_names)
 					sys_panic("#HLSchedulerNames < #CPUs");	/* todo:  maybe we schould create default Scheduler */
 				string = getReferenceArrayElement(domain->HLSNames, i);
@@ -57,12 +63,12 @@ static void installHLSfromClassName(DomainDesc * domain)
 			}
 		domain->HLSNames = NULL;	/* no longer needed */
 	}
-	if (domain->Scheduler[get_processor_id()] != NULL)
+	if (domain->Scheduler[HOME_CPU(domain)] != NULL)
 		curthr()->schedulingDomain = domain;
 
 #ifdef ENABLE_GC
 	if (domain->gc.gcThread->state == STATE_AVAILABLE) {
-		if (domain->Scheduler[get_processor_id()] != NULL)
+		if (domain->Scheduler[HOME_CPU(domain)] != NULL)
 			domain->gc.gcThread->schedulingDomain = domain;
 	} else
 		sys_panic("GC started while initializing new Domain (%s)", domain->domainName);
@@ -267,14 +273,14 @@ static DomainDesc *__domainManager_createDomain(ObjectDesc * self, ObjectDesc * 
 		}
 	}
 
-	if (domain->cpu[get_processor_id()] == NULL) {	/* create Object for the current CPU */
+	if (domain->cpu[HOME_CPU(domain)] == NULL) {	/* create Object for the CPU of the domain */
 		/*
 		   DEPDesc *aDEP = init_zero_dep_from_class_without_thread(cpuClass, NULL);
 		   CPUDesc *cpuInstance = (CPUDesc*)aDEP->obj;
 		   cpuInstance->cpu_id= get_processor_id();
 		   domain->cpu[get_processor_id()]=cpuInstance;
 		 */
-		domain->cpu[get_processor_id()] = domainZero->cpu[get_processor_id()];
+		domain->cpu[HOME_CPU(domain)] = domainZero->cpu[HOME_CPU(domain)];
 	}
 #ifdef COPY_TO_DOMAINZERO
 	dataSrcDomain = curdom();
@@ -339,7 +345,7 @@ DomainProxy *domainManager_createDomain(ObjectDesc * self, ObjectDesc * dname, A
 	thread = createInitialDomainThread(domain, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
 
 #ifdef JAVASCHEDULER
-	if (CALLERDOMAIN->Scheduler[get_processor_id()] != NULL)
+	if (CALLERDOMAIN->Scheduler[HOME_CPU(domain)] != NULL)
 		/* use scheduling domain of the caller instead of DomainZero */
 		thread->schedulingDomain = CALLERDOMAIN;
 #endif

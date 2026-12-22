@@ -128,7 +128,7 @@ static void LLschedulerSupport_activateDomain(ObjectDesc * self, ObjectDesc * do
 
 		curthr()->state = STATE_AVAILABLE;
 		destroy_call_JAVA_function(domain->Scheduler[cpu_id]->SchedObj, domain->Scheduler[cpu_id]->SchedActivateThread,
-					   domain->Scheduler[cpu_id]->activated_code, CALL_WITH_ENABLED_IRQS);
+					   domain->Scheduler[cpu_id]->activated_code, CALL_WITH_DISABLED_IRQS);	/* another CPU may add a thread between the look at the queue and clearMyRunnableFlag */
 		sys_panic("schould not return\n");
 	}
 	sys_panic("never reached\n");

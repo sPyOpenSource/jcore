@@ -1,6 +1,7 @@
 #include "arch/context.h"
 #include "core/thread.h"
 #include "arch/intr.h"
+#include "arch/klock.h"
 
 #define SAVE_CALLER_REGISTERS \
 	pushl %ebx;\
@@ -61,7 +62,7 @@ callnative_special_end:
 	.text
 	.align 16
 /* Prototype:
- * word_t callnative_special_portal(word_t *params, object_t *obj, char *function, int params_size);
+ * word_t callnative_special_portal(word_t *params, object_t *obj, char *function, int params_size, int enable_irqs);
 */
 	.type	callnative_special_portal,@function
 	.globl	callnative_special_portal
@@ -70,7 +71,11 @@ callnative_special_portal:
 	movl	%esp,%ebp
 	SAVE_CALLER_REGISTERS
 #ifdef KERNEL
+	cmpl	$0,24(%ebp)	/* enable_irqs */
+	je	.Lportal_irqs_off
+	KLOCK_RELEASE
 	sti /* DANGER!! when an interrupt happens now the parameters are not moved!!!! (perhaps use push and iret to transfer control) */
+.Lportal_irqs_off:
 #else
 	call	enable_irq
 #endif
@@ -91,6 +96,7 @@ callnative_special_portal:
 	call	*%ecx
 #ifdef KERNEL
 	cli    /* because we called sti */
+	KLOCK_ACQUIRE
 #else
 /*	pushl	%eax
 	call	irq_store_disable

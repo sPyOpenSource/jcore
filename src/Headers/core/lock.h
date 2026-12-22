@@ -4,6 +4,7 @@
 #ifndef ASSEMBLER
 
 #include "types.h"
+#include "arch/klock.h"
 
 #ifdef DEBUG
 struct DomainDesc_s;
@@ -12,18 +13,18 @@ void check_threadindomain(struct DomainDesc_s *domain);
 #endif
 
 #ifdef KERNEL
-#  define SETEFLAGS(eflags) asm volatile("pushl %0 ; popfl" : : "r" (eflags))
+#  define SETEFLAGS(eflags) KLOCK_SETEFLAGS(eflags)
 #  ifdef CHECK_RUNNABLE_IN_RUNQ
-#    define DISABLE_IRQ    { volatile u4_t oldflags = getEFlags();  asm volatile("cli"); if ((oldflags&0x00000200)!=0) foreachDomainRUNQ(check_runnable);
+#    define DISABLE_IRQ    { volatile u4_t oldflags = getEFlags();  KLOCK_CHECK_ENTER(oldflags); KLOCK_CLI; if ((oldflags&0x00000200)!=0) foreachDomainRUNQ(check_runnable);
 #    define RESTORE_IRQ    if ((oldflags&0x00000200)!=0) foreachDomainRUNQ(check_runnable);   foreachDomainRUNQ(check_threadindomain); SETEFLAGS(oldflags); }
 #  else				/* CHECK_RUNNABLE_IN_RUNQ */
-#    define DISABLE_IRQ    { volatile u4_t oldflags = getEFlags();  asm volatile("cli");
+#    define DISABLE_IRQ    { volatile u4_t oldflags = getEFlags();  KLOCK_CHECK_ENTER(oldflags); KLOCK_CLI;
 #    define RESTORE_IRQ    SETEFLAGS(oldflags); }
 #  endif			/* CHECK_RUNNABLE_IN_RUNQ */
 
 #  define ASSERTCLI ASSERT((getEFlags() & 0x00000200) == 0)
 #  define ASSERTSTI ASSERT((getEFlags() & 0x00000200) != 0)
-#  define CLI  asm volatile("cli");
+#  define CLI  KLOCK_CLI;
 #else				/* KERNEL */
 #  include <signal.h>
 #  ifdef CHECK_RUNNABLE_IN_RUNQ
