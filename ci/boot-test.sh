@@ -95,7 +95,7 @@ waited=0
 while [ $waited -lt $limit ]; do
     sleep 5
     waited=$((waited + 5))
-    if [ "$mode" = uefi ] && grep -aq 'Network: accept() called' $log 2>/dev/null; then
+    if [ "$mode" = uefi ] && grep -aq 'Init finished' $log 2>/dev/null; then
         result=ok
         break
     fi
