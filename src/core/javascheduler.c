@@ -295,6 +295,9 @@ void Sched_portal_handoff_to_receiver(ThreadDesc * receiver)
 
 	if (handoff == JNI_FALSE) {	/* no hand-off Scheduling */
 //  target->depSwitchBack = JNI_FALSE;
+		/* The receiver runs later, perhaps on another CPU. Until it has taken this thread out of
+		 * the queue of the service, a GC must correct the queue: only this state tells it so. */
+		curthr()->state = STATE_PORTAL_WAIT_FOR_RCV;
 		threadunblock(receiver);	/* sheduler was informed by Sched_blockedInPortalCall */
 		Sched_switch_to_nextThread();
 	} else {		/* hand-off Scheduling */

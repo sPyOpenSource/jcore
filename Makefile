@@ -17,6 +17,7 @@ ZEROSOURCES += Interface/zero_CAS.c Interface/zero_Clock.c
 ZEROSOURCES += Interface/zero_ComponentManager.c Interface/zero_CPU.c
 ZEROSOURCES += Interface/zero_CPUManager.c Interface/zero_CPUState.c
 ZEROSOURCES += Interface/zero_Credential.c Interface/zero_DebugChannel.c
+ZEROSOURCES += Interface/zero_HardwareRandom.c
 ZEROSOURCES += Interface/zero_DebugSupport.c Interface/zero_DiskEmulation.c
 ZEROSOURCES += Interface/zero_Domain.c Interface/zero_DomainManager.c
 ZEROSOURCES += Interface/zero_FBEmulation.c Interface/zero_IRQ.c
