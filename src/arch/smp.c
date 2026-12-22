@@ -9,6 +9,123 @@
 #include "arch/irq.h"
 #include "core/spinlock.h"
 #include "arch/smp.h"
+#include "arch/lowlevel.h"
+#include "arch/klock.h"
+#include "arch/io_apic.h"
+
+/*
+ * Each domain runs on one CPU only, its home. This is the home for the next domain: the boot
+ * CPU for the first one, which has the drivers, and the other CPUs in turn for the rest.
+ */
+int smp_choose_home_cpu(void)
+{
+	static int last = 0;
+	static int first = 1;
+	int i;
+
+	/* interrupts must reach the CPU of their handler, so the IO-APIC has to route them */
+	if (!klock_active)	/* one CPU, or this is DomainZero */
+		return klock_boot_cpu();
+	if (first || !io_apic_routes_irqs()) {
+		first = 0;
+		return klock_boot_cpu();
+	}
+	for (i = 0; i < num_processors_online; i++) {
+		last = (last + 1) % num_processors_online;
+		if (online_cpu_ID[last] != BSP_id)
+			break;
+	}
+	return online_cpu_ID[last];
+}
+
+/* The kernel lock, see arch/klock.h */
+
+volatile unsigned int klock_active = 0;
+volatile unsigned int klock_owner = 0;
+volatile unsigned int klock_next = 0;	/* ticket for the next CPU that wants the lock */
+volatile unsigned int klock_serving = 0;	/* ticket of the owner */
+volatile unsigned int klock_panic = 0;	/* CPU ID + 1 of the CPU that panics */
+#define CPU_POLLS  1
+#define CPU_HALTED 2
+static volatile char cpu_sleeping[MAX_NR_CPUS];
+
+/* Called by the boot CPU with disabled interrupts, when the others wait in start_secondary. */
+void klock_start(void)
+{
+	if (num_processors_online < 2)
+		return;
+	klock_next = 1;	/* ticket 0 is mine */
+	klock_owner = get_processor_id() + 1;
+	klock_active = 1;
+}
+
+int klock_boot_cpu(void)
+{
+	return smp_found ? BSP_id : 0;
+}
+
+void klock_leaked(unsigned int flags)
+{
+	if ((flags & 0x200) != 0 && klock_owner == get_processor_id() + 1 && klock_panic == 0)
+		sys_panic("kernel lock held with interrupts enabled");
+}
+
+void klock_force(void)
+{
+	unsigned int me = get_processor_id() + 1;
+	int i;
+
+	asm volatile ("cli");
+	if (!klock_active)
+		return;
+	if (!cas((u4_t *) & klock_panic, 0, me) && klock_panic != me)
+		for (;;)	/* one report is enough */
+			asm volatile ("cli; hlt");
+	/* give the owner a chance to finish */
+	for (i = 0; i < 100000000 && klock_owner != 0 && klock_owner != me; i++)
+		asm volatile ("pause");
+	klock_owner = me;
+}
+
+#define CPU_POLL_CYCLES 200000
+
+/*
+ * A CPU that has just called a portal of a domain on another CPU gets the answer soon. To stop
+ * the CPU and to wake it with an IPI takes much longer than most calls, above all in a virtual
+ * machine. So look for work for about 0.1 ms before hlt.
+ */
+void cpu_sleep(void)
+{
+	int cpu = get_processor_id();
+
+	if (klock_active) {
+		unsigned long long start, now;
+
+		cpu_sleeping[cpu] = CPU_POLLS;
+		asm volatile ("call klock_release; sti":::"memory", "cc");
+		asm volatile ("rdtsc":"=A" (start));
+		do {
+			asm volatile ("pause");
+			asm volatile ("rdtsc":"=A" (now));
+		} while (cpu_sleeping[cpu] != 0 && now - start < CPU_POLL_CYCLES);
+		asm volatile ("cli; call klock_acquire":::"memory", "cc");
+		if (cpu_sleeping[cpu] == 0)
+			return;	/* cpu_wake was called */
+	}
+	cpu_sleeping[cpu] = CPU_HALTED;
+	/* An IPI sent after the release stays pending until hlt, because sti takes effect after it. */
+	asm volatile ("call klock_release; sti; hlt; cli; call klock_acquire":::"memory", "cc");
+	cpu_sleeping[cpu] = 0;
+}
+
+void cpu_wake(int cpu)
+{
+	int state = cpu_sleeping[cpu];
+
+	cpu_sleeping[cpu] = 0;
+	if (state == CPU_HALTED && cpu != get_processor_id())
+		send_IPI(cpu, WAKE_VECTOR);
+}
 
 // Structure and data for smp_call_function().
 static volatile struct call_data_struct {

@@ -98,11 +98,14 @@ static void copy_array_elements(ObjectDesc * src, unsigned int soff, ObjectDesc 
 	nwords = count * words;
 
 	/*
-	 * HACK-WARNING: This is not SMP-save and long arraycopies may lock the system.
-	 * DISABLE_IRQ opens a block that RESTORE_IRQ closes.
+	 * The interrupt handlers of this domain must not see a half copied array: they run on this
+	 * CPU, so it is enough to disable the interrupts here. The kernel lock is not needed, and a
+	 * long copy would keep the other CPUs waiting.
 	 */
 #ifdef KERNEL
-	DISABLE_IRQ;
+	{
+	u4_t eflags = getEFlags();
+	asm volatile ("cli":::"memory");
 #endif
 
 	if (source == target || nwords == 0) {
@@ -118,7 +121,8 @@ static void copy_array_elements(ObjectDesc * src, unsigned int soff, ObjectDesc 
 	}
 
 #ifdef KERNEL
-	RESTORE_IRQ;
+	asm volatile ("pushl %0; popfl"::"r" (eflags):"memory", "cc");
+	}
 #endif
 }
 

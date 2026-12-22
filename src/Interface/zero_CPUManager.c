@@ -5,6 +5,7 @@
 
 #include "all.h"
 #include "debug/serialdbg.h"
+#include "arch/acpi.h"
 
 //#define VERBOSE_UNBLOCK 1
 
@@ -171,27 +172,11 @@ void cpuManager_join(ObjectDesc * self, CPUStateProxy * cpuStateProxy)
 #endif
 }
 
-#ifdef SMP
-static inline jboolean _cpuManager_unblock(ThreadDesc * cpuState);
-static inline jboolean remote_unblock(ThreadDesc * cpuState)
-{
-	int result;
-	sched_dprintf(DEBUG_2, "CPU%d: unblocking Thread:%p on remote CPU %d\n", get_processor_id(), cpuState,
-		      cpuState->curCpuId);
-	smp_call_function(cpuState->curCpuId, (int (*)(void *)) _cpuManager_unblock, cpuState, 1, &result);
-	return (jboolean) result;
-}
-#endif
 /* needs only one Parameter */
 static inline jboolean _cpuManager_unblock(ThreadDesc * cpuState)
 {
 	jboolean ret;
 #ifdef KERNEL
-#  ifdef SMP
-	if (cpuState->curCpuId != get_processor_id())
-		return remote_unblock(cpuState);
-	else
-#  endif
 	{
 		//jint* base = (u4_t*)&cpuState-2;
 		DISABLE_IRQ;
@@ -541,6 +526,15 @@ void cpuManager_reboot(ObjectDesc * self)
 	exit(0);
 }
 
+void cpuManager_powerOff(ObjectDesc * self)
+{
+#ifdef KERNEL
+	acpi_power_off();
+#else
+	exit(0);
+#endif
+}
+
 jint cpuManager_getStackDepth(ObjectDesc * self)
 {
 	ThreadDesc *thread = curthr();
@@ -696,6 +690,7 @@ MethodInfoDesc cpuManagerMethods[] = {
 	, {"executeClassConstructors", "", (code_t) cpuManager_executeClassConstructors}
 	, {"inheritServiceThread", "", (code_t) cpuManager_inheritServiceThread}
 	, {"reboot", "", (code_t) cpuManager_reboot}
+	, {"powerOff", "", (code_t) cpuManager_powerOff}
 	, {"getStackDepth", "", (code_t) cpuManager_getStackDepth}
 	, {"getStackFrameClassName", "", (code_t) cpuManager_getStackFrameClassName}
 	, {"getStackFrameMethodName", "", (code_t) cpuManager_getStackFrameMethodName}

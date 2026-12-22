@@ -82,6 +82,8 @@ static void checkSingleCPUDomain(DomainDesc * domain)
 	extern ThreadDesc *__current[MAX_NR_CPUS];
 	u4_t i, j;
 
+	if (klock_active && domain != domainZero && domain->homeCpu != get_processor_id())
+		sys_panic("GC: domain %d belongs to CPU%d", domain->id, domain->homeCpu);
 	for (i = 0; i < MAX_NR_CPUS; i++) {
 		if (i == get_processor_id())
 			continue;

@@ -188,7 +188,8 @@ static void dzmemory_decRefcount(MemoryProxy * mp)
 	do {
 		refcount = m->refcount;
 	} while (!cas(&m->refcount, refcount, refcount - 1));
-	if (m->refcount == 0)
+	/* do not read m->refcount again: another CPU may have released the last reference, too */
+	if (refcount == 1)
 		dzmemory_free_chunk(m);
 }
 

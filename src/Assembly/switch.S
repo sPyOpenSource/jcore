@@ -2,6 +2,7 @@
 #include "core/thread.h"
 #include "arch/intr.h"
 #include "arch/fpu.h"
+#include "arch/klock.h"
 
 
 #ifdef KERNEL
@@ -18,6 +19,7 @@
 internal_switch_to:	
 	/* save eflags */
 	cli
+	KLOCK_ACQUIRE
 
 	movl    4(%esp),%ecx
 	movl    0(%ecx),%ecx
@@ -83,7 +85,7 @@ internal_switch_to:
 	movl	PCB_EBX(%edx),%ebx 
 	movl	PCB_EDX(%edx),%edx  /* invalidates edx!! (->last line)*/
 
-	popf /* from here interrupts are possible */
+	KLOCK_POPF /* from here interrupts are possible */
 	
 	ret
 .globl internal_switch_to_end	
@@ -155,7 +157,7 @@ destroy_switch_to:
 	pushl   %edx
 	pushl	%ebx   /* eflags */
 			
-	popf
+	KLOCK_POPF
 
 	popl %edx
 	popl %ebx

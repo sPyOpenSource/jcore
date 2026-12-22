@@ -420,7 +420,13 @@ void base_gdt_init(void)
 }
 
 #ifdef SMP
-/* GDTs of the other CPUs: copies of base_gdt that differ only in PERCPU_DS.  */
+/* Let get_processor_id find the ID of the boot CPU in the GDT.  */
+void cpuid_gdt_set(int cpu)
+{
+	fill_descriptor(&base_gdt[CPUID_DS / 8], 0, cpu, ACC_PL_K | ACC_DATA_W, SZ_32);
+}
+
+/* GDTs of the other CPUs: copies of base_gdt that differ only in PERCPU_DS and CPUID_DS.  */
 static struct x86_desc cpu_gdt[MAX_NR_CPUS][GDTSZ];
 
 /* Load a GDT on this (non-boot) CPU whose PERCPU_DS segment holds __current[cpu],
@@ -436,6 +442,8 @@ void percpu_gdt_load(int cpu)
 		cpu_gdt[cpu][i] = base_gdt[i];
 	fill_descriptor(&cpu_gdt[cpu][PERCPU_DS / 8], (unsigned) &__current[cpu], sizeof(__current[cpu]) - 1,
 			ACC_PL_K | ACC_DATA_W, SZ_32);
+
+	fill_descriptor(&cpu_gdt[cpu][CPUID_DS / 8], 0, cpu, ACC_PL_K | ACC_DATA_W, SZ_32);
 
 	pdesc.limit = sizeof(cpu_gdt[cpu]) - 1;
 	pdesc.linear_base = (unsigned long) &cpu_gdt[cpu];

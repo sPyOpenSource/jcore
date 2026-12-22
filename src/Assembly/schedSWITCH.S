@@ -1,6 +1,7 @@
 #include "core/thread.h"
 #include "arch/segments.h"
 #include "arch/fpu.h"
+#include "arch/klock.h"
 	
 /* functions used to execute a JAVA method in a worker Thread */
 #ifdef JAVASCHEDULER
@@ -155,7 +156,7 @@ tiny_destroy_switch_to:
 	pushl	PCB_EIP(%edx)  /* eip is loaded by the ret instruction */
 #ifdef KERNEL	
 	pushl	PCB_EFLAGS(%edx)
-	popf
+	KLOCK_POPF
 #else
 	pushl %edi
 	pushl %esi
@@ -266,7 +267,7 @@ destroy_call_java:
 	pushl	PCB_EIP(%edx)	/* loaded by the ret instruction */
 #if KERNEL
 	pushl	PCB_EFLAGS(%edx)
-	popf
+	KLOCK_POPF
 #else
 	call	set_currentthread_sigmask			
 #endif
@@ -299,6 +300,7 @@ return_from_java:
 
 #ifdef KERNEL
 	cli
+	KLOCK_ACQUIRE
 #else
 	call disable_irq
 #endif
@@ -340,7 +342,7 @@ return_from_java:
 	pushl	PCB_EIP(%edx)  /* eip is loaded by the ret instruction */
 #ifdef KERNEL
 	pushl	PCB_EFLAGS(%edx)
-	popf
+	KLOCK_POPF
 #else
 	pushl %edi
 	pushl %esi

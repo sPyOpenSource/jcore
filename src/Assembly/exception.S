@@ -9,6 +9,7 @@
 #include "arch/context.h"
 #include "core/thread.h"
 #include "arch/intr.h"
+#include "arch/klock.h"
 	
 .globl divide_error
 .globl debug_exception
@@ -66,11 +67,12 @@ divide_error:
 	.type	debug_exception,@function
 debug_exception:
 	SAVE
+	KLOCK_ACQUIRE
 	pushl %esp
         call    debug_ex
 	addl $4, %esp
 	RESTORE
-	iret
+	KLOCK_IRET
 .Ldebug_exception_end:		
 	.size debug_exception, .Ldebug_exception_end-debug_exception
 
@@ -81,11 +83,12 @@ nmi:
 	.type	breakpoint_exception,@function
 breakpoint_exception:
 	SAVE
+	KLOCK_ACQUIRE
 	pushl %esp
         call    breakpoint_ex
 	addl $4, %esp
 	RESTORE
-	iret
+	KLOCK_IRET
 .Lbreakpoint_exception_end:		
 	.size breakpoint_exception, .Lbreakpoint_exception_end-breakpoint_exception
 
@@ -93,9 +96,10 @@ breakpoint_exception:
 	.globl hwint04
 hwint04:
 	SAVE
+	KLOCK_ACQUIRE
         call    ser_breakpoint_ex
 	RESTORE
-	iret
+	KLOCK_IRET
 	
 overflow:
         pushl    OVERFLOW_VECTOR
@@ -113,6 +117,7 @@ inval_opcode:
 	   runs on this CPU: load its own (see arch/fpu.h) */
 copr_not_available:
 	cli
+	KLOCK_ACQUIRE
 	pushl	%eax
 	pushl	%ecx
 	pushl	%edx
@@ -121,7 +126,7 @@ copr_not_available:
 	popl	%edx
 	popl	%ecx
 	popl	%eax
-	iret
+	KLOCK_IRET
 
 
 copr_seg_overrun:
@@ -161,6 +166,7 @@ copr_error:
 	.type	exception,@function
 exception:
 	SAVE
+	KLOCK_ACQUIRE
 	
 	/* save current context */
 	call get_processor_id
@@ -200,7 +206,7 @@ exception:
 	pushl	%eax  /* cpu id */
 	pushl	%edx  /* error cod */  
 	call	hw_exception
-	iret
+	KLOCK_IRET
 .Lexception_end:		
 	.size exception, .Lexception_end-exception
 
@@ -208,6 +214,7 @@ exception:
 	.type	errexception,@function 
 errexception:
 	SAVE
+	KLOCK_ACQUIRE
 	
 	/* save current context */
 	call get_processor_id
@@ -245,7 +252,7 @@ errexception:
 	pushl	%ebx	/* system error code */
 	pushl	%edx	/* own error code */
 	call	hw_errexception
-	iret
+	KLOCK_IRET
 .Lerrexception_end:		
 	.size errexception, .Lerrexception_end-errexception
 
@@ -280,8 +287,9 @@ spurious_apic:
         jmp     exception
 error_apic:
 	SAVE
+	KLOCK_ACQUIRE
         call    APIC_error_interrupt
 	RESTORE
-	iret
+	KLOCK_IRET
 
 #endif

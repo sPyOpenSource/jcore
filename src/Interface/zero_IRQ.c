@@ -1,5 +1,8 @@
 #include "all.h"
 #include "core/syscalls.h"
+#ifdef SMP
+#include "arch/io_apic.h"
+#endif
 //#define DEBUG_IRQ 1
 
 #define debugz(x)
@@ -33,6 +36,9 @@ code_t ifirstlevel_code[MAX_NR_CPUS][NUM_IRQs];
 ObjectDesc *ifirstlevel_object[MAX_NR_CPUS][NUM_IRQs];
 u4_t ifirstlevel_happened[MAX_NR_CPUS][NUM_IRQs];
 u4_t ifirstlevel_processed[MAX_NR_CPUS][NUM_IRQs];
+/* Pending flag for re-entrant interrupts that arrived while the handler
+   was still busy. Set in irq_first_level_handler, consumed in irq_exit. */
+static int irq_pending[MAX_NR_CPUS][NUM_IRQs];
 struct irqInfos iInfos[NUM_IRQs];
 #ifdef SMP
 static spinlock_t ifirstlevel_lock = SPIN_LOCK_UNLOCKED;
@@ -79,6 +85,7 @@ void init_irq_data(void)
 			iprocessed[c][i] = 0;
 			ifirstlevel_happened[c][i] = 0;
 			ifirstlevel_processed[c][i] = 0;
+			irq_pending[c][i] = 0;
 		}
 		if (i < 16) {
 			iInfos[i].used = 1;
@@ -128,10 +135,14 @@ void irq_installFirstLevelHandler(ObjectDesc * self, int irq, ObjectDesc * handl
 #ifdef SMP
 	spin_lock(&ifirstlevel_lock);
 #endif
-	if (ifirstlevel_object[cpu_id][irq] != NULL) {
-		error = 1;
-		goto finish;
+	{
+		int c;
+		for (c = 0; c < MAX_NR_CPUS; c++)	/* an IRQ goes to one CPU only */
+			if (ifirstlevel_object[c][irq] != NULL)
+				error = 1;
 	}
+	if (error)
+		goto finish;
 #ifdef DEBUG_IRQ
 	printf("INSTALL %d for CPU %d, domain=%s\n", irq, cpu_id, sourceDomain->domainName);
 	printStackTraceNew("IRQ INSTALL");
@@ -145,6 +156,10 @@ void irq_installFirstLevelHandler(ObjectDesc * self, int irq, ObjectDesc * handl
 	setThreadName(ithreads[cpu_id][irq], irqThreadName[irq % 16], NULL);
 	bprintf("  Thread   %p   stack=%p, stackTop=%p\n", ithreads[cpu_id][irq], ithreads[cpu_id][irq]->stack,
 	       ithreads[cpu_id][irq]->stackTop);
+#if defined(SMP) && defined(APIC)
+	if (klock_active)	/* the handler runs on the CPU of its domain */
+		set_irq_destination(irq, cpu_id);
+#endif
 
       finish:
 #ifdef SMP
@@ -174,22 +189,49 @@ int iclock[MAX_NR_CPUS];
 int check_current;
 void irq_exit(int cpuID)
 {
-	ifirstlevel_processed[cpuID][inumber[cpuID]]++;
-	ackIRQ(inumber[cpuID]);
+	u4_t irq = inumber[cpuID];
+
+	ifirstlevel_processed[cpuID][irq]++;
+	ackIRQ(irq);
 
 #ifdef DEBUG
 	check_current = 0;
 #endif
 	Sched_deactivate_interrupt_thread(icurrent[cpuID]);
 	*curthrP() = icurrent[cpuID];
-	ASSERT(ithreads[cpuID][inumber[cpuID]]->state == STATE_RUNNABLE);
-	ithreads[cpuID][inumber[cpuID]]->state = STATE_AVAILABLE;
+	ASSERT(ithreads[cpuID][irq]->state == STATE_RUNNABLE);
+	ithreads[cpuID][irq]->state = STATE_AVAILABLE;
 #ifdef DEBUG
 	check_current = 1;
 #endif
 
 //ttt  if (read_APIC_ticks() == 0)  // not changed??
 //ttt    set_APIC_ticks(iclock[cpuID]);   // restart scheduler
+
+	/* If a re-entrant interrupt was pended while this handler was running,
+	 * re-trigger it now.  The state is back to STATE_AVAILABLE, so we can
+	 * safely start another invocation of the same handler. */
+	if (irq_pending[cpuID][irq]) {
+		irq_pending[cpuID][irq] = 0;
+		ThreadDesc *t = ithreads[cpuID][irq];
+		code_t c = ifirstlevel_code[cpuID][irq];
+		ObjectDesc *o = ifirstlevel_object[cpuID][irq];
+		u4_t *sp = t->stackTop - 1;
+
+		Sched_activate_interrupt_thread(t);
+		t->state = STATE_RUNNABLE;
+		/* icurrent and inumber are still those of the first run */
+		*curthrP() = t;
+		stack_push(&sp, (u4_t) cpuID);
+		stack_push(&sp, (u4_t) o);
+		stack_push(&sp, (u4_t) irq_exit);
+		t->context[PCB_ESP] = sp;
+		t->context[PCB_EBP] = NULL;
+		t->context[PCB_EIP] = c;
+		activate_irq(t);
+		/* activate_irq never returns */
+		sys_panic("irq_exit: activate_irq returned");
+	}
 
 	returnfromirq();	/* will never return */
 	/* this function must not return, because the return address (on the stack) is not valid!! */
@@ -224,6 +266,34 @@ void irq_first_level_handler(unsigned int cpuID, ContextDesc ctx, u4_t irq)
 #ifdef DEBUG
 	check_current = 0;
 #endif
+	/* The interrupt thread for this IRQ must be AVAILABLE before we start
+	 * a new handler invocation. If it is still RUNNABLE, a previous
+	 * invocation of this same IRQ has not yet completed (its irq_exit has
+	 * not run and reset the state to STATE_AVAILABLE). This happens when
+	 * the same line re-asserts while its handler is still running (e.g. the
+	 * handler re-enabled interrupts, blocked, or a level-triggered line
+	 * re-fired). Starting a second handler would corrupt the thread state,
+	 * so just acknowledge the IRQ and return to the interrupted thread;
+	 * the in-progress handler will finish and reset the state via irq_exit,
+	 * and a level-triggered line will re-assert if more work is pending. */
+	if (ithreads[cpuID][irq]->state != STATE_AVAILABLE) {
+		/* Re-entrant interrupt: the handler for this IRQ is still running.
+		 * Acknowledge the IRQ, record that a new one is pending, and return.
+		 * irq_exit will re-trigger the handler once the current one completes.
+		 * The PIC holds the line in-service until EOI (sent in irq_exit), so
+		 * no interrupt is lost: a level-triggered line re-asserts immediately
+		 * after EOI, and an edge-triggered edge is latched by the PIC. */
+		ackIRQ(irq);
+		irq_pending[cpuID][irq] = 1;
+#ifdef IRQ_STATISTICS
+		ifirstlevel_happened[cpuID][irq]++;
+#endif
+#ifdef DEBUG
+		printf("IRQ %d on CPU %d: handler still busy, re-entrant interrupt pended\n", irq, cpuID);
+#endif
+		returnfromirq();
+		sys_panic("never reached");
+	}
 	ASSERT(ithreads[cpuID][irq]->state == STATE_AVAILABLE);
 	ithreads[cpuID][irq]->state = STATE_RUNNABLE;
 
@@ -343,13 +413,13 @@ void irq_disableIRQ(ObjectDesc * self, jint irq)
 void irq_enableAll(ObjectDesc * self)
 {
 	debugz(("IRQ enableAll\n"));
-	asm("sti");
+	KLOCK_STI;
 }
 
 void irq_disableAll(ObjectDesc * self)
 {
 	debugz(("IRQ disableAll\n"));
-	asm("cli");
+	KLOCK_CLI;
 }
 
 void irq_set_destination(ObjectDesc * self, jint irq, jint new_dest)

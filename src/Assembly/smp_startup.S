@@ -60,6 +60,11 @@ setup_stack:
 1:	movl $1f,%eax
 	jmp *%eax		/* make sure eip is relocated */
 1:
+	/* After a reset the caches are off (CD and NW are set). The firmware has enabled them
+	   for the boot CPU only; without this the other CPUs would be many times slower. */
+	movl %cr0,%eax
+	andl $0x9fffffff,%eax
+	movl %eax,%cr0
 	lss stack_start	,%esp
 	jmp	1f		/* flush the prefetch-queue */
 1:

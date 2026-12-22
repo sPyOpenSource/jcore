@@ -104,6 +104,7 @@ void ack_APIC_irq(void);
 
 /* local timer*/
 void calibrate_APIC_clock(void);
+void start_APIC_clock(void);	/* on the other CPUs */
 void set_APIC_clock(unsigned int time);	/* sets the time (in 10msec) for the current CPU timer */
 unsigned int read_APIC_clock(void);	/* returns the time (in 10msec) of the current CPU timer */
 void set_APIC_ticks(unsigned int ticks);	/* sets the ticks for the current CPU timer */

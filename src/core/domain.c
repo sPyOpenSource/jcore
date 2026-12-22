@@ -116,6 +116,9 @@ DomainDesc *createDomain(char *domainName, jint gcinfo0, jint gcinfo1, jint gcin
 		printf("ERROR: NO MORE DOMAINS\n");
 		return NULL;
 	}
+#ifdef SMP
+	domain->homeCpu = smp_choose_home_cpu();
+#endif
 	domain->maxNumberOfLibs = MAX_NUMBER_LIBS;
 	domain->numberOfLibs = 0;
 	domain->arrayClasses = NULL;

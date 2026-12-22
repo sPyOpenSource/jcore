@@ -10,6 +10,7 @@
 #ifdef SMP
 #ifndef ASSEMBLER
 void percpu_gdt_load(int cpu);	/* arch/multiboot.c */
+void cpuid_gdt_set(int cpu);	/* arch/multiboot.c */
 #endif
 
 #define MAX_IO_APICS       4
@@ -25,6 +26,8 @@ extern int smp_found;		/* Have we found an SMP System */
 int smp_detect(unsigned long rsdp_addr);
 // init all Processors
 void smp_init(void);
+// the CPU for the next domain
+int smp_choose_home_cpu(void);
 
 // this function sends a 'generic call function' IPI to all/one other CPUs in the system.
 int smp_call_function(int dest, int (*func) (void *info), void *info,

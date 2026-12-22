@@ -62,6 +62,11 @@ u4_t start_thread_using_code1(ObjectDesc * obj, ThreadDesc * thread, code_t c, u
 		sys_panic("IRQ thread (%d.%d) is not allowed to start other thread (%d.%d)", curthr()->domain->id, curthr()->id,
 			  thread->domain->id, thread->id);
 
+#ifdef SMP
+	/* The GC moves the objects of the domain, which may be running on its own CPU now. */
+	if (thread->domain != domainZero && thread->domain->homeCpu != get_processor_id())
+		sys_panic("oneshot thread %d.%d started on the wrong CPU", TID(thread));
+#endif
 	switchBackTo = curthr();
 	curthr()->state = STATE_WAIT_ONESHOT;
 
@@ -80,7 +85,7 @@ u4_t start_thread_using_code1(ObjectDesc * obj, ThreadDesc * thread, code_t c, u
 void unblock_thread_using_code1(ObjectDesc * obj, ThreadDesc * thread, code_t c, u4_t param)
 {
 #ifdef JAVASCHEDULER
-	if (curthr() == thread->schedulingDomain->Scheduler[get_processor_id()]->SchedThread) {
+	if (curthr() == thread->schedulingDomain->Scheduler[thread_home_cpu(thread)]->SchedThread) {
 		/* helperThread is busy -> do nothing but warn */
 		/*printf("unblock_thread_using_code1: SchedThread is busy\n"); */
 		return;

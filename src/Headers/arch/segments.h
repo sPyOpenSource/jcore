@@ -12,5 +12,6 @@
 #define USER_DS		0x4b	/* User-defined descriptor, RPL=3 */
 #define KERNEL_TRAP_TSS 0x50	/* Used by stack-overflow detection code */
 #define PERCPU_DS	0x58	/* 4 bytes at &__current[this CPU]; each CPU has its own GDT */
+#define CPUID_DS	0x60	/* its limit is the ID of this CPU; see get_processor_id and cpuid_gdt_set */
 
 #endif

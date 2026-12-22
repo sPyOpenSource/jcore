@@ -24,6 +24,8 @@ void irq_destroy_switch_to(ThreadDesc ** current, ThreadDesc * to);
 void idle(void *x);
 
 #ifdef JAVASCHEDULER
+void sched_idle_wait(void);	/* javascheduler.c */
+
 void idle(void *x)
 {
 #  ifdef DEBUG
@@ -32,6 +34,7 @@ void idle(void *x)
 	for (;;) {
 		/* printf("idle yield\n"); */
 #  ifdef NO_TIMER_IRQ
+		sched_idle_wait();
 		threadyield();
 #  endif
 	}
