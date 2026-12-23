@@ -3,12 +3,12 @@
 
 # building the iso file
 mkdir -p Compiler/app/isodir/boot/grub
-#make
+make CC=clang
 strip jxcore 2>/dev/null || true
 cp jxcore Compiler/app/isodir/jxcore
 mcopy -o -i bbai-sd.img@@1048576 jxcore ::
 cd Compiler
-#ant clean run
+ant clean run
 mcopy -o -i ../bbai-sd.img@@1048576 app/isodir/code.zip ::
 cd app/isodir
 #zip -0 uncompressed.zip *.jll

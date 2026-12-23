@@ -2,9 +2,9 @@ name: Copied code
 
 on:
   push:
-    branches: [ main, multi ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, multi ]
+    branches: [ main ]
 
 jobs:
   duplication:
