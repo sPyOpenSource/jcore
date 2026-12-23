@@ -203,11 +203,7 @@ void addZeroVtables()
 
 static char *start_libs[] = {
 	"zero.jll",
-	"jdk0.jll",
-	//"zero_misc.jll",
-#ifdef JAVASCHEDULER
-	//"scheduler.jll",
-#endif
+	"jdk.jll"
 };
 static char *start_domain = INIT_LIB;
 
@@ -339,12 +335,12 @@ void start_domain_zero()
 	 */
 	domainZero->initialNamingProxy = initialNamingProxy;
 	callClassConstructors(domainZero, lib);
-	lib = load(domainZero, "jdk0.jll");
+	lib = load(domainZero, "jdk.jll");
 	if (lib == NULL)
-		sys_panic("Cannot load lib %s\n", "jdk0.jll");
+		sys_panic("Cannot load lib %s\n", "jdk.jll");
 	ASSERTLIB(lib);
 	callClassConstructors(domainZero, lib);
-	bprintf("zero.c: jdk0.jll loaded\n");
+	bprintf("zero.c: jdk.jll loaded\n");
 
 	DISABLE_IRQ;
 
