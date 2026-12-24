@@ -3,7 +3,7 @@ The kernel is a fundamental part of an operating system. It acts as the main int
 This kernel is written in C and Assembly.
 
 ## Targets
-Current is only support for x86 processors with 32bit memory address.
+Current is only support for x86 processors with 32bit memory address. Supported bootloader multiboot version 2.
 
 ## Future work
 For x86_64, ARM and RiscV processors
