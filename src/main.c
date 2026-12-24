@@ -104,6 +104,8 @@ void start_domain_zero(void *dummy)
     (void)dummy;
 
     dprintf("domain zero started\n");
+    
+    loader_load_jlls();
 
     t = createThread(domainZero, worker_thread, (void *)0x1234, STATE_RUNNABLE, SCHED_CREATETHREAD_DEFAULT);
     setThreadName(t, "Worker", NULL);
@@ -148,10 +150,6 @@ void main(void)
     
     threads_init();
     dprintf("init threads: OK\n");
-
-#ifdef QEMU
-    loader_load_jlls();
-#endif
 
     arch_timer_init();
     dprintf("init timer: OK\n");
