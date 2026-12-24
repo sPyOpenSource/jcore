@@ -13,7 +13,7 @@ void arch_undefined_handler(unsigned int *frame)
     dprintf("EXCEPTION: %s\n", exc_names[1]);
     dprintf("Frame at %p: ", (void*)frame);
     for (int i = 0; i < 16; i++)
-        dprintf("r%d=%08x ", i, frame[i]);
+        dprintf("r%d=%x ", i, frame[i]);
     dprintf("\n");
     sys_panic("Undefined instruction exception");
 }
@@ -36,8 +36,11 @@ void arch_data_abort_handler(unsigned int *frame)
 {
     unsigned int far;
     asm volatile("mrc p15, 0, %0, c6, c0, 0" : "=r" (far));
-    dprintf("EXCEPTION: %s at 0x%08x\n", exc_names[4], far);
-    dprintf("Frame at %p\n", (void*)frame);
+    dprintf("EXCEPTION: %s at 0x%x\n", exc_names[4], far);
+    dprintf("Frame at %p: ", (void*)frame);
+    for (int i = 0; i < 16; i++)
+        dprintf("r%d=%x ", i, frame[i]);
+    dprintf("\n");
     sys_panic("Data abort");
 }
 

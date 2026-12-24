@@ -18,6 +18,12 @@
 #include "malloc.h"
 #include "atomic.h"
 #include "multiboot.h"
+#include "zip.h"
+#include "vmsupport.h"
+#include "exception_handler.h"
+#include "../../gc/gc.h"
+
+ArrayDesc *vmSpecialAllocArray(ClassDesc * elemClass0, jint size);
 
 #else
 

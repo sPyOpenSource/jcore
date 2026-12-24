@@ -6,7 +6,7 @@ LDFLAGS = -nostartfiles -nostdlib -fuse-ld=lld
 
 JCORE_WARN = -Wall -Wno-deprecated-non-prototype -Wno-visibility -Wno-unused-variable -Wno-implicit-function-declaration -Wno-int-conversion -Wno-unused-function -Wno-shift-count-overflow
 JCORE_CFLAGS = $(JCORE_WARN) -O2 -nostdlib -ffreestanding -marm -mabi=aapcs -mcpu=cortex-a15 -mno-unaligned-access \
-               -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -Isrc/includes -Isrc -I.
+               -DKERNEL -DUSE_LIB_INDEX -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -Isrc/includes -Isrc -I.
 JCORE_AFLAGS = $(AFLAGS) -DKERNEL -DTIMER_HZ=10 -DCPU_MHZ=1000 -Isrc/jcore/includes -I. -DASSEMBLER
 
 MODEL_DIR = models
@@ -37,6 +37,8 @@ JCORE_SRCS = \
 	src/minirun.c \
 	src/sched.c \
 	src/jcore/minic.c \
+	src/jcore/load.c \
+	src/jcore/loader_support.c \
 	src/llama2.c \
 	src/llm.c \
 	src/led_debug.c \
@@ -119,10 +121,18 @@ $(SDCARD_IMG): kernel-jcore.bin scripts/mksd-beaglebone.py scripts/beaglebone-sd
 # === QEMU ===
 
 FAT32_IMG = models/fat32-test.img
+ZERO_JLL ?= ../jxcore/Compiler/app/isodir/code/zero.jll
+JDK_JLL  ?= ../jxcore/Compiler/app/isodir/code/jdk.jll
+JLL_IMAGE = build/qemu/jlls.bin
 
-run: kernel-qemu.elf $(FAT32_IMG)
-	qemu-system-arm -M virt -cpu cortex-a15 -m 128M -nographic \
+$(JLL_IMAGE): scripts/mk-jll-image.py $(ZERO_JLL) $(JDK_JLL)
+	@mkdir -p $(@D)
+	python3 scripts/mk-jll-image.py $@ zero.jll $(ZERO_JLL) jdk.jll $(JDK_JLL)
+
+run: kernel-qemu.elf $(FAT32_IMG) $(JLL_IMAGE)
+	qemu-system-arm -M virt -cpu cortex-a15 -m 512M -nographic \
 		-device loader,file=$(FAT32_IMG),addr=0x45000000,force-raw=on \
+		-device loader,file=$(JLL_IMAGE),addr=0x48000000,force-raw=on \
 		-kernel $<
 
 # === Model embedding ===

@@ -27,6 +27,9 @@ extern void arch_timer_init(void);
 extern void irq_enable(void);
 
 extern void llm_from_data(const char *model_data);
+#ifdef QEMU
+extern void loader_load_jlls(void);
+#endif
 extern const char _binary_model_bin_start[];
 
 /* RunModel weights (safetensors file) linked into the kernel image. */
@@ -145,7 +148,11 @@ void main(void)
     
     threads_init();
     dprintf("init threads: OK\n");
-    
+
+#ifdef QEMU
+    loader_load_jlls();
+#endif
+
     arch_timer_init();
     dprintf("init timer: OK\n");
 

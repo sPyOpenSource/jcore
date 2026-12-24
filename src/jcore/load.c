@@ -12,9 +12,9 @@
 #define debugbt(x)
 #ifdef DBG_LOAD
 #define debugc(x) printf x
-#else				/* DBG_LOAD */
+#else			/* DBG_LOAD */
 #define debugc(x)
-#endif				/* DBG_LOAD */
+#endif			/* DBG_LOAD */
 
 
 /*
@@ -72,25 +72,33 @@ NOT IMPL jint readInt()
 	return i;
 }
 #else
-#define readInt(i) {i = *(jint*)codefilepos; codefilepos += 4;}
+#define readInt(i) { memcpy(&(i), codefilepos, 4); codefilepos += 4;}
 #endif
 
-#define readShort(i) {i = *(jshort*)codefilepos; codefilepos += 2;}
+#define readShort(i) { memcpy(&(i), codefilepos, 2); codefilepos += 2;}
 
-#define readByte(i) {i = *(jbyte*)codefilepos; codefilepos += 1;}
+#define readByte(i) {i = (jbyte)*codefilepos; codefilepos += 1;}
 
 #define readStringData(buf, nBytes) { memcpy(buf, codefilepos, nBytes); codefilepos += nBytes; buf[nBytes] = '\0';}
 
-#define readString(buf,nbuf) { jint nBytes; readInt(nBytes); if (nBytes >= nbuf) sys_panic("buf too small\n"); readStringData(buf, nBytes);}
+//#define readString(buf,nbuf) { jint nBytes; readInt(nBytes); if (nBytes >= nbuf) sys_panic("buf too small\n"); readStringData(buf, nBytes);}
 
-#define readStringID(buf) { jint id ; readInt(id); buf = string_table[id]; }
+//#define readStringID(buf) { jint id ; readInt(id); buf = string_table[id]; }
 
-#define readAllocString(buf) {jint nBytes; readInt(nBytes);  if (nBytes >= 10000) sys_panic("nBytes too large\n"); buf = malloc_string(domain, nBytes+1); readStringData(buf, nBytes);}
+#define readString(buf) { buf = codefilepos; while(*codefilepos != 0){codefilepos++;}; codefilepos++; }
+
+#define readStringID(buf) { jint id ; readInt(id); \
+	if(id < string_table_size) {buf = (char *)string_table[id];} \
+	else if(string_table_size == 0) {buf = "";} \
+	else {buf = (char*)string_table[string_table_size - 1]; for(int ii = string_table_size - 1; ii < id; ii++) {while(*buf != 0){buf++;}; buf++;}} }
+
+//#define readAllocString(buf) {jint nBytes; readInt(nBytes);  if (nBytes >= 10000) sys_panic("nBytes too large\n"); buf = malloc_string(domain, nBytes+1); readStringData(buf, nBytes);}
 
 #define readCode(buf, nbytes) {  memcpy(buf, codefilepos, nbytes); codefilepos += nbytes;}
 
 
 ArrayDesc *vmSpecialAllocMultiArray(ClassDesc * elemClass, jint dim, jint sizes);
+void callClassConstructor(Class * cl);
 
 /**
  * SYMBOLS
@@ -331,7 +339,7 @@ ArrayClassDesc *findSharedArrayClassDescByElemClass(ClassDesc * elemClass)
 	return c;
 }
 
-/* creates a new array class 
+/* creates a new array class
  * arrayclasses are not shared???
 */
 Class *createArrayClass(DomainDesc * domain, char *name)
@@ -403,7 +411,7 @@ ArrayClassDesc *createSharedArrayClassDesc(char *name)
 
 	//printf("createSharedArrayClassDesc2: %s\n", ( *(ClassDesc**)(( arrayClass->vtable-1) ))->name);
 
-	//  printf("   <- created arrayClass %s\n", arrayClass->name);
+	//printf("   <- created arrayClass %s\n", arrayClass->name);
 
 
 	/* add to list of shared array classes */
@@ -1028,15 +1036,21 @@ ObjectDesc *newDomainZeroString(char *value)
 #define READFROMZIP 1
 #endif
 
-#ifdef READFROMZIP
+#ifdef __arm__
+extern char *loader_read_codefile(char *filename, jint * size);
+char *read_codefile(char *filename, jint * size)
+{
+	return loader_read_codefile(filename, size);
+}
+#elif defined(READFROMZIP)
 char *read_codefile(char *filename, jint * size)
 {
 	zipentry entry;
 	char *codefile;
 
-	if ((codefile = libcache_lookup_jll(filename, size)) != NULL) {
+	/*if ((codefile = libcache_lookup_jll(filename, size)) != NULL) {
 		return codefile;
-	}
+	}*/
 
 	zip_reset();
 	for (;;) {
@@ -1129,7 +1143,6 @@ LibDesc *load(DomainDesc * domain, char *filename)
 
 		linksharedlib(domainZero, sharedLib, (jint) specialAllocObject, (jint) vmSpecialAllocArray, tmp_mem);
 		jxfree_tmp(tmp_mem);
-
 	}
 
 	return loadLib(domain, sharedLib);
@@ -1259,7 +1272,6 @@ LibDesc *loadLib(DomainDesc * domain, SharedLibDesc * sharedLib)
 		} else {
 			lib->allClasses[i].staticFields = 0;
 		}
-
 	}
 #endif
 
@@ -1270,7 +1282,7 @@ char *testCheckSumAndVersion(char *filename, char *codefile, int size)
 {
 	jint i, checksum, version;
 	char *codefilepos;
-	char processor[20];
+	char *processor;
 
 	codefilepos = codefile;
 
@@ -1279,10 +1291,14 @@ char *testCheckSumAndVersion(char *filename, char *codefile, int size)
 		checksum = (checksum ^ (*(jbyte *) (codefile + i))) & 0xff;
 	}
 
-	if (checksum != *(jint *) (codefile + size - 4)) {
-		//printf("%s: COMPUTED CHECKSUM: %ld\n", filename, checksum);
-		//printf("    STORED CHECKSUM: %ld \n", *(jint*)(codefile + size - 4));
-		sys_panic("WRONG CHECKSUM");
+	{
+		jint stored;
+		memcpy(&stored, codefile + size - 4, 4);
+		if (checksum != stored) {
+			//printf("%s: COMPUTED CHECKSUM: %ld\n", filename, checksum);
+			//printf("    STORED CHECKSUM: %ld \n", *(jint*)(codefile + size - 4));
+			sys_panic("WRONG CHECKSUM");
+		}
 	}
 
 	readInt(version);
@@ -1292,7 +1308,7 @@ char *testCheckSumAndVersion(char *filename, char *codefile, int size)
 		//printf("Cannot load code with version != %d\n", CURRENT_COMPILER_VERSION);
 		sys_panic("Mismatch between library version and version supported by jxcore");
 	}
-	readString(processor, sizeof(processor));
+	readString(processor);//, sizeof(processor));
 	//debugf(("Processor: %s\n", processor));
 
 	return codefilepos;
@@ -1305,12 +1321,13 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	jint completeVtableSize = 0;
 	jint completeBytecodeSize = 0;
 	char *supername;
-	char libname[32];
+	char *libname;
 	SharedLibDesc *lib;
 	jint totalNumberOfClasses;
 	SharedLibDesc *neededLib;
 	char *codefilepos;
-	char **string_table;
+	jint *string_table;
+	jint string_table_size;
 	jint dummy;
 	jint size;
 	jint isinterface;
@@ -1345,13 +1362,11 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	/*
 	   reserved for option fields
 	 */
-
 	readInt(i);
 
 	/*
 	   load needed libs
 	 */
-
 	readInt(lib->numberOfNeededLibs);
 
 	if (lib->numberOfNeededLibs == 0) {
@@ -1361,7 +1376,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	}
 
 	for (i = 0; i < lib->numberOfNeededLibs; i++) {
-		readString(libname, sizeof(libname));
+		readString(libname);//, sizeof(libname));
 		neededLib = findSharedLib(libname);
 
 		if (neededLib == NULL) {
@@ -1393,34 +1408,49 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	readInt(lib->numberOfMeta);
 	lib->meta = malloc_metatable(domain, lib->numberOfMeta);
 	for (i = 0; i < lib->numberOfMeta; i++) {
-		readAllocString(lib->meta[i].var);
-		readAllocString(lib->meta[i].val);
+		readString(lib->meta[i].var);
+		readString(lib->meta[i].val);
 		//printf("%s = %s\n", lib->meta[i].var, lib->meta[i].val);
 	}
 
 	/*
 	   read string table
 	 */
-
 	readInt(i);
 	if (i == 0) {
 		string_table = NULL;
+		string_table_size = 0;
 	} else {
-		string_table = (char **) malloc_code(domain, i * sizeof(char *));
-		for (j = 0; j < i; j++)
-			readAllocString(string_table[j]);
+		char *end = codefilepos + i;
+		jint count = 0;
+		char *p = codefilepos;
+		while (p < end) {
+			count++;
+			while (p < end && *p != 0)
+				p++;
+			p++;
+		}
+		string_table = jxmalloc(count * sizeof(jint) MEMTYPE_OTHER);
+		string_table_size = count;
+		count = 0;
+		while (codefilepos < end) {
+			string_table[count++] = (jint) codefilepos;
+			while (codefilepos < end && *codefilepos != 0)
+				codefilepos++;
+			codefilepos++;
+		}
+		codefilepos = end;
 	}
 
 	/*
 	   vmsymbol-table
 	 */
-
 	readInt(i);
 	if (i > 0) {
-		char symbol[30];
+		char *symbol;
 		for (j = 0; j < i; j++) {
-			readString(symbol, sizeof(symbol));
-			/* printf("%2d %s ",j,symbol); */
+			readString(symbol);//, sizeof(symbol));
+			//printf("%2d %s ",j,symbol);
 			if (j == numberVMOperations)
 				sys_panic("to many symbols");
 			vmsupport[j].index = 0;
@@ -1437,7 +1467,6 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	/*
 	   load classes
 	 */
-
 	readInt(totalNumberOfClasses);
 	lib->numberOfClasses = 0;
 	lib->allClasses = malloc_classdescs(domain, totalNumberOfClasses);
@@ -1544,7 +1573,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 
 
 		completeBytecodeSize += dummy;
-		/*printf("class=%s bytecodesize=%d\n", lib->allClasses[i].name, dummy); */
+		//printf("class=%s bytecodesize=%d\n", lib->allClasses[i].name, dummy);
 
 		readInt(dummy);
 
@@ -1659,9 +1688,9 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 						lib->allClasses[i].methods[j].symbols[k] =
 						    malloc_symbol(domain, sizeof(SymbolDescDEPFunction));
 						s = (SymbolDescDEPFunction *) lib->allClasses[i].methods[j].symbols[k];
-						readAllocString(s->className);
-						readAllocString(s->methodName);
-						readAllocString(s->methodSignature);
+						readString(s->className);
+						readString(s->methodName);
+						readString(s->methodSignature);
 						break;
 					}
 				case 4:{	/* StaticFieldSTEntry */
@@ -1796,7 +1825,7 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 						}
 						break;
 					}
-				case 17:	// new version 
+				case 17:	// new version
 					{	/* StackMap */
 						SymbolDescStackMap *s;
 						int mapPos;
@@ -1940,8 +1969,8 @@ SharedLibDesc *loadSharedLibrary(DomainDesc * domain, char *filename, TempMemory
 	lib->codeBytes = completeCodeBytes;
 	lib->vtablesize = completeVtableSize;
 	lib->bytecodes = completeBytecodeSize;
-	/*printf("Code: 0x%x (numBytes=%d)\n", (jint)code, completeCodeBytes); */
-	readCode(lib->code, completeCodeBytes);
+ 	/*printf("Code: 0x%x (numBytes=%d)\n", (jint)code, completeCodeBytes); */
+ 	readCode(lib->code, completeCodeBytes);
 
 #if 0				/* TODO: check whether we can free codefile */
 #ifndef READFROMZIP
@@ -2069,6 +2098,7 @@ void patchDirectMethodAddress(code_t code, SymbolDesc * symbol)
 
 	if (m == NULL) {
 		//#ifdef DEBUG
+		//printf("!!! no direct method found");
 		printf("!!! no direct method found: %s.%s%s\n", s->className, s->methodName, s->methodSignature);
 		//#endif
 		patchRelativeAddress(code, symbol, (jint) should_not_be_called);
@@ -2923,20 +2953,26 @@ void callClassConstructors(DomainDesc * domain, LibDesc * lib)
 
 	for (i = 0; i < lib->numberOfClasses; i++)
 		callClassConstructor(&lib->allClasses[i]);
-
+	//console(21,"ok");
 	lib->initialized = 1;
 }
 
+//int line = 0;
 void callClassConstructor(Class * cl)
 {
 	jint i;
 	code_t c;
 	ASSERTCLASS(cl);
+	//console(line % 20, cl->classDesc->name);
+	//console(20, cl->classDesc->name);
+	//printf("cl->classDesc->name");
+	//line++;
 	if (cl->state == CLASS_READY)
 		return;
 	cl->state = CLASS_READY;
 	for (i = 0; i < cl->classDesc->numberOfMethods; i++) {
 		if (strcmp("<clinit>", cl->classDesc->methods[i].name) == 0) {
+			//console(22,cl->classDesc->methods[i].name);
 			c = (code_t) cl->classDesc->methods[i].code;
 			c();
 			break;
