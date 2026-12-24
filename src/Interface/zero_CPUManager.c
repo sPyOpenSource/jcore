@@ -462,8 +462,16 @@ ObjectDesc *cpuManager_getClass(ObjectDesc * self, ObjectDesc * nameObj)
 	{
 		u4_t flags;
 		flags = getObjFlags(vmclassObj) & FLAGS_MASK;
-		ASSERT(flags == OBJFLAGS_EXTERNAL_CLASS);
-		bprintf("getClass %s -> %p\n", name, vmclassObj);
+		if (flags != OBJFLAGS_EXTERNAL_CLASS) {
+			// Not every class reachable by name is an external class
+			// (e.g. array component types resolved from other domains).
+			// Return NULL gracefully so the caller (Class.forName) can
+			// report ClassNotFoundException instead of halting the VM.
+			printf("getClass %s -> not an external class (flags=0x%x)\n",
+			       name, flags);
+			return NULL;
+		}
+		printf("getClass %s -> %p\n", name, vmclassObj);
 	}
 #endif
 	return vmclassObj;
@@ -478,7 +486,10 @@ ObjectDesc *cpuManager_getVMClass(ObjectDesc * self, ObjectDesc * obj)
 	{
 		u4_t flags;
 		flags = getObjFlags(vmclassObj) & FLAGS_MASK;
-		ASSERT(flags == OBJFLAGS_EXTERNAL_CLASS);
+		if (flags != OBJFLAGS_EXTERNAL_CLASS) {
+			printf("getVMClass -> not an external class (flags=0x%x)\n", flags);
+			return NULL;
+		}
 	}
 #endif
 	return vmclassObj;
