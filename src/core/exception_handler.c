@@ -226,7 +226,7 @@ void exceptionHandlerMsg(jint * p, char *msg)
 		self = createExceptionInDomain(curdom(), "java/lang/RuntimeException", "memory invalid (revoked)");
 	} else if (((jint) p) == THROW_MemoryExhaustedException) {
 		self = createExceptionInDomain(curdom(), "jx/zero/MemoryExhaustedException", NULL);
-	} else if (((jint) p) == THROW_MemoryExhaustedException) {
+	} else if (((jint) p) == THROW_DomainTerminatedException) {
 		self = createExceptionInDomain(curdom(), "jx/zero/DomainTerminatedException", NULL);
 	} else if (p != NULL) {
 		self = (ObjectDesc *) p;
