@@ -130,8 +130,6 @@ static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc *
 static void SMPcpuManager_swap_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * domainObj, ObjectDesc * oldSched,
 					   ObjectDesc * newSched)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpuObj);
-	DomainDesc *domain = obj2domainDesc(domainObj);
 	DISABLE_IRQ;
 	SMPcpuManager_unregister_HLScheduler(self, cpuObj, oldSched, domainObj);
 	SMPcpuManager_register_HLScheduler(self, cpuObj, newSched, domainObj);

@@ -316,11 +316,9 @@ DomainProxy *domainManager_createDomain(ObjectDesc * self, ObjectDesc * dname, A
 	DomainDesc *domain;
 	u4_t quota = 500;
 	DomainProxy *domainProxy;
-	DomainDesc *callerDomain;
 
 	CHECK_STACK_SIZE(self, 256);
 
-	callerDomain = CALLERDOMAIN;
 
 	CREATEDOMAIN_EVENT_START;
 	/*
@@ -359,7 +357,6 @@ DomainProxy *domainManager_createDomain(ObjectDesc * self, ObjectDesc * dname, A
 
 ObjectDesc *domainManager_getDomainZero(ObjectDesc * self)
 {
-	DomainDesc *sourceDomain = CALLERDOMAIN;
 	DomainProxy *domainProxy;
 	printf("getDomainZero \n");
 	DISABLE_IRQ;
@@ -507,12 +504,10 @@ void domainManager_terminateCaller(ObjectDesc * self)
 
 void domainManager_freeze(ObjectDesc * self, ObjectDesc * domainObj)
 {
-	DomainDesc *domain = obj2domainDesc(domainObj);
 }
 
 void domainManager_thaw(ObjectDesc * self, ObjectDesc * domainObj)
 {
-	DomainDesc *domain = obj2domainDesc(domainObj);
 }
 
 void domainManager_gc(ObjectDesc * self, DomainProxy * domainObj)

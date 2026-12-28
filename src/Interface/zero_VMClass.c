@@ -43,7 +43,6 @@ ObjectDesc *vmclass_getMethods(ObjectDesc * self)
 {
 	u4_t i;
 	ArrayDesc *obj;
-	DomainDesc *sourceDomain = curdom();
 	Class *cla = obj2class(self);
 	ClassDesc *cl = cla->classDesc;
 	obj = allocArray(vmmethodClass, cl->numberOfMethods);

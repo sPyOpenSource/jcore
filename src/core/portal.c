@@ -1004,7 +1004,6 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 	Proxy *proxy;
 #endif
 	ThreadDesc *target;
-	ClassDesc *oclass;
 	DomainDesc *targetDomain;
 	int handoff;
 #ifdef KERNEL
@@ -1228,7 +1227,6 @@ jint send_portalcall(jint methodIndex, jint numParamsOLD, jint ** paramlist)
 
 	ASSERTDEP(svc);
 	CHECKINHEAP(curdom(), proxy);
-	oclass = obj2ClassDesc((ObjectDesc *) proxy);
 
 	portal_add_sender(svc, curthr());	/* append this sender to the waiting threads */
 
@@ -2446,7 +2444,6 @@ ObjectDesc *copy_content_foreign_cpustate(DomainDesc * src, DomainDesc * dst, Th
 ObjectDesc *copy_cpustate(DomainDesc * src, DomainDesc * dst, ThreadDescProxy * obj, u4_t * quota)
 {
 	ThreadDescForeignProxy *o;
-	ClassDesc *c = obj2ClassDesc(obj);
 	u4_t gcEpoch;
 
 	if (obj == NULL)

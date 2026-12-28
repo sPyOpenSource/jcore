@@ -23,7 +23,6 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 	ObjectDesc *self;
 	ObjectDesc *desc;
 	jint params[1];
-	jint ret;
 	ClassDesc *exclass;
 	code_t c;
 	int i;
@@ -47,7 +46,7 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 
 				c = (code_t) exclass->methods[i].code;
 				ASSERT(c != 0);
-				ret = callnative_special(params, self, c, 0);
+				callnative_special(params, self, c, 0);
 
 				break;
 			}
@@ -61,7 +60,7 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 				params[0] = (jint) newString(domain, details);
 				c = (code_t) exclass->methods[i].code;
 				ASSERT(c != 0);
-				ret = callnative_special(params, self, c, 1);
+				callnative_special(params, self, c, 1);
 
 				break;
 			}
@@ -304,7 +303,6 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 	MethodDesc *method;
 	ClassDesc *classInfo, *exclass;
 	ThreadDesc *thread;
-	DomainDesc *domain;
 	ExceptionDesc *e;
 #ifdef PROFILE
 	unsigned long long t;
@@ -314,7 +312,6 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 	printStackTraceNew("EXCEPTION");
 #endif
 
-	domain = curdom();
 	exclass = obj2ClassDesc(exception);
 
 
