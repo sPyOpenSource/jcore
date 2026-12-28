@@ -331,6 +331,8 @@ void init_realmode()
 			printf("      %dx%d\n", modeinfo->width_in_pixels, modeinfo->height_in_pixels);
 			printf("      depth=%d\n", modeinfo->bits_per_pixel);
 #endif
+			if (ret != 0)
+				continue;	/* no information: modeinfo still holds the previous mode */
 			if (modeinfo->mode_attributes & 0x80) {
 #ifdef DBG_VESA
 				printf("      Info.linear_frame_buffer_address %p\n", modeinfo->linear_frame_buffer_address);
