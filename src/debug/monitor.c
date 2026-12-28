@@ -905,7 +905,6 @@ void monitor(struct sigcontext *ctx)
 			c = findClass(domainZero, cname);
 			if (c != NULL) {
 				cd = c->classDesc;
-				cd = mem_getDeviceMemoryClass();
 				printf("Class at %p ClassDesc at %p vtable at %p\n", c, cd, cd->vtable);
 				for (i = 0; i < cd->vtableSize; i++) {
 					if (cd->vtable[i] != NULL)
