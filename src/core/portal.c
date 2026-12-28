@@ -710,7 +710,7 @@ void receive_portalcall(u4_t serviceIndex)
 		      restart:
 			curthr()->n_copied = 0;
 			curthr()->portalParameter = copy_reference(source->domain, curdom(), source->portalParameter, &quota);
-			if (curthr()->portalParameter == 0xffffffff) {
+			if (curthr()->portalParameter == (ObjectDesc *) 0xffffffff) {
 				source = curthr()->mostRecentlyCalledBy;
 				goto restart;
 			}
@@ -719,7 +719,7 @@ void receive_portalcall(u4_t serviceIndex)
 		curthr()->myparams[0] = obj;
 		for (i = 1; i < numberArgs + 1; i++) {
 			ClassDesc *cl = NULL;
-			if (source->depParams[i] == NULL) {
+			if (source->depParams[i] == 0) {
 				curthr()->myparams[i] = NULL;
 				continue;
 			}
@@ -907,7 +907,7 @@ void receive_portalcall(u4_t serviceIndex)
 		if (returnType == 1) {
 			ObjectDesc *ret0;
 			ASSERTOBJECT(ret);
-			if (code != memoryManager_alloc && code != memoryManager_allocAligned && code != bootfs_getFile) {	/* memory proxy has already been allocated in client heap */
+			if (code != (code_t) memoryManager_alloc && code != (code_t) memoryManager_allocAligned && code != (code_t) bootfs_getFile) {	/* memory proxy has already been allocated in client heap */
 				//printf("code %p\n", code);
 				ret = (jint) promote_returned_service(curdom(), (ObjectDesc *) ret, method->signature);
 				// may allocate in our heap, so refresh after a possible GC
@@ -923,7 +923,7 @@ void receive_portalcall(u4_t serviceIndex)
 				curthr()->n_copied = 0;
 				ret0 = (jint) copy_reference(curdom(), source->domain, (ObjectDesc *)
 							     ret, &quota);
-				if (ret0 == 0xffffffff) {	/* restart */
+				if (ret0 == (ObjectDesc *) 0xffffffff) {	/* restart */
 					source = curthr()->mostRecentlyCalledBy;
 					goto restart1;
 				}
@@ -2032,7 +2032,7 @@ void restartCopy0(u4_t * sp)
 		ebp = (u4_t *) * sp++;
 		eip = (u4_t *) * sp++;
 		printf("%p\n", eip);
-		if (eip == 0x80555f5) {
+		if (eip == (u4_t *) 0x80555f5) {
 			eip -= 4;
 		}
 /*
@@ -2113,7 +2113,7 @@ ObjectDesc *copy_object(DomainDesc * src, DomainDesc * dst, ObjectDesc * obj, u4
 		if (b & 1) {
 			/* reference slot */
 			ref = copy_reference_internal(src, dst, (ObjectDesc *) obj->data[k], quota);
-			if (ref == 0xffffffff) {
+			if (ref == (ObjectDesc *) 0xffffffff) {
 				return 0xffffffff;
 			}
 			targetObj->data[k] = (jint) ref;
@@ -2550,7 +2550,7 @@ ObjectDesc *copy_array(DomainDesc * src, DomainDesc * dst, ObjectDesc * obj, u4_
 		for (i = 0; i < o->size; i++) {
 			pprintf2("    %p -> ", o->data[i]);
 			ref = copy_reference_internal(src, dst, o->data[i], quota);
-			if (ref == 0xffffffff) {
+			if (ref == (u4_t *) 0xffffffff) {
 				for (i = 0; i < o->size; i++) {
 					ar->data[i] = NULL;
 				}

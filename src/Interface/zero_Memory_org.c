@@ -1426,7 +1426,7 @@ MemoryProxy *memory_joinPrevious(MemoryProxy * self)
 
 		/* join allowed? */
 		if (dzmThis->prevOwner != curdom()->id) {
-			if (dzmThis->prevOwner == NULL) {
+			if (dzmThis->prevOwner == 0) {
 				printf("prevOwner==NULL\n");
 			} else {
 				printf("prevOwner: %d current: %d (%s)\n", dzmThis->prevOwner, curdom()->id,

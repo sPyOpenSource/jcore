@@ -259,8 +259,8 @@ int gc_chunked_isInHeap(DomainDesc * domain, ObjectDesc * obj)
 	ChunkInfo *chunkInfo;
 	chunkInfo = GCM_CHUNKED(domain).firstChunk;
 	while (chunkInfo) {
-		if (obj >= (char *) chunkInfo
-		    && obj < (chunkInfo->current == NULL ? GCM_CHUNKED(domain).current : chunkInfo->current))
+		if ((char *) obj >= (char *) chunkInfo
+		    && (char *) obj < (char *) (chunkInfo->current == NULL ? GCM_CHUNKED(domain).current : chunkInfo->current))
 			return 1;
 		chunkInfo = chunkInfo->next;
 	}
