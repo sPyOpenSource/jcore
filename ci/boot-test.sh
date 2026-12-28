@@ -9,7 +9,8 @@
 #
 # Usage: ci/boot-test.sh bios|uefi [timeout in seconds]
 #   uefi: OVMF.bin from this repository (as run.sh); passes when the
-#         webserver waits for connections ("Network: accept() called").
+#         webserver waits for connections ("Network: accept() called", or
+#         "HttpsServer: ready on port" since the HTTPS server).
 #   bios: SeaBIOS; passes when both CPUs have booted, the network has an
 #         IP address and init has finished.  (The webserver is not
 #         required: with SeaBIOS the USB ports stay with the EHCI
@@ -95,7 +96,7 @@ waited=0
 while [ $waited -lt $limit ]; do
     sleep 5
     waited=$((waited + 5))
-    if [ "$mode" = uefi ] && grep -aq 'Network: accept() called' $log 2>/dev/null; then
+    if [ "$mode" = uefi ] && grep -aqE 'Network: accept\(\) called|HttpsServer: ready on port' $log 2>/dev/null; then
         result=ok
         break
     fi
