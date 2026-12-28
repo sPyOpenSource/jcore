@@ -223,9 +223,10 @@ static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, 
 void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj)
 {				//ttt
 	CPUDesc *cpu = obj2cpuDesc(cpuObj);
-	int cpu_id = cpu->cpu_id;
+	int cpu_id;
 	if (cpu == NULL)
 		sys_panic("SMPCPUManager::dump: CPU Object not valid\n");
+	cpu_id = cpu->cpu_id;
 
 #ifndef SMP
 	if (cpu_id != get_processor_id())
