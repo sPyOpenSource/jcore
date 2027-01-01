@@ -259,8 +259,8 @@ int gc_chunked_isInHeap(DomainDesc * domain, ObjectDesc * obj)
 	ChunkInfo *chunkInfo;
 	chunkInfo = GCM_CHUNKED(domain).firstChunk;
 	while (chunkInfo) {
-		if (obj >= (char *) chunkInfo
-		    && obj < (chunkInfo->current == NULL ? GCM_CHUNKED(domain).current : chunkInfo->current))
+		if ((char *) obj >= (char *) chunkInfo
+		    && (char *) obj < (char *) (chunkInfo->current == NULL ? GCM_CHUNKED(domain).current : chunkInfo->current))
 			return 1;
 		chunkInfo = chunkInfo->next;
 	}
@@ -593,7 +593,6 @@ void gc_chunked_done(DomainDesc * domain)
 void gc_chunked_init(DomainDesc * domain, jint initialHeap, jint chunkSize, jint startGCatTotalSize, char *principalDomainName,
 		     jint limit)
 {
-	u4_t heapSize;
 	u4_t *start;
 	ChunkInfo *chunkInfo;
 
@@ -610,7 +609,6 @@ void gc_chunked_init(DomainDesc * domain, jint initialHeap, jint chunkSize, jint
 	GCM_CHUNKED(domain).limit = limit;
 
 	/* data structures */
-	heapSize = initialHeap;
 	GCM_CHUNKED(domain).collectAtSizeWords = startGCatTotalSize >> 2;
 	GCM_CHUNKED(domain).chunkSizeWords = chunkSize >> 2;
 	GCM_CHUNKED(domain).initialHeapWords = initialHeap >> 2;

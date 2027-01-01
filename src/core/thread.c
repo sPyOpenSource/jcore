@@ -287,13 +287,11 @@ void freeThreadMem(ThreadDesc * t)
 #else
 void freeThreadMem(ThreadDesc * t)
 {
-	u4_t *threadmem;
 	u4_t *memBorder, *mem;
 	DomainDesc *domain;
 
 	ASSERTCLI;
 
-	threadmem = ObjectDesc2ptr(ThreadDesc2ObjectDesc(t));
 	domain = t->domain;
 	if (t->myparams)
 		jxfree(t->myparams, MYPARAMS_SIZE MEMTYPE_OTHER);

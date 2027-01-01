@@ -222,7 +222,6 @@ static void dzmemory_init()
 #endif
 	}
 
-	dzm = dzMemory;
 	dzInvalid = dzmemory_alloc();
 	dzInvalid->valid = 0;
 #ifdef DEBUG_MEMORY_CREATION
@@ -1426,7 +1425,7 @@ MemoryProxy *memory_joinPrevious(MemoryProxy * self)
 
 		/* join allowed? */
 		if (dzmThis->prevOwner != curdom()->id) {
-			if (dzmThis->prevOwner == NULL) {
+			if (dzmThis->prevOwner == 0) {
 				printf("prevOwner==NULL\n");
 			} else {
 				printf("prevOwner: %d current: %d (%s)\n", dzmThis->prevOwner, curdom()->id,
@@ -1778,7 +1777,6 @@ MemoryProxy *memory_revoke(MemoryProxy * self)
 {
 	MemoryProxyHandle memoryInstance;
 	MemoryProxyHandle selfHandle = REF2HANDLE(self);
-	DomainDesc *domain = curdom();
 	DZMemoryProxy *dzmOldThis;
 	DZMemoryProxy *dzmNewThis;
 	DZMemoryProxy *dzmOld;

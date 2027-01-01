@@ -24,7 +24,6 @@ static void componentManager_setInheritThread(ObjectDesc * self, ObjectDesc * cl
 {
 	char value[128];
 	ClassDesc *cl;
-	DomainDesc *sourceDomain = CALLERDOMAIN;
 	if (classnameObj == 0)
 		return;
 	stringToChar(classnameObj, value, sizeof(value));

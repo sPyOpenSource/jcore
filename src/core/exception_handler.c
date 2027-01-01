@@ -23,7 +23,6 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 	ObjectDesc *self;
 	ObjectDesc *desc;
 	jint params[1];
-	jint ret;
 	ClassDesc *exclass;
 	code_t c;
 	int i;
@@ -47,7 +46,7 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 
 				c = (code_t) exclass->methods[i].code;
 				ASSERT(c != 0);
-				ret = callnative_special(params, self, c, 0);
+				callnative_special(params, self, c, 0);
 
 				break;
 			}
@@ -61,7 +60,7 @@ ObjectDesc *createExceptionInDomain(DomainDesc * domain, const char *exception, 
 				params[0] = (jint) newString(domain, details);
 				c = (code_t) exclass->methods[i].code;
 				ASSERT(c != 0);
-				ret = callnative_special(params, self, c, 1);
+				callnative_special(params, self, c, 1);
 
 				break;
 			}
@@ -183,9 +182,9 @@ void exceptionHandlerMsg(jint * p, char *msg)
 		domain_panic(curdom(), "exception during GC");
 	}
 
-	if (((jint) p) == THROW_RuntimeException) {
+	if (p == THROW_RuntimeException) {
 		self = createExceptionInDomain(curdom(), "java/lang/RuntimeException", msg);
-	} else if (((jint) p) == THROW_NullPointerException) {
+	} else if (p == THROW_NullPointerException) {
 		/* NullPointerException thrown from native C context (e.g. CHECK_NULL_PTR,
 		 * portal return, or direct exceptionHandler(-2) call).  throw_exception()
 		 * cannot find a Java catcher from native frames (compiled Java does not use
@@ -193,17 +192,17 @@ void exceptionHandlerMsg(jint * p, char *msg)
 		 * the NPE and terminate the thread cleanly. */
 		printf("NullPointerException in native context\n");
 		self = NULL;	/* do not throw or terminate */
-	} else if (((jint) p) == THROW_OutOfMemoryError) {
+	} else if (p == THROW_OutOfMemoryError) {
 		self = createExceptionInDomain(curdom(), "java/lang/OutOfMemoryError", NULL);
 		/*printf("OUT OF MEMORY EXCEPTION\n"); */
-	} else if (((jint) p) == THROW_MemoryIndexOutOfBounds) {
+	} else if (p == THROW_MemoryIndexOutOfBounds) {
 		self = createExceptionInDomain(curdom(), "java/lang/IndexOutOfBoundsException", "memory access out of range");
-	} else if (((jint) p) == THROW_StackOverflowError) {
+	} else if (p == THROW_StackOverflowError) {
 		self = createExceptionInDomain(curdom(), "java/lang/StackOverflowError", NULL);
 		printf("STACK OUT OF RANGE EXCEPTION");
-	} else if (((jint) p) == THROW_ArithmeticException) {
+	} else if (p == THROW_ArithmeticException) {
 		self = createExceptionInDomain(curdom(), "java/lang/ArithmeticException", "divied by zero");
-	} else if (((jint) p) == THROW_MagicNumber) {
+	} else if (p == THROW_MagicNumber) {
 		u4_t *arg;
 		arg = (u4_t *) & p;
 		printf("WRONG MAGICNUMBER EXCEPTION\n");
@@ -213,20 +212,20 @@ void exceptionHandlerMsg(jint * p, char *msg)
 		//printf("    Scanning stack %p ...\n",curthr());
 		//scan_stack(curdom(), curthr(), JNI_TRUE);
 		domain_panic(curdom(), "wrong magicnumber");
-	} else if (((jint) p) == THROW_ParanoidCheck) {
+	} else if (p == THROW_ParanoidCheck) {
 		printf("PARANOID CHECK EXCEPTION\n");
-	} else if (((jint) p) == THROW_StackJam) {
+	} else if (p == THROW_StackJam) {
 		printf("STACK MIXUP EXCEPTION\n");
-	} else if (((jint) p) == THROW_ArrayIndexOutOfBounds) {
+	} else if (p == THROW_ArrayIndexOutOfBounds) {
 		self = createExceptionInDomain(curdom(), "java/lang/ArrayIndexOutOfBoundsException", "array index out of bounds");
-	} else if (((jint) p) == THROW_UnsupportedByteCode) {
+	} else if (p == THROW_UnsupportedByteCode) {
 		self =
 		    createExceptionInDomain(curdom(), "java/lang/RuntimeException", "unsupported bytecode (long/double/float)");
-	} else if (((jint) p) == THROW_InvalidMemory) {
+	} else if (p == THROW_InvalidMemory) {
 		self = createExceptionInDomain(curdom(), "java/lang/RuntimeException", "memory invalid (revoked)");
-	} else if (((jint) p) == THROW_MemoryExhaustedException) {
+	} else if (p == THROW_MemoryExhaustedException) {
 		self = createExceptionInDomain(curdom(), "jx/zero/MemoryExhaustedException", NULL);
-	} else if (((jint) p) == THROW_MemoryExhaustedException) {
+	} else if (p == THROW_DomainTerminatedException) {
 		self = createExceptionInDomain(curdom(), "jx/zero/DomainTerminatedException", NULL);
 	} else if (p != NULL) {
 		self = (ObjectDesc *) p;
@@ -265,7 +264,7 @@ static void uncaught_exception(ObjectDesc * self)
 		printf("uncaught exception %d\n", exclass);
 	} else {
 		printf("uncaught exception \"%s\" 0x%lx!\n", exclass->name, self);
-		if (self->data[1] != NULL) {	/* String message; */
+		if (self->data[1] != 0) {	/* String message; */
 			char value[128];
 			stringToChar(self->data[1], value, sizeof(value));
 			printf(" MESSAGE: %s\n", value);
@@ -304,7 +303,6 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 	MethodDesc *method;
 	ClassDesc *classInfo, *exclass;
 	ThreadDesc *thread;
-	DomainDesc *domain;
 	ExceptionDesc *e;
 #ifdef PROFILE
 	unsigned long long t;
@@ -314,7 +312,6 @@ void throw_exception(ObjectDesc * exception, u4_t * sp)
 	printStackTraceNew("EXCEPTION");
 #endif
 
-	domain = curdom();
 	exclass = obj2ClassDesc(exception);
 
 

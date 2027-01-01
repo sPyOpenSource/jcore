@@ -130,14 +130,12 @@ ClassDesc *init_zero_class(char *ifname, MethodInfoDesc * methods, jint size, ji
 ObjectDesc *init_zero_dep(char *ifname, char *depname, MethodInfoDesc * methods, jint size, char *subname)
 {
 	Proxy *proxy;
-	ClassDesc *ifclass;
 	ClassDesc *cd;
 	ObjectDesc *obj;
 
 	/* check if sufficient stack space exist to run this function */
 	CHECK_STACK_SIZE(ifname, 256);
 
-	ifclass = findClassDescInSharedLib(zeroLib, ifname);
 	cd = createDZClass(zeroLib, ifname, methods, size / sizeof(MethodInfoDesc), subname);
 	obj = allocObjectInDomain(domainZero, cd);
 
@@ -151,7 +149,6 @@ ObjectDesc *init_zero_dep(char *ifname, char *depname, MethodInfoDesc * methods,
 ObjectDesc *init_zero_dep_without_thread(char *ifname, char *depname, MethodInfoDesc * methods, jint size, char *subname)
 {
 	ClassDesc *cd;
-	u4_t index;
 	Proxy *instance;
 	u4_t depIndex;
 
@@ -168,7 +165,6 @@ ObjectDesc *init_zero_dep_without_thread(char *ifname, char *depname, MethodInfo
 #endif
 	if (depname != NULL)
 		registerPortal(domainZero, instance, depname);
-	index = depIndex;
 
 	return instance;
 }

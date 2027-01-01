@@ -2687,8 +2687,7 @@ void patchMethodSymbols(MethodDesc * method, code_t code, jint allocObjectFuncti
 
 void repatchMethodSymbols(MethodDesc * method, code_t code, jint allocObjectFunction, jint allocArrayFunction)
 {
-	int exCount, k;
-	exCount = 0;
+	int k;
 	for (k = 0; k < method->numberOfSymbols; k++) {
 		if (method->symbols[k] == NULL)
 			continue;
@@ -2876,9 +2875,7 @@ void linksharedlib(DomainDesc * domain, SharedLibDesc * lib, jint allocObjectFun
 
 	setCodeStart(lib);	/* must resolve code start addresses first because of direct method calls */
 	for (i = 0; i < lib->numberOfClasses; i++) {
-		ClassDesc *superclass;
 		/* create vtable */
-		superclass = lib->allClasses[i].superclass;
 		createVTable(domain, &(lib->allClasses[i]));
 
 	}
@@ -3256,7 +3253,6 @@ void executeSpecial(DomainDesc * domain, char *className, char *methodname, char
 {
 	MethodDesc *method;
 	code_t c;
-	jint ret;
 
 	method = findMethod(domain, className, methodname, signature);
 	if (method == 0)
@@ -3264,19 +3260,18 @@ void executeSpecial(DomainDesc * domain, char *className, char *methodname, char
 
 	c = (code_t) method->code;
 	ASSERT(c != 0);
-	ret = callnative_special(params, obj, c, params_size);
+	callnative_special(params, obj, c, params_size);
 }
 
 void executeInterface(DomainDesc * domain, char *className, char *methodname, char *signature, ObjectDesc * obj, jint * params,
 		      int params_size)
 {
 	code_t c;
-	jint ret;
 	ASSERT(obj != 0);
 	ASSERTOBJECT(obj);
 	c = findVirtualMethodCode(domain, className, methodname, signature, obj);
 	ASSERT(c != 0);
-	ret = callnative_special(params, obj, c, params_size);
+	callnative_special(params, obj, c, params_size);
 }
 
 u4_t executeVirtual(DomainDesc * domain, char *className, char *methodname, char *signature, ObjectDesc * obj, jint * params,

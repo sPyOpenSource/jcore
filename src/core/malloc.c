@@ -223,7 +223,7 @@ static void test_mem()
 #ifdef DEBUG
 	volatile unsigned char *i;
 	printf("Testing memory (%p-%p)...\n", jxmem_start, jxmem_end);
-	for (i = jxmem_start; i < jxmem_end; i++) {
+	for (i = (volatile unsigned char *) jxmem_start; i < (volatile unsigned char *) jxmem_end; i++) {
 		*i = ((u4_t) i & 0xff);
 		if (((u4_t) i & 0xff) != *i)
 			sys_panic("Memory corruption!");
@@ -932,7 +932,7 @@ u4_t *malloc_threadstack(DomainDesc * domain, u4_t size, u4_t align)
 		sys_panic("align must be multiple of blocksize");
 */
 	m = jxmalloc_align(size >> BLOCKADDR_N_NULLBITS, align, &start MEMTYPE_STACK);
-	ASSERT(start == m);	// FIXME: remember start
+	ASSERT((u4_t *) start == m);	// FIXME: remember start
 	ASSERT(((u4_t) m & (align - 1)) == 0);
 	return m;
 }

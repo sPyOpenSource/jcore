@@ -130,8 +130,6 @@ static void SMPcpuManager_unregister_HLScheduler(ObjectDesc * self, ObjectDesc *
 static void SMPcpuManager_swap_HLScheduler(ObjectDesc * self, ObjectDesc * cpuObj, ObjectDesc * domainObj, ObjectDesc * oldSched,
 					   ObjectDesc * newSched)
 {
-	CPUDesc *cpu = obj2cpuDesc(cpuObj);
-	DomainDesc *domain = obj2domainDesc(domainObj);
 	DISABLE_IRQ;
 	SMPcpuManager_unregister_HLScheduler(self, cpuObj, oldSched, domainObj);
 	SMPcpuManager_register_HLScheduler(self, cpuObj, newSched, domainObj);
@@ -223,9 +221,10 @@ static jboolean SMPcpuManager_unblock(ObjectDesc * self, ObjectDesc * cpuState, 
 void SMPcpuManager_dump(ObjectDesc * self, ObjectDesc * cpuObj)
 {				//ttt
 	CPUDesc *cpu = obj2cpuDesc(cpuObj);
-	int cpu_id = cpu->cpu_id;
+	int cpu_id;
 	if (cpu == NULL)
 		sys_panic("SMPCPUManager::dump: CPU Object not valid\n");
+	cpu_id = cpu->cpu_id;
 
 #ifndef SMP
 	if (cpu_id != get_processor_id())
