@@ -396,8 +396,8 @@ void install_apicIRQs(void)
 	iInfos[CALL_FUNCTION_IRQNR].functions = &ipIRQ;
 
 /* install the IPI-Handlers*/
-	int_gate(CALL_FUNCTION_VECTOR, &call_function_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
-	int_gate(WAKE_VECTOR, &wake_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(CALL_FUNCTION_VECTOR, (u4_t) &call_function_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(WAKE_VECTOR, (u4_t) &wake_ipi, 0x80 /*present bit */  | 14 /*irq gate */ );
 #endif
 
 	iInfos[LAPIC_TIMER_IRQNR].used = 1;
@@ -407,13 +407,13 @@ void install_apicIRQs(void)
 #ifdef TIMESLICING_TIMER_IRQ
 /* the system timer IRQ0 is set to hwint00apic ->"=disabled" */
 	iInfos[0].used = 0;
-	int_gate(iInfos[0].vector_number, hwint00apic, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(iInfos[0].vector_number, (u4_t) hwint00apic, 0x80 /*present bit */  | 14 /*irq gate */ );
 #endif
 /* install the local APIC timer-Handlers*/
-	int_gate(LAPIC_TIMER_VECTOR, local_timer_int, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(LAPIC_TIMER_VECTOR, (u4_t) local_timer_int, 0x80 /*present bit */  | 14 /*irq gate */ );
 /* install the error and spurious Handlers*/
-	int_gate(SPURIOUS_APIC_VECTOR, spurious_apic, 0x80 /*present bit */  | 14 /*irq gate */ );
-	int_gate(ERROR_APIC_VECTOR, error_apic, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(SPURIOUS_APIC_VECTOR, (u4_t) spurious_apic, 0x80 /*present bit */  | 14 /*irq gate */ );
+	int_gate(ERROR_APIC_VECTOR, (u4_t) error_apic, 0x80 /*present bit */  | 14 /*irq gate */ );
 }
 
 

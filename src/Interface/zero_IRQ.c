@@ -225,9 +225,9 @@ void irq_exit(int cpuID)
 		stack_push(&sp, (u4_t) cpuID);
 		stack_push(&sp, (u4_t) o);
 		stack_push(&sp, (u4_t) irq_exit);
-		t->context[PCB_ESP] = sp;
-		t->context[PCB_EBP] = NULL;
-		t->context[PCB_EIP] = c;
+		t->context[PCB_ESP] = (u4_t) sp;
+		t->context[PCB_EBP] = 0;
+		t->context[PCB_EIP] = (u4_t) c;
 		activate_irq(t);
 		/* activate_irq never returns */
 		sys_panic("irq_exit: activate_irq returned");
@@ -319,9 +319,9 @@ void irq_first_level_handler(unsigned int cpuID, ContextDesc ctx, u4_t irq)
 	stack_push(&sp, (u4_t) cpuID);
 	stack_push(&sp, (u4_t) o);
 	stack_push(&sp, (u4_t) irq_exit);
-	curt->context[PCB_ESP] = sp;
-	curt->context[PCB_EBP] = NULL;
-	curt->context[PCB_EIP] = c;
+	curt->context[PCB_ESP] = (u4_t) sp;
+	curt->context[PCB_EBP] = 0;
+	curt->context[PCB_EIP] = (u4_t) c;
 	/*printf("***->CPU%d, IRQ%d\n",cpuID,irq); */
 
 	activate_irq(curt);
@@ -365,8 +365,8 @@ void sim_timer_irq()
 	stack_push(&sp, (jint) cpuID);
 	stack_push(&sp, o);
 	stack_push(&sp, irq_panic);
-	curt->context[PCB_ESP] = sp;
-	curt->context[PCB_EIP] = c;
+	curt->context[PCB_ESP] = (u4_t) sp;
+	curt->context[PCB_EIP] = (u4_t) c;
 
 	/*printf("    sw to %p (%s)  from %p, (%s)\n",curt,curt->name,icurrent[cpuID],icurrent[cpuID]->name); */
 
